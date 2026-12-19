@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wolf of Two Bloods: Art &amp; Audio Gallery</title>
+<style>
+  :root { --charcoal:#121014; --smoke:#2a2530; --parch:#e8dcc0; --ember:#e0702a; --blood:#9b1c1c; --ice:#7fa7c9; --gold:#c9a24a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--charcoal); color: var(--parch); font-family: Georgia, "Times New Roman", serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 16px; border-bottom: 1px solid #3a3340; background: #18151b; position: sticky; top: 0; z-index: 5; }
+  header h1 { font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-size: 20px; margin: 0; color: var(--gold); letter-spacing: 0.04em; }
+  header h1 span { color: #8a7f6a; font-size: 14px; letter-spacing: 0.3em; margin-left: 6px; }
+  nav button, .btn { font: 14px system-ui, sans-serif; background: var(--smoke); color: var(--parch); border: 1px solid #4a4250; border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+  nav button[aria-pressed="true"], .btn.on { background: #4a2a1a; border-color: var(--ember); color: #fff3e0; }
+  .btn:hover, nav button:hover { border-color: var(--gold); }
+  .btn:focus-visible, nav button:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  section { display: none; padding: 14px 16px 40px; }
+  section.show { display: block; }
+  .bgwrap { display: grid; grid-template-columns: 230px 1fr; gap: 14px; }
+  @media (max-width: 800px) { .bgwrap { grid-template-columns: 1fr; } .bglist { max-height: 180px; } }
+  .bglist { display: flex; flex-direction: column; gap: 4px; max-height: 76vh; overflow: auto; padding-right: 4px; }
+  .bglist button { text-align: left; font: 13px system-ui, sans-serif; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; font: 13px system-ui, sans-serif; }
+  .controls label { display: flex; gap: 6px; align-items: center; }
+  select { background: var(--smoke); color: var(--parch); border: 1px solid #4a4250; border-radius: 6px; padding: 6px; font: 13px system-ui, sans-serif; }
+  .stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid #3a3340; border-radius: 6px; overflow: hidden; }
+  .stage.phone { width: 390px; max-width: 100%; aspect-ratio: 390 / 844; margin: 0 auto; }
+  .stage.ultra { aspect-ratio: 21 / 9; }
+  .stage .label { position: absolute; left: 10px; bottom: 10px; font: 12px system-ui, sans-serif; background: rgba(0,0,0,0.55); padding: 4px 8px; border-radius: 4px; z-index: 2; }
+  .stage .fps { position: absolute; right: 10px; top: 10px; font: 12px system-ui, sans-serif; background: rgba(0,0,0,0.55); padding: 4px 8px; border-radius: 4px; z-index: 2; }
+  .pgrid { display: grid; grid-template-columns: 150px repeat(6, minmax(90px, 1fr)); gap: 8px; align-items: center; }
+  .pgrid .head { font: 12px system-ui, sans-serif; color: #b8ac92; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+  .pgrid .name { font-size: 14px; color: var(--gold); }
+  .pgrid .name small { display: block; color: #8a8070; font: 11px system-ui, sans-serif; }
+  .pcell { background: #0c0a0d; border: 1px solid #2f2934; border-radius: 6px; overflow: hidden; }
+  .pcell svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 760px) { .pgrid { grid-template-columns: 90px repeat(6, minmax(52px, 1fr)); } }
+  .dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .dcard { background: #0c0a0d; border: 1px solid #2f2934; border-radius: 8px; padding: 10px; }
+  .dcard h3 { margin: 0 0 8px; font-size: 15px; color: var(--gold); font-family: system-ui, sans-serif; }
+  .dcard svg { display: block; width: 100%; height: auto; }
+  .agroup { margin-bottom: 18px; }
+  .agroup h3 { font-size: 15px; color: var(--gold); margin: 0 0 8px; font-family: system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+  .agroup .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .note { font: 13px system-ui, sans-serif; color: #a89c84; max-width: 70ch; }
+  #shot { position: fixed; inset: 0; display: none; background: #000; }
+  body.shotmode header, body.shotmode section { display: none !important; }
+  body.shotmode #shot { display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>The Wolf of Two Bloods <span>ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ</span></h1>
+  <nav>
+    <button data-tab="bgs" aria-pressed="true">Backgrounds</button>
+    <button data-tab="portraits" aria-pressed="false">Portraits</button>
+    <button data-tab="details" aria-pressed="false">Details</button>
+    <button data-tab="audio" aria-pressed="false">Audio</button>
+  </nav>
+</header>
+
+<section id="bgs" class="show">
+  <div class="bgwrap">
+    <div class="bglist" id="bglist" role="listbox" aria-label="Backgrounds"></div>
+    <div>
+      <div class="controls">
+        <label>FX <select id="fx"></select></label>
+        <label>Camera <select id="cam"></select></label>
+        <label>Frame
+          <select id="frame"><option value="wide">16:9</option><option value="ultra">21:9</option><option value="phone">Phone 390×844</option></select>
+        </label>
+        <label><input type="checkbox" id="rm"> Reduce motion</label>
+        <button class="btn" id="restart">Restart camera</button>
+      </div>
+      <div class="stage" id="stage"><div class="label" id="stlabel"></div><div class="fps" id="fps"></div></div>
+      <p class="note">Every background is painted procedurally with the canvas 2D API (layered, parallax, animated). FX are screen-space particle overlays; camera moves are applied per layer with depth.</p>
+    </div>
+  </div>
+</section>
+
+<section id="portraits">
+  <p class="note">Each character in every mood: neutral, angry, smile, sad, hurt, shock. The last row is an unknown id (generic hooded silhouette).</p>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<section id="details">
+  <p class="note">Close-up callouts used by cutscenes (<code>closeup.detail</code>).</p>
+  <div class="dgrid" id="dgrid"></div>
+</section>
+
+<section id="audio">
+  <div class="controls">
+    <label>Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label>
+    <label><input type="checkbox" id="mute"> Mute</label>
+  </div>
+  <div class="agroup"><h3>Music</h3><div class="row" id="music"></div></div>
+  <div class="agroup"><h3>Ambient</h3><div class="row" id="ambient"></div></div>
+  <div class="agroup"><h3>Sound effects</h3><div class="row" id="sfx"></div></div>
+  <p class="note">All audio is synthesised live with the Web Audio API. Music and ambient loops crossfade when changed; choose "none" to fade out.</p>
+</section>
+
+<div id="shot"></div>
+
+<script>
+  // Tiny stub so the art and audio modules can run without the rest of the game.
+  window.Game = { state: { settings: { textSpeed: 'normal', hints: 'arrows', volume: 0.7, muted: false, reduceMotion: false } } };
+</script>
+<script src="../js/audio/audio.js"></script>
+<script src="../js/render/art.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = Game.Art, Au = Game.Audio;
+  var q = {};
+  location.search.replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) return; var p = kv.split('='); q[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ''); });
+  if (q.rm === '1') Game.state.settings.reduceMotion = true;
+
+  // Screenshot mode: ?shot=1&bg=title&fx=embers&cam=static
+  if (q.shot === '1') {
+    document.body.classList.add('shotmode');
+    window.__mount = A.mount(document.getElementById('shot'), { bg: q.bg || 'title', fx: q.fx || 'none', camera: q.cam || 'static' });
+    return;
+  }
+
+  // ---------------- tabs
+  var tabs = document.querySelectorAll('nav button');
+  function showTab(id) {
+    tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === id ? 'true' : 'false'); });
+    document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('show', s.id === id); });
+    if (id === 'portraits') buildPortraits();
+    if (id === 'details') buildDetails();
+  }
+  tabs.forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); }); });
+
+  // ---------------- backgrounds
+  var stage = document.getElementById('stage'), list = document.getElementById('bglist');
+  var fxSel = document.getElementById('fx'), camSel = document.getElementById('cam');
+  A.fxList.forEach(function (f) { var o = document.createElement('option'); o.value = o.textContent = f; fxSel.appendChild(o); });
+  (A.cameraList || ['static', 'zoomIn', 'zoomOut', 'panLeft', 'panRight', 'shake', 'drift']).forEach(function (f) { var o = document.createElement('option'); o.value = o.textContent = f; camSel.appendChild(o); });
+  var SUGGEST = { title: 'embers', haldwick_hall_burning: 'embers', haldwick_exterior_burning: 'ash', burning_farmstead: 'smoke', steading_winter: 'snow', sacred_grove: 'snow', forest_winter_hunt: 'snow', forest_night: 'fog', holmgang_dawn: 'fog', monastery_chapel: 'dust', monastery_archive: 'dust', training_yard: 'dust', battlefield_aftermath: 'ash', longship_sea_night: 'none', jorvik_night_ruins: 'fog', haldwick_cliffs: 'fog', fishing_hut: 'rain', army_march: 'dust' };
+  var cur = { bg: q.bg || 'title', fx: q.fx || SUGGEST[q.bg || 'title'] || 'none', camera: q.cam || 'drift' };
+  var mount = A.mount(stage, cur);
+  function apply() {
+    mount.set({ bg: cur.bg, fx: cur.fx, camera: cur.camera });
+    fxSel.value = cur.fx; camSel.value = cur.camera;
+    document.getElementById('stlabel').textContent = cur.bg + ' · ' + cur.fx + ' · ' + cur.camera;
+    list.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.bg === cur.bg); });
+  }
+  A.backgrounds.forEach(function (bg) {
+    var b = document.createElement('button'); b.className = 'btn'; b.textContent = bg; b.dataset.bg = bg;
+    b.addEventListener('click', function () { cur.bg = bg; cur.fx = SUGGEST[bg] || 'none'; apply(); });
+    list.appendChild(b);
+  });
+  fxSel.addEventListener('change', function () { cur.fx = fxSel.value; apply(); });
+  camSel.addEventListener('change', function () { cur.camera = camSel.value; apply(); });
+  document.getElementById('restart').addEventListener('click', function () { mount.set({ bg: cur.bg, fx: cur.fx, camera: 'static' }); mount.set({ camera: cur.camera }); });
+  document.getElementById('frame').addEventListener('change', function (e) { stage.className = 'stage' + (e.target.value === 'wide' ? '' : ' ' + e.target.value); });
+  var rmBox = document.getElementById('rm'); rmBox.checked = !!Game.state.settings.reduceMotion;
+  rmBox.addEventListener('change', function () { Game.state.settings.reduceMotion = rmBox.checked; mount.set({ camera: cur.camera }); });
+  apply();
+  // fps meter
+  var frames = 0, last = performance.now();
+  (function loop() { frames++; var n = performance.now(); if (n - last > 1000) { document.getElementById('fps').textContent = Math.round(frames * 1000 / (n - last)) + ' fps'; frames = 0; last = n; } requestAnimationFrame(loop); })();
+  document.addEventListener('keydown', function (e) {
+    if (!document.getElementById('bgs').classList.contains('show')) return;
+    var i = A.backgrounds.indexOf(cur.bg);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { cur.bg = A.backgrounds[(i + 1) % A.backgrounds.length]; cur.fx = SUGGEST[cur.bg] || 'none'; apply(); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { cur.bg = A.backgrounds[(i - 1 + A.backgrounds.length) % A.backgrounds.length]; cur.fx = SUGGEST[cur.bg] || 'none'; apply(); e.preventDefault(); }
+  });
+
+  // ---------------- portraits
+  var pBuilt = false;
+  function buildPortraits() {
+    if (pBuilt) return; pBuilt = true;
+    var grid = document.getElementById('pgrid'), moods = A.moods || ['neutral', 'angry', 'smile', 'sad', 'hurt', 'shock'];
+    var h = '<div></div>' + moods.map(function (m) { return '<div class="head">' + m + '</div>'; }).join('');
+    var ids = (A.portraitIds || []).concat(['unknown_stranger']);
+    ids.forEach(function (id) {
+      h += '<div class="name">' + id + '</div>';
+      moods.forEach(function (m) { h += '<div class="pcell" title="' + id + ' / ' + m + '">' + A.portrait(id, m) + '</div>'; });
+    });
+    grid.innerHTML = h;
+  }
+  // ---------------- details
+  var dBuilt = false;
+  function buildDetails() {
+    if (dBuilt) return; dBuilt = true;
+    var g = document.getElementById('dgrid');
+    [['ring', "The boar's-head ring"], ['scar', 'The scarred palm'], ['charter', 'The Haldwick Charter'], ['eyes', 'The eyes (generic)'], ['eyes:hrolf', 'The eyes: Hrolf'], ['eyes:sigtrygg', 'The eyes: Sigtrygg']].forEach(function (d) {
+      var parts = d[0].split(':');
+      var el = document.createElement('div'); el.className = 'dcard';
+      el.innerHTML = '<h3>' + d[1] + ' <small>(' + d[0] + ')</small></h3>' + A.detail(parts[0], parts[1]);
+      g.appendChild(el);
+    });
+  }
+
+  // ---------------- audio
+  function btns(containerId, names, fn) {
+    var c = document.getElementById(containerId);
+    names.forEach(function (n) {
+      var b = document.createElement('button'); b.className = 'btn'; b.textContent = n;
+      b.addEventListener('click', function () {
+        Au.init(); fn(n);
+        if (containerId !== 'sfx') c.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b && n !== 'none'); });
+      });
+      c.appendChild(b);
+    });
+  }
+  if (Au) {
+    btns('music', Au.musicList || ['title', 'tension', 'sorrow', 'battle', 'feast', 'ritual', 'none'], function (n) { Au.music(n); });
+    btns('ambient', Au.ambientList || ['fire', 'wind', 'sea', 'rain', 'crowd', 'battle', 'night', 'none'], function (n) { Au.ambient(n); });
+    btns('sfx', Au.sfxList || [], function (n) { Au.sfx(n); });
+    document.getElementById('vol').addEventListener('input', function (e) { Au.init(); Au.setVolume(+e.target.value); });
+    document.getElementById('mute').addEventListener('change', function (e) { Au.init(); Au.mute(e.target.checked); });
+  }
+  if (q.tab) showTab(q.tab);
+})();
+</script>
+</body>
+</html>

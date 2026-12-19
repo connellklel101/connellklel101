@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Engine sample: The Wolf of Two Bloods</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div id="game" class="wotb"></div>
+  <!--
+    Loads the core engine + UI with tests/fixtures/sample-content.js instead of the real story.
+    By default the optional modules (art, audio, mini-games) are NOT loaded, so the engine's
+    fallbacks are exercised. Add ?full=1 to load them too (in ENGINE.md order).
+    Other params: ?debug=1 (debug panel), ?scene=<id> (autostart a scene).
+  -->
+  <script>
+    (function () {
+      var full = /[?&]full=1/.test(location.search);
+      var files = ['../js/core/util.js', '../js/core/state.js', '../js/core/characters.js'];
+      if (full) files.push('../js/audio/audio.js', '../js/render/art.js');
+      files.push('../js/ui/ui.js', '../js/render/cutscene.js');
+      if (full) files.push('../js/games/combat.js', '../js/games/shieldwall.js', '../js/games/stealth.js');
+      files.push('../js/core/runner.js', '../js/core/debug.js', 'fixtures/sample-content.js', '../js/main.js');
+      for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
+    })();
+  </script>
+</body>
+</html>

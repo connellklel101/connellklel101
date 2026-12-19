@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shield-wall and stealth test bench: The Wolf of Two Bloods</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Test-bench chrome only (the mini-game modules inject their own styles). */
+    html, body { margin: 0; height: 100%; background: #121014; }
+    #bench {
+      position: fixed; inset: 0; z-index: 200; overflow-y: auto; padding: 16px;
+      background: radial-gradient(ellipse at 50% 0%, #2a2530, #121014 70%);
+      color: #e8dcc0; font: 14px/1.4 system-ui, sans-serif;
+    }
+    #bench.hidden { display: none; }
+    #bench h1 { font: normal 24px "Palatino Linotype", Palatino, Georgia, serif; margin: 0 0 4px; color: #f0dfb2; }
+    #bench p.note { margin: 0 0 12px; color: #a89c84; font-size: 13px; }
+    #bench fieldset { border: 1px solid rgba(232,220,192,.2); border-radius: 8px; margin: 0 0 12px; padding: 8px 10px 10px; }
+    #bench legend { color: #c9a24a; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 0 4px; }
+    #bench label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 14px 4px 0; }
+    #bench select { background: #1c1820; color: #e8dcc0; border: 1px solid rgba(232,220,192,.3); border-radius: 4px; padding: 4px 6px; font: inherit; }
+    #bench .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+    #bench button.go {
+      text-align: left; min-height: 56px; padding: 8px 10px; border-radius: 8px; cursor: pointer;
+      border: 1px solid rgba(232,220,192,.22); background: linear-gradient(180deg, #3a3240, #201c24); color: #efe4c8; font: inherit;
+    }
+    #bench button.go:hover, #bench button.go:focus-visible { border-color: #c9a24a; outline: none; }
+    #bench button.go b { display: block; font-size: 14px; }
+    #bench button.go span { font-size: 12px; color: #a89c84; }
+    #bench button.small { padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(232,220,192,.3); background: #2a2530; color: #e8dcc0; cursor: pointer; font: inherit; }
+    #result { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,.35); font-family: ui-monospace, monospace; font-size: 12px; white-space: pre-wrap; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div id="game" class="wotb"></div>
+
+  <div id="bench">
+    <h1>Shield-wall &amp; stealth test bench</h1>
+    <p class="note">Loads the real engine files when they exist (state, characters, art, UI, audio) and falls back to minimal inline stubs when they don't. Pick a mission below; the result appears at the bottom. Add <code>?mission=ch4_bathhouse</code> (or <code>training</code>, <code>ashby_ridge</code>&hellip;) to the URL to launch one straight away.</p>
+    <fieldset>
+      <legend>Options</legend>
+      <label>Armour (stealth)
+        <select id="armour"><option value="wool">Wool</option><option value="mail">Mail</option></select>
+      </label>
+      <label>Player <select id="age"><option value="adult">Adult (Ulfr)</option><option value="teen">Teen (Ulfr, 16)</option><option value="child">Child (Aldric)</option></select></label>
+      <label><input id="eydis" type="checkbox" checked> Eydis in the shield-wall</label>
+      <label><input id="rm" type="checkbox"> Reduce motion</label>
+      <label><input id="first" type="checkbox" checked> First time (show how-to-play)</label>
+      <button class="small" id="autoBtn" type="button">autoResolve: off</button>
+    </fieldset>
+    <fieldset>
+      <legend>Stealth</legend>
+      <div class="grid" id="stealth"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Shield-wall</legend>
+      <div class="grid" id="shieldwall"></div>
+    </fieldset>
+    <div id="result">Nothing played yet.</div>
+  </div>
+
+  <script>
+    /* Load whatever real engine files exist, in ENGINE.md order, then the two mini-games. */
+    (function () {
+      var files = ['../js/core/util.js', '../js/core/state.js', '../js/core/characters.js', '../js/audio/audio.js',
+        '../js/render/art.js', '../js/ui/ui.js', '../js/games/shieldwall.js', '../js/games/stealth.js'];
+      for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '" onerror="window.__missing=(window.__missing||[]).concat(this.src)"><\/script>');
+    })();
+  </script>
+  <script>
+    /* Minimal stubs, only for modules that are missing. Never used in production. */
+    (function () {
+      var Game = window.Game = window.Game || {};
+      if (!Game.state) {
+        if (Game.State && Game.State.fresh) Game.state = Game.State.fresh();
+        else Game.state = { playerName: 'Ulfr', playerAge: 'adult', flags: {}, bond: { eydis: 0 },
+          factions: { kin: 0, army: 0, crown: 0, church: 0, folk: 0 }, settings: { reduceMotion: false, volume: 0.7, muted: false } };
+      }
+      if (!Game.Debug) Game.Debug = { errors: [], trace: [], autoResolve: null };
+      if (!Game.UI) {
+        var host = document.getElementById('game');
+        Game.UI = {
+          inputLocked: false,
+          openOverlay: function (cls) {
+            var o = document.createElement('div');
+            o.className = 'overlay ' + (cls || '');
+            o.style.cssText = 'position:fixed;inset:0;z-index:70;background:rgba(6,5,7,.96);';
+            host.appendChild(o);
+            Game.UI.inputLocked = true;
+            return o;
+          },
+          closeOverlay: function (o) { if (o && o.parentNode) o.parentNode.removeChild(o); Game.UI.inputLocked = false; },
+          refreshHUD: function () {}
+        };
+      } else if (Game.UI.init) {
+        try { Game.UI.init(); } catch (e) { /* the bench still works with the overlay layer */ }
+      }
+      if (!Game.Art) {
+        Game.Art = {
+          mount: function (el) {
+            el.style.background = 'linear-gradient(180deg,#2a2530,#121014)';
+            return { set: function () {}, destroy: function () { el.style.background = ''; } };
+          },
+          portrait: function (id) {
+            var hue = 0; for (var i = 0; i < id.length; i++) hue = (hue * 31 + id.charCodeAt(i)) % 360;
+            return '<svg viewBox="0 0 200 240"><rect width="200" height="240" fill="hsl(' + hue + ',25%,18%)"/>' +
+              '<circle cx="100" cy="95" r="44" fill="hsl(' + hue + ',30%,40%)"/><path d="M26 240c6-62 40-94 74-94s68 32 74 94z" fill="hsl(' + hue + ',30%,32%)"/></svg>';
+          }
+        };
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var Game = window.Game;
+      var bench = document.getElementById('bench');
+      var out = document.getElementById('result');
+      var autoBtn = document.getElementById('autoBtn');
+      var autoModes = [null, 'success', 'partial', 'caught', 'win', 'lose', 'betrayed'];
+      var autoIdx = 0;
+      autoBtn.addEventListener('click', function () {
+        autoIdx = (autoIdx + 1) % autoModes.length;
+        Game.Debug.autoResolve = autoModes[autoIdx];
+        autoBtn.textContent = 'autoResolve: ' + (autoModes[autoIdx] || 'off');
+      });
+
+      function prep(kind) {
+        var s = Game.state;
+        var age = document.getElementById('age').value;
+        s.playerAge = age;
+        s.playerName = age === 'child' ? 'Aldric' : 'Ulfr';
+        s.settings = s.settings || {};
+        s.settings.reduceMotion = document.getElementById('rm').checked;
+        s.flags = s.flags || {};
+        if (document.getElementById('first').checked) {
+          delete s.flags.stealth_tutorial_seen;
+          delete s.flags.shieldwall_tutorial_seen;
+        }
+      }
+      function run(kind, cfg) {
+        prep(kind);
+        bench.classList.add('hidden');
+        var t0 = Date.now();
+        var mod = kind === 'stealth' ? Game.Stealth : Game.ShieldWall;
+        if (!mod) { out.textContent = kind + ' module failed to load.'; bench.classList.remove('hidden'); return; }
+        mod.start(cfg).then(function (res) {
+          bench.classList.remove('hidden');
+          window.__lastResult = res;
+          out.textContent = kind + ' ' + (cfg.mission) + ' -> ' + JSON.stringify(res) + '  (' + Math.round((Date.now() - t0) / 1000) + 's)' +
+            '\nflags: ' + JSON.stringify(Game.state.flags) + (Game.Debug.errors.length ? '\nerrors: ' + JSON.stringify(Game.Debug.errors) : '');
+        });
+      }
+      window.__run = run;
+
+      var stealthList = [
+        { mission: 'pro_yard', title: 'The Yard at Night', bg: 'haldwick_yard_night', sub: 'Prologue: Aldric (8) looks for Hwita. Cannot fail.' },
+        { mission: 'ch3_free_cenwulf', title: 'The Old Man in Chains', bg: 'slave_pen_night', sub: 'Ch 3: key, lock, escort Cenwulf to the trees.' },
+        { mission: 'ch4_bathhouse', title: 'The Boar\u2019s Head', bg: 'jorvik_night_ruins', sub: 'Ch 4: listen at the bathhouse wall.' },
+        { mission: 'sq_haldwick_cliffs', title: 'Haldwick\u2019s Shadow', bg: 'haldwick_cliffs', sub: 'Side quest: lantern patrols and sea wind.' }
+      ];
+      var swList = [
+        { mission: 'training', title: 'First Shield-Wall: The Mercian Stream', bg: 'army_march', sub: 'Prologue (age 16): Sigtrygg teaches the wall against the fyrd.', tutorial: true },
+        { mission: 'ashby_ridge', title: 'The Ford at Ashby Ridge', bg: 'ashby_ford', sub: 'Ch 5: the scripted betrayal. Always ends \u201cbetrayed\u201d.' }
+      ];
+      function addBtn(parent, it, kind) {
+        var b = document.createElement('button');
+        b.className = 'go'; b.type = 'button';
+        b.setAttribute('data-mission', it.mission);
+        b.innerHTML = '<b>' + it.title + '</b><span>' + it.mission + ' \u00B7 ' + it.sub + '</span>';
+        b.addEventListener('click', function () {
+          var cfg = { mission: it.mission, title: it.title, bg: it.bg };
+          if (kind === 'stealth') cfg.armour = document.getElementById('armour').value;
+          else { cfg.tutorial = !!it.tutorial; cfg.allies = { eydis: document.getElementById('eydis').checked }; }
+          run(kind, cfg);
+        });
+        parent.appendChild(b);
+      }
+      stealthList.forEach(function (it) { addBtn(document.getElementById('stealth'), it, 'stealth'); });
+      swList.forEach(function (it) { addBtn(document.getElementById('shieldwall'), it, 'shieldwall'); });
+
+      var m = (location.search.match(/[?&]mission=([a-z0-9_]+)/) || [])[1];
+      if (m) {
+        var b = document.querySelector('[data-mission="' + m + '"]');
+        if (b) setTimeout(function () { b.click(); }, 50);
+      }
+      if (window.__missing) out.textContent = 'Missing (stubbed): ' + window.__missing.join(', ');
+    })();
+  </script>
+</body>
+</html>

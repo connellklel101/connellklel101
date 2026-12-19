@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Combat test bench: The Wolf of Two Bloods</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Test-bench chrome only (the combat module injects its own styles). */
+    html, body { margin: 0; height: 100%; background: #121014; }
+    #bench {
+      position: fixed; inset: 0; z-index: 200; overflow-y: auto; padding: 16px;
+      background: radial-gradient(ellipse at 50% 0%, #2a2530, #121014 70%);
+      color: #e8dcc0; font: 14px/1.4 system-ui, sans-serif;
+    }
+    #bench.hidden { display: none; }
+    #bench h1 { font: normal 24px "Palatino Linotype", Palatino, Georgia, serif; margin: 0 0 4px; color: #f0dfb2; }
+    #bench p.note { margin: 0 0 12px; color: #a89c84; font-size: 13px; }
+    #bench fieldset { border: 1px solid rgba(232,220,192,.2); border-radius: 8px; margin: 0 0 12px; padding: 8px 10px 10px; }
+    #bench legend { color: #c9a24a; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 0 4px; }
+    #bench label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 14px 4px 0; }
+    #bench select, #bench input[type=number] { background: #1c1820; color: #e8dcc0; border: 1px solid rgba(232,220,192,.3); border-radius: 4px; padding: 4px 6px; font: inherit; }
+    #bench .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+    #bench button.fight {
+      text-align: left; min-height: 56px; padding: 8px 10px; border-radius: 8px; cursor: pointer;
+      border: 1px solid rgba(232,220,192,.22); background: linear-gradient(180deg, #3a3240, #201c24); color: #efe4c8; font: inherit;
+    }
+    #bench button.fight:hover, #bench button.fight:focus-visible { border-color: #c9a24a; outline: none; }
+    #bench button.fight b { display: block; font-size: 14px; }
+    #bench button.fight span { font-size: 12px; color: #a89c84; }
+    #bench button.small { padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(232,220,192,.3); background: #2a2530; color: #e8dcc0; cursor: pointer; font: inherit; }
+    #result { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,.35); font-family: ui-monospace, monospace; font-size: 12px; white-space: pre-wrap; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div id="game" class="wotb"></div>
+
+  <div id="bench">
+    <h1>Combat test bench</h1>
+    <p class="note">Loads the real engine files when they exist (state, characters, art, UI, audio) and falls back to minimal inline stubs when they don't. Pick a fight below. Results appear at the bottom.</p>
+    <fieldset>
+      <legend>Player</legend>
+      <label>Weapon
+        <select id="weapon">
+          <option value="bearded_axe">Bearded axe</option><option value="sword">Sword</option>
+          <option value="dane_axe">Dane axe</option><option value="spear">Spear</option><option value="seax">Seax</option>
+        </select>
+      </label>
+      <label>Difficulty
+        <select id="difficulty"><option value="normal">Normal</option><option value="story">Story</option><option value="hard">Hard</option></select>
+      </label>
+      <label>HP <input id="hp" type="number" min="1" max="100" value="100" style="width:64px"></label>
+      <label>Age <select id="age"><option value="adult">Adult (Ulfr)</option><option value="teen">Teen</option><option value="child">Child</option></select></label>
+      <label><input id="rm" type="checkbox"> Reduce motion</label>
+      <label><input id="first" type="checkbox" checked> Treat as first fight (show how-to-play)</label>
+      <button class="small" id="autoBtn" type="button">autoResolve: off</button>
+    </fieldset>
+    <fieldset>
+      <legend>Fights</legend>
+      <div class="grid" id="fights"></div>
+    </fieldset>
+    <div id="result">No fight yet.</div>
+  </div>
+
+  <script>
+    /* Load whatever real engine files exist, in ENGINE.md order, then combat.js. */
+    (function () {
+      var files = ['../js/core/util.js', '../js/core/state.js', '../js/core/characters.js', '../js/audio/audio.js',
+        '../js/render/art.js', '../js/ui/ui.js', '../js/games/combat.js'];
+      for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '" onerror="window.__missing=(window.__missing||[]).concat(this.src)"><\/script>');
+    })();
+  </script>
+  <script>
+    /* Minimal stubs, only for modules that are missing. Never used in production. */
+    (function () {
+      var Game = window.Game = window.Game || {};
+      if (!Game.state) {
+        Game.state = { hp: 100, maxHp: 100, weapon: 'bearded_axe', playerName: 'Ulfr', playerAge: 'adult', flags: {},
+          factions: { kin: 0, army: 0, crown: 0, church: 0, folk: 0 }, settings: { reduceMotion: false } };
+      }
+      if (!Game.State) {
+        Game.State = {
+          apply: function (fx) { if (fx && fx.kin) Game.state.factions.kin += fx.kin; },
+          interpolate: function (t) { return String(t).replace(/\{player\}/g, Game.state.playerName); }
+        };
+      }
+      if (!Game.UI) {
+        Game.UI = {
+          inputLocked: false,
+          init: function () {},
+          openOverlay: function (cls) {
+            var o = document.createElement('div');
+            o.className = 'overlay ' + (cls || '');
+            o.style.cssText = 'position:fixed;inset:0;z-index:70;';
+            document.getElementById('game').appendChild(o);
+            Game.UI.inputLocked = true;
+            return o;
+          },
+          closeOverlay: function (o) { if (o && o.parentNode) o.parentNode.removeChild(o); Game.UI.inputLocked = false; },
+          refreshHUD: function () {}
+        };
+      }
+      if (!Game.Art) {
+        Game.Art = {
+          mount: function (el) {
+            el.style.background = 'linear-gradient(180deg,#2a2530,#121014)';
+            return { set: function () {}, destroy: function () { el.style.background = ''; } };
+          },
+          portrait: function (id) {
+            var hue = 0; for (var i = 0; i < id.length; i++) hue = (hue * 31 + id.charCodeAt(i)) % 360;
+            return '<svg viewBox="0 0 200 240"><rect width="200" height="240" fill="hsl(' + hue + ',25%,18%)"/>' +
+              '<circle cx="100" cy="95" r="44" fill="hsl(' + hue + ',30%,40%)"/><path d="M26 240c6-62 40-94 74-94s68 32 74 94z" fill="hsl(' + hue + ',30%,32%)"/>' +
+              '<text x="100" y="225" text-anchor="middle" font-size="16" fill="#fff" font-family="sans-serif">' + id + '</text></svg>';
+          }
+        };
+      }
+      Game.Debug = Game.Debug || { errors: [], autoResolve: null };
+      if (Game.UI.init) Game.UI.init();
+    })();
+  </script>
+  <script>
+    (function () {
+      var Game = window.Game;
+      var FIGHTS = [
+        { label: 'Training with Sigtrygg', sub: 'tutorial, forgiving, coaches you', cfg: { mode: 'duel', enemies: ['sigtrygg_training'], title: 'Training: Sigtrygg\u2019s yard', tutorial: true, loseMode: 'retry', bg: 'training_yard' } },
+        { label: 'Holmgang: Bjarki', sub: '3 shields, yield allowed, retry', cfg: { mode: 'holmgang', enemies: ['bjarki'], title: 'Holmgang: {player} vs Bjarki', bg: 'holmgang_dawn', shields: 3, allowYield: true, loseMode: 'retry' } },
+        { label: 'Holmgang: Bjarki (first blood)', sub: 'ends at the first heavy wound, branch', cfg: { mode: 'holmgang', enemies: ['bjarki'], bg: 'holmgang_dawn', shields: 3, firstBlood: true, allowYield: true, loseMode: 'branch' } },
+        { label: 'Blood-feud: Bjarki\u2019s Brother', sub: 'holmgang, 2 shields', cfg: { mode: 'holmgang', enemies: ['bjarki_brother'], shields: 2, loseMode: 'retry' } },
+        { label: 'Fyrdman', sub: 'easy, may flee', cfg: { mode: 'duel', enemies: [{ id: 'fyrdman', name: 'Saxon Fyrdman' }], bg: 'burning_farmstead' } },
+        { label: 'Gauntlet: fyrd at the farmstead', sub: '2 fyrdmen and a spearman', cfg: { mode: 'gauntlet', enemies: ['fyrdman', 'fyrdman', 'saxon_spearman'], title: 'The Burning Farmstead', bg: 'burning_farmstead', loseMode: 'retry' } },
+        { label: 'Saxon Spearman', sub: 'reach; dodge inside it', cfg: { mode: 'duel', enemies: ['saxon_spearman'] } },
+        { label: 'Saxon Thegn', sub: 'disciplined, counters', cfg: { mode: 'duel', enemies: ['saxon_thegn'], bg: 'ashby_ford' } },
+        { label: 'Raider', sub: 'wild, heavy swings', cfg: { mode: 'duel', enemies: ['raider'] } },
+        { label: 'Berserker', sub: 'charges, never staggers', cfg: { mode: 'duel', enemies: ['berserker'], loseMode: 'retry' } },
+        { label: 'The Boar of Hagwood', sub: 'with Eydis', cfg: { mode: 'duel', enemies: ['boar'], allies: ['eydis'], title: 'The Boar of Hagwood', bg: 'forest_winter_hunt', loseMode: 'retry' } },
+        { label: 'Wolves (pack of 3)', sub: 'one after another', cfg: { mode: 'duel', enemies: ['wolf', 'wolf', 'wolf'], bg: 'forest_night', loseMode: 'retry' } },
+        { label: 'Pictish Warrior', sub: 'feints a lot', cfg: { mode: 'duel', enemies: ['pict_warrior'], title: 'The Pictish Fort (memory)', bg: 'memory_flash' } },
+        { label: 'Unknown enemy id', sub: 'falls back to a generic warrior', cfg: { mode: 'duel', enemies: ['hrolf'] } }
+      ];
+      window.FIGHTS = FIGHTS;
+      var bench = document.getElementById('bench');
+      var out = document.getElementById('result');
+      var autoStates = [null, 'win', 'lose', 'yield'];
+      var autoBtn = document.getElementById('autoBtn');
+      autoBtn.addEventListener('click', function () {
+        var i = (autoStates.indexOf(Game.Debug.autoResolve) + 1) % autoStates.length;
+        Game.Debug.autoResolve = autoStates[i];
+        autoBtn.textContent = 'autoResolve: ' + (autoStates[i] || 'off');
+      });
+      function applySettings() {
+        var s = Game.state;
+        s.weapon = document.getElementById('weapon').value;
+        s.hp = +document.getElementById('hp').value || 100;
+        s.maxHp = s.maxHp || 100;
+        s.playerAge = document.getElementById('age').value;
+        s.playerName = s.playerAge === 'child' ? 'Aldric' : 'Ulfr';
+        s.settings = s.settings || {};
+        s.settings.difficulty = document.getElementById('difficulty').value;
+        s.settings.reduceMotion = document.getElementById('rm').checked;
+        s.flags = s.flags || {};
+        if (document.getElementById('first').checked) { delete s.flags.combat_tutorial_seen; delete s.flags.combat_holmgang_seen; }
+      }
+      window.runFight = function (cfg) {
+        applySettings();
+        bench.classList.add('hidden');
+        var t0 = Date.now();
+        return Game.Combat.start(JSON.parse(JSON.stringify(cfg))).then(function (r) {
+          bench.classList.remove('hidden');
+          var lr = Game.Combat.lastResult || {};
+          out.textContent = 'Result: ' + JSON.stringify(r) + '\nReason: ' + (lr.reason || '-') + '  Tries: ' + (lr.tries || 0) +
+            '\nStats: ' + JSON.stringify(lr.stats || {}) + '\nKin: ' + (Game.state.factions ? Game.state.factions.kin : '?') +
+            '  Time: ' + ((Date.now() - t0) / 1000).toFixed(1) + 's' +
+            (window.__missing ? '\nMissing modules (stubbed): ' + window.__missing.map(function (s) { return s.split('/').slice(-2).join('/'); }).join(', ') : '');
+          window.lastBenchResult = r;
+          return r;
+        });
+      };
+      var grid = document.getElementById('fights');
+      FIGHTS.forEach(function (f, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'fight';
+        b.setAttribute('data-fight', i);
+        b.innerHTML = '<b>' + f.label + '</b><span>' + f.sub + '</span>';
+        b.addEventListener('click', function () { window.runFight(f.cfg); });
+        grid.appendChild(b);
+      });
+    })();
+  </script>
+</body>
+</html>
