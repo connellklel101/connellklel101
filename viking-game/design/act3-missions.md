@@ -916,3 +916,723 @@ bone skate and breaking it ("Horse. Don't ask whose." / **BEORNOTH:** "Whose was
    once."; **Wulfstan's lantern** (`sq_cliffs_lantern`) adds the memory insert to the night raid.
 8. **`cenwulf_bought`**, **`ch5_spared_scout`**: Cenwulf or Cuthwine take the companion slot and
    speak at the night fires.
+
+---
+
+## 5. Chapter 12: Sigtrygg's Truth
+
+### 5.1 Header
+
+| Item | Value |
+|---|---|
+| Chapter | 12: **Sigtrygg's Truth** |
+| Year and season | 26 February 884; deep winter, the last hard frost; light snow from noon |
+| Location ids | `hartsey_camp`, `fens_hartsey_landing` (north landing), `fens_wide_mere`, `swanholm` |
+| Unity scenes | `L_fens` + `L_fens_frozen` (beat 1), `L_swanholm` additive (beats 2–4: lighting, the fire, the ambush NavMesh), then the thaw swap behind the chapter card (beat 5) |
+| Critical-path target | **20 min** (E 3, C 3, D 8, K 5, I 1) |
+| Optional content opened | thaw hub: SQ15, SQ17, SQ18, C2 #2–3, C3 #2, C4 talks 3–6 (56 min all / 30 typical) |
+| Intensity | 3 (the emotional peak; one sharp fight) |
+| Playable character | `ulfr`; Wynstan with him (non-combatant in the ambush; he hides behind the dead alder) |
+| Starts | from the war-board ("Wait for Sigtrygg's answer") or the bed ("Rest until the answer comes"); the board warns that Ch 12 changes the hub (the ice goes out) and lists which open content will still be there (all of it: SQ13, SQ14, SQ16 and C1 work in both states) and which frozen-only activities will close (C2 #1, C3 #1) |
+| Checkpoints | CP12.1 north landing; CP12.2 the fire (an autosave **after** the major choice; the choice itself cannot be reloaded from a checkpoint, only from a manual save); CP12.3 the ambush |
+
+### 5.2 Player goals and story purpose
+
+| | |
+|---|---|
+| **Player goals** | Meet Sigtrygg under the truce; ask the one question; decide what he deserves; get home alive when Hrolf breaks the truce. |
+| **Story purpose** | **Twist 5** (story bible 9): Sigtrygg sailed to Haldwick, took thirty pieces of Osric's silver, and then could not let Hrolf touch the boy. The heart of the game: the man who raised you is also one of the men who killed your father. Everything the player has done with Sigtrygg since the Prologue is paid back here, line by line (5.8). Then Hrolf answers the question for everyone by trying to kill both of them on the ice. |
+| **What the player learns** | `a3_knows_sigtrygg_truth`; Hrolf means to be rid of Sigtrygg after the next battle, or sooner; Osric's silver paid the ambushers too (`osric_penny`); Hrolf's oath-men wear a raven arm-ring (`raven_arm_ring`), proof the Army can see. |
+
+### 5.3 Level layout
+
+| # | Area | Size | Landmarks | Routes | Use |
+|---|---|---|---|---|---|
+| 1 | Hartsey north landing | 40 × 15 m | the brazier; Beornoth with the arrow; the punts drawn up and frozen in | — | beat 1 |
+| 2 | Wide Mere, Hartsey to Swanholm | 360 m of black ice, then 40 m of white ice round the island | Swanholm's dead alder dead ahead the whole way (the compass); a line of swans frozen into the reed edge; a Danish sledge-track crossing diagonally (seed for the ambush) | **main**: straight across (Wynstan: "Truce means you walk where they can see you."); **alternate**: the west reed edge, 520 m, out of the wind (Warmth drain ×0.5) and past the frozen swans; **no secret route** (the truce forbids it) | beat 1 |
+| 3 | Swanholm | 40 × 30 m island | the dead alder; a fire-ring; a fallen log; swans' feathers frozen into the reeds; Sigtrygg's punt drawn up on the north side with **Kolbeinn** in it | the fire is the scene; the player cannot leave the island until the choice | beats 2–3 |
+| 4 | The ambush ice | 120 × 80 m round the island | the **thin-ice ring** over springs on the east side (grey, hatched: kick enemies through); a frozen reed bank to the north-east (where the ravens come from); a pressure ridge (low cover) to the south | the ravens skate in from the north-east in two groups; the player can fight on the island (narrow, safe footing) or on the ice (fast, the thin ice as a weapon) | beat 4 |
+| 5 | Return | 360 m | Hartsey's smoke | the main line only | beat 5 (in cutscene) |
+
+```
+               reed bank (frozen)  <- ravens skate in (wave 1 NE, wave 2 N)
+                     \\\\\\\
+                         \\\      wave 2
+           wave 1 ---->    \\\   |
+                             v   v
+          . . . . . .  +----------------+ . . . . .   thin-ice ring (grey, hatched)
+          .  black ice | SWANHOLM       |  ~~~~~~~ .  over the springs: kick them in
+          .            |  T dead alder  |  ~~~~~~~ .
+          .    Kolbeinn|  @ fire  = log |  ~~~~~~~ .
+          .     punt > |                |          .
+          .            +----------------+          .
+          .     ===== pressure ridge (low cover) ===
+          .                    ^
+          .                    | 360 m black ice (main)        reed edge, frozen swans (alt, 520 m)
+          .                    |                                 /
+                         HARTSEY north landing C1  P ---------- /
+```
+
+### 5.4 Beat sheet
+
+| # | Beat | Type | Min | What happens | Systems | Assumptions |
+|---|---|---|---|---|---|---|
+| 1 | The answer arrow; the crossing | E 2, D 1 | 3 | at the north landing Beornoth hands over an arrow wrapped in grey wool: inside, a **half-carved wooden horse**; scratched on the shaft in runes, "Swanholm. Noon. Alone." (`dlg_ch12_arrow`). The messenger's variant line. Then skate across Wide Mere with Wynstan (`dlg_ch12_crossing`, skate-and-talk; he falls twice) | DialogueRunner, SkateController (companion pace), IceSurfaceSystem | ~130 words = 1 min; 360 m at 3 m/s (companion pace) = 2 min |
+| 2 | The fire on Swanholm | K 3, D 5 | 8 | `cs_ch12_swanholm` (arrival); `dlg_ch12_truth` part 1 (the Scene 9 opening and the new memories); the ring or the charter on the log (`cs_ch12_ring`); the confession; `cs_ch12_the_hall` (the night of Haldwick from Sigtrygg's height); part 2 (the girl upstairs, the love, "This is after"); `cs_ch12_silence` | CutscenePlayer, DialogueRunner (acted slowly; the camera never cuts away during the confession) | cutscenes 45 + 30 + 75 + 30 s = 3 min; ~640 spoken words at 128 words/min = 5 min, including 2 ordinary choices (10 s each) |
+| 3 | The choice | D 2, K 1 | 3 | **major choice: forgive, reject, kill, bind** (Scene 9; 60 s); the reaction lines; one 60 s outcome cutscene (`cs_ch12_forgive` / `_reject` / `_kill` / `_bind`); on the kill path, the ordinary choice of the Grey Wolf | DialogueRunner, CutscenePlayer | choice 60 s + ~60 words of reactions ≈ 1.5; outcome cutscene 60 s; Grey Wolf choice and Wynstan's line inside the rounding (D 2 = 1.5 + 0.5) |
+| 4 | The truce broken | C 3, I 1 | 4 | Grim and Hrolf's "ravens" skate out of the reeds (`bark_ch12_ambush`). Fight on and around Swanholm: two groups; the thin ice; Sigtrygg fights at your side (forgive), comes back for you (reject), is gone (kill), or is bound (bind: a timed choice to cut him free). Grim dies. Then search the dead: Grim's **raven arm-ring**, **Osric's new pennies** in every purse | CombatDirector, IceSurfaceSystem, AmbushPlanner (only if warned), InteractionSystem, InvestigationBoard (2 cards) | skirmish 2.4 min first try × 1.25 = 3; search: 2 bodies and 1 deduction ≈ 1 |
+| 5 | Back to Hartsey; the ice goes out | E 1, K 1 | 2 | `cs_ch12_return` (variants by outcome); the player walks Sigtrygg / Wynstan / the body up from the north landing to the war-tent through a camp that has heard (barks); card: **"March 884. The ice goes out."** over black water opening across Wide Mere; the thaw hub loads | CutscenePlayer, FenHubState (frozen → thaw) | cutscene 60 s; landing to war-tent 90 m walking with barks ≈ 1 min |
+| | **Total** | **E 3, C 3, D 8, K 5, I 1** | **20** | | | |
+
+**Branch check.** The four outcomes differ only in the 60 s outcome cutscene, the reaction lines
+(±10 s), and who fights beside you in beat 4 (same encounter length; 5.6). Every outcome is
+20 ± 0.5 min (section 9).
+
+### 5.5 What changes with each outcome
+
+| Outcome | Flag | Factions (Scene 9) | Also (this document) | At Whitestone (Ch 13) | Act IV and later |
+|---|---|---|---|---|---|
+| **Forgive** | `a3_sigtrygg_forgiven` | `Kin +30` | Sigtrygg gives his **horn** (`sigtrygg_horn`) and the finished **wooden horse** (`carved_horse`); he fights beside you in the ambush; `bond.sigtrygg +1`; `trust.wynstan +1` | blow the horn: **the Grey Ships turn** on Hrolf's left (`a3_grey_ships_turned`); Grey Wolf given at the victory (A3-19) | Ch 14, Ch 16 (story bible) |
+| **Reject** | `a3_sigtrygg_rejected` | `Kin −10` | the horse is left on the log (the player may take it); Sigtrygg turns his boat back when the ravens come ("I said I'd stay out of the fight. I meant *Hrolf's* fight.") | the Grey Ships **stand off** (neither side) | Ch 14 |
+| **Kill** | `a3_sigtrygg_killed` | `Kin −60`, `Crown +15`, `Army +10` | `trust.wynstan −2`; Kolbeinn rows off screaming (`a3_kolbeinn_saw`); take the **Grey Wolf** from his belt or leave it on his chest (`a3_grey_wolf_taken`); starts the dark-ending path | Eydis is **Hrolf's champion** (A3-7); the Grey Ships fight for Hrolf; Wynstan's leave check is stricter (A3-6) | Kinslayer ending possible; Eydis an enemy for good |
+| **Bind** | `a3_sigtrygg_captive` | `Crown +25`, `Kin −40` | the horse: he puts it in your hand ("Hold this. My hands are about to be busy."); in the ambush he is bound and the ravens go for him first; **cut his bonds** (timed choice) → `a3_sigtrygg_unbound` | **Eydis pleads** on the eve (6.8); released before the battle or at the Peace (A3-10) | Ch 14 |
+
+### 5.6 Encounters
+
+| Encounter | Enemies | Arena | Warrior tuning | Scaling | Variants by outcome and faction |
+|---|---|---|---|---|---|
+| `enc_ch12_truce_ambush` | **Grim** (`grim`; hirdman moveset with a bearded axe and a hook: he pulls shields aside; 2 health bars on Hard) + wave 1: 4 `raider` "ravens" on skates (fast closers; they lose their speed when they step onto the island), 1 `danish_bowman` on the reed bank; wave 2 (at 50% of wave 1 down, or 60 s): 2 `raider`, 1 `hirdman` (mail: breaks thin ice when he runs) | 4 in 5.3; the island is safe footing and narrow (2 attackers at a time); the ice is fast and has the thin-ice ring | 2 attacker tokens on the island, 3 on the ice; the hirdman and Grim break thin ice; a kick near the crack drops a raider through (3.0) | Skald: wave 2 is 2 raiders only, Grim has 1 bar; Berserker: wave 2 adds a `berserker` and the bowman shoots fire-arrows at the punts | **Forgive:** Sigtrygg (AI ally; Grey Wolf; strong but slow) and Kolbeinn fight with you; +1 raider in each wave to compensate. **Reject:** you and Wynstan alone for wave 1; Sigtrygg's boat comes back and he joins for wave 2 (`Kin +5`, a 5 s insert). **Kill:** Kolbeinn has gone; you alone; −1 raider in wave 1. **Bind:** Sigtrygg sits bound on the log; the first raven goes for him; a **timed choice (6 s, pausable in Accessibility): cut his bonds / leave him bound**. Cut: he fights with a raven's spear (`a3_sigtrygg_unbound`). Leave: Wynstan drags him behind the dead alder; one raven peels off to chase them every 30 s (a protect objective with no failure: if reached, Sigtrygg takes a wound and `bark` only). **Warned** (`a3_leofrun_warning` or `a3_fen_scouts`): the player sees the skaters at 300 m and gets the AmbushPlanner on a snow sketch: 2 slots (+1 with scouts); the fight's minutes are unchanged (a planned ambush ends faster; 3.4) |
+| Grim's end | — | — | Grim dies on every route: by your hand, or (forgive / reject / unbound) Sigtrygg's: "You stepped back once, at Ashby. You should have kept stepping." On `ch4_fought_grim` he touches his crooked nose before the last exchange | — | `a3_grim_dead` |
+
+### 5.7 Choices
+
+| Where | Options | Immediate effects | Long-term consequences |
+|---|---|---|---|
+| Beat 2: "Did their water take?" (ordinary; the options shown depend on Act II) | `a2_baptized_true`: "It took. I'm theirs now. And still yours." / `a2_baptized_false`: "No. I knelt and lied. The water didn't care." **or** "It took." / `a2_baptism_refused`: "I wouldn't kneel. They let me live anyway." / always: "That's between me and whatever's listening." | true: `Church +3`, `Kin +0`; false-truth: `Kin +5` and, **if `a2_lied_to_wynstan`**, `a3_baptism_confessed` (Wynstan hears; A3-4); false-lie: Sigtrygg sees through it, `bond.sigtrygg −0`, no flag; refused: `Kin +5`; private: none | `a3_baptism_confessed` → `a3_baptism_exposed` at the start of Ch 13 (`Church −30`) unless the player confesses to Aethelhard first (C4 talk 5, `a3_baptism_told_bishop`: `Church −15` instead, Wynstan `trust +1`) |
+| Beat 2: the girl upstairs (ordinary) | "She lived. Osric kept her. Her name is Leofrun." / say nothing | tell: `bond.sigtrygg +0`, `a3_sigtrygg_knows_leofrun`; silence: none | Ch 14 (if he lives): Sigtrygg asks to see her; Act IV `a4_*` (Ch 15–16 design) |
+| **Beat 3: the major choice** | forgive / reject / kill / bind (Scene 9) | 5.5 | 5.5; it is the single biggest branch in the game |
+| Beat 3, kill only: the Grey Wolf (ordinary) | take the axe from his belt / leave it on his chest | take: `a3_grey_wolf_taken`, `Army +5`, `Kin −5`, item `grey_wolf_axe` / leave: `Kin +0`; Kolbeinn's boat comes back for the body at dusk (C4 line) | Eydis at Whitestone: "You took his axe, too." (if taken) |
+| Beat 4, bind only: cut his bonds (timed) | cut / leave | cut: `a3_sigtrygg_unbound`; if Beornoth hears of it (Crown < 40) `Crown −5` | Eydis's plea succeeds automatically (6.8) |
+
+### 5.8 Dialogue scenes
+
+| Id | Participants | Lines (target) | Choice points | Notes |
+|---|---|---|---|---|
+| `dlg_ch12_arrow` | Beornoth, Wynstan, the messenger (Tosti / forager / Hogni / punt-woman), PLAYER | 7 | 0 | lines below |
+| `dlg_ch12_crossing` | Wynstan, PLAYER | 6 (skate-and-talk) | 0 | lines below |
+| `dlg_ch12_truth` | Sigtrygg, PLAYER (Wynstan 15 m away on the ice; Kolbeinn in the punt) | Scene 9: **26 lines** kept; **new: 19 lines** (+ conditionals) | 2 ordinary, 1 major | the heart of the game; structure below |
+| `bark_ch12_ambush` | Grim, ravens, Sigtrygg, Kolbeinn, Wynstan | 16 barks | 1 timed (bind) | lines below |
+| `dlg_ch12_search` | thought lines, Wynstan | 3 | 0 | the arm-ring and the pennies |
+| `bark_ch12_return` | camp barks by outcome | 8 | 0 | Hartsey walk |
+
+**`dlg_ch12_arrow`** (north landing, beat 1)
+
+> **BEORNOTH:** Came out of the reeds an hour before light. Missed my sentry by a hand's width. On
+> purpose, I'd say. Danes don't miss that badly.
+> *(Grey wool; inside it a small wooden horse, the head finished, the legs still a block. Runes on
+> the shaft.)*
+> **PLAYER:** *(reading)* "Swanholm. Noon. Alone." *(turning the horse over)* He carved three of
+> these for me when I was small. The third one never got its legs.
+> `{IF a3_truce_messenger = tosti}` **TOSTI (N):** He looked at me a long time. Then he asked if
+> you still bite.
+> `{IF a3_truce_messenger = forager}` **FORAGER (N):** He gave me bread. Then he said if I came
+> back across his ice again he'd drown me. He seemed to mean both.
+> `{IF a3_truce_messenger = hogni}` **HOGNI (N):** I gave him your words. He gave me this arrow and
+> told me I was free to go. I'm not going. Your eels are better than Hrolf's.
+> `{IF a3_truce_messenger = fenwoman}` **PUNT-WOMAN:** Big grey Dane. Didn't say a word. Wrote on
+> the arrow like it was nothing. *(she spits)* Can't trust a man who writes.
+> **WYNSTAN:** "Alone," it says.
+> **PLAYER:** You're not anyone. You're the monk.
+> **WYNSTAN:** I'll try to take that kindly.
+
+**`dlg_ch12_crossing`** (skate-and-talk across Wide Mere)
+
+> **WYNSTAN:** What will you do if he says yes? If he knew?
+> **PLAYER:** I don't know. That's why I'm going.
+> **WYNSTAN:** My novice-master used to say the hard thing isn't forgiving your enemy. It's
+> forgiving your friend. *(he falls; from the ice)* I'm fine. The ice moved.
+> **PLAYER:** And did your novice-master manage it?
+> **WYNSTAN:** He died owing the cellarer four pence and never spoke to him again. So no.
+> *(Swanholm close now: smoke from the fire, a big grey shape on the log, a boy in a punt.)*
+> **WYNSTAN:** I'll stay out here. Near enough to see. Far enough not to hear. *(beat)* I'll try not
+> to hear.
+
+`{IF a2_lied_to_wynstan}` *Design note: he will hear the baptism answer anyway (A3-4, A3-5). The
+voice direction for his last line is that he means it and fails.*
+
+**`dlg_ch12_truth`: structure.** "[S9]" marks lines ported from `dialogue-scripts.md` Scene 9
+unchanged except "fifteen" → "sixteen" (A3-1). Everything else is new to this document and is
+written in full here. The scene is acted slowly: the target is ~640 spoken words in 5 minutes.
+
+| Part | Content | Words |
+|---|---|---|
+| 1 | [S9] "You're thinner..." to "Eydis used to sing to you." + NEW memories (the bite, the hammer, the horse) | ~120 |
+| 2 | NEW: "Did their water take?" (ordinary choice) | ~60 |
+| 3 | [S9] Hrolf will kill me / "You didn't call a truce to talk about Hrolf." / the ring on the log | ~90 |
+| 4 | [S9] "I knew." / the silver / thirty pieces + NEW: the lantern; "children dream" | ~150 |
+| 5 | `cs_ch12_the_hall`, then [S9] the boy under the table + NEW: the girl upstairs (ordinary choice) | ~90 |
+| 6 | [S9] "I have loved you as my own son every day for sixteen years..." + NEW: "This is after"; the name | ~110 |
+| 7 | [S9] `{IF spat_at_sigtrygg}` + the major choice (beat 3) | ~20 + reactions |
+
+**Part 1** (after [S9]: "...Eydis used to sing to you.")
+
+> `{IF hub_w_asked_finding}` **SIGTRYGG:** You bit me, the night I found you. *(he shows the meat of
+> his thumb)* Here. Still got the mark. Eydis says I show it to everyone. *(beat)* I do.
+> *(He takes out a knife and the other half of the wooden horse, and carves while he talks. The
+> horse gets its legs over the course of the scene.)*
+> **SIGTRYGG:** The third horse. You lost the other two in the river the spring you were nine, and
+> cried, and said you hadn't. Thought I'd finish this one. Seemed a day for finishing things.
+> `{IF thor_hammer_given AND NOT a2_hammer_on_altar}` **SIGTRYGG:** *(looking at the PLAYER's
+> throat)* You still wear my father's hammer.
+> `{IF a2_hammer_on_altar}` **SIGTRYGG:** *(looking at the PLAYER's throat, where the hammer is not)*
+> Ah.
+
+**Part 2** (new)
+
+> **SIGTRYGG (N):** Tell me true, since it's a day for it. Did their water take?
+> `▶ ordinary choice (5.7)`
+> - `a2_baptized_true`: **"It took. I'm theirs now. And still yours."**
+>   **SIGTRYGG:** Good. A man should mean what he kneels to.
+> - `a2_baptized_false`: **"No. I knelt and lied. The water didn't care."**
+>   **SIGTRYGG:** *(a short laugh)* Lying with water on your face. I taught you that.
+>   `{IF a2_lied_to_wynstan}` *(Fifteen metres away, on the ice, Wynstan has stopped moving. The
+>   camera holds on his back for two seconds. Sigtrygg sees; the PLAYER does not, unless he turns.)*
+> - `a2_baptized_false`: **"It took."**
+>   **SIGTRYGG:** *(looks at him for a long moment)* You never could lie to me. Never mind.
+> - `a2_baptism_refused`: **"I wouldn't kneel. They let me live anyway."**
+>   **SIGTRYGG:** Stubborn. Your mother's blood. Not mine.
+> - **"That's between me and whatever's listening."**
+>   **SIGTRYGG:** Fair.
+
+**Part 4** (new lines inside the confession, after [S9] "Your priest would like that number.")
+
+> `{IF a2_knows_gate_leak}` **SIGTRYGG:** Osric's man stood on the postern with a lantern. Three
+> swings, and the bar came up. I was the fourth man through.
+> `{IF sq_cliffs_lantern}` *(Thought, quiet:)* **PLAYER:** Three swings. Wulfstan's lantern.
+> `{IF pro_told_sigtrygg_gate}` **SIGTRYGG:** You told me, that winter. A boy with a burned arm,
+> telling me somebody opened the gate. I told you children dream. *(beat)* I've been telling myself
+> that for sixteen years.
+
+**Part 5** (after `cs_ch12_the_hall` and [S9] "...I could not let Hrolf touch that boy.")
+
+> **SIGTRYGG:** There was a girl crying upstairs. Small. I heard her through the boards. I didn't go
+> up. I took you and went out into the yard, and every winter since I've wondered whether Hrolf went
+> up those stairs.
+> `▶ ordinary choice`
+> - **"She lived. Osric kept her. Her name is Leofrun."**
+>   **SIGTRYGG:** *(he closes his eyes)* Then one thing that night went right. And it wasn't me.
+> - *(say nothing)*
+>   **SIGTRYGG:** *(he reads the silence)* You know something. You always look at me as if you know
+>   something.
+
+**Part 6** (after [S9] "...you deserve one true thing from me before the end.")
+
+> `{IF ch5_sigtrygg_almost}` **SIGTRYGG:** At Ashby I swore on my father's hammer I'd tell you,
+> after. *(he looks at the fire)* This is after.
+> `{IF name_said}` **SIGTRYGG:** You told me your name that night. Aldric. I never once used it. I
+> thought if I didn't, it would go away. *(beat)* It didn't, did it?
+> `{IF stayed_silent}` **SIGTRYGG:** You wouldn't tell me your name. Not for a whole year. So I
+> called you Ulfr, because you looked at me like a wolf cub through a fence.
+> *(He sets the finished horse on the log, next to the ring.)*
+
+**Part 7** ([S9] spat line if set; then the major choice with Scene 9's four options and
+reactions). New lines added after the Scene 9 reactions:
+
+> **Forgive**, after [S9] "...my son.": **SIGTRYGG:** *(pressing a horn into the PLAYER's hands)*
+> When the horns blow at Whitestone, blow this one. My ships know its voice. They'll turn. *(to the
+> horse)* Take him too. He's got his legs now.
+> **Reject**, after [S9] "...That's all I have left to give you.": *(He leaves the horse on the log.
+> He does not look back. Kolbeinn does.)*
+> **Kill** (hold to draw, 2 s; the prompt reads "Draw your blade" with no other text), after [S9]
+> "Tell Eydis...": **KOLBEINN (N)**, *from the punt, a boy's scream:* **No! NO!** *(He pushes off
+> and rows, sobbing, north into the snow.)* After the five seconds of silence: **WYNSTAN**, *on his
+> knees on the ice, not praying, just kneeling.* Then the Grey Wolf choice. No music until the
+> ambush.
+> **Bind**, after [S9] "...I always wondered what it looked like.": **SIGTRYGG:** *(holding out the
+> horse)* Hold this. My hands are about to be busy. **KOLBEINN (N):** I'll tell Eydis. **SIGTRYGG
+> (N):** Tell her I went willingly. *(beat)* It's the truth, for once.
+
+**`bark_ch12_ambush`** (selected)
+
+> **WYNSTAN**, *pointing*: Skaters. Lots of skaters. That's not a truce, is it.
+> **GRIM (N):** Two for one! Hrolf said you'd both come.
+> `{IF ch4_fought_grim}` **GRIM (N):** *(touching his crooked nose)* Remember me? I remember you.
+> `{IF a3_sigtrygg_killed}` **GRIM (N):** You saved us half the work. Pity he wants you as well.
+> `{IF a3_sigtrygg_captive}` **GRIM (N):** The old man first. Then the boy.
+> **SIGTRYGG (N)** *(forgive / reject / unbound)*: Grim! Hrolf's dog! Did he give you silver for
+> this, or just bones?
+> **RAVEN (N)**: The ice! The ice is singing!
+> **KOLBEINN (N)** *(forgive)*: I've got your back, Ulfr! *(beat)* Mostly!
+> **GRIM (N)**, *dying*: Hrolf'll pay... my widow... he swore...
+> **SIGTRYGG (N)** *(if he struck the last blow)*: You stepped back once, at Ashby. You should have
+> kept stepping.
+
+**`dlg_ch12_search`** (thought lines over the investigation)
+
+> *(Grim's arm: a silver ring stamped with a raven, wings spread.)* **PLAYER:** Hrolf's oath-ring.
+> He gives one to every man who swears to him. Any Dane in the Army would know it.
+> *(A raven's purse: three silver pennies, new, sharp-edged.)* **PLAYER:** Osric's new striking.
+> Uncle paid for this, too.
+> **WYNSTAN:** *(very quietly)* They came to kill a man under a truce I blessed. *(beat)* Keep the
+> ring. Somebody ought to see it.
+
+### 5.9 Cutscenes
+
+| Id | Length | Type | Shot outline |
+|---|---|---|---|
+| `cs_ch12_swanholm` | 45 s | Timeline | 1. Wide, from the ice: Swanholm under a white sky, one thread of smoke, snow beginning. Card: "Chapter 12: Sigtrygg's Truth. February 884." 2. Medium: Sigtrygg on the log, grey cloak, no helmet, the Grey Wolf on his belt; he looks ten years older. 3. Insert: Kolbeinn in the punt, gangly, sixteen, pretending not to watch. 4. Over Sigtrygg's shoulder: the PLAYER steps off the ice onto the island, the skates coming off. Cut to the dialogue camera. |
+| `cs_ch12_ring` | 30 s | dialogue camera inside Timeline | 1. The PLAYER's hand sets the boar's-head ring (`boar_ring`; or the charter, folded small) on the log. 2. Sigtrygg looks at it for a long time. The knife stops carving. 3. Slow push in on his face. 4. Hold. "I knew." is spoken over the end of this shot. |
+| `cs_ch12_the_hall` | 75 s | Timeline (memory) | Haldwick, October 867, **from Sigtrygg's eye-height** (1.9 m; the only time the player sees through his eyes). 1. The postern: a lantern swings three times; the bar comes up. 2. Sigtrygg's hands taking a leather bag from Hrolf: the coins chink. 3. The hall: fire, smoke, bodies; Hrolf's back, going up the hall. 4. Low: under the high table, a boy of eight looks up. Not crying. Just looking. 5. Above, through the boards: a little girl crying. Sigtrygg's eyes go to the stair. 6. Hrolf turns, sees the boy, comes back down the hall. Sigtrygg's arm reaches under the table. 7. Out into the yard, the boy under his cloak; a small sharp pain in his hand (the bite: only if `hub_w_asked_finding`). Back to the fire. |
+| `cs_ch12_silence` | 30 s | dialogue camera | After "...one true thing from me before the end.": no lines. The fire. Sigtrygg's hands, still. Wynstan far out on the ice, small. Snow on the horse. Then the choice UI. |
+| `cs_ch12_forgive` | 60 s | Timeline | the forearm grip; the horn; Sigtrygg walks to the punt; Kolbeinn grins and wipes his nose; the punt slides out into the snow; Sigtrygg raises a hand without turning |
+| `cs_ch12_reject` | 60 s | Timeline | Sigtrygg nods; walks to the punt; the horse on the log behind him gathers snow; Kolbeinn looks back; the PLAYER alone with the fire |
+| `cs_ch12_kill` | 60 s | Timeline | the blow (cut on the motion; no gore shot); Sigtrygg sinks against the log; "Tell Eydis..."; Kolbeinn's scream and the punt racing away; **five seconds of no music** holding on the PLAYER alone in the falling snow (Scene 9); Wynstan kneeling on the ice |
+| `cs_ch12_bind` | 60 s | Timeline | Sigtrygg holds out his wrists; the PLAYER binds them with his own belt; Kolbeinn: "I'll tell Eydis"; the punt leaves; Sigtrygg sits back down on the log to wait, as if this is ordinary |
+| `cs_ch12_return` | 60 s | Timeline | variants. **Forgive:** the PLAYER and Wynstan skate home; behind them, Sigtrygg's sail far off at the fen edge. **Reject:** the same, no sail. **Kill:** Sigtrygg's body on a sledge of raven spears; the camp falls silent as it comes up the landing; Beornoth takes his helmet off. **Bind:** Sigtrygg walks into Hartsey bound; men spit; Eadric comes out of the hut: "So you're the one who raised him." **SIGTRYGG:** "Someone had to." All variants end on the card "March 884. The ice goes out." over black water opening across Wide Mere. |
+
+### 5.10 Side content and companion moments
+
+The thaw opens SQ15 (Kin Trusted; A3-16), SQ17, SQ18 (`monastery_burned`), C2 #2–3, C3 #2 and C4
+talks 3–6 (section 7). **Companions react to the truth in C4** (budget C4: "companions react to
+Sigtrygg's truth"): Wynstan (always, the first night), Leofrun (if at Hartsey and told), Eydis (if
+deserted), Beornoth, Eadric. On the kill path the first C4 talk with Wynstan is not optional: it
+plays when the player first rests (it counts in C4's minutes).
+
+### 5.11 Failure states and retries
+
+| Moment | Failure | Result |
+|---|---|---|
+| The crossing | falling through | as 3.1 (only possible on the reed-edge route: two thin patches) |
+| The choice | — | no failure; autosave after it; manual saves allowed before it (the game does not hide this) |
+| Kill option | accidental selection | hold 2 s to draw; releasing early returns to the choice |
+| The ambush | player dies | retry from CP12.3 with the same outcome; Sigtrygg (if present) cannot die: on 0 health he kneels and fights on one knee |
+| Bind: cut his bonds | timer runs out | counts as "leave him bound" (no failure) |
+
+### 5.12 Accessibility
+
+- The scene can be played with **no time pressure at all**; the major choice has no timer.
+- **Content note** offered (once, at the start of the chapter, if the player turned content notes
+  on): "This chapter includes the killing of an unarmed man if you choose it."
+- Norse lines are subtitled with a **(N)** marker and a colour stripe; the language marker is
+  also shown as text for colour-blind players.
+- The **timed choice** in the bind variant follows the global "timed choices: pause / slow /
+  normal" setting.
+- The five seconds of silence keep a subtitle "[silence]" for deaf and hard-of-hearing players, so
+  the beat is not read as a bug.
+- The `cs_ch12_the_hall` memory uses a vignette, not a blur, and has no flashing fire (the
+  photosensitivity setting removes the flicker entirely).
+
+### 5.13 Reactivity
+
+1. **Prologue:** `name_said`, `stayed_silent`, `spat_at_sigtrygg`, `pro_told_sigtrygg_gate` each
+   add a line Sigtrygg remembers.
+2. **Act I:** `hub_w_asked_finding` (the bite and its scar), `thor_hammer_given` (the hammer at the
+   throat), `ch5_sigtrygg_almost` ("This is after"), `ch4_fought_grim` (Grim's nose).
+3. **Act II:** `boar_ring` or the `charter` on the log; `a2_knows_gate_leak` (the lantern);
+   `a2_baptized_*` and `a2_lied_to_wynstan` (the water question and the exposure);
+   `a2_hammer_on_altar` ("Ah.").
+4. **Act III:** the truce messenger's line; `a3_fen_scouts` or `a3_leofrun_warning` turn the
+   ambush into a planned one.
+5. **Side quests:** `sq_cliffs_lantern` (Wulfstan's three swings); `sq_hostages_protected` (Tosti:
+   "if you still bite").
+
+---
+
+## 6. Chapter 13: The Whitestone Hill
+
+### 6.1 Header
+
+| Item | Value |
+|---|---|
+| Chapter | 13: **The Whitestone Hill** |
+| Year and season | 27–28 April 884 (the week after Easter; Easter was 19 April); early spring, thaw mud, fog at dawn, no Warmth (A3-22) |
+| Location ids | `hartsey_camp` (departure), `whitestone_hill` and its sub-areas `whitestone_fen_foot`, `whitestone_shoulder`, `whitestone_slope`, `whitestone_crest`, `whitestone_stone`, `whitestone_river_foot`, `whitestone_hollow`, `whitestone_fen_path` |
+| Unity scenes | `L_whitestone_hill` (single scene; the battle layer `BattleDirector` streams crowd LODs), Timeline inserts in the same scene |
+| Critical-path target | **35 min** (E 2, C 8, W 15, D 3, K 7) |
+| Optional content | none; the war-board warns before marching: "This ends Act III. Open tasks in the Fens will close." and lists them |
+| Intensity | 5 (the act's peak and the biggest battle in the game) |
+| Playable character | `ulfr`; `eydis` for one duel if the player lets her fight (A3-8) |
+| Checkpoints | CP13.1 hill-foot camp (eve); CP13.2 deploy; CP13.3 segment 1 start; CP13.4 segment 2 start (after the ally events); CP13.5 the champion; CP13.6 the break; CP13.7 segment 3 start |
+
+### 6.2 Player goals and story purpose
+
+| | |
+|---|---|
+| **Player goals** | Bring the King's army up the Whitestone Hill and win. Hold the wall in three segments; use what you built and who you won; beat Hrolf's champion; take the raven banner; break Hrolf's last ring at the white stone. |
+| **Story purpose** | Everything in the last three acts arrives on the battlefield as an ally, an enemy or an empty place in the line. The battle ends the Danish war in the south (the Peace of Whitestone), turns Hrolf and Osric into outlaws, and sends the story north to Haldwick. |
+| **What the player learns** | How much his choices weighed: every number in the order of battle is shown on the deploy screen with the choice that made it ("+3 Line Strength: the eel-traps at Sedgeholt"). |
+
+### 6.3 Level layout
+
+The hill is a long chalk ridge running west to east, crowned at its east end by a white standing
+stone. The Danes hold the crest. Wessex comes out of the fens by night and forms on the lower
+shoulder (A3-20).
+
+| # | Sub-area | Size | Landmarks | Use |
+|---|---|---|---|---|
+| 1 | `whitestone_fen_foot` | 200 × 120 m | the hill-foot camp in the alders where the fens end; the punts drawn up; fires (low, hidden) | eve, speech, deploy start |
+| 2 | `whitestone_shoulder` | 300 × 80 m | the Saxon line's ground; a hedge-bank (the left anchor) | deploy; your wall in segments 1–2 |
+| 3 | `whitestone_slope` | 300 × 150 m | the killing ground; a sunken track; chalk showing through the turf where feet have torn it | segments 1–2; the champion's ring between the walls |
+| 4 | `whitestone_crest` | 300 × 60 m | the Danish line; Hrolf's raven banner; the godi's pole of horse-skulls | the break |
+| 5 | `whitestone_stone` | 40 × 40 m | the white standing stone, 4 m high | the break objective (the raven banner is moved here); segment 3 shield-ring |
+| 6 | `whitestone_river_foot` | 400 × 80 m (east) | the river; the Danish ships drawn up; **Sigtrygg's Grey Ships** on the Danish left | the Kin ally event; the reserve's route |
+| 7 | `whitestone_hollow` | 80 × 60 m (west of the slope) | an alder hollow; dead ground | the "archers in the hollow" tactic; the fen archers' ambush of the reserve |
+| 8 | `whitestone_fen_path` | 600 m long, 3 m wide (west) | a fen path through reeds to the Danish right rear | the "fen path" tactic |
+
+```
+ N                       whitestone_crest  (Danish line, raven banner R, godi pole G)
+ ^      +--------------------------------------------------------------------+   whitestone_stone
+ |      |  [D][D][D][D][D][D][D][D][D][D][D][D][D][D][D]   R   G              |      ( O )  white stone
+        |                                                                    |      seg 3 ring
+        |                   whitestone_slope (150 m, sunken track)           |
+ fen    |                        x  champion's ring between the walls        |  Danish left:
+ path   |                                                                    |  SIGTRYGG'S HOUSEHOLD
+ ....   |  [S][S][S][S][S][S][S][S][S][S][S][S][S][S][S]                     |  ~~~ river ~~~~~~~~~
+ ....   |  hedge-bank      whitestone_shoulder (Saxon line)                  |  GREY SHIPS  > > >
+ ....   +--------------------------------------------------------------------+  Danish ships
+ ....  whitestone_hollow (alders)                                               reserve's route
+        (archers / fen archers)        whitestone_fen_foot (camp, punts, fires)   along the river foot
+                                         P  start
+```
+
+### 6.4 Beat sheet
+
+| # | Beat | Type | Min | What happens | Systems | Assumptions |
+|---|---|---|---|---|---|---|
+| 1 | The march; the eve; the speech | K 1, D 2 | 3 | `cs_ch13_march` (the army poles out of Hartsey at dusk; variants: the bell, the baptism exposure, Wynstan's leave); the **eve scene** at the hill-foot camp (one scene by priority, 6.8); at first light, **the speech** (`dlg_ch13_speech`, key choice of register) | CutscenePlayer, DialogueRunner | cutscene 60 s; eve ~100 words + 1 key choice (30 s) = 1; speech ~70 words + key choice (30 s) = 1 |
+| 2 | Deploy | E 2 | 2 | walk the line in the half-dark with the companions at your side (barks: who is in your section); the **deploy table**: formation and opening tactic (and Thrand, if recruited); the order-of-battle screen shows every number and why | BattleDirector (deploy UI), walk-and-talk | walk 120 m at 1.5 m/s with stops ≈ 1.3 min; deploy table ≈ 40 s |
+| 3 | Segment 1: the clash on the slope | W 5 | 5 | the Danes come down the hill; javelins; the clash; berserker charges; the godi | ShieldWallDirector, BattleDirector | huge wall segment 4.2 × 1.2 = 5 |
+| 4 | Four ally events | K 3 | 3 | Kin, Folk, Church, Crown, each a positive, middle or negative version (6.6); the Grey Ships' horn is blown by the player | CutscenePlayer (Timeline inserts), BattleDirector (meter changes shown on screen) | 4 × 45 s = 3 |
+| 5 | Segment 2: hold the centre; the parley | W 5, D 1 | 6 | fresh hirdmen push; at 2:00 the walls stand off for the **parley** with Arnbjorn (Army ≥ 10) or **Hrolf's taunt** (Army < 10) | ShieldWallDirector, DialogueRunner (parley), BattleDirector | segment 5; parley ~3 rounds × 20 s + ~50 words ≈ 1 |
+| 6 | The champion and the break | C 8 | 8 | **the champion's duel** in a ring of spears between the walls (Thorkel, Bjarki or Eydis; play as Eydis if she fights for you); then **the break**: the walls dissolve into open melee; fight up to the crest and cut down the raven banner | CombatDirector (holmgang rules), BattleDirector | duel 2.5 × 1.4 = 3.5; break melee 3.6 × 1.25 = 4.5 |
+| 7 | Segment 3: rout or rally | W 5 | 5 | Hrolf rallies his hirdmen into a shield-ring round the white stone; the Danish reserve comes up from the river unless the fen archers stopped it; break the ring; **chase or let go** | ShieldWallDirector, BattleDirector | 4.2 × 1.2 = 5; the choice inside the segment's last 20 s |
+| 8 | Victory; the Peace of Whitestone | K 3 | 3 | `cs_ch13_victory` (180 s): Hrolf and Osric flee north; the Peace at the white stone with the **translation choice**; the outlawing; the prisoners; Leofrun's news; the Grey Wolf (forgive); the act summary | CutscenePlayer (choice inside Timeline), JournalService (act summary) | 180 s with one ordinary choice (10 s) |
+| | **Total** | **E 2, C 8, W 15, D 3, K 7** | **35** | | | |
+
+**Branch check.** Every route plays all eight beats. Branches swap content of equal length: the
+eve scene (one of five, each ~1 min), the four ally events (always four × 45 s), parley or taunt
+(~1 min either way), the champion (same duel rules). Every route is 35 ± 1 min (section 9).
+
+### 6.5 Order of battle
+
+All numbers are shown on the deploy screen with their source. Meters run 0–150 (Line Strength) and
+0–100 (Morale).
+
+**Your army.**
+
+| Source | Line Strength | Morale | Flag or system |
+|---|---|---|---|
+| Base: the King's men and the fen-levy | 70 | 60 | — |
+| Camp pegs, +3 each (3 on the critical path, up to 8) | +9 to +24 | — | `a3_camp_strength` |
+| Heart peg | — | +5 | C1 `a3_task_5` |
+| How we fought the winter: burh | +6 | +10 (fyrd drilled) | `a3_war_way` = `burh` |
+| The camp betrayed (men lost) | −5 | — | `a3_camp_betrayed` |
+| The bell of St Botwine rings as you march | — | +5 | `a3_bell_returned` |
+| Fen volunteers (the King's promise) | — | +5 | `a3_eel_payment` = `promise` |
+| The speech | — | +10, +5 more if the register suits your army (6.8) | `a3_speech_register` |
+| Eydis's crew (deserted) | +5 | — | `sq_eydis_deserted` |
+| Outlaw bows (one volley at segment 2 start) | — (Enemy −5) | — | `sq_ferry_recruited` |
+| Ally events | 6.6 | 6.6 | 6.6 |
+| Companions in your section | combat doc 2.6 abilities: Beornoth "Hold!" (+15 Line Strength once per segment), Eydis "Hook the shield" (Push +20% for 10 s), Cuthwine "Eyes on the reserve" (its arrival shown 30 s early), Cenwulf "Fill the gap" (auto-fills one gap per segment), Thrand "Berserk Charge" (6.5 note) | | `sq_wager_won` / Crown Honoured, `a3_eydis_at_whitestone`, `ch5_spared_scout`, `cenwulf_bought`, `sq_raven_recruited` |
+
+**The Danish army.**
+
+| Source | Enemy Line Strength | Enemy Morale | Flag or system |
+|---|---|---|---|
+| Base: Hrolf's army and its allies | 100 | 70 | — |
+| How we fought the winter: raid | −6 | — | `a3_war_way` = `raid` |
+| C2 raids done, −3 each | 0 to −9 | — | `a3_boat_raid_1..3` |
+| Army Hostile | +1 berserker each segment | — | 3.8 |
+| Army or Kin Blood-Enemy | +10 in segment 2 | — | 3.8 |
+| Kin event (Grey Ships) | −15 (turned) / −8 (stand off) / +10 (fight for Hrolf) | −15 (turned) | 6.6 |
+| Parley success | −40 | −30 | `a3_parley_success` |
+| The godi chanting (unless interrupted) | — | +2 per second | combat doc |
+| The raven banner cut down (end of the break) | — | −40 | always |
+| The Danish reserve | +15 at segment 3 start (segment 2 if Folk Hostile); none if `a3_fen_archers` | +10 | 6.6 |
+| Thrand's charge (if sent) | −10 in segment 3 | −10 | `sq_raven_recruited`; `a3_thrand_dead` |
+
+**Thrand.** If recruited (SQ17), the deploy table asks: **send Thrand first at the stone** (he
+breaks the ring in segment 3, Enemy Line Strength −10 and Morale −10, and dies doing it:
+`a3_thrand_dead`) or **keep him at your side** (he fights as a companion and lives). The choice is
+ordinary (10 s) and inside the deploy minutes.
+
+**The margin.** At the end of segment 3: score = your Line Strength + your Morale − Enemy Line
+Strength − Enemy Morale. `a3_whitestone_margin` = `crushing` (≥ 60), `clear` (0–59) or `narrow`
+(< 0). The battle is always won (story); the margin sets Act IV's starting troops (section 8) and
+one line in the victory cutscene. Expected spread from the faction model: ~25% crushing, ~50%
+clear, ~25% narrow.
+
+### 6.6 The battle, segment by segment
+
+Each segment is 4.2 minutes on a first try (budget 1.5). Times are from the segment's start.
+Segment results carry forward (3.6): a bad segment never fails the battle; a wall break (Line
+Strength 0) becomes a 30 s open melee and the wall reforms at 25.
+
+**Deploy (beat 2) choices.**
+
+| Choice | Options | Effect |
+|---|---|---|
+| Formation (ordinary) | **Deep** (eight ranks) / **Wide** (four ranks, overlap their flank) / **Wedge** (the swine-head, you at the point) | Deep: your Line Strength loss −20%, Push −10%. Wide: Enemy Morale −10 at the start, +1 gap event per segment. Wedge: Push +20%, your Line Strength loss +15%. Sets `a3_formation` |
+| Opening tactic (ordinary) | **Stakes** (needs `a3_forge` spears/both) / **Archers in the hollow** (needs the Arrows peg or SQ13 outlaws) / **The fen path** (needs `a3_war_way` = `fen` or `a3_fen_scouts`, and not Folk Blood-Enemy) / **Hold and pray** (always) | Stakes: enemy Push −20% for the first 60 s. Archers: Enemy Line Strength −5 in the first 60 s and the reserve's arrival delayed 60 s. Fen path: a flank group hits the Danish right at 2:00 of segment 1 (Enemy Line Strength −8, Morale −10). Hold: +5 Morale. Sets `a3_tactic` |
+| Thrand (only if recruited) | send him first / keep him at your side | above |
+
+**Segment 1: the clash on the slope** (W 5)
+
+| Time | Event | Player's job |
+|---|---|---|
+| 0:00 | Danish horns; the Danish line comes down the slope (downhill: their Push +10% for 60 s) | Brace |
+| 0:40 | the javelin call: "Throw!" | throw on the call (G); a good volley −3 Enemy Line Strength |
+| 1:00 | the clash | the wall rhythm (Brace / Stab / Shove / Hook) |
+| 1:45 | **berserker charge** #1 (combat doc 3.0 rule) | Fill the gap or lose 10 Line Strength |
+| 2:00 | fen path tactic hits (if chosen) | — |
+| 2:30 | the **godi** starts chanting behind the Danish wall | interrupt with a throw or "Throw!" |
+| 3:10 | berserker charge #2 (Normal and up); the raven banner comes forward | Fill the gap |
+| 3:40 | the Danish push | Shove at the Push Bar's peak |
+| 4:12 | horns: both lines draw back a few paces to breathe | segment ends (CP13.4 after the ally events) |
+
+**Ally events (beat 4).** Four Timeline inserts in this order, each 45 s, each changing the meters
+on screen as it ends.
+
+| Event | Positive version | Middle version | Negative version |
+|---|---|---|---|
+| **Kin: the Grey Ships** | `a3_sigtrygg_forgiven`: the player is prompted to **blow Sigtrygg's horn** (press within 5 s, else it is blown automatically); on the river, the Grey Ships' oars stop, then reverse, and they land on Hrolf's left; `a3_grey_ships_turned`; Enemy LS −15, Morale −15. If `bond.eydis` ≥ 3, Eydis comes ashore with them (`a3_eydis_at_whitestone`) | `a3_sigtrygg_rejected`, or `a3_sigtrygg_released` = `before`: the Grey Ships push off from the bank and lie out on the river, oars up. Neither side. Enemy LS −8 | `a3_sigtrygg_killed`, or captive and not released: the Grey Ships land on Hrolf's left **to fight you**. Killed path: Eydis on the prow with her father's shield. Enemy LS +10 |
+| **Folk: the fen** | Folk ≥ 40: Mildgyth's archers rise out of the alder hollow and shoot the Danish reserve on the river path (`a3_fen_archers`): no reserve in segment 3 | Folk 10–39: fen-men in your line beat their eel-spears on their shields; +5 Morale. Folk −39 to 9: Mildgyth on a punt at the fen edge, watching: "We showed you the path. That's what you paid for." No change | Folk ≤ −40: a fen-man is seen leading the Danish reserve along the river path: it arrives in segment 2 (+15 Enemy LS) |
+| **Church: the relics** | Church ≥ 40: monks carry the reliquary of St Botwine (or the abbey's relics) up the hill singing, Wynstan at their head if he is still with you (`a3_relics_carried`): +20 Morale; fyrdmen never flee | Church −39 to 39: Aethelhard blesses the line from horseback: +5 Morale | Church ≤ −40, or `a3_baptism_exposed`: Aethelhard blesses the line and rides past you without looking; fyrdmen waver (flee when Morale < 40) |
+| **Crown: the King** | Crown ≥ 40: the royal huscarls march to the centre and lock shields with yours (`a3_huscarls_held`): +20 Line Strength | Crown −39 to 39: Eadric rides the line (+5 Morale); if `a2_saved_king`, he dismounts and takes a place in the wall himself (+10 Morale instead) | Crown ≤ −40: the King keeps his huscarls back as his own guard; Beornoth: "He's put you where he can see you." Your Line Strength loss +10% in segment 2 |
+
+`sq_ferry_recruited` adds an outlaw volley (Enemy LS −5) at the start of segment 2 on every route
+(Wulfmaer's or Black Ceadda's bark). `sq_eydis_spy` shows the berserker charges' timing 10 s early in
+segments 2 and 3 (Eydis's warning).
+
+**Segment 2: hold the centre** (W 5, D 1)
+
+| Time | Event | Player's job |
+|---|---|---|
+| 0:00 | the walls close again; outlaw volley (if any) | Brace |
+| 0:30 | **fresh hirdmen** in mail push at the centre (Enemy Push +15%) | Shove; Hook their shields |
+| 1:20 | berserker charge | Fill the gap |
+| 2:00 | **the parley** (Army ≥ 10): Arnbjorn walks out between the walls on two sticks; both lines stand; 3 rounds (6.9). **Or Hrolf's taunt** (Army < 10) from the crest; the player answers (one ordinary choice: Morale +5 / Enemy Morale −5 / nothing) | the argument |
+| 2:30 | parley success: half the Danish line turns its shields round and walks off the hill behind Arnbjorn (Enemy LS −40, Morale −30) (`a3_parley_success`); otherwise the push resumes | — |
+| 3:30 | the last push | Shove |
+| 4:12 | Hrolf's voice from the crest: "A champion! Who will stand for Hrolf?" Segment ends | — |
+
+**The champion and the break (beat 6)** — 6.7.
+
+**Segment 3: rout or rally** (W 5)
+
+| Time | Event | Player's job |
+|---|---|---|
+| 0:00 | Hrolf's hirdmen lock into a **shield-ring** round the white stone (a ring, not a line: the wall layer's "curved enemy wall" variant) | re-form your wall and advance |
+| 1:00 | the **Danish reserve** comes up from the river foot (+15 Enemy LS), unless `a3_fen_archers` | Cuthwine shows it 30 s early if he is with you |
+| 1:30 | Thrand's charge (if sent): he breaks the ring on one side and dies | — |
+| 2:30 | the ring tightens; the godi's last chant | interrupt |
+| 3:30 | the ring breaks; Danes run downhill toward the ships | — |
+| 3:50 | **ordinary choice (10 s): chase or let them go** | chase: `a3_chased_rout`, `Army +5`, `Folk −3`, `Crown +3`; you see Hrolf and Osric reach a ship. Let go: `a3_let_them_go`, `Folk +5`, `Church +5`, `Army −2` |
+| 4:12 | segment ends; `cs_ch13_victory` | — |
+
+### 6.7 The champion and the break
+
+**The duel** (C 3.5: 2.5 × 1.4). Holmgang rules (act1): a cloak pegged out inside a ring of
+spears between the walls; three shields each; first heavy hit that draws blood on the cloak, or a
+yield.
+
+| Champion | When | Moveset | Notes |
+|---|---|---|---|
+| **Thorkel Long-Arm** (`thorkel_long_arm`) | `bjarki_dead` or `bjarki_spared`, and not the kill path | long-hafted bearded axe: the longest reach in the game; slow; a hooking pull that tears shields | "Ever see a man's arm reach a whole spear past his shield? Watch." |
+| **Bjarki** (`bjarki`) | `lost_to_bjarki`, not the kill path | Act I Bjarki, faster, with a second feint | "Again, Sigtrygg's pup? This time there's a whole army watching." If you win and spare him: **BJARKI:** "Now we're even." |
+| **Eydis** (`eydis`) | `a3_sigtrygg_killed` (A3-7) | her own: spear and small shield; fast; she never yields | cannot die: when beaten, Kin hirdmen drag her back across the line; no kill option; she says her vow (6.8) |
+
+**Eydis fights for you** (A3-8) if `a3_eydis_at_whitestone` (`sq_eydis_deserted`, or she came
+ashore with the turned Grey Ships). She steps into the ring before you: **EYDIS:** "Let me. Hrolf
+sent men to kill my father under a truce. This one's mine." Ordinary choice: **let her** (the
+player plays Eydis: `a3_eydis_dueled_champion`) or **"No. I'm the one he called for."** (play as
+Ulfr). Production fallback: if the second controller is cut, the player fights the champion's
+second (a hirdman, same 3.5 min) while Eydis's duel plays beside him as AI.
+
+**Yield.** Thorkel and Bjarki yield when beaten: ordinary choice **spare** or **kill**
+(`a3_champion_killed`: `Army +5`, `Church −3`; spare: `Army +2`, `Kin +2`). **Losing the duel**
+offers retry from CP13.5 (the 1.4 factor), or **"Fight on"**: the champion wins, your Morale −20,
+Enemy Morale +10, the player starts the break with a Cracked-ribs wound (`a3_duel_lost`).
+
+**The break** (C 4.5: 3.6 × 1.25). Both walls dissolve into open melee across the slope. Objective:
+reach the crest and **cut down Hrolf's raven banner** (now planted at the white stone). Three
+pushes of 2–4 Danes each (raiders, one hirdman, one berserker) with companions fighting beside
+you; the banner-guard (2 hirdmen) at the stone. Cutting the banner (hold 3 s) drops Enemy Morale
+−40 and starts segment 3. Skald: one push fewer. Berserker: + a godi buffing the banner-guard.
+
+### 6.8 Dialogue scenes and key lines
+
+| Id | Participants | Lines (target) | Choice points | Notes |
+|---|---|---|---|---|
+| `dlg_ch13_eve_plea` | Eydis, PLAYER (Eadric arrives if the plea goes to him) | 10 | 1 key | priority 1: `a3_sigtrygg_captive` |
+| `dlg_ch13_eve_vow` | Eydis, PLAYER | 6 | 1 ordinary | priority 2: `a3_sigtrygg_killed` |
+| `dlg_ch13_eve_eydis` | Eydis, PLAYER | 6 | 0–1 | priority 3: `sq_eydis_deserted` |
+| `dlg_ch13_eve_leofrun` | Leofrun, PLAYER | 6 | 1 ordinary | priority 4: `a2_saved_leofrun` |
+| `dlg_ch13_eve_wynstan` / `_beornoth` | Wynstan (if still with you), else Beornoth | 6 | 0 | priority 5 |
+| `dlg_ch13_speech` | PLAYER, the army (barks) | 3 lines per register | 1 key | below |
+| `dlg_ch13_parley` / `dlg_ch13_taunt` | Arnbjorn or Hrolf, PLAYER | 6.9 | 3 rounds / 1 ordinary | inside segment 2 |
+| `bark_ch13_wall` | companions, Danes, fyrd | ~60 barks | 0 | segment callouts (who says what by who is in your section) |
+
+**`dlg_ch13_eve_plea`** (priority 1: Sigtrygg is the King's prisoner). Eydis comes to the
+hill-foot camp at dusk under a white shield, alone.
+
+> **EYDIS (N):** I came under a white shield. My father taught me that. *(beat)* He's in your
+> King's pen with his hands tied like a thrall. Whatever he did sixteen years ago, he's my father,
+> and he's yours, whatever you call him now. I'm asking. I don't ask.
+> `▶ KEY CHOICE`
+> 1. **"Come with me. We'll ask the King together."**
+>    `[FLAG: a3_pleaded_for_sigtrygg]`. Succeeds if Crown ≥ 40 **or** `a2_saved_king` **or**
+>    `a3_sigtrygg_unbound`:
+>    **EADRIC:** *(looking at Eydis a long time)* He untied himself on the ice and fought for my
+>    man, I hear. *(or: You carried me out of a fire. I suppose I owe you a Dane.)* Take him. If
+>    his ships are on that river tomorrow, they lie still. → `a3_sigtrygg_released` = `before`,
+>    `Kin +15`, `Crown −5`.
+>    Fails otherwise: **EADRIC:** After the battle. If we're alive, we'll talk about who owes whom.
+>    → `a3_sigtrygg_released` = `peace` (A3-10), `Kin +5`.
+> 2. **"The King will judge him. That's what I chose."**
+>    **EYDIS:** *(nodding slowly, exactly like her father)* Then I'll see you on the hill. →
+>    `Kin −10`, `a3_sigtrygg_released` = `peace`.
+> 3. **"Not tonight. I'll speak for him after the battle. I swear it."**
+>    `[FLAG: a3_pleaded_for_sigtrygg]` **EYDIS:** Swear on something you still believe in. *(she
+>    waits)* `{IF thor_hammer_given AND NOT a2_hammer_on_altar}` *(the PLAYER touches the hammer)*
+>    Good enough. → `a3_sigtrygg_released` = `peace`, `Kin +5`, one Oath-Token spent if the
+>    player has one.
+
+**`dlg_ch13_eve_vow`** (priority 2: the kill path)
+
+> **EYDIS (N):** *(at the edge of the firelight, under the white shield, not coming closer)*
+> Kolbeinn told me. He cried telling it, and I hit him for crying. *(beat)* Two shields down,
+> brother. That's what we used to say in the yard, remember? Two shields down and the third one is
+> your skin.
+> `▶ ordinary choice`: "I'm sorry." / "He told me to be quick." / *(say nothing)*
+> **EYDIS (N):** *(to any)* I'm going to kill you for it. *(she turns away)* Not tomorrow. Tomorrow
+> Hrolf wants me to stand in a ring of spears and lose to you, so his men see I'm still his. I
+> won't lose on purpose. *(beat)* But not tomorrow.
+> `{IF a3_grey_wolf_taken}` **EYDIS (N):** And you took his axe, too.
+> Sets `a3_eydis_champion_foe`; `bond.eydis` → 0.
+
+**`dlg_ch13_eve_leofrun`** (priority 4). Decides `a3_leofrun_went` / `a3_leofrun_taken` (A3-13).
+
+> `{IF sq_letters_told_truth OR a3_told_leofrun_truth}` **LEOFRUN:** When this is over, I'm going
+> home. To Haldwick. I want him to look at me while I ask him why. *(the PLAYER's choice:)*
+> "Wait for me. We'll go together." / "Don't. He'll use you." / "I'll be right behind you."
+> **LEOFRUN:** *(to any)* You'll be busy dying on a hill. I won't. *(she does not wait: during the
+> battle she takes a punt north; `a3_leofrun_went`; her letter is read in `cs_ch13_victory`)*
+> `{ELSE}` **LEOFRUN:** You've been looking at me like that again. As if you know something.
+> *(the PLAYER's choice:)* tell her now (she does not believe it in time; still `a3_leofrun_taken`,
+> but `a3_told_leofrun_truth` is set for Act IV) / "After the battle. I swear." **LEOFRUN:** After,
+> then. *(Osric's men take her from the infirmary during the battle: `a3_leofrun_taken`.)*
+
+Not saved in Ch 10: she is in Osric's tent already and flees north with him (`a3_leofrun_taken`);
+on that route the eve slot falls through to priority 5.
+
+**`dlg_ch13_speech`** (first light; the player stands on a cart at the hill foot). Key choice of
+register (`a3_speech_register`), 30 s. Each register is three lines.
+
+> **In Norse, to the Danes in your army** (`dane`; +5 more Morale if Kin ≥ 10 or `sq_eydis_deserted`
+> or `sq_raven_recruited`):
+> "Look up the hill. Those are the men who broke a truce on the ice. Hrolf's oath is worth what his
+> silver is worth, and his silver is Osric's. *(beat)* Today we find out what a Saxon penny buys."
+>
+> **In English, to the King's men** (`saxon`; +5 more Morale if Crown ≥ 10):
+> "Six months ago they burned Cyneburh with your King asleep in it. He is standing at the bottom of
+> this hill with you this morning. *(beat)* Let's show him why he was right to wake up."
+>
+> **Plain, to everyone, both tongues in turn** (`both`; +5 more Morale if Folk ≥ 10):
+> "I don't care what tongue you pray in or who your grandfather was. You've eaten the same eels and
+> frozen on the same ice as me all winter. *(beat)* Walk up the hill with me, and we'll all be
+> warm by noon."
+
+**Army barks after the speech** confirm the register (Danes bang shields for Norse, fyrdmen cheer
+for English, fen-men laugh at "warm by noon").
+
+### 6.9 The parley, line by line
+
+Arnbjorn walks out between the walls on his two sticks. **ARNBJORN (N):** "Sigtrygg's foster-son.
+I remember you at the Thing. Talk, then. Both armies are listening, and my legs are old."
+
+| Round | Arnbjorn asks | Arguments (strength) |
+|---|---|---|
+| 1 | "Why should the Army leave the field?" | **Show the raven arm-ring.** "Hrolf's oath-man broke a truce on the ice and died wearing this." (**strong**: always held after Ch 12) / **Osric's pennies.** "This war is paid in Osric's coin. You're fighting a Saxon's grudge." (**fair**; **strong** if `knows_osric_traitor` and the `charter`) / "Danes and Saxons both die here for nothing." (**weak**) |
+| 2 | "Why should the Army trust a man of two peoples?" | `ch5_shouted_warning`: "At Ashby I shouted a warning to Danes when I could have let them die." (**strong**) / `argued_against_war`: "At the Thing I told you what this war would cost. Count the dead." (**strong**); `argued_for_war`: "I argued for this war. I was wrong. A man who says so is worth hearing." (**fair**) / translation: "I've never twisted a word between your tongue and theirs." (**strong** if `a2_translated_straight` and (`ch2_translated_true` or `ch5_translate_true`); **fair** otherwise) / **Honeyed Words** (skill): "Because I'm the only man on this hill both kings will listen to." (**strong**) |
+| 3 | "And what does the Army get?" | "Land north of the old road, under a peace this King will swear." (**strong** if Crown ≥ 40 or `a2_saved_king`; **fair** otherwise) / `bjarki_spared`: "Ask Bjarki what my word is worth." **BJARKI (N),** *from the Danish line:* "He let me live with a whole field watching. His word's good." (**strong**) / "Your lives." (**weak**) |
+
+**Success** (two strong, or one strong with Army ≥ 40):
+
+> **ARNBJORN (N):** *(a long look along both walls)* Hrolf broke a truce. Osric pays for his war.
+> And this one has never lied to me in either tongue. *(louder, to the Danes)* I'm an old man, and
+> I'm going home to plant barley. Who's coming? *(Half the Danish line turns its shields round.)*
+
+**Failure:**
+
+> **ARNBJORN (N):** You talk well, Sigtrygg's boy. Not well enough. *(he goes back up the hill)*
+
+**Hrolf's taunt** (Army < 10), from the crest:
+
+> **HROLF (N):** Sigtrygg's pup! I'd have sent you a better champion, but you've already killed
+> the only Dane who ever loved you. `{IF NOT a3_sigtrygg_killed}` ...but you'll have to settle for
+> me. `{/IF}` Come up and get me!
+> `▶ ordinary choice`: answer in Norse ("Come down, then. Bring Osric's silver; you'll need it for
+> your pyre.") → Enemy Morale −5 / answer in English for your men ("He's frightened. Listen to him
+> shouting.") → Morale +5 / say nothing → none.
+
+(The `{IF}` is set so the bracketed line replaces the end of the first; voice records both.)
+
+### 6.10 Cutscenes
+
+| Id | Length | Type | Shot outline |
+|---|---|---|---|
+| `cs_ch13_march` | 60 s | Timeline | 1. Hartsey at dusk; the whole camp poling out in a long line of punts; card: "Chapter 13: The Whitestone Hill. April 884." 2. `{IF a3_bell_returned}` from Sedgeholt the bell of St Botwine rings, and fen-women stand on the stilts to watch (+5 Morale shown). 3. `{IF a3_baptism_confessed AND NOT a3_baptism_told_bishop}` Aethelhard, blessing the punts, stops at yours: "Brother Wynstan does not lie to me. I asked him." He blesses the next punt and not yours. (`a3_baptism_exposed`, `Church −30`.) 4. `{IF a3_wynstan_left}` the PLAYER's bedroll; Wynstan's corner of the bishop's tent empty; a letter on wax: "I followed you for a year because I thought God had a use for you. I still think He has. I don't think it's me. Go with God, whichever one is listening." 5. Night: the punts ground in the alders at the hill foot; above, the Danish fires along the crest like a necklace. |
+| `cs_ch13_ally_*` (×4, each with 3 versions) | 45 s each | Timeline | as 6.6; each ends on the meters moving, labelled ("+20 Line Strength: the King's huscarls") |
+| `cs_ch13_champion` | inside the duel's minutes (15 s intro) | Timeline | the walls open a space; spears are driven into the turf in a ring; the cloak is pegged out; the champion steps in |
+| `cs_ch13_victory` | 180 s | Timeline with one choice on the dialogue camera | 1. The slope, after: the white stone splashed, the raven banner in the mud. 2. On the river: a ship pulling away north; in its stern Hrolf, his arm round a mast, and Osric in green, not looking back (`{IF a3_chased_rout}` the PLAYER on the bank, too late, a spear's throw short). 3. Noon: at the white stone, Eadric and Arnbjorn (or, if the parley failed, Arnbjorn brought down from the crest under a white shield). The **Peace of Whitestone**: England split along the old road. The PLAYER translates: **ordinary choice** (`a3_peace_translation`): say it straight (`Army +5`, `Crown +5`) / soften the King's words for the Danes (`Army +10`, `Crown −5`) / sharpen them (`Crown +10`, `Army −10`). 4. Arnbjorn holds up Grim's raven arm-ring: "The man who broke a truce is no Dane of ours." Hrolf and Osric are declared outlaws by both kings' men (A3-12). 5. Prisoners: `{IF a3_sigtrygg_released = peace}` Sigtrygg walks out of the King's pen to his ships; he and the PLAYER look at each other across the field; `{IF a3_pleaded_for_sigtrygg}` he nods. 6. `{IF a3_sigtrygg_forgiven}` Sigtrygg comes up the hill with Kolbeinn and holds out the **Grey Wolf**: "The axe is tired of me." (`a3_grey_wolf_given`). 7. Leofrun: `{IF a3_leofrun_went}` her letter, read in her voice: "I've gone to ask him why. Don't follow me. You will anyway." `{IF a3_leofrun_taken}` Beornoth at a run: "The infirmary. Osric's men. They took the girl." (or, not saved: Osric in the ship's stern with a cloaked girl beside him). 8. `{IF a3_boats_how = oath}` fen-men poling the borrowed boats home, every one (`Folk +5`). 9. Margin line: crushing: Eadric: "They'll sing this one." clear: "We won. Count the dead later." narrow: "Another day like this and there'll be nobody left to sign anything." 10. Card: "Act III ends." The act summary (JournalService): camp strength, the Sigtrygg outcome, ally events, the margin. |
+
+### 6.11 Side content and companion moments
+
+No side content opens (act finale). **Companion moments inside the battle** are barks by who is
+in your section: Beornoth roaring the drill; Eydis (if with you) counting shields in Norse;
+Cuthwine calling the reserve; Cenwulf praying in the wall; Thrand singing to the ravens; Wynstan
+(if present and Church ≥ 40) carrying the reliquary, terrified, not stopping. After the victory,
+before the card, each living companion has one line (5 s, inside `cs_ch13_victory` shot 9).
+
+### 6.12 Failure states and retries
+
+| Moment | Failure | Result |
+|---|---|---|
+| Any segment | player dies | retry from the segment checkpoint; meters restored to the segment start |
+| Any segment | Line Strength 0 | 30 s open melee; survive it and the wall reforms at 25 (no failure) |
+| The parley | lost | not a failure; the battle continues |
+| The champion | lost | retry from CP13.5, or "Fight on" (6.7) |
+| The break | player dies | retry from CP13.6 |
+| Segment 3 | the reserve arrives | not a failure; harder ring |
+| Ally events | — | none; they always play |
+
+### 6.13 Accessibility
+
+- **Wall assist** (act1): Brace and Stab timing windows widened; auto-Brace option; the Push Bar
+  can show a text cue ("NOW") as well as colour.
+- **Battle readability:** Danish shields charcoal with a raven shape, yours blue with a cross or
+  wolf shape (shape as well as colour); berserkers marked with a red outline **and** an icon.
+- **Ally events** are skippable after the first viewing but their meter changes still show as a
+  text summary.
+- **Camera shake** and **crowd noise** have their own sliders; the horn prompt and timed choices
+  follow the global timed-choice setting.
+- **Playing as Eydis:** a 10 s control card before the duel; the same button layout as Ulfr; the
+  fallback (fight the second) is selectable in Accessibility as "play as Ulfr in all duels".
+- **Subtitles** for barks show speaker names and a (N) marker; the speech register choice is
+  shown in both languages.
+
+### 6.14 Reactivity
+
+1. **Every faction** has its own ally event with three versions (6.6), and tiers add the reserve,
+   the fyrd's wavering and the huscarls.
+2. **The Sigtrygg outcome** changes the eve (plea or vow), the Kin event, the champion (Eydis on
+   the kill path), and the victory (the Grey Wolf or the released prisoner).
+3. **Ch 11 choices** set numbers: `a3_war_way`, the bell, the eel promise, the boats oath, the camp
+   betrayal, the fen scouts (tactics), `a3_camp_strength`.
+4. **Act I** reaches the hill: `lost_to_bjarki` (champion), `bjarki_spared` (parley), `argued_*`,
+   `ch5_shouted_warning`, translations (parley), `thor_hammer_given` (Eydis's oath).
+5. **Act II:** `a2_saved_king` (Eadric in the wall; the plea), `a2_saved_leofrun` and the truth
+   (Leofrun went or was taken), `a2_baptized_false` + `a2_lied_to_wynstan` (exposure).
+6. **Side quests:** SQ13 outlaws (volley), SQ15 Eydis deserted or spy, SQ17 Thrand, SQ14 and SQ18
+   (Wynstan's state), `sq_wager_won` (Beornoth in your section).
