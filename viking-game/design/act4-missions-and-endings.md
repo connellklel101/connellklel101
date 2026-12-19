@@ -518,3 +518,165 @@ a slow push-in on a placeholder tableau. The director shows **10–12 cards** pe
   Wulfmaer (`spared_saxon_boy`), Thrand (`sq_raven_recruited`), Kolbeinn, Bjarki (if alive), Cola
   (`sq_runaway_protected`), Radbod (SQ20 done), Ealhstan (SQ11 done), the old retainers (`oath` ≥ 3),
   Wilfrith the Aetheling (if Leofrun marries him).
+
+---
+
+## 3. The Northumbria road: the Act IV hub
+
+### 3.1 Overview
+
+| Item | Value |
+|---|---|
+| Scene | `L_northumbria_road` (region, 3 km west–east × 4 km south–north, the sea along the east edge), streamed as 12 additive cells of 1 × 1 km; plus `L_jorvik_thingfield` (a 200 × 150 m slice of the Ch 4 Jorvik camp) for the muster |
+| Look | late spring in the north: sheep-cropped moor, gorse in flower, three rivers (Tees, Wear, Tyne) cutting east to the sea, Roman road ("the Street") running north, burned steadings from Hrolf's foraging, a black headland on the coast |
+| Time states | `road_day` (Ch 14 and the hub), `road_dusk` (hub evenings, D1 campfires), `road_eve` (23 June, the army marching out; Ch 15 start only) |
+| Travel | canter 9 m/s on the road and moor; the army follows as a crowd ribbon on the road during Ch 14 beats 2–4, then encamps |
+| Fast travel | "muster points once found" (budget 1.2): the Tees crossing, Burnt Mill ford, the Wear-mouth ferry (only if `sq_oaths_beorhtel`: Beorhtel ferries you across the Wear mouth), the camp on the moor, Wulfstan's hut, Frisa-wic |
+| Side content | SQ19 (three parts across the map), SQ20 (Frisa-wic), SQ21 (below Haldwick), D1 (the camp), D2 (two outposts), D3 (the Wending Stone) |
+| Anti-padding | road events every 300–500 m (about 40–60 s at a canter): see 3.5; the longest content-free ride on the critical path is 45 s |
+
+### 3.2 Map
+
+```
+ y (km)  W  x=0.0                1.0                 2.0                3.0  E (sea)
+  4.0    moor ............................................ Frisa-wic ? ~~~~~   (SQ20, Tyne mouth)
+  3.6    ===========the Tyne (Roman bridge)================================~~~~
+  3.0    moor, gorse ..........................  Wulfstan's hut ?  cliffs ~~~~   (haldwick_cliffs)
+  2.6    ..........................  the moor  ..........  HALDWICK  L1 ~~~~~~   (headland)
+  2.4    .....................C CAMP (haldwick_siege_camp) X ......  village/harbour ~~
+  2.2    ..........=the Street=.........................  ? SQ21 gorse ......~~
+  1.9    Gallow Law ? (D2 #2, beacon) ...................................~~~~~~
+  1.8    ===the Wear====== Burnt Mill ford C =========== Wear-mouth ferry ? ~~ (SQ19 Beorhtel)
+  1.3    ................... Wending Stone ? (D3, Hallvard) ............ ~~~~~
+  1.0    .........=the Street=............................................~~~
+  0.8    Twin Oaks farm ? ==the Tees== X TEES CROSSING C (Hrolf's outpost) ~~~
+         (SQ19 Ecca & Ebba)                                                ~~~
+  0.4    Barrow Watch ? (D2 #1)    ......  =the Street=  ...................~~
+  0.0    ..................... P south entry (from Jorvik) ...................
+ L1 = the headland and Haldwick, visible from the whole north half of the map.
+ Critical path: P -> Tees crossing (leg A, 1.0 km) -> fight -> camp (leg B, 1.4 km).
+```
+
+### 3.3 Places
+
+| Id | Place | Size | Landmark | Used by | Opens |
+|---|---|---|---|---|---|
+| `northumbria_road` (south entry) | where the Street enters from Jorvik | — | a Roman milestone with a raven scratched on it | Ch 14 beat 2 | Ch 14 |
+| `barrow_watch` (new) | Hrolf's lookout on a Bronze Age barrow | 60 × 40 m | a pole with a horse skull | D2 #1 | Ch 14 beat 2 (seen from the road) |
+| `tees_crossing` | ford with Hrolf's stockade on the north bank | 150 × 100 m | the stockade tower; the ford stones | Ch 14 beat 3 | Ch 14 |
+| `twin_oaks_farm` (new) | Ecca and Ebba's farm upstream on the Tees | 120 × 80 m, plus a moor fold 400 m north | two oaks grown together over the gate | SQ19 part A | after the Tees |
+| `wending_stone` (new) | the site on the Street where Hallvard the Carver works | 40 × 30 m | a raw grey stone on rollers | D3 | after the Tees |
+| `burnt_mill_ford` (new) | the Street's ford over the Wear; a burned mill | 80 × 60 m | the mill wheel, charred | critical path (leg B) | Ch 14 |
+| `gallow_law` (new) | hill with Hrolf's beacon | 100 × 80 m | the beacon cage | D2 #2 | after the Tees |
+| `wearmouth_ferry` | Beorhtel's ferry at the mouth of the Wear | 120 × 60 m | the ferry raft and its rope; Beorhtel's hut on stilts | SQ19 part B | after the Tees |
+| `haldwick_siege_camp` | your camp on the moor, 1.1 km south-west of Haldwick | 200 × 150 m | the war council tent and the driftwood model; the fires | Ch 14 beats 4–6, D1, SQ19 part D, Ch 15 start | Ch 14 |
+| `haldwick_village` (new sub-area) and `haldwick_harbour` | the harbour village below the headland | 160 × 90 m | Wulfgar's smithy, the jetty, the Corpse-Gull at anchor | SQ19 part C, Ch 15 sea route | after the camp |
+| `haldwick_cliffs` | Wulfstan's fishing hut | 80 × 60 m | the hut, a cross of whalebone | SQ19 reunion messenger, Ch 15 sea-cave start | after the camp |
+| `frisa_wic` | Frisian trading strand at the Tyne mouth | 220 × 120 m | Radbod's cog *Golden Hen*; the booths | SQ20 | after the camp |
+
+### 3.4 Travel times from the camp (canter 9 m/s, road distance)
+
+| To | Distance | Time | Content on the way |
+|---|---|---|---|
+| Haldwick village edge | 1.2 km | 2.2 min | first view of the walls; a patrol of Osric's riders to avoid or bluff |
+| Wulfstan's hut | 0.9 km | 1.7 min | the cliff path; gulls; a cross |
+| Frisa-wic | 1.8 km | 3.3 min | the Tyne bridge (a toll-keeper who asks your name) |
+| Wear-mouth ferry | 1.7 km | 3.1 min | burned steading with a survivor (road event 3) |
+| Twin Oaks farm | 2.0 km | 3.7 min | the Tees crossing (now yours: your sentries salute) |
+| Gallow Law | 1.2 km | 2.2 min | the beacon visible on the skyline the whole way |
+| Barrow Watch | 2.4 km | 4.4 min | the Tees crossing; the milestone |
+| Wending Stone | 1.1 km | 2.0 min | Hallvard's chisel heard before he is seen |
+
+### 3.5 Road events (anti-padding)
+
+Short authored moments, each 20–45 s, placed so no ride is silent for more than 60 s. Each plays once.
+
+| # | Where | What | Effect |
+|---|---|---|---|
+| 1 | south of the Tees | a Danish settler family on the road ask which lord is coming; answer "Aldric" or "Ulfr" | `Name ±1` (once) |
+| 2 | the Street near the Wending Stone | a Saxon wayside cross with Eadwulf's boar cut on the base | a Haldwick memory if `memories` < 12 |
+| 3 | between Burnt Mill and the ferry | a burned steading; a survivor names Hrolf's foragers | marks the Twin Oaks fold (SQ19 A) |
+| 4 | the moor below the camp | Saewine (if `sq_thrall_helped`) or a fisher-girl brings fish to the camp | Folk Trusted: +2 bandages |
+| 5 | the Tyne bridge | the toll-keeper, a former Haldwick thrall, waves you across for free if Folk ≥ 10 | 5 silver saved, a line about Osric's tithes |
+| 6 | near Haldwick | Osric's riders on patrol (4); avoid, bluff in English, or fight | skirmish 1.2 min if fought (not counted on the critical path) |
+
+---
+
+## 4. Haldwick in 884: the level for Ch 15, Ch 16 and the Epilogue
+
+### 4.1 Overview
+
+| Item | Value |
+|---|---|
+| Scene | `L_haldwick_884` (the burh, the neck of the headland and the approaches, 600 × 450 m with the moor road), with additive route layers `L_haldwick_ravine`, `L_haldwick_sea_cave`, `L_haldwick_harbour` and the state layers below |
+| Rule | **The hall, yard, postern and solar are the 867 layout** (act1 4.3, map): same hall (40 × 15 m), same high table on the north dais, same two rows of six pillars, same hearth, same yard (70 × 45 m) with the well at its centre, same chapel, kennels, weaving shed and woodpile, same postern and 60 m ravine path. Built from the same modular kit as `L_haldwick_867`, re-dressed for sixteen years of Osric (green hangings beside the old blue, a new iron-bound postern door, Danish tents in the yard). |
+| Orientation | north = sea cliffs. Following the Act I map: the solar stair is behind the tapestry at the **west** end of the dais and the solar is above the hall's west end; the kitchen passage and bakehouse are at the **east** end (see open question 1) |
+| State layers | `haldwick_884_night` (Ch 15: Midsummer fires on the walls, a thin moon), `haldwick_884_burning` (Ch 16: hall fire volumes, smoke), `haldwick_884_dawn` (Ch 16 end: fires out, smoke over the sea), and one Epilogue layer per ending (`_lord`, `_jarl`, `_hall`, `_wolf`, `_kinslayer`, `_grave`) |
+| Lighting | URP with a Volume per state: night (cool blue key, warm Midsummer fire pools, exposure for readable silhouettes), burning (orange key, smoke fog, bloom on embers, *reduce flicker* option), dawn (a Timeline-driven blend from the night Volume to a dawn Volume over the 2-minute `cs_ch16_dawn`) |
+| Navigation | one `NavMeshSurface` for humanoids over the burh; `NavMeshLink`s for ladders, the sea stair, the cave chimney and the wall-walk stairs; `NavMeshObstacle` (carving) on fire volumes, fallen beams and the ram |
+
+### 4.2 Map
+
+```
+                              N  (sea cliffs, 30 m drop)
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  ~                                                         sea-cave mouth (under the
+  ~                                                         NE cliff; open at low tide) S1
+  ###################################################################################~~
+  # SOLAR (above) [solar stair]== behind tapestry ==[kitchen passage] BAKEHOUSE      #~~
+  #  wall-walk door   #################################### |  (cellar: cut stair S1)  #~~
+  #   (Cola's map)    #        HIGH TABLE (dais)  L1      # +---+                    #~~
+  #                   #   o    o    o    o    o    o      #                          #~~
+  #   chapel ####     #       ======= HEARTH =======      #     siege forge (Wulfgar) #~
+  #   #  + #  grave   #   o    o    o    o    o    o      #                          #~~
+  #   ####   (Eadwulf)######### great door +###############   stables (Tidwine)     A + harbour gate
+  #  kennels (hounds)          C2          well L2               byre (thralls)       #  \
+  #                  h woodpile    Hrolf's tents   Midsummer fire (yard)              #   \ sea stair
+  #  weaving shed h            h barrels                                              #    \ (90 steps)
+  #           C1                                                                      #   harbour,
+  ####+ POSTERN #################################[ MAIN GATE + tower ]#################   village, beach
+      =  S  ravine path (60 m), then the beck ravine (140 m) to the shore    =            ~~~~~~~~~~~~
+      =                                                                     = road up the neck (350 m)
+  ~~~~~~ beck ~~~~~~                                                        =
+                                                         moor ... camp (1.1 km SW)
+ L1 = the high table and the boar tapestry (blue, now hung beside Osric's green).
+ L2 = the well (the yard's hub, always visible). C1/C2 = yard checkpoints. h = hiding spots.
+```
+
+### 4.3 Areas
+
+| # | Id | Area | Size | Landmarks | Routes that use it |
+|---|---|---|---|---|---|
+| 1 | `haldwick_siege_camp` edge, the moor road | the approach: road up the neck of the headland, ditches both sides | road 350 m × 6 m; neck 120 m wide | a gallows Osric put up at the bend; Midsummer fires on the walls above | siege, parley, frontal (all routes see it in `cs_ch15_eve`) |
+| 2 | `haldwick_main_gate` (new) | south wall gate: outer gate, 10 m passage, inner gate; timber tower 8 m with murder holes | passage 10 × 4 m; tower 6 × 6 m, 3 floors | the windlass and the double bar; Ceolberht's tally-board | all routes end here or pass through |
+| 3 | `haldwick_walls` | palisade on a stone footing; wall-walk 2 m wide; 4 corner towers; perimeter ~560 m | wall 5 m high | the Midsummer fire baskets on the SE and SW towers | postern (wall-walk), siege (ladders), sea (archers above the stair) |
+| 4 | `haldwick_ravine` (new) and `haldwick_postern` | the beck ravine (140 m from the shore to the foot of the path) and the 867 path (60 m × 3 m) up to the postern in the west wall | 200 m in all | the new iron-bound postern door (SQ5); the old torch bracket; gorse and alders | postern |
+| 5 | `haldwick_yard` | the 867 yard, now with Hrolf's tents, a siege forge (NE), the thralls' byre (E) | 70 × 45 m | the well (L2); the yard's own Midsummer fire | every route |
+| 6 | `haldwick_hall` | the 867 hall | 40 × 15 m, ridge 9 m | the high table, the boar tapestry, Osric's green hangings, Eadwulf's chair (Osric has kept it) | Ch 15 ends at the great door; Ch 16 |
+| 7 | `haldwick_solar` | above the west end of the hall | 10 × 8 m | Osric's bed, chest, loom, brazier; a window over the ravine and the postern; a door to the west wall-walk | Ch 16 |
+| 8 | `haldwick_kitchen_passage` (new), `haldwick_bakehouse` (new) | the 867 kitchen passage (25 × 3 m) and bakehouse (10 × 8 m) with a cellar | as 867 | the bread oven; the cellar's cut stair down to the sea-cave | sea-cave; Ch 16 (alternate way into the hall) |
+| 9 | `haldwick_chapel` | the 867 chapel; Eadwulf's grave beside it under a boar-stone | 12 × 6 m | Father Ceolred's lamp | Ch 15 eve insert; Red Ground Epilogue (the grave) |
+| 10 | `haldwick_harbour`, `haldwick_village` (new), `haldwick_sea_stair` (new), `haldwick_harbour_gate` (new) | beach (120 m of shingle), jetty, 20 houses; 90 steps cut in the rock (80 m) up to a small gate in the east wall | village 160 × 90 m | the Corpse-Gull at anchor; Wulfgar's smithy; the harbour gate's iron grille | sea; SQ19 part C |
+| 11 | `haldwick_sea_cave` | under the NE cliff, open at the lowest tides | three chambers: the tide hall (40 × 12 m), Osric's store (25 × 15 m), the chimney and cut stair (30 m rise) | the drowning bell (a tide marker hung by smugglers); crates of Osric's silver and Hrolf's spare arms | sea-cave |
+
+### 4.4 The garrison on Midsummer Eve (baseline, before allies)
+
+| Group | Men | Where | Notes |
+|---|---|---|---|
+| Hrolf's Danes | 110 | walls (40), yard tents (40), the hall (Hrolf and his 12 hearth-men), the harbour and the Corpse-Gull (18) | raiders, hirdmen, 6 berserkers, 10 Danish bowmen, 1 godi |
+| Osric's Saxons | 70 | main gate and tower (20, under Ceolberht), solar guard (6), postern and ravine patrol (6 + 2 hounds), the rest on the walls | `osric_spearman`, fyrdmen, 6 `saxon_archer` |
+| Ealdhun, captain of Osric's guard | 1 | the main gate yard | named; surrenders if Osric's men break |
+| Thralls | 25 | the byre | freeable on every route (Folk +2 each group of 5, max +10; counted in the ±10 cap) |
+
+Allies and enemies from 2.1 modify these numbers through the encounter tables in section 6.
+
+### 4.5 Which route enters where
+
+| Route | Start point | Way in | Objective inside | Converges at |
+|---|---|---|---|---|
+| Postern | the ravine head, 250 m west of the burh | the ravine and the postern | silence three horn posts, open the main gate | the great door |
+| Sea-cave | Wulfstan's cove under the cliffs | coble → sea-cave → cut stair → bakehouse | open the main gate and hold it | the great door |
+| Sea assault | the bay, 600 m offshore | longships → beach → village → sea stair → harbour gate | break into the lower yard | the great door |
+| Full siege | the moor road | ram → outer gate; ladders → south wall; gate passage → yard | break the yard wall | the great door |
+| Parley | the moor road, under a green branch | the main gate, opened for the exodus | Hrolf's personal guard in the yard | the great door |
+| Frontal | the moor road | mast ram → breach | the yard wall | the great door |

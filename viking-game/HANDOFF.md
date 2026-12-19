@@ -1,0 +1,70 @@
+# Handoff: The Wolf of Two Bloods (cloud session → PC)
+
+**Repo:** https://github.com/connellklel101/connellklel101 · **Branch:** `claude/great-babbage-pjzwu4`
+**On the PC:** `C:\Users\conne\Documents\WolfOfTwoBloods` is already a clone on this branch. Run `git pull` to get the latest.
+
+## What the game is
+*The Wolf of Two Bloods* is an original, story-driven Viking action RPG set in 9th-century England. It is inspired by *The Last Kingdom* but takes no names, lines or characters from it.
+
+Aldric, son of a Northumbrian ealdorman, is taken in a raid at age 8 and raised as "Ulfr" by the Danish jarl Sigtrygg. His uncle Osric paid for the raid. Later he learns that Sigtrygg shared in the blood-silver too.
+
+Your choices are tracked in three ways:
+- **Five factions**, each scored from −100 to +100: Kin, Great Army, Crown, Church and Folk. Tiers run from Blood-Enemy to Sworn.
+- **Oath-Tokens**, from 0 to 5.
+- **The Name meter**, which leans toward Aldric or Ulfr.
+
+The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
+
+## Decisions made
+- **Engine:** Unity, third-person 3D, URP.
+  - The user asked for "triple-A in Unity 7". Unity 7 is still in beta, with full release in Q1 2027. So the target is the newest Unity 6, built so the upgrade to 7 stays easy.
+  - The PC has Unity 6.7.1f1, 6.6.7f1 and 7.0.0b2 installed.
+  - The Unity CLI is at `C:\Users\conne\AppData\Local\Unity\bin\unity.exe` (version 1.0.1). It is signed in, but its sign-in reads "stale". The Unity Personal license is active.
+- **Art:** placeholders first (simple shapes and free animations), chosen by the user. Every system is built so real art can be swapped in later.
+- **Playtime:** the user's hard requirement is **10+ hours**. Targets are about 8 h on the critical path, 11+ h for a typical playthrough and about 15 h for completionists. The hours must come from real content, not padding.
+- **Browser version abandoned:** the user said "don't make it a browser game". `game/` is kept only for its Prologue and Act I scene scripts, which should be ported into Unity data.
+- **Originality rule:** never use Uhtred, Bebbanburg, Ragnar, Brida, Alfred, Ravn, Leofric, Finan, Sihtric, Aethelflaed, "Destiny is all" or "wyrd bið ful āræd".
+
+## What's in `viking-game/`
+| File | Contents |
+|---|---|
+| `README.md` | Premise, cast, factions, chapter list |
+| `storyline.md` | The full 10-hour storyline: all 16 chapters, 21 side quests, 6 endings, playtime table, twists |
+| `dialogue-scripts.md` | 10 key scenes scripted in full, with choices and faction effects |
+| `combat-and-skills.md` | Combat, shield-wall, stealth, skill trees, trinkets, difficulty |
+| `game/` | The paused browser prototype. `game/ENGINE.md` has the canonical flag, character and location ids. `game/js/content/*.js` has the Prologue and Act I scripts |
+| `design/` | The 10-hour production plan (see below) |
+
+`design/` is being written by a planning run in the cloud session.
+
+**Pushed so far:**
+- `story-bible.md`
+- `playtime-budget.md`
+- `act1-missions.md`
+- `act2-missions.md`
+- `act3-missions.md` and `act4-missions-and-endings.md` (both still being finished)
+
+**Still to come:**
+- `side-content.md`
+- `world-and-hubs.md`
+- `unity-technical-design.md`
+- `cutscenes-and-dialogue-master-list.md`
+- `asset-list.md`
+- `production-roadmap.md`
+- Audits: a playtime re-count, a faction-balance simulation and a Unity tech review
+- `design/README.md` as the index
+
+**Nothing has been built in Unity yet.**
+
+## Next steps
+1. `git pull` once the cloud session pushes the finished design docs.
+2. Create the Unity project with the newest Unity 6 (for example 6.7.1f1), URP 3D. The suggested location is `viking-game/unity/`. Confirm the Unity Editor terms with the user before opening it for the first time.
+3. **Milestone 1, the vertical slice:** the Prologue and Chapter 1 playable with placeholder art. It needs:
+   - a third-person controller with Cinemachine
+   - melee combat
+   - dialogue and choices
+   - faction state and saves
+   - Timeline cutscenes
+   - the prototype's Prologue and Chapter 1 dialogue, ported into Unity
+4. Then the rest of Act I, then Acts II–IV, following `design/production-roadmap.md`.
+5. Repo conventions: commit messages end with the Co-Authored-By and Claude-Session trailer lines. Don't open a PR unless the user asks.
