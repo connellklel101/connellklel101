@@ -17,8 +17,8 @@ The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
 
 ## Decisions made
 - **Engine:** Unity, third-person 3D, URP.
-  - The user asked for "triple-A in Unity 7". Unity 7 is still in beta, with full release in Q1 2027. So the target is the newest Unity 6, built so the upgrade to 7 stays easy.
-  - The PC has Unity 6.7.1f1, 6.6.7f1 and 7.0.0b2 installed.
+  - The user asked for "triple-A in Unity 7". On 19 Dec 2026 the user chose the installed Unity 7 alpha, **7000.0.0a22** (`A:\Unity\7000.0.0a22`), over Unity 6.
+  - Installed Editors: 6.6.7f1 and 7.0.0a22. The Unity CLI also lists 6.7.1f1 and 7.0.0b2, but they are not installed. Every Unity run goes through the PC's gate, `A:\HearthvaleRemake\Tools\Dev\unity_gate.py` (memory limits; keeps SteamVR from starting).
   - The Unity CLI is at `C:\Users\conne\AppData\Local\Unity\bin\unity.exe` (version 1.0.1). It is signed in, but its sign-in reads "stale". The Unity Personal license is active.
 - **Art:** placeholders first (simple shapes and free animations), chosen by the user. Every system is built so real art can be swapped in later.
 - **Playtime:** the user's hard requirement is **10+ hours**. Targets are about 8 h on the critical path, 11+ h for a typical playthrough and about 15 h for completionists. The hours must come from real content, not padding.
@@ -51,7 +51,7 @@ The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
 
 ## Next steps
 1. `git pull`, then read `design/README.md` and `design/production-roadmap.md`.
-2. Create the Unity project with the newest Unity 6 (for example 6.7.1f1), URP 3D. The suggested location is `viking-game/unity/`. Confirm the Unity Editor terms with the user before opening it for the first time.
+2. ~~Create the Unity project~~ **done (19 Dec 2026):** `viking-game/unity/` is a Unity 7.0.0a22 URP 3D project with Cinemachine, Timeline, Input System and the test framework (tech 1.2).
 3. **Milestone 1, the vertical slice:** the Prologue and Chapter 1 playable with placeholder art. It needs:
    - a third-person controller with Cinemachine
    - melee combat

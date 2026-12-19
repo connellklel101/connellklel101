@@ -40,9 +40,9 @@ knowledge for Unity 6, and this document follows them where they apply):
 
 | Decision | Choice | Section |
 |---|---|---|
-| Engine | **Unity 6.7** (`6000.7.1f1`, the newest 6.x installed on the development PC), URP, Forward+ renderer, Render Graph only | 1 |
+| Engine | **Unity 7 alpha, `7000.0.0a22`** (the user's choice, 19 Dec 2026), URP, Forward+ renderer, Render Graph only | 1 |
 | Platforms | Windows x64 first, macOS (Apple silicon and Intel) second; keyboard and mouse plus gamepad | 1.3 |
-| Unity 7 | no Built-in pipeline, no legacy Input Manager, no Cinemachine 2.x, no legacy render passes, no internal or reflected Unity APIs, domain-reload-off safe code; a monthly upgrade rehearsal on a copy | 1.4–1.5 |
+| Unity 7 | the project already lives on Unity 7; it moves to the next 7.x beta, release candidate and release on a branch, one at a time (1.5). The API rules of 1.4 still apply: they keep each 7.x move cheap | 1.4–1.5 |
 | Dialogue tool | **custom "Saga Script"**: a small text format that the prototype's scene DSL converts into one-to-one, imported into ScriptableObjects and run by a pure C# interpreter. Yarn Spinner is the fallback; Ink is rejected | 2.4, 7 |
 | Code shape | **8 assembly definitions** (review change T14); one pure C# assembly, `Wolf.Rules`, holding the story core, the rules maths and the XP curve with no `UnityEngine` reference (so the story bot runs fast and headless, in Unity and in the cloud as a netstandard2.1 library); a small service registry; a typed event bus; a game-mode stack that drives input, camera, music and telemetry from one place | 3 |
 | Scenes | `Boot` + `Core` (always loaded) + one base level scene `L_<place id>` + additive state, route and dressing scenes + streamed cells for the two large hubs, all loaded through Addressables | 3.7 |
@@ -87,41 +87,40 @@ them for every path before anyone plays (8.4.6).
 
 | Item | Decision | Why |
 |---|---|---|
-| Editor | **Unity 6.7, `6000.7.1f1`** (or the newest 6.7 patch on the day the project is created) | It is the newest Unity 6 release on the development PC (`HANDOFF.md`). 6.7 is the first stream where the Built-in render pipeline is gone, so a project born on 6.7 cannot pick up Built-in habits by accident, and it is the 6.x stream closest to Unity 7. (An earlier draft also cited Graph Toolkit's State Machine API; Graph Toolkit is no longer used, review change T14, so that reason is dropped.) |
-| Render pipeline | **URP**, created from the URP 3D template (`unity projects create … --template 3d`) | The skill references: `--template 3d` resolves to the URP template; Built-in is deprecated from 6.5 and removed in 6.7. HDRP is overkill for placeholder art and harder to move. |
+| Editor | **Unity 7 alpha, `7000.0.0a22`**, at `A:\Unity\7000.0.0a22\Editor\Unity.exe` | The user's choice (19 Dec 2026). An earlier draft picked Unity 6.7 (`6000.7.1f1`), but 6.7.1f1 and `7.0.0b2` are only listed by the Unity CLI, not installed; a22 is the only Unity 7 Editor on the PC. It is an **alpha**: expect editor bugs and API changes on each move to a newer 7.x (1.5). It is shared with another project on the PC (its own files are separate). |
+| Render pipeline | **URP**, created from the Editor's `com.unity.template.urp-blank` template | Built-in is gone in Unity 7. HDRP is overkill for placeholder art and harder to move. |
 | Renderer | **Forward+** | Many small lights (torches, hearths, burning halls) with no per-object light limit. Act III's notes already assume it. |
 | Rendering API for custom passes | **Render Graph only** (`ScriptableRenderPass.RecordRenderGraph`) | Unity 6 URP builds every frame with Render Graph. Old-style passes that only implement `Execute` are the most likely thing to break on the next major version. |
 | Colour space | Linear, HDR on in the URP asset | Tonemapping and bloom need HDR (urp-postprocessing pre-flight). |
 | Scripting | IL2CPP for release builds, Mono for day-to-day development builds; API compatibility .NET Standard 2.1 | IL2CPP is faster and the shipping default on desktop; Mono builds faster while iterating. |
 | Enter Play Mode | **Domain reload and scene reload off** (Enter Play Mode Options) | Iteration speed; it also forces the code to reset its own static state, which keeps it ready for runtime changes in future Unity versions (1.4). |
-| Long-term support | Re-check before Milestone 2 whether a newer 6.x patch or an LTS release is the right lock point (open question Q1). The project moves forward only through `unity projects upgrade` on a branch (1.5). | |
+| Lock point | Stay on a22 until a newer 7.x is installed and the user picks it (open question Q1). The project moves forward only on a branch (1.5). | |
 
-The Unity CLI on the development PC is signed in but its sign-in reads "stale" (`HANDOFF.md`).
-Before the first create, run `unity auth status --format json` and `unity license status --format json`,
-and ask the user before signing in again, before accepting the Unity Editor Software Terms
-and before the first `unity open` (new-unity-project skill: these are human gates). **The user runs
-`unity terms accept 6000.7.1f1` once, by hand, before the first create**; the same gate repeats for
-every new Editor version the project touches, including each Unity 7 beta used in a rehearsal (1.5).
-Because the project is created with `--no-cloud` (1.2), only an active licence is a prerequisite of
-the create itself; a Unity sign-in is still needed for the licence and the Editor, not for a cloud
-link.
+**Running Unity on this PC.** Every Unity run (batch or Editor) goes through the PC's machine-wide gate,
+`python -I A:\HearthvaleRemake\Tools\Dev\unity_gate.py -- <Unity.exe> …`. It limits how many Unity
+runs the PC holds at once (memory), staggers their starts, and points `XR_RUNTIME_JSON` at nothing so
+no run wakes SteamVR, which crashes the PC. A new Editor version's terms and the first open of the
+project in a window stay human gates: ask the user first.
 
-### 1.2 Creating the project
+### 1.2 Creating the project (done, 19 Dec 2026)
 
-Location: **`viking-game/unity/`** (the folder `HANDOFF.md` suggests). The steps follow the
-new-unity-project skill's paved path, with this project's answers filled in:
+Location: **`viking-game/unity/`** (the project root is that folder itself). The project was made
+without the Unity CLI's `projects create`, so there is no Unity Cloud link and no `com.unity.pipeline`
+or services package:
 
-| Step | Command or action | Notes |
+| Step | What was done | Notes |
 |---|---|---|
-| 0 | **Human gate:** the user runs `unity terms accept 6000.7.1f1` once | the CLI never accepts terms on the user's behalf |
-| 1 | `unity projects create "WolfOfTwoBloods" --output-dir viking-game/unity --editor-version 6000.7.1f1 --template 3d --no-cloud --format json` | explicit version; URP 3D template; **`--no-cloud` is required**: without it, `projects create` links the project to Unity Cloud by default (even unattended), which needs a Unity sign-in and adds `com.unity.services.authentication`, Remote Config and Cloud Save plus `Assets/PlayerAuthentication/`, `Assets/LiveOps/` and `Assets/PlayerSave/`, against Q8 (no online services) and the offline single-player scope. Scripts and the nightly job also set `UNITY_NO_CLOUD=1` as a second guard (it covers `projects create` and `projects upgrade`). Read the result's `steps` list: `cloudLink` and `playerAuth` must read `skipped` / `NO_CLOUD` |
-| 2 | Version control: the existing git repository; add Unity's `.gitignore` entries under `viking-game/unity/`, plus `Assets/_Wolf/Audio/VO_Generated/` (5.14); **Git LFS** for `*.fbx *.png *.tga *.psd *.wav *.ogg *.mp4 *.exr *.ttf *.otf` | the repo already exists; LFS keeps clones small once final art arrives. Generated VO is a build product and is never committed (5.14); raw downloaded animation FBX files stay outside the repository (9.7) |
-| 3 | Check the create's `steps`: the default (non-`--bare`) scaffolding already installs **`com.unity.pipeline`**, **Cinemachine** and **Run In Background**. Run `unity pipeline install --project-path <path>` only if the `pipeline` step reports `failed` | the Pipeline package is needed by every `unity command` and `script eval` |
-| 4 | `unity open <path>`; `unity status --until-ready` | the user is at the PC for the first open in case a dialog appears |
-| 5 | Packages: verify and pin the two the create installed (2.1), then add every other package of 2.1 with `unity command package add <name>@<version>` (exact versions, recorded in 2.1 at M0) | never hand-edit `Packages/manifest.json` |
-| 6 | Visual baseline (new-unity-project `visual-baseline.md`): global Volume, camera `renderPostProcessing = true`, highest quality tier for desktop, UI stack = UI Toolkit, URP Lit/Unlit materials only | checked by `script eval`, not screenshots |
-| 7 | Asset Serialization: Force Text; Version Control mode: Visible Meta Files; Smart Merge (UnityYAMLMerge) set up with `unity vcs merge-setup` | scene and prefab merges |
-| 8 | First commit (with every `.meta`) | restore point before any gameplay code |
+| 1 | `Unity.exe -batchmode -nographics -createProject viking-game/unity -cloneFromTemplate <Editor>\Data\Resources\PackageManager\ProjectTemplates\com.unity.template.urp-blank.tgz -quit`, through the gate | URP with `PC_RPAsset` / `Mobile_RPAsset`, the default Input System actions and Build Profiles |
+| 2 | Added Cinemachine, Timeline and the test framework to `Packages/manifest.json`; deleted the template's `TutorialInfo/` and `Readme.asset` | all three are built into a22 (no download); versions in 2.1 |
+| 3 | `viking-game/unity/.gitignore` (Library, Temp, Logs, UserSettings, builds, IDE files) | still to add: `Assets/_Wolf/Audio/VO_Generated/` (5.14) when it exists; **Git LFS** for `*.fbx *.png *.tga *.psd *.wav *.ogg *.mp4 *.exr *.ttf *.otf` before final art arrives |
+| 4 | Reopened in batch through the gate: packages resolved, scripts compile with no errors | |
+| 5 | Committed with every `.meta` | restore point before any gameplay code |
+
+Still to do at M0: the visual baseline (global Volume, camera `renderPostProcessing = true`, highest
+quality tier for desktop, UI stack = UI Toolkit, URP Lit/Unlit materials only), Force Text
+serialization and visible meta files (check they are already the defaults), and Smart Merge
+(UnityYAMLMerge) for scene and prefab merges. `com.unity.pipeline` (2.1) is added only if CLI-driven
+`unity command` / `script eval` work is wanted; batch runs with `-executeMethod` need nothing.
 
 ### 1.3 Platforms and build targets
 
@@ -132,8 +131,8 @@ new-unity-project skill's paved path, with this project's answers filled in:
 | Linux x64 (Vulkan) | optional, Steam Deck check after Milestone 3 | `Linux Release` | gamepad-only verification |
 | Consoles, mobile, WebGL | not planned | — | the user ruled out a browser game; nothing in this design blocks a console port later |
 
-Builds use Unity 6 **Build Profiles** and the CLI:
-`unity build viking-game/unity/WolfOfTwoBloods --profile "Windows Release" --output Build/Win/WolfOfTwoBloods.exe`.
+Builds use **Build Profiles** and the CLI:
+`unity build viking-game/unity --profile "Windows Release" --output Build/Win/WolfOfTwoBloods.exe`.
 `unity build --profile <name>` looks a **name** up only in `Assets/Settings/Build Profiles/`, so the
 profiles live there (`Assets/Settings/Build Profiles/Windows Dev.asset`, `Windows Release.asset`,
 `macOS Release.asset`, `Linux Release.asset`), not under `Assets/_Wolf/Settings/` (3.1; review
@@ -143,10 +142,10 @@ result: the CLI reads the Editor log's build verdict and exits **6** on a failed
 Unity exited 0 (or when nothing was written to `--output`), so CI gates on the **CLI's** exit code
 (0 success, 6 failed build, 14 timeout).
 
-### 1.4 The Unity 7 upgrade path: what to avoid
+### 1.4 Staying upgradable: what to avoid
 
-Unity says Unity 6 projects upgrade to Unity 7 without rebuilding. That holds for projects that stay
-on supported, public, current APIs. The rules below keep this project in that group. A content
+The project is on a Unity 7 alpha, so it will move several times (to later betas, a release candidate
+and the release). Each move is cheap only for projects that stay on supported, public, current APIs. The rules below keep this project in that group. A content
 validator (8.5) and a code check in CI enforce the ones that can be checked automatically.
 
 | Avoid | Use instead | Checked by |
@@ -168,23 +167,17 @@ validator (8.5) and a code check in CI enforce the ones that can be checked auto
 
 ### 1.5 Upgrade rehearsal
 
-Unity 7 is in beta (the PC has `7.0.0b2`; full release is planned for Q1 2027). The project is
-**never** opened in a Unity 7 beta Editor in its working copy. Instead:
+The project is on `7000.0.0a22`. Unity 7's full release is planned for Q1 2027; a newer 7.x
+(beta, release candidate or release) is taken only when the user installs it and picks it. A move
+never happens in the working copy first. Instead:
 
-1. **Human gate, once per new Editor:** before the first rehearsal on any new 7.x beta, release
-   candidate or release, the user installs it if needed and runs `unity terms accept <version>`.
-   No script accepts terms.
-2. Once a month, and on each new 7.x beta or release candidate, a **dedicated rehearsal worktree**
-   of `main` is made (`unity vcs git worktree add ../wolf-u7`, or plain
-   `git worktree add ../wolf-u7 main`). It has its own `Library/`, and **no Editor is open on it**:
-   `unity projects upgrade` ends by opening the project and exits 6 ("already open in a running
-   Editor") if an Editor already holds it. Then:
-   `unity projects upgrade ../wolf-u7/viking-game/unity/WolfOfTwoBloods --to <7.x version> --no-cloud --yes --format json`.
-   **`--no-cloud` is required**: into 6.7 or later, an unlinked project otherwise exits 2 with
-   `CLOUD_CHOICE_REQUIRED` before anything is installed (`UNITY_NO_CLOUD=1` in the job's environment
-   is the second guard). Check `data.cloud.outcome` reads `notLinked`.
-3. In the upgraded worktree the job runs the EditMode tests, the PlayMode smoke tests, the story
-   bot (short run) and a Windows build (8.6 commands, pointed at the worktree).
+1. **Human gate, once per new Editor:** the user installs it and accepts its terms. No script
+   accepts terms.
+2. A **rehearsal copy** of the branch is made (a plain `git clone` or `git worktree add ../wolf-u7`,
+   with its own `Library/`), and the new Editor opens it in batch mode through the gate (1.1), with
+   no Editor open on it.
+3. In the rehearsal copy the EditMode tests, the PlayMode smoke tests, the story bot (short run) and
+   a Windows build run (8.6 commands, pointed at the copy).
 4. **Collecting the upgrade findings.** `unity projects audit --workflow upgrade` and
    `unity projects audit --workflow coreclr` only prepare Project Auditor and **open its window**
    on that page; they never run the analysis. So either the user opens the upgraded worktree once
@@ -199,13 +192,8 @@ Unity 7 is in beta (the PC has `7.0.0b2`; full release is planned for Q1 2027). 
    issue count by severity, test results (EditMode / PlayMode smoke / bot / build), and the
    `unity7` issues opened. Every failure becomes an issue tagged `unity7`. The worktree is then
    removed (`git worktree remove ../wolf-u7`).
-6. When Unity 7 is released and the rehearsal is green for two months in a row, the move happens
-   on a branch at a milestone boundary (never inside a milestone), with a full playtest of one act.
-
-Moving between 6.x streams (for example 6.7 to a later 6.x patch or LTS) uses the same steps:
-`unity open` refuses to move a project onto 6.7 or later and asks for
-`unity projects upgrade <project> --to <version> --no-cloud --yes` (unity-cli projects reference),
-again with no Editor open on the project and the terms of the new version accepted by the user.
+6. When the rehearsal is green, the move happens on a branch at a milestone boundary (never inside
+   a milestone), with a full playtest of one act.
 
 ---
 
@@ -216,7 +204,7 @@ again with no Editor open on the project and the terms of the new version accept
 Added with `unity command package add <name>@<version>` once the Editor is open
 (unity-package-management skill), never by hand-editing `Packages/manifest.json`. **Every package is
 pinned to an exact version** (review changes T01, T17): at M0 the version the Package Manager offers
-for 6.7 on the day is the one added (so `manifest.json` and the committed `packages-lock.json`
+for `7000.0.0a22` (packages built into the Editor first) is the one added (so `manifest.json` and the committed `packages-lock.json`
 hold exact versions) and is listed in `MILESTONES.md`, and a
 version only moves in a deliberate upgrade commit. "Template" means the URP 3D template already
 brings it; "**create**" means the default `projects create` scaffolding installed it (1.2 step 3):
@@ -227,9 +215,9 @@ those two are **verified and pinned**, not added again.
 | `com.unity.render-pipelines.universal` | URP, Shader Graph, Volumes (post-processing), Decal Projectors (ice cracks, blood), GPU Resident Drawer (static props and formation soldiers, 5.5) | template | never add a second pipeline; GPU Resident Drawer is switched on in the URP asset (Forward+ is required, BatchRendererGroup variants kept: 5.5) |
 | `com.unity.inputsystem` | all input: action maps per game mode, rebinding, gamepad and keyboard/mouse, device-change prompts | template | Active Input Handling = Input System only |
 | `com.unity.ugui` | only for TextMesh Pro font tooling that some third-party tools expect; no runtime screens | template | TextMesh Pro lives inside it in Unity 6; never add `com.unity.textmeshpro` |
-| `com.unity.test-framework` | EditMode and PlayMode tests; `unity test` | template | |
-| `com.unity.cinemachine` (3.x) | every camera: exploration, combat lock-on, dialogue shots, shield-wall rail, cutscene shots, impulse shake | **create**; verify and pin | 3.x API only (camera-rigs reference); **pinned to an exact 3.1.x** with `unity command package add com.unity.cinemachine@<3.1.x>`; the Deoccluder evaluation of 5.2 runs at M0 |
-| `com.unity.timeline` | cutscenes, in-level scripted moments, the epilogue montage | M1 | custom tracks in 5.8 |
+| `com.unity.test-framework` | EditMode and PlayMode tests; `unity test` | **added, `1.9.0`** | |
+| `com.unity.cinemachine` (3.x API) | every camera: exploration, combat lock-on, dialogue shots, shield-wall rail, cutscene shots, impulse shake | **added, `6.7.0`** (built into a22) | Unity 7 renumbered it: `6.7.0` is the 3.x API (`CinemachineCamera`; the 2.x classes are under `Deprecated/` and are never used); the Deoccluder evaluation of 5.2 runs at M0 |
+| `com.unity.timeline` | cutscenes, in-level scripted moments, the epilogue montage | **added, `7.0.0`** (built into a22) | custom tracks in 5.8 |
 | `com.unity.ai.navigation` (2.x) | NavMesh surfaces, agents, obstacles, links, modifiers | M1 | `NavMeshLink`, never `OffMeshLink` |
 | `com.unity.animation.rigging` | head and eye look-at, shield-arm and weapon two-bone IK, aim at lock-on target, shield-wall hand placement | M1 | runtime rigs on the shared humanoid base (9.2) |
 | `com.unity.addressables` | level scenes, streamed hub cells, character and prop visuals by art tier, VO and music per chapter, localisation tables | M1 | groups in 9.4 |
@@ -326,7 +314,7 @@ Folders are by feature, not by file type. Each code folder is a **namespace** (`
 the middle column.
 
 ```
-viking-game/unity/WolfOfTwoBloods/
+viking-game/unity/
   Assets/
     Settings/
       Build Profiles/         Windows Dev, Windows Release, macOS Release, Linux Release
@@ -733,7 +721,7 @@ twice. A manual save during dialogue is deferred to the end of the sequence.
     "schema": 1,
     "game": "wolf-of-two-bloods",
     "build": "0.3.0+4f2a9c1",
-    "unity": "6000.7.1f1",
+    "unity": "7000.0.0a22",
     "slot": "auto_2",
     "kind": "checkpoint",
     "savedAtUtc": "2027-03-14T20:14:03Z",
@@ -2398,7 +2386,7 @@ assume a small team (2–3 engineers, 1–2 designers, art outsourced or later).
 | R4 | Real-time combat feels poor with placeholder art | medium | high | telegraphs designed to read without art (5.3), hit-stop and impulse from day one, the `S_combat_arena` sandbox, a feel review every two weeks in M1 |
 | R5 | Shield-wall crowds cost too much (Whitestone ~400 soldiers) | medium | medium | formation soldiers without `MaterialPropertyBlock`s so the GPU Resident Drawer takes them, `FormationRenderer` with `Graphics.RenderMeshInstanced` above ~300 per block (5.5), only 16 full combatants, crowd density setting, early performance capture in M2 (Ashby) and M4 |
 | R6 | Unity 7 changes break the project | medium | medium | the avoid-list (1.4, now including Graph Toolkit), monthly upgrade rehearsals on a dedicated worktree with `--no-cloud` and the Project Auditor upgrade and CoreCLR reports in an upgrade log (1.5), moving only at a milestone boundary after two green months |
-| R7 | A 6.x stream change (6.7 → a later 6.x LTS) needs work | low | medium | upgrades on a branch with `unity projects upgrade`, full tests, never mid-milestone |
+| R7 | The Unity 7 alpha has editor bugs, or a move to a later 7.x needs work | medium | medium | moves on a branch after a green rehearsal (1.5), full tests, never mid-milestone |
 | R8 | Story combinations break (a flag read too early, an ending unreachable) | medium | high | static and dynamic bot checks (8.4.3, 8.4.4), declared gameplay effects, named RNG streams, ending scripts, interval analysis and bounded search (8.4.7), goal policies per ending and route, fixture saves per ending replayed in-engine nightly |
 | R9 | Save corruption or migration bugs lose player progress | low | high | atomic writes and `.bak`, checksums, migration fixtures for every schema (4.5) |
 | R10 | Voiced word count exceeds the budget and dialogue dominates | high | medium | act1 2.3 trim rule; think lines to the Journal; words-per-beat check (8.4.6); dialogue + cutscenes ≤ 45% per chapter in playtests |
@@ -2424,7 +2412,7 @@ None of these renames a bible flag, changes an ending condition or moves minutes
 | T-3 | **The prototype's "no build step" rule ends with the port.** The browser prototype stays as a frozen reference; the `.saga` files are the source of truth after conversion | ENGINE.md (plain files, no build step) | Unity needs an import step; the round-trip rule (6.2) keeps the two from drifting |
 | T-4 | **`wait` nodes are dropped** in the port | prototype content (5 `wait` nodes) | pacing comes from staging, and budget 7.3 forbids unskippable waits |
 | T-5 | **Cutscene captions become staging notes, not subtitles** | prototype `cutscene` shots | act1 2.3 says narration never becomes voice-over; captions are narration |
-| T-6 | **Target engine is Unity 6.7 (`6000.7.1f1`)**, not "Unity 6 LTS" | act2 section 13, act3 section 11, act4 section 12 | 6.7 is the newest 6.x on the development PC; the Built-in pipeline is gone from 6.7 anyway, and the LTS question is open (Q1) |
+| T-6 | **Target engine is Unity 7 (`7000.0.0a22`)**, not "Unity 6 LTS" | act2 section 13, act3 section 11, act4 section 12 | the user's choice (19 Dec 2026); it is the only Unity 7 Editor installed |
 | T-7 | **The palette is the bible's** (bible 1.2), not act2's placeholder list | act2 section 13 | the bible is binding; Osric's household colour is an open question (Q3) |
 | T-8 | **`NpcScheduleDef` is called `ScheduleDef`**, and the scene list and names follow `world-and-hubs.md` section 13 | earlier drafts of this document | one name for one thing across documents |
 | T-9 | **Shield-wall command wheel slows time** (0.3 Skald and Warrior, 0.6 Berserker, none on Valhalla) | combat-and-skills 2.5 (no rule) | a real-time wheel in a tight line needs time to read; Valhalla keeps the pressure |
@@ -2446,7 +2434,7 @@ None of these renames a bible flag, changes an ending condition or moves minutes
 
 | # | Question | Default if no answer |
 |---|---|---|
-| Q1 | Lock on `6000.7.1f1` for the whole project, or move to a later 6.x LTS when one ships (before M2)? | stay on 6.7 patches; re-check at M2 |
+| Q1 | When to move from `7000.0.0a22` to a later 7.x (beta, release candidate, release)? | stay on a22 until the user installs and picks a newer one; move only after a green rehearsal (1.5) |
 | Q2 | Is macOS a launch platform or a later port? | second platform from M3 (1.3) |
 | Q3 | Which placeholder colour does Osric's household use? The bible gives Haldwick blue and gold to Eadwulf's house only | a muted green, as act2 proposes, until the bible decides |
 | Q4 | Who signs in to Unity and accepts the terms on the development PC (the sign-in shows as stale)? The creation steps (1.2) pause for the user, and every new Editor version (each Unity 7 beta in a rehearsal) needs its own `unity terms accept <version>` | the user does it before M0 starts, and before each rehearsal on a new Editor |

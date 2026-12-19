@@ -1,8 +1,8 @@
 # The Wolf of Two Bloods: Design Folder Index
 
 **What this folder is.** The full plan for building *The Wolf of Two Bloods* as a third-person 3D
-action RPG in **Unity 6** (6000.7.1f1, URP), built so it can be upgraded to Unity 7 when that is
-released. The first build uses placeholder art (simple shapes, free and CC0 animations), and every
+action RPG in **Unity 7** (the alpha `7000.0.0a22`, URP, the user's choice), built so it can move to later 7.x
+releases. The first build uses placeholder art (simple shapes, free and CC0 animations), and every
 system is built so real art can be swapped in later. The hard requirement is **at least 10 hours of
 real gameplay**, and the numbers below show it is met with room to spare.
 
@@ -125,14 +125,13 @@ location keys).
 
 ## Next step: build M0 and M1 in Unity on the user's computer
 
-Unity runs only on the user's Windows PC (Unity 6.7.1f1, 6.6.7f1 and 7.0.0b2 installed, the Unity
+Unity runs only on the user's Windows PC (Unity 7.0.0a22 and 6.6.7f1 installed, the Unity
 CLI, 24 cores, 32 GB, an NVIDIA GPU; see `../HANDOFF.md`). The cloud session has no Editor and no
 GPU, so the work is done through Remote Control on that PC, with pure C# work (the story core and
 the story bot) also running in the cloud.
 
 1. **M0 Foundation (2–3 weeks; about 4–6 hours of the user's time).** Turn on Remote Control on the
-   PC; the user accepts the Unity Editor terms; create the project with
-   `unity projects create ... --editor-version 6000.7.1f1 --template 3d --no-cloud`; pin packages;
+   PC; the user accepts the Unity Editor terms; the project is already created (`viking-game/unity/`, 7.0.0a22, tech 1.2); pin packages;
    build the code skeleton and story core (`StoryState`, factions, Name, Oath, the `EndingResolver`
    with one test per row of bible 7.2); build the Saga Script toolchain; convert all 184 prototype
    scenes; run the Act I story bot. Pass: the bot's Prologue + Act I critical path is 149–182

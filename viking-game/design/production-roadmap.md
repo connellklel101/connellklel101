@@ -38,7 +38,7 @@ milestone before it. Calendar weeks are planning estimates for an AI-built, one-
 
 | Milestone | Scope in one line | Critical-path minutes added | Cumulative critical | Cumulative typical | Cumulative completionist | Calendar (weeks) | User time (hours) |
 |---|---|---|---|---|---|---|---|
-| **M0 Foundation** | Unity 6 URP project on the user's PC via Remote Control; git + LFS; code skeleton; Saga Script toolchain; whole prototype converted; story bot | 0 (the bot "plays" Act I as text) | 0 | 0 | 0 | 2–3 | 4–6 |
+| **M0 Foundation** | Unity 7 URP project on the user's PC via Remote Control; git + LFS; code skeleton; Saga Script toolchain; whole prototype converted; story bot | 0 (the bot "plays" Act I as text) | 0 | 0 | 0 | 2–3 | 4–6 |
 | **M1 Vertical slice** | Prologue + Ch 1 fully playable in greybox with every core system | **59** | 59 (1.0 h) | 59 | 59 | 8–12 | 20–33 |
 | **M2 Act I** | Ch 2–5, the steading and Jorvik hubs, SQ1–SQ6 | 106 | 165 (2.75 h) | 221 (3.7 h) | 253 (4.2 h) | 10–14 | 25–40 |
 | **M3 Act II** | Ch 6–10, Cyneburh and its satellites, SQ7–SQ12 | 126 | 291 (4.85 h) | 404 (6.7 h) | 466 (7.8 h) | 8–12 | 20–35 |
@@ -115,7 +115,7 @@ plays and opens doors.**
 |---|---|
 | Who writes code, Saga content, data assets, editor tools, tests and greybox levels | Claude, in work sessions, mostly through the Unity CLI and scripted Editor commands on the user's PC (section 1) |
 | User's time | about **6–10 hours a week**: approvals, Editor gates, a feel review every two weeks, playtesting, finding playtesters, decisions |
-| Where Unity runs | only on the user's PC (Windows; Unity 6.7.1f1, 6.6.7f1 and 7.0.0b2 installed; Unity CLI 1.0.1, per `HANDOFF.md`). The cloud session has no Editor and no GPU |
+| Where Unity runs | only on the user's PC (Windows; Unity 7.0.0a22 and 6.6.7f1 installed; Unity CLI 1.0.1, per `HANDOFF.md`). The cloud session has no Editor and no GPU |
 | PC availability | on and connected during working sessions; nothing runs there while it is off |
 | Parallel work | at most **two** Unity worktrees at once on the PC (the PC has 24 cores and 32 GB, enough for two Editors); pure C# work (story core, rules, bot) runs in the cloud container in parallel |
 | Playtesters | found by the user (friends, a small community); they play a build at home and send back their telemetry file (budget 7.1) |
@@ -140,7 +140,7 @@ separate **Track F** (change PR-1). The asset list's priority codes map unchange
 
 | Machine | What it holds | What runs there |
 |---|---|---|
-| **The user's PC** (Windows; attached to Claude sessions through **Remote Control**) | the git clone with the Unity project at `viking-game/unity/WolfOfTwoBloods/` (tech 1.2), its `Library/` cache, the Unity Editor and CLI, the user's git and GitHub credentials | everything that needs Unity: creating and opening the project, compiling, importing, `unity test`, `unity build`, scripted Editor commands (`unity command`, `script eval`), screenshots of scenes, profiling, playing the game |
+| **The user's PC** (Windows; attached to Claude sessions through **Remote Control**) | the git clone with the Unity project at `viking-game/unity/` (tech 1.2), its `Library/` cache, the Unity Editor and CLI, the user's git and GitHub credentials | everything that needs Unity: creating and opening the project, compiling, importing, `unity test`, `unity build`, scripted Editor commands (`unity command`, `script eval`), screenshots of scenes, profiling, playing the game |
 | **The cloud session** (Linux container, this repository) | its own git checkout; the design documents | design documents; the pure C# story core and rules (`Wolf.Story`, `Wolf.Rules`) compiled and tested with plain .NET; the story bot's console runner (tech 8.4: it needs no Unity); the Node export of the prototype (tech 6.2); text-only edits to `.saga` files |
 
 The two copies are **not synced**. Work moves through git: commit and push a branch from one side,
@@ -386,7 +386,7 @@ ENDINGS
 |---|---|---|
 | Machine set-up | Remote Control on the PC (1.2); Git LFS installed on the PC; the clone on the right branch; the PC's GPU recorded (`nvidia-smi`) for performance notes | `HANDOFF.md`, 1.2 |
 | Unity sign-in and terms | `unity auth status --format json` and `unity license status --format json` (the sign-in reads "stale"); re-sign-in and `unity terms accept` **only after the user says yes** | tech 1.1, new-unity-project |
-| Project creation | the user first runs `unity terms accept 6000.7.1f1` (human gate); then `unity projects create "WolfOfTwoBloods" --output-dir viking-game/unity --editor-version 6000.7.1f1 --template 3d --no-cloud --format json` (**`--no-cloud` is required**: without it the create links to Unity Cloud by default and adds sign-in, Remote Config and Cloud Save, against tech Q8), with `--no-initial-commit` if linked to version control by the CLI; `UNITY_NO_CLOUD=1` set for every scheduled job; Unity `.gitignore` entries plus the generated-VO folder; LFS patterns from tech 1.2 | tech 1.2 |
+| Project creation | **done (19 Dec 2026):** Unity 7.0.0a22 in batch mode from the Editor's URP template, no Unity Cloud link; Cinemachine, Timeline and the test framework added; `.gitignore`. Still to do: the generated-VO folder's ignore entry and the LFS patterns from tech 1.2 | tech 1.2 |
 | Settings | Force Text serialization, visible meta files, UnityYAMLMerge (`unity vcs merge-setup`), Input System only, domain and scene reload off, Linear + HDR, Forward+, the visual baseline (global Volume, camera post-processing on) | tech 1.1–1.2 |
 | Packages | the create's default scaffolding already installs the Pipeline package, Cinemachine and Run In Background: **verify and pin** those; add every other package of tech 2.1's M1 list with `unity command package add <name>@<version>` at an exact version (Timeline, AI Navigation 2.x, Animation Rigging, Addressables, Localization, Splines, ProBuilder, Newtonsoft JSON, Code Coverage), Cinemachine pinned to an exact 3.1.x; never by hand-editing `manifest.json` | tech 2.1 |
 | Code skeleton | the folder layout and the **8 assembly definitions** of tech 3.1–3.2 (`Wolf.Rules` holds the story core, the rules maths and the XP curve with no engine references, built as netstandard2.1 / `LangVersion` 9 so it also compiles in the cloud); `Boot`, `Core`, `Frontend` scenes; service registry; event bus; `GameModeService`; `SceneService` stub; the play-from-any-scene hook and `DevStartDef` | tech 3 |
@@ -397,7 +397,7 @@ ENDINGS
 | Beat metadata | `beat` statements for the Prologue and Ch 1–5 copied from act1's beat sheets, so the bot can estimate Act I minutes | act1 4.4–9.4 |
 | Story bot (short) | random, critical-only and Act I goal policies, the Act I part of the interval analysis, and the declared-effects rule for Act I encounters (`EffectDeclarationValidator`), in EditMode and as a .NET console runner | tech 8.4, 8.4.7 |
 | Automation | the CI worktree `../wolf-ci` (own `Library/`, never opened in an Editor); a test-and-build script for it (`unity test` EditMode and PlayMode smoke, a `Windows Dev` build with Addressables content built on player build); the per-commit and nightly jobs on **Windows Task Scheduler** (the only CI route); exit-code gate: 0 pass, 8 tests failed, 14 timeout, 6 / 15 infrastructure | tech 8.6 |
-| Unity 7 rehearsal set-up | the monthly rehearsal script on its own worktree `../wolf-u7` with no Editor open on it: `unity projects upgrade <worktree> --to <7.x> --no-cloud --yes` (without `--no-cloud` an unlinked project exits 2 with `CLOUD_CHOICE_REQUIRED`); before each new 7.x Editor the user runs `unity terms accept <version>`; the user opens Project Auditor with `unity projects audit --workflow upgrade` and `--workflow coreclr` and clicks *Analyze* (those commands only open the window) until a batch report method is proven; results in `UPGRADE_LOG.md` (API Updater count, CoreCLR blockers, test results). First run on the installed 7.0.0b2, logged only | tech 1.5 |
+| 7.x rehearsal set-up | the rehearsal steps of tech 1.5 for when the user installs a newer 7.x: a separate copy opened in batch through the gate; results in `UPGRADE_LOG.md` | tech 1.5 |
 | Camera evaluation | `S_camera_eval`: the outdoor Cinemachine rig on 6.7 for 10 minutes (a `CinemachineDeoccluder` stack overflow was seen on 6000.4–6000.6); fall back to `CinemachineDecollider` plus a short raycast if it fails | tech 5.2 |
 | Housekeeping | `MILESTONES.md`; the licence sheet (`Licences.csv`, asset-list P5); resolve the `Assets/_Wolf/` vs `Assets/_Game/` folder-name clash (change PR-9) | — |
 
@@ -443,7 +443,6 @@ beat-sheet minutes (already including retry factors).
 | Install Git LFS if missing; approve the first push | day 1–3 | 0.5 h |
 | Approve commands on the PC during set-up, including the Task Scheduler jobs | first week | 1–2 h |
 | Decide: Unity project in this repository (`viking-game/unity/`, tech 1.2) or a new repository (O-2) | first week | 0.5 h |
-| Run the first Project Auditor analysis on the 7.0.0b2 rehearsal worktree (accept its terms first) | end | 0.25 h |
 | Look at the empty build and the bot report | end | 0.5 h |
 | **Total** | | **about 4–6 h** |
 
@@ -933,10 +932,9 @@ up sessions, collecting files, reading the report, deciding on any reserve conte
 
 | Gate | When | Rule |
 |---|---|---|
-| Start version | M0 | the newest Unity 6 installed (6.7.1f1) or a newer 6.x patch if one exists on the day; URP; never Built-in |
-| Monthly rehearsal | from M0 | the user accepts the new Editor's terms once (`unity terms accept <version>`); upgrade the throw-away worktree `../wolf-u7` with no Editor open on it (`unity projects upgrade … --to <7.x> --no-cloud --yes`); run EditMode, PlayMode smoke, a short bot run and a Windows build; run Project Auditor (a user click, or the `Wolf.Editor.UpgradeAudit.Run` command once it exists: tech Q14); write `UPGRADE_LOG.md` (API Updater changes, CoreCLR blockers); log failures as `unity7` issues (tech 1.5) |
-| Unity 7 move | at the **first milestone boundary after Unity 7's full release (planned Q1 2027) with two green monthly rehearsals in a row**: most likely the end of M2 or M3 | on a branch, then a full playtest of one act; never inside a milestone |
-| 6.x LTS lock | re-check at M2 (tech Q1) | stay on 6.7 patches unless an LTS release is clearly better |
+| Start version | M0 | Unity 7 alpha `7000.0.0a22` (the user's choice, 19 Dec 2026); URP |
+| Rehearsal | on each newer 7.x the user installs | the user accepts the new Editor's terms once; open a throw-away copy in the new Editor in batch through the gate (tech 1.5); run EditMode, PlayMode smoke, a short bot run and a Windows build; run Project Auditor (a user click, or the `Wolf.Editor.UpgradeAudit.Run` command once it exists: tech Q14); write `UPGRADE_LOG.md` (API Updater changes, CoreCLR blockers); log failures as `unity7` issues (tech 1.5) |
+| 7.x move | at the first milestone boundary after a green rehearsal | on a branch, then a full playtest of one act; never inside a milestone |
 
 ### 10.5 Calendar sketch
 
@@ -1031,7 +1029,7 @@ The user first asked for "triple-A in Unity 7" (`HANDOFF.md`). This is the hones
 | Gameplay | real-time third-person melee with blocks, parries, ripostes, stamina and readable telegraphs; holmgang duels; three sizes of shield-wall battle and a siege; stealth with vision, sound, tailing, bluffing and hounds; investigation with clue cards and accusations; riding, punting, skating on ice; mini-games |
 | Presentation | greybox levels with real lighting, post-processing, weather and fire; capsule-and-primitive characters in faction colours with free humanoid animation, look-at and IK; Timeline cutscenes with Cinemachine cameras; dynamic music from stems; **every line voiced by TTS** with subtitles |
 | Quality of the build | stable saves, accessibility options, 60 fps on a mid-range PC, Windows (and possibly macOS) builds, telemetry |
-| Upgradability | final art and voice can replace placeholders by key (Track F), and the project stays on supported Unity 6 APIs so it can move to Unity 7 |
+| Upgradability | final art and voice can replace placeholders by key (Track F), and the project stays on supported, public Unity APIs so it can move to later 7.x releases |
 
 ### 12.2 What it cannot reach
 
