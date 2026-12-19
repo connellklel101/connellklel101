@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch01_end_2
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch01_end_2
+  Sequence: dlg_ch01_end
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: At the edge of the steading, by the frozen ford, Hrolf's crew saddle their horses for the ride back to Jorvik.
+    Backdrop: steading_winter
+    Camera: zoomOut
+    Ambient: wind
+    Sfx: 
+    Fx: snow
+    Fade: black
+  - Caption: Bjarki sits his horse badly, one arm strapped across his chest, staring back at the hall.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: He made me *nothing*, Uncle. In front of everyone. I want him dead.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Wanting is for children. Waiting is for men. Learn the difference, or I'll let him finish the job next time.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Hrolf looks up at the one lit window of Sigtrygg's hall for a long moment. Then he turns his horse, and rides into the snow.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

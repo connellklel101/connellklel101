@@ -1,0 +1,29 @@
+{
+ "quests": {
+  "pro_scar": "The First Lesson",
+  "pro_ring": "The Boar's-Head Ring",
+  "pro_night": "The Night of Wolves",
+  "ch1_yule": "Yule at Sigtrygg’s Hall",
+  "ch1_holmgang": "The Holmgang"
+ },
+ "chapters": {
+  "pro": {
+   "act": "Prologue",
+   "title": "The Night of Wolves",
+   "subtitle": "Born Saxon",
+   "year": "Year of Our Lord 867"
+  },
+  "ch01": {
+   "act": "Act I: The Wolf",
+   "title": "Ulfr Sigtryggsson",
+   "subtitle": "Fifteen winters later",
+   "year": "882"
+  }
+ },
+ "hints": {
+  "pro_0030": "A promise. Leofrun will remember the white dog, if nothing else.",
+  "ch01_0047": "Eydis hates being handed anything.",
+  "ch01_0274": "Hrolf will never forgive this.",
+  "ch01_0276": "The holmgang law allows it. Hrolf will have to pay in front of everyone."
+ }
+}

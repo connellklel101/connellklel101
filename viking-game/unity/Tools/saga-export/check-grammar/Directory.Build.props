@@ -1,0 +1,6 @@
+<Project>
+  <!-- Build output stays in Tools/saga-export/out (git-ignored); this must be set before the SDK props. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>..\out\check-grammar\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

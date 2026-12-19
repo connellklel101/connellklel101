@@ -1,0 +1,1276 @@
+[
+ {
+  "id": "cs_pro_start_1",
+  "sequence": "dlg_pro_start",
+  "shots": [
+   {
+    "bg": "title",
+    "camera": "drift",
+    "caption": "Northumbria. The Year of Our Lord 867.",
+    "fade": "in",
+    "fx": "fog"
+   },
+   {
+    "bg": "title",
+    "camera": "panRight",
+    "caption": "Two summers ago a Great Army of Danes came over the whale-road. Last winter they took Jorvik, and set a frightened Saxon on its throne to collect their silver.",
+    "fx": "fog"
+   },
+   {
+    "ambient": "sea",
+    "bg": "longship_sea_night",
+    "camera": "panLeft",
+    "caption": "Their ships go wherever the rivers go. Men say the Danes do not sleep in winter. Men say a great many things, and lock their doors.",
+    "fx": "fog",
+    "sfx": "horn"
+   },
+   {
+    "ambient": "wind",
+    "bg": "haldwick_yard_night",
+    "camera": "zoomIn",
+    "caption": "Haldwick stands on a fist of black rock above the sea. Its walls have never fallen. Not to Picts. Not to Mercians. Not to anyone.",
+    "fade": "black",
+    "fx": "fog"
+   },
+   {
+    "bg": "haldwick_yard_night",
+    "camera": "panLeft",
+    "caption": "On the seaward side there is a small gate, the postern, barred with oak. At dusk each night an old shield-man named Cenwulf tests the bar with both hands.",
+    "fx": "fog"
+   },
+   {
+    "bg": "haldwick_yard_night",
+    "camera": "drift",
+    "caption": "He has done it for twenty years. Tonight he did it too. The bar was sound."
+   },
+   {
+    "ambient": "crowd",
+    "bg": "haldwick_hall_feast",
+    "camera": "zoomIn",
+    "caption": "Tonight is the Winterfylleth feast, the first full moon of winter. Ealdorman Eadwulf has opened his hall to every thegn, priest and fisherman in his lands.",
+    "fade": "black",
+    "fx": "embers",
+    "music": "feast",
+    "sfx": "cheer"
+   },
+   {
+    "closeup": {
+     "id": "eadwulf",
+     "mood": "smile"
+    },
+    "text": "Eat! Drink! The harvest is in, the walls are high, and the Danes are a long way south. Haldwick toasts its own!",
+    "who": "eadwulf",
+    "ln": "pro_cs_0001"
+   },
+   {
+    "caption": "At his right hand sits his younger brother Osric, who smiles at every guest and remembers every name.",
+    "closeup": {
+     "id": "osric",
+     "mood": "smile"
+    }
+   },
+   {
+    "caption": "Under the high table, his daughter Leofrun, four years old, is feeding the hall dog things she should not.",
+    "closeup": {
+     "id": "leofrun_child",
+     "mood": "smile"
+    }
+   },
+   {
+    "caption": "And his son Aldric, eight winters old, is about to learn the first lesson of the sword.",
+    "closeup": {
+     "id": "aldric_child",
+     "mood": "neutral"
+    },
+    "fade": "out"
+   }
+  ]
+ },
+ {
+  "id": "cs_pro_scar_1",
+  "sequence": "dlg_pro_scar",
+  "shots": [
+   {
+    "bg": "haldwick_hall_feast",
+    "camera": "zoomIn",
+    "caption": "You lunge for it. Not the hilt: the blade, where it shows bright above the scabbard's mouth.",
+    "fx": "embers",
+    "sfx": "sword"
+   },
+   {
+    "caption": "The edge opens your palm like a letter. For a moment there is no pain at all. Then there is a great deal of it.",
+    "closeup": {
+     "detail": "scar",
+     "id": "aldric_child",
+     "mood": "hurt"
+    },
+    "fade": "red",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "Blood runs down your wrist. You gasp. You do not cry. You will not cry, not in front of Cenwulf, not in your father's hall.",
+    "closeup": {
+     "id": "aldric_child",
+     "mood": "hurt"
+    }
+   },
+   {
+    "closeup": {
+     "id": "cenwulf",
+     "mood": "shock"
+    },
+    "mood": "shock",
+    "text": "Christ's bones, boy! Give it here. Give it *here*.",
+    "who": "cenwulf",
+    "ln": "pro_cs_0002"
+   }
+  ]
+ },
+ {
+  "id": "cs_pro_tapestry_1",
+  "sequence": "dlg_pro_tapestry",
+  "shots": [
+   {
+    "bg": "haldwick_hall_feast",
+    "camera": "zoomIn",
+    "caption": "Your uncle does not answer. He only lifts his cup.",
+    "fx": "smoke",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "His hand tightens on the silver until the knuckles whiten. On his finger, a ring worked into the shape of a boar's head catches the lamplight.",
+    "closeup": {
+     "detail": "ring",
+     "id": "osric",
+     "mood": "neutral"
+    },
+    "duration": 4200,
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "id": "osric",
+     "mood": "smile"
+    },
+    "mood": "smile",
+    "text": "Of course, brother. Of course. I only want what's best for Haldwick.",
+    "who": "osric",
+    "ln": "pro_cs_0003"
+   }
+  ]
+ },
+ {
+  "id": "cs_pro_postern_1",
+  "sequence": "dlg_pro_postern",
+  "shots": [
+   {
+    "ambient": "night",
+    "bg": "haldwick_yard_night",
+    "camera": "zoomIn",
+    "caption": "There is a man at the postern.",
+    "fx": "fog",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "He wears a Saxon cloak, deep-hooded. His face is a hole of shadow. He moves like someone who knows exactly where every guard is standing.",
+    "closeup": {
+     "id": "hooded_man",
+     "mood": "neutral"
+    },
+    "sfx": "footstep"
+   },
+   {
+    "bg": "haldwick_yard_night",
+    "camera": "static",
+    "caption": "He sets his shoulder under the oak bar and lifts. It comes up out of its brackets as if it weighed nothing at all.",
+    "fx": "fog",
+    "sfx": "door"
+   },
+   {
+    "caption": "A gleam of moonlight on his hand. Silver. A ring, shaped like a boar's head.",
+    "closeup": {
+     "detail": "ring",
+     "id": "hooded_man",
+     "mood": "neutral"
+    },
+    "duration": 4500,
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "haldwick_yard_night",
+    "camera": "shake",
+    "caption": "The postern swings open. Cold air off the sea rolls in, and with it the sound of the surf, and of oars.",
+    "fx": "fog",
+    "sfx": "door"
+   },
+   {
+    "bg": "haldwick_yard_night",
+    "camera": "zoomOut",
+    "caption": "Shadows pour through the gate. Many shadows. Helmeted, silent, with shields on their backs and axes in their hands.",
+    "fx": "fog",
+    "music": "battle"
+   },
+   {
+    "caption": "The hooded man steps aside to let them pass, like a host at his own door. Then he is gone into the fog, and you never see his face.",
+    "closeup": {
+     "id": "hooded_man",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_pro_attack_1",
+  "sequence": "dlg_pro_attack",
+  "shots": [
+   {
+    "ambient": "battle",
+    "bg": "haldwick_yard_night",
+    "camera": "shake",
+    "caption": "The horn of Haldwick sounds over the sea for the last time.",
+    "fade": "red",
+    "fx": "smoke",
+    "music": "battle",
+    "sfx": "horn"
+   },
+   {
+    "bg": "haldwick_yard_night",
+    "camera": "panRight",
+    "caption": "A torch arcs through the fog and lands on the stable thatch. For a heartbeat nothing happens. Then the whole roof goes up with a roar like a wave.",
+    "fx": "embers",
+    "sfx": "fire_whoosh"
+   },
+   {
+    "bg": "haldwick_yard_night",
+    "camera": "shake",
+    "caption": "Men stumble out of the stables, half-dressed, drunk, unarmed. The Danes are waiting for them.",
+    "fx": "embers",
+    "sfx": "scream"
+   },
+   {
+    "closeup": {
+     "id": "cenwulf",
+     "mood": "angry"
+    },
+    "mood": "angry",
+    "sfx": "shield_hit",
+    "text": "TO THE HALL! Shields to the hall! Guard the ealdorman! *Shields!*",
+    "who": "cenwulf",
+    "ln": "pro_cs_0004"
+   },
+   {
+    "bg": "haldwick_yard_night",
+    "camera": "shake",
+    "caption": "Cenwulf with a half-buckled helmet, holding the hall steps with four men. Iron on iron. The sound fills your teeth.",
+    "fx": "sparks",
+    "sfx": "sword"
+   },
+   {
+    "bg": "haldwick_hall_burning",
+    "camera": "zoomIn",
+    "caption": "You get inside. You don't know how. Somebody's legs, a gap, the great doors, smoke.",
+    "fade": "black",
+    "fx": "embers",
+    "sfx": "door"
+   },
+   {
+    "closeup": {
+     "id": "eadwulf",
+     "mood": "angry"
+    },
+    "mood": "angry",
+    "text": "Aldric! Here! *Here*, boy!",
+    "who": "eadwulf",
+    "ln": "pro_cs_0005"
+   },
+   {
+    "bg": "haldwick_hall_burning",
+    "camera": "shake",
+    "caption": "Your father in shirt and mail-coat, his sword bare, his gold torc gleaming red in the firelight. The roof-beams are catching. Burning thatch drips from the rafters like rain.",
+    "fx": "embers",
+    "sfx": "fire_whoosh"
+   },
+   {
+    "closeup": {
+     "id": "eadwulf",
+     "mood": "neutral"
+    },
+    "mood": "neutral",
+    "text": "Under the table. Under the high table, now. Don't come out. Don't come out for anything.",
+    "who": "eadwulf",
+    "ln": "pro_cs_0006"
+   },
+   {
+    "bg": "haldwick_hall_burning",
+    "camera": "zoomIn",
+    "caption": "He shoves you down into the dark beneath the high table, among the bones and the spilled ale and the rushes, and turns to face the doors.",
+    "fade": "black",
+    "fx": "smoke",
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_pro_table_1",
+  "sequence": "dlg_pro_table",
+  "shots": [
+   {
+    "bg": "haldwick_hall_burning",
+    "camera": "zoomIn",
+    "caption": "He is huge. He has to stoop under the burning lintel. A black beard, a bearskin on his shoulders, and a scar running down through one eye like a crack in a pot.",
+    "fx": "smoke",
+    "music": "tension",
+    "sfx": "drum"
+   },
+   {
+    "caption": "He does not shout. He does not hurry. He looks at the three dead men, and then at your father, as if he were pricing a horse.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    },
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "id": "eadwulf",
+     "mood": "angry"
+    },
+    "mood": "angry",
+    "text": "Aldric. Don't move. Whatever you hear, don't—",
+    "who": "eadwulf",
+    "ln": "pro_cs_0007"
+   },
+   {
+    "bg": "haldwick_hall_burning",
+    "camera": "shake",
+    "caption": "The axe falls.",
+    "duration": 2600,
+    "fade": "red",
+    "fx": "embers",
+    "sfx": "sword"
+   },
+   {
+    "bg": "haldwick_hall_burning",
+    "camera": "static",
+    "caption": "Your father drops to his knees in front of the table. Then forward, onto his face, an arm's length from you. His eyes are open. His torc is in the rushes.",
+    "duration": 4200,
+    "fx": "ash",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "You bite down on your bandaged hand until the cut opens again and you taste your own blood. You do not make a sound. Not one.",
+    "closeup": {
+     "detail": "scar",
+     "id": "aldric_child",
+     "mood": "hurt"
+    },
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_pro_table_2",
+  "sequence": "dlg_pro_table",
+  "shots": [
+   {
+    "caption": "A second man. Broad as a door, grey-bearded, the grey beard twisted into two braids. Blood on his mail. Old scars on his hands. His grip does not move.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "angry"
+    },
+    "sfx": "shield_hit"
+   },
+   {
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "neutral"
+    },
+    "lang": "norse",
+    "mood": "neutral",
+    "text": "Your friend paid for the father. He said nothing about pups.",
+    "who": "sigtrygg",
+    "ln": "pro_cs_0008"
+   }
+  ]
+ },
+ {
+  "id": "cs_pro_carried_1",
+  "sequence": "dlg_pro_carried",
+  "shots": [
+   {
+    "ambient": "fire",
+    "bg": "haldwick_hall_burning",
+    "camera": "panLeft",
+    "caption": "Over the grey Dane's shoulder, upside down, you watch your father's hall burn.",
+    "fade": "black",
+    "fx": "embers",
+    "music": "sorrow"
+   },
+   {
+    "bg": "haldwick_hall_burning",
+    "camera": "drift",
+    "caption": "The blue hanging with its golden boars and ships goes up in one sheet of flame. The wolf-armed chair stands alone in the smoke, empty.",
+    "fx": "embers",
+    "sfx": "fire_whoosh"
+   },
+   {
+    "bg": "haldwick_yard_night",
+    "camera": "panRight",
+    "caption": "The yard is full of the dead. Danes are carrying out chests, cloaks, the bishop's silver. Nobody is fighting any more.",
+    "fx": "smoke",
+    "sfx": "scream"
+   },
+   {
+    "bg": "haldwick_yard_night",
+    "camera": "zoomIn",
+    "caption": "The postern stands wide open. Somebody has propped it with a rock so it won't swing shut.",
+    "fx": "embers",
+    "sfx": "door"
+   },
+   {
+    "ambient": "sea",
+    "bg": "longship_sea_night",
+    "camera": "drift",
+    "caption": "Down the steep path. The strand. A long black ship with a carved head, men wading out to her, throwing plunder over the side.",
+    "fx": "fog",
+    "sfx": "splash"
+   },
+   {
+    "bg": "haldwick_exterior_burning",
+    "camera": "zoomOut",
+    "caption": "From the sea, Haldwick is a torch on a black rock. Three hundred winters, and it burns in one night.",
+    "duration": 5000,
+    "fade": "black",
+    "fx": "embers"
+   },
+   {
+    "bg": "haldwick_exterior_burning",
+    "camera": "drift",
+    "caption": "And over the water, over the oars and the roar of the fire, very small and very far away, you hear a child crying. Crying your name.",
+    "duration": 5200,
+    "fx": "ash"
+   },
+   {
+    "caption": "Leofrun.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "aldric_child",
+     "mood": "sad"
+    },
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_pro_montage_871_1",
+  "sequence": "dlg_pro_montage_871",
+  "shots": [
+   {
+    "ambient": "sea",
+    "bg": "longship_sea_day",
+    "camera": "panRight",
+    "caption": "The ship brings you south, and then up a wide brown river, to a steading in the fields outside Jorvik.",
+    "fade": "black",
+    "fx": "none",
+    "music": "sorrow"
+   },
+   {
+    "ambient": "wind",
+    "bg": "steading_winter",
+    "camera": "drift",
+    "caption": "The first winter, you do not speak at all. Not English, not Norse. You bite the hand of the first man who tries to cut your hair.",
+    "fx": "snow"
+   },
+   {
+    "ambient": "fire",
+    "bg": "sigtrygg_hall_yule",
+    "camera": "zoomIn",
+    "caption": "Every night you dream of the postern. The bolt sliding. The silver glint. Every night you wake screaming in a language nobody in the hall understands.",
+    "fx": "embers"
+   },
+   {
+    "bg": "sigtrygg_hall_yule",
+    "camera": "drift",
+    "caption": "Every night, the jarl's small daughter creeps across the sleeping-platform and sits by you in the dark, and sings until you sleep. You don't understand the songs. You learn them anyway.",
+    "fx": "embers"
+   },
+   {
+    "bg": "steading_spring",
+    "camera": "panLeft",
+    "caption": "Spring comes. Then another winter. Then another. The words come back to you, but they come back in Norse.",
+    "fade": "black",
+    "fx": "none"
+   },
+   {
+    "bg": "training_yard",
+    "camera": "zoomIn",
+    "caption": "Sigtrygg's steading. The Year of Our Lord 871, though nobody here counts years that way. You are twelve.",
+    "fade": "white",
+    "fx": "dust",
+    "music": "title"
+   }
+  ]
+ },
+ {
+  "id": "cs_pro_montage_875_1",
+  "sequence": "dlg_pro_montage_875",
+  "shots": [
+   {
+    "bg": "training_yard",
+    "camera": "drift",
+    "caption": "Four more winters. Wooden swords become iron. You grow a hand's breadth every summer and eat like a famine.",
+    "fade": "black",
+    "fx": "dust",
+    "music": "title"
+   },
+   {
+    "bg": "training_yard",
+    "camera": "panRight",
+    "caption": "You learn the shield-wall: shoulder to shoulder, rim over rim, the stink of the man beside you. You learn to stab low over a shield-rim and pull back before the axe comes.",
+    "fx": "dust",
+    "sfx": "shield_hit"
+   },
+   {
+    "bg": "steading_spring",
+    "camera": "drift",
+    "caption": "You learn to braid your hair at the sides like any Danish lad, and to swear by Thor's goats, and to dream in Norse. Most nights.",
+    "fx": "none"
+   },
+   {
+    "bg": "steading_spring",
+    "camera": "zoomIn",
+    "fx": "none",
+    "mood": "angry",
+    "text": "It's not *fair*. I'm better with a spear than he is, and he gets to go raiding because he's got a— because he's a *boy*?",
+    "who": "eydis_young",
+    "ln": "pro_cs_0009"
+   },
+   {
+    "ambient": "sea",
+    "bg": "longship_sea_day",
+    "camera": "panLeft",
+    "caption": "The Year of Our Lord 875. You are sixteen. Spring, and the ships go out.",
+    "fade": "white",
+    "fx": "none",
+    "sfx": "horn"
+   },
+   {
+    "bg": "longship_sea_day",
+    "camera": "drift",
+    "caption": "Three ships of Sigtrygg's, five of Hrolf's, down the coast and up a Mercian river to where the farms are fat and the fyrd is slow.",
+    "fx": "none"
+   },
+   {
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    },
+    "mood": "smile",
+    "text": "So. Sigtrygg's Saxon pup goes raiding Saxons. The gods do love a joke.",
+    "who": "hrolf",
+    "ln": "pro_cs_0010"
+   },
+   {
+    "ambient": "battle",
+    "bg": "army_march",
+    "camera": "zoomIn",
+    "caption": "The local fyrd comes out to meet you at a stream: farmers with spears, a thegn on a horse, a wall of mismatched shields. Your first shield-wall.",
+    "fade": "black",
+    "fx": "dust",
+    "music": "battle",
+    "sfx": "drum"
+   }
+  ]
+ },
+ {
+  "id": "cs_pro_ships_1",
+  "sequence": "dlg_pro_ships",
+  "shots": [
+   {
+    "bg": "longship_sea_day",
+    "camera": "panRight",
+    "caption": "Seven more winters.",
+    "fade": "black",
+    "fx": "none",
+    "music": "title"
+   },
+   {
+    "bg": "army_march",
+    "camera": "zoomIn",
+    "caption": "Eleven shield-walls. A Pictish chief on a hill in the north who thought a Danish boy would run.",
+    "fx": "dust",
+    "sfx": "shield_hit"
+   },
+   {
+    "ambient": "wind",
+    "bg": "steading_winter",
+    "camera": "drift",
+    "caption": "The Great Army stops raiding Northumbria and starts farming it. Sigtrygg builds a bigger hall. Eydis grows a temper the size of the hall.",
+    "fx": "snow"
+   },
+   {
+    "caption": "And you grow into a name that was never yours, until it is the only one anybody uses.",
+    "closeup": {
+     "detail": "scar",
+     "id": "player",
+     "mood": "neutral"
+    },
+    "fade": "white"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_start_1",
+  "sequence": "dlg_ch01_start",
+  "shots": [
+   {
+    "bg": "steading_winter",
+    "camera": "drift",
+    "caption": "Northumbria. Deep winter, in the Year of Our Lord 882, though nobody on this steading counts the years that way.",
+    "fade": "in",
+    "fx": "snow"
+   },
+   {
+    "bg": "steading_winter",
+    "camera": "panRight",
+    "caption": "Fifteen winters since Haldwick burned. The Danes no longer raid this country. They plough it, and marry into it, and argue about its boundary-stones like any Saxon.",
+    "fx": "snow"
+   },
+   {
+    "ambient": "wind",
+    "bg": "army_march",
+    "camera": "panLeft",
+    "caption": "Six miles off, the smoke of Jorvik hangs over the river, a Danish city now, with a Danish king who answers to the Great Army.",
+    "fx": "snow"
+   },
+   {
+    "bg": "steading_winter",
+    "camera": "zoomIn",
+    "caption": "Here, in the fields beside the frozen river, Jarl Sigtrygg the Grey has built a hall that fifty men can feast in, with three longships drawn up beside it under turf for the winter.",
+    "fx": "snow"
+   },
+   {
+    "bg": "steading_winter",
+    "camera": "drift",
+    "caption": "Tonight is Yule. Thralls drag the great log across the snow on ropes. The god-posts by the door have been painted fresh, red and white. Every fire on the steading is lit.",
+    "fx": "snow",
+    "sfx": "drum"
+   },
+   {
+    "bg": "forest_winter_hunt",
+    "camera": "panRight",
+    "caption": "Out of the white woods to the north, a rider comes home at a slow walk with a stag across the saddle-bow.",
+    "fx": "snow",
+    "sfx": "footstep"
+   },
+   {
+    "caption": "Ulfr Sigtryggsson. Twenty-three winters. Mail under a wolf-pelt mantle, dark-blond hair tied back, frost in his short beard.",
+    "closeup": {
+     "id": "ulfr",
+     "mood": "neutral"
+    }
+   },
+   {
+    "caption": "Eleven shield-walls. One Pictish chief. One white scar across the palm of his right hand, older than all of them.",
+    "closeup": {
+     "detail": "scar",
+     "id": "ulfr",
+     "mood": "neutral"
+    }
+   },
+   {
+    "bg": "steading_winter",
+    "camera": "zoomIn",
+    "caption": "From the hall door a horn blows for the feast. Light spills across the snow like spilled mead.",
+    "fx": "snow",
+    "music": "feast",
+    "sfx": "horn"
+   },
+   {
+    "caption": "Born Aldric of Haldwick. Raised Ulfr of the Danes. Tonight, he is only late for supper.",
+    "closeup": {
+     "id": "ulfr",
+     "mood": "smile"
+    },
+    "fade": "out"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_hall_entry_1",
+  "sequence": "dlg_ch01_hall_entry",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "sigtrygg_hall_yule",
+    "camera": "zoomIn",
+    "caption": "The great doors bang open. Snow whirls in across the floor and the long-fire flattens and roars.",
+    "fx": "snow",
+    "music": "tension",
+    "sfx": "door"
+   },
+   {
+    "bg": "sigtrygg_hall_yule",
+    "camera": "static",
+    "caption": "All down the hall, the noise drops. Not to silence. To the kind of murmur men make when a big dog walks into a room.",
+    "fx": "snow"
+   },
+   {
+    "caption": "Hrolf Bone-Breaker. Fifteen years heavier, the black beard shot with iron now, the scar through his eye gone white. Gold on his arms. A bearskin on his shoulders, the same or another just like it.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "neutral"
+    },
+    "sfx": "footstep"
+   },
+   {
+    "caption": "The most powerful war-leader in the Great Army. He does not shout. He does not hurry. He looks down the hall as if he were pricing horses.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    },
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "Behind him, his crew, thirty men in snow-crusted furs. At their head, his sister's son Bjarki: shaved sides, blue lines tattooed up his neck, swaggering like a man who has never once been told no.",
+    "closeup": {
+     "id": "bjarki",
+     "mood": "smile"
+    }
+   },
+   {
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "neutral"
+    },
+    "mood": "neutral",
+    "text": "Hrolf. You're welcome under my roof. Sit. Eat. Yule's peace on you and yours.",
+    "who": "sigtrygg",
+    "ln": "ch01_cs_0001"
+   },
+   {
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    },
+    "mood": "smile",
+    "text": "Yule's peace, Sigtrygg. On you. And all of yours.",
+    "who": "hrolf",
+    "ln": "ch01_cs_0002"
+   },
+   {
+    "ambient": "crowd",
+    "bg": "sigtrygg_hall_yule",
+    "camera": "drift",
+    "caption": "His eyes pass across the high table, and stop on you for exactly one heartbeat, and move on.",
+    "fx": "embers",
+    "music": "feast"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_toast_1",
+  "sequence": "dlg_ch01_toast",
+  "shots": [
+   {
+    "caption": "He puts it into your scarred palm and closes your fingers over it with both his hands.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "smile"
+    },
+    "music": "sorrow",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "Iron, still warm from his skin. The weight of it is nothing. The weight of it is everything.",
+    "closeup": {
+     "detail": "scar",
+     "id": "ulfr",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_insult_1",
+  "sequence": "dlg_ch01_insult",
+  "shots": [
+   {
+    "bg": "sigtrygg_hall_yule",
+    "camera": "zoomIn",
+    "caption": "Bjarki is on his feet. Swaying a little. A drinking horn in one hand, and the other hand on the head of the axe in his belt.",
+    "fx": "embers",
+    "music": "tension",
+    "sfx": "footstep"
+   },
+   {
+    "closeup": {
+     "id": "bjarki",
+     "mood": "smile"
+    },
+    "mood": "smile",
+    "text": "Your son?",
+    "who": "bjarki",
+    "ln": "ch01_cs_0003"
+   },
+   {
+    "closeup": {
+     "id": "bjarki",
+     "mood": "angry"
+    },
+    "mood": "angry",
+    "text": "Your *thrall*, you mean. Dress a Saxon dog in mail and it still lifts its leg on the church door.",
+    "who": "bjarki",
+    "ln": "ch01_cs_0004"
+   },
+   {
+    "bg": "sigtrygg_hall_yule",
+    "camera": "static",
+    "caption": "Silence. Real silence, this time. A dog under a table whines and goes quiet.",
+    "fx": "embers",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "Hrolf sits back against his post, and smiles. He doesn't stop his nephew. He doesn't say a single word.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_vigil_1",
+  "sequence": "dlg_ch01_vigil",
+  "shots": [
+   {
+    "bg": "memory_flash",
+    "camera": "zoomIn",
+    "caption": "A low black door in a wall above the sea.",
+    "fade": "white",
+    "fx": "fog",
+    "music": "tension",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "A hand on the bar. A gleam of silver. A boar's head.",
+    "closeup": {
+     "detail": "ring",
+     "id": "hooded_man",
+     "mood": "neutral"
+    },
+    "sfx": "door"
+   },
+   {
+    "bg": "memory_flash",
+    "camera": "shake",
+    "caption": "Then the hall is burning, and a scarred man is laughing, and someone small is crying your name across the water, and you can't—",
+    "fx": "embers",
+    "sfx": "fire_whoosh"
+   },
+   {
+    "ambient": "wind",
+    "bg": "holmgang_dawn",
+    "camera": "drift",
+    "caption": "A horn. Grey light. Someone is shaking your shoulder. It's dawn.",
+    "fade": "white",
+    "fx": "snow",
+    "sfx": "horn"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_holmgang_1",
+  "sequence": "dlg_ch01_holmgang",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "holmgang_dawn",
+    "camera": "zoomOut",
+    "caption": "The river-meadow at dawn. Frost on every blade of grass. The sun a cold coin behind the mist.",
+    "fade": "in",
+    "fx": "snow",
+    "music": "ritual"
+   },
+   {
+    "ambient": "crowd",
+    "bg": "holmgang_dawn",
+    "camera": "panRight",
+    "caption": "Half the Army has walked out from Jorvik to watch. They stand ten deep around the ropes, stamping their feet, passing flasks, laying bets in hack-silver.",
+    "fx": "snow",
+    "sfx": "drum"
+   },
+   {
+    "bg": "holmgang_dawn",
+    "camera": "zoomIn",
+    "caption": "In the middle, an oxhide cloak five ells square, pegged at its corners with hazel. Around it, three furrows cut in the frozen earth, and hazel poles strung with rope.",
+    "fx": "snow"
+   },
+   {
+    "closeup": {
+     "id": "thorvald",
+     "mood": "neutral"
+    },
+    "mood": "neutral",
+    "sfx": "drum",
+    "text": "Odin, Thor, and all the gods who watch the ways of men: see this ground. Two men come to it with a quarrel. Let the iron say which of them the gods favour.",
+    "who": "thorvald",
+    "ln": "ch01_cs_0005"
+   },
+   {
+    "caption": "Eydis at the edge of the cloak, three linden shields stacked against her knees, her jaw set like a trap.",
+    "closeup": {
+     "id": "eydis",
+     "mood": "neutral"
+    }
+   },
+   {
+    "caption": "Sigtrygg by the rope, arms folded, his beard braided tight again. He looks at you once, and nods, and then looks at nothing.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "neutral"
+    }
+   },
+   {
+    "caption": "Hrolf across the cloak, wrapped in his bearskin, not cold at all. He is not watching his nephew. He is watching you.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "smile"
+    }
+   },
+   {
+    "closeup": {
+     "id": "bjarki",
+     "mood": "smile"
+    },
+    "mood": "smile",
+    "text": "Morning, Saxon! Did you say your prayers? Which god did you pray to? I've been wondering all night.",
+    "who": "bjarki",
+    "ln": "ch01_cs_0006"
+   },
+   {
+    "bg": "holmgang_dawn",
+    "camera": "zoomIn",
+    "caption": "Thorvald raises his rune-staff. The crowd goes still. Breath smokes from a thousand mouths.",
+    "fx": "snow",
+    "music": "battle",
+    "sfx": "horn"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_win_1",
+  "sequence": "dlg_ch01_win",
+  "shots": [
+   {
+    "bg": "holmgang_dawn",
+    "camera": "shake",
+    "caption": "He misses once. Twice. The third time he throws his whole weight behind the swing, wide, far too wide, and the door opens.",
+    "fade": "white",
+    "fx": "snow",
+    "sfx": "shield_hit"
+   },
+   {
+    "bg": "holmgang_dawn",
+    "camera": "zoomIn",
+    "caption": "Your blow lands. Bjarki spins and goes down on the oxhide, and the frost around him blooms red.",
+    "fade": "red",
+    "fx": "snow",
+    "sfx": "sword"
+   },
+   {
+    "bg": "holmgang_dawn",
+    "camera": "static",
+    "caption": "A thousand men are shouting. You can't hear any of them. Only your own heart, and his breathing.",
+    "fx": "snow",
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_kill_1",
+  "sequence": "dlg_ch01_kill",
+  "shots": [
+   {
+    "bg": "holmgang_dawn",
+    "camera": "zoomIn",
+    "caption": "Bjarki doesn't beg. Give him that. He lifts his chin and looks you in the eye.",
+    "fx": "snow",
+    "music": "sorrow",
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "id": "bjarki",
+     "mood": "hurt"
+    },
+    "mood": "hurt",
+    "text": "Valhalla, Saxon. Save me a seat. Oh— you won't be going, will you?",
+    "who": "bjarki",
+    "ln": "ch01_cs_0007"
+   },
+   {
+    "bg": "holmgang_dawn",
+    "camera": "shake",
+    "caption": "One blow.",
+    "duration": 2600,
+    "fade": "red",
+    "fx": "snow",
+    "sfx": "sword"
+   },
+   {
+    "ambient": "wind",
+    "bg": "holmgang_dawn",
+    "camera": "static",
+    "caption": "For a long moment the whole river-meadow is silent. Then the roar, from a thousand throats, half triumph and half something else.",
+    "duration": 4500,
+    "fx": "snow"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_after_yield_1",
+  "sequence": "dlg_ch01_after_yield",
+  "shots": [
+   {
+    "bg": "holmgang_dawn",
+    "camera": "zoomIn",
+    "caption": "You lower your shield. You kneel on the oxhide. You say the word.",
+    "fx": "snow",
+    "sfx": "shield_hit"
+   },
+   {
+    "closeup": {
+     "id": "bjarki",
+     "mood": "smile"
+    },
+    "mood": "smile",
+    "sfx": "cheer",
+    "text": "He YIELDS! You heard him! The Saxon dog yields!",
+    "who": "bjarki",
+    "ln": "ch01_cs_0008"
+   },
+   {
+    "caption": "Hrolf's men roar. Hrolf himself only smiles, and nods, very slightly, as though a sum has come out the way he expected.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    }
+   },
+   {
+    "caption": "Sigtrygg turns his back on the cloak and walks away through the crowd. He does not say a word.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "sad"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_after_loss_1",
+  "sequence": "dlg_ch01_after_loss",
+  "shots": [
+   {
+    "bg": "holmgang_dawn",
+    "camera": "shake",
+    "caption": "You never see it coming. His axe-beard catches the rim of your shield and drags it down, and the blade comes over the top.",
+    "fade": "red",
+    "fx": "snow",
+    "sfx": "sword"
+   },
+   {
+    "bg": "holmgang_dawn",
+    "camera": "static",
+    "caption": "Then you are on your back on the oxhide, staring at a white sky, with blood running hot down your arm and into the frost.",
+    "fx": "snow",
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "id": "bjarki",
+     "mood": "smile"
+    },
+    "mood": "smile",
+    "sfx": "cheer",
+    "text": "First blood! FIRST BLOOD! Did you see it? Did you all see it?",
+    "who": "bjarki",
+    "ln": "ch01_cs_0009"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_end_1",
+  "sequence": "dlg_ch01_end",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "steading_winter",
+    "camera": "zoomOut",
+    "caption": "Down on the river-bank, a pyre burns against the frozen dark. Three men stand beside it, unmoving.",
+    "fade": "black",
+    "fx": "embers",
+    "music": "tension"
+   },
+   {
+    "caption": "Bjarki's brothers. They do not speak. They do not drink. They watch the hall on the rise above them, where one window still shows a light.",
+    "closeup": {
+     "id": "bjarki_brother",
+     "mood": "angry"
+    }
+   },
+   {
+    "caption": "And behind them, a fourth figure in a bearskin, the firelight red in the scar across his eye.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   },
+   {
+    "closeup": {
+     "id": "hrolf",
+     "mood": "neutral"
+    },
+    "mood": "neutral",
+    "text": "Not yet. Not on Sigtrygg's land. Not while I need his ships.",
+    "who": "hrolf",
+    "ln": "ch01_cs_0010"
+   },
+   {
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    },
+    "mood": "smile",
+    "text": "There's a long summer coming. Long summers are full of accidents.",
+    "who": "hrolf",
+    "ln": "ch01_cs_0011"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_end_2",
+  "sequence": "dlg_ch01_end",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "steading_winter",
+    "camera": "zoomOut",
+    "caption": "At the edge of the steading, by the frozen ford, Hrolf's crew saddle their horses for the ride back to Jorvik.",
+    "fade": "black",
+    "fx": "snow",
+    "music": "tension"
+   },
+   {
+    "caption": "Bjarki sits his horse badly, one arm strapped across his chest, staring back at the hall.",
+    "closeup": {
+     "id": "bjarki",
+     "mood": "hurt"
+    }
+   },
+   {
+    "closeup": {
+     "id": "bjarki",
+     "mood": "angry"
+    },
+    "mood": "angry",
+    "text": "He made me *nothing*, Uncle. In front of everyone. I want him dead.",
+    "who": "bjarki",
+    "ln": "ch01_cs_0012"
+   },
+   {
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    },
+    "mood": "neutral",
+    "text": "Wanting is for children. Waiting is for men. Learn the difference, or I'll let him finish the job next time.",
+    "who": "hrolf",
+    "ln": "ch01_cs_0013"
+   },
+   {
+    "caption": "Hrolf looks up at the one lit window of Sigtrygg's hall for a long moment. Then he turns his horse, and rides into the snow.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_end_3",
+  "sequence": "dlg_ch01_end",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "steading_winter",
+    "camera": "zoomOut",
+    "caption": "At the edge of the steading, Hrolf's crew ride out for Jorvik, singing. Bjarki rides at their head with a stolen Yule-wreath on his helmet.",
+    "fade": "black",
+    "fx": "snow",
+    "music": "tension"
+   },
+   {
+    "closeup": {
+     "id": "bjarki",
+     "mood": "smile"
+    },
+    "mood": "smile",
+    "text": "Did you see his face, Uncle? Did you see it? The Saxon on his knees!",
+    "who": "bjarki",
+    "ln": "ch01_cs_0014"
+   },
+   {
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    },
+    "mood": "neutral",
+    "text": "I saw. I saw more than you did, nephew.",
+    "who": "hrolf",
+    "ln": "ch01_cs_0015"
+   },
+   {
+    "caption": "Hrolf looks back once at Sigtrygg's hall. He is not smiling.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch01_end_4",
+  "sequence": "dlg_ch01_end",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "steading_winter",
+    "camera": "drift",
+    "caption": "Snow falls on Sigtrygg's steading through the long dark of midwinter.",
+    "fx": "snow",
+    "music": "title"
+   },
+   {
+    "bg": "steading_winter",
+    "camera": "panLeft",
+    "caption": "There are nine nights until the blot in Thorvald's grove. The ice is thick on the river. The ships sleep under their turf.",
+    "fx": "snow"
+   },
+   {
+    "caption": "And Ulfr Sigtryggsson, who was once Aldric of Haldwick, waits for the spring with a Saxon scar in one hand and a Danish hammer at his throat.",
+    "closeup": {
+     "detail": "scar",
+     "id": "ulfr",
+     "mood": "neutral"
+    },
+    "fade": "out"
+   }
+  ]
+ }
+]

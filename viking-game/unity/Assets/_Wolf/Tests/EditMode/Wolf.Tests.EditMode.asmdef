@@ -3,8 +3,10 @@
     "rootNamespace": "Wolf.Tests",
     "references": [
         "Wolf.Rules",
+        "Wolf.Core",
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "Wolf.AI"
     ],
     "includePlatforms": [
         "Editor"

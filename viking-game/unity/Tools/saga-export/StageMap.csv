@@ -1,0 +1,95 @@
+kind,name,id
+bg,army_march,
+bg,ashby_ford,ashby_ford
+bg,battlefield_aftermath,ashby_ford
+bg,black,
+bg,border_village,ashby_ford
+bg,burning_farmstead,first_raid_farmstead
+bg,fishing_hut,haldwick_cliffs
+bg,forest_night,
+bg,forest_winter_hunt,hagwood
+bg,haldwick_cliffs,haldwick_cliffs
+bg,haldwick_exterior_burning,haldwick
+bg,haldwick_hall_burning,haldwick_hall
+bg,haldwick_hall_feast,haldwick_hall
+bg,haldwick_yard_night,haldwick_yard
+bg,holmgang_dawn,sigtrygg_steading
+bg,jorvik_night_ruins,jorvik
+bg,jorvik_thing,jorvik
+bg,longship_sea_day,
+bg,longship_sea_night,
+bg,memory_flash,
+bg,monastery_archive,st_cuthreds
+bg,monastery_chapel,st_cuthreds
+bg,monastery_dawn,st_cuthreds
+bg,sacred_grove,sacred_grove
+bg,sigtrygg_hall_yule,sigtrygg_steading
+bg,slave_pen_night,sigtrygg_steading
+bg,steading_spring,sigtrygg_steading
+bg,steading_winter,sigtrygg_steading
+bg,title,
+bg,training_yard,sigtrygg_steading
+fx,ash,ash
+fx,dust,dust
+fx,embers,embers
+fx,fog,fog
+fx,none,none
+fx,smoke,smoke
+fx,snow,snow
+fx,sparks,sparks
+camera,drift,drift
+camera,panLeft,pan_left
+camera,panRight,pan_right
+camera,shake,shake
+camera,static,static
+camera,zoomIn,zoom_in
+camera,zoomOut,zoom_out
+ambient,battle,battle
+ambient,crowd,crowd
+ambient,fire,fire
+ambient,night,night
+ambient,none,none
+ambient,sea,sea
+ambient,wind,wind
+music,battle,battle
+music,feast,feast
+music,none,none
+music,ritual,ritual
+music,sorrow,sorrow
+music,tension,tension
+music,title,title
+sfx,arrow,arrow
+sfx,bell,bell
+sfx,boar,boar
+sfx,chain,chain
+sfx,cheer,cheer
+sfx,door,door
+sfx,drum,drum
+sfx,fire_whoosh,fire_whoosh
+sfx,footstep,footstep
+sfx,heartbeat,heartbeat
+sfx,horn,horn
+sfx,page,page
+sfx,scream,scream
+sfx,shield_hit,shield_hit
+sfx,splash,splash
+sfx,sword,sword
+sfx,thunder,thunder
+sfx,toast,toast
+place,"Hagwood, north of the steading",hagwood
+place,"Haldwick, Northumbria",haldwick
+place,"Jorvik, Northumbria",jorvik
+place,"Sigtrygg’s steading, near Jorvik",sigtrygg_steading
+place,"St. Cuthred’s, on the Northumbrian coast",st_cuthreds
+place,The Mercian border,ashby_ford
+place,The Northumbrian coast · 883,haldwick_cliffs
+place,The sacred grove above the steading,sacred_grove
+place,"Wealdham, on the border of Sigtrygg’s lands",wealdham
+hub,hub_winter,sigtrygg_steading:winter
+hub,hub_spring,sigtrygg_steading:spring
+mission,pro_yard,enc_pro_yard
+mission,ch3_free_cenwulf,enc_ch03_free_cenwulf
+mission,ch4_bathhouse,enc_ch04_bathhouse
+mission,sq_haldwick_cliffs,enc_sq_cliffs
+mission,training,enc_pro_wall_training
+mission,ashby_ridge,enc_ch05_ashby_ridge

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Unity Wolf.Rules assembly's sources, built outside Unity with the same limits (tech 3.2, 8.1). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>Wolf</RootNamespace>
+    <AssemblyName>Wolf.Rules</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\..\Assets\_Wolf\Code\Rules\**\*.cs" Link="Rules\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

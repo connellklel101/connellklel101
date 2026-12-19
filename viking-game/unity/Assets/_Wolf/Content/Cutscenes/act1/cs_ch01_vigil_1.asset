@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch01_vigil_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch01_vigil_1
+  Sequence: dlg_ch01_vigil
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: A low black door in a wall above the sea.
+    Backdrop: memory_flash
+    Camera: zoomIn
+    Ambient: 
+    Sfx: heartbeat
+    Fx: fog
+    Fade: white
+  - Caption: A hand on the bar. A gleam of silver. A boar's head.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: door
+    Fx: 
+    Fade: 
+  - Caption: "Then the hall is burning, and a scarred man is laughing, and someone small is crying your name across the water, and you can't\u2014"
+    Backdrop: memory_flash
+    Camera: shake
+    Ambient: 
+    Sfx: fire_whoosh
+    Fx: embers
+    Fade: 
+  - Caption: A horn. Grey light. Someone is shaking your shoulder. It's dawn.
+    Backdrop: holmgang_dawn
+    Camera: drift
+    Ambient: wind
+    Sfx: horn
+    Fx: snow
+    Fade: white

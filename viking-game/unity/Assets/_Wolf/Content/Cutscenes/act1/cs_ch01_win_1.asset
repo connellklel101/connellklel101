@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch01_win_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch01_win_1
+  Sequence: dlg_ch01_win
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: He misses once. Twice. The third time he throws his whole weight behind the swing, wide, far too wide, and the door opens.
+    Backdrop: holmgang_dawn
+    Camera: shake
+    Ambient: 
+    Sfx: shield_hit
+    Fx: snow
+    Fade: white
+  - Caption: Your blow lands. Bjarki spins and goes down on the oxhide, and the frost around him blooms red.
+    Backdrop: holmgang_dawn
+    Camera: zoomIn
+    Ambient: 
+    Sfx: sword
+    Fx: snow
+    Fade: red
+  - Caption: A thousand men are shouting. You can't hear any of them. Only your own heart, and his breathing.
+    Backdrop: holmgang_dawn
+    Camera: static
+    Ambient: 
+    Sfx: heartbeat
+    Fx: snow
+    Fade: 

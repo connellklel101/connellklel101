@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_pro_carried_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_pro_carried_1
+  Sequence: dlg_pro_carried
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Over the grey Dane's shoulder, upside down, you watch your father's hall burn.
+    Backdrop: haldwick_hall_burning
+    Camera: panLeft
+    Ambient: fire
+    Sfx: 
+    Fx: embers
+    Fade: black
+  - Caption: The blue hanging with its golden boars and ships goes up in one sheet of flame. The wolf-armed chair stands alone in the smoke, empty.
+    Backdrop: haldwick_hall_burning
+    Camera: drift
+    Ambient: 
+    Sfx: fire_whoosh
+    Fx: embers
+    Fade: 
+  - Caption: The yard is full of the dead. Danes are carrying out chests, cloaks, the bishop's silver. Nobody is fighting any more.
+    Backdrop: haldwick_yard_night
+    Camera: panRight
+    Ambient: 
+    Sfx: scream
+    Fx: smoke
+    Fade: 
+  - Caption: The postern stands wide open. Somebody has propped it with a rock so it won't swing shut.
+    Backdrop: haldwick_yard_night
+    Camera: zoomIn
+    Ambient: 
+    Sfx: door
+    Fx: embers
+    Fade: 
+  - Caption: Down the steep path. The strand. A long black ship with a carved head, men wading out to her, throwing plunder over the side.
+    Backdrop: longship_sea_night
+    Camera: drift
+    Ambient: sea
+    Sfx: splash
+    Fx: fog
+    Fade: 
+  - Caption: From the sea, Haldwick is a torch on a black rock. Three hundred winters, and it burns in one night.
+    Backdrop: haldwick_exterior_burning
+    Camera: zoomOut
+    Ambient: 
+    Sfx: 
+    Fx: embers
+    Fade: black
+  - Caption: And over the water, over the oars and the roar of the fire, very small and very far away, you hear a child crying. Crying your name.
+    Backdrop: haldwick_exterior_burning
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: ash
+    Fade: 
+  - Caption: Leofrun.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 

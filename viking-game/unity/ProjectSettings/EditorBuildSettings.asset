@@ -6,7 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Wolf/Scenes/Sandboxes/S_combat_arena.unity
+    guid: 8b76a4f076aea424c8e3daeaeb158e47
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Sandboxes/S_traversal.unity
+    guid: 6b431756f6876a84db798b3d21a2316b
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Boot.unity
+    guid: bccb0bbd24c98dd47886637a5fe7749a
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Sandboxes/S_story.unity
+    guid: 43c8e06d92ffe354fa8db06affaf2aeb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

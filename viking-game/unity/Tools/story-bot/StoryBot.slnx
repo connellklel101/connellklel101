@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SagaCheck/SagaCheck.csproj" />
+  <Project Path="WolfRules.Tests/WolfRules.Tests.csproj" />
+  <Project Path="WolfRules/WolfRules.csproj" />
+</Solution>

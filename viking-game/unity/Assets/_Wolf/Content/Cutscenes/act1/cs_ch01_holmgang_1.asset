@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch01_holmgang_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch01_holmgang_1
+  Sequence: dlg_ch01_holmgang
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: The river-meadow at dawn. Frost on every blade of grass. The sun a cold coin behind the mist.
+    Backdrop: holmgang_dawn
+    Camera: zoomOut
+    Ambient: wind
+    Sfx: 
+    Fx: snow
+    Fade: in
+  - Caption: Half the Army has walked out from Jorvik to watch. They stand ten deep around the ropes, stamping their feet, passing flasks, laying bets in hack-silver.
+    Backdrop: holmgang_dawn
+    Camera: panRight
+    Ambient: crowd
+    Sfx: drum
+    Fx: snow
+    Fade: 
+  - Caption: In the middle, an oxhide cloak five ells square, pegged at its corners with hazel. Around it, three furrows cut in the frozen earth, and hazel poles strung with rope.
+    Backdrop: holmgang_dawn
+    Camera: zoomIn
+    Ambient: 
+    Sfx: 
+    Fx: snow
+    Fade: 
+  - Caption: 'Odin, Thor, and all the gods who watch the ways of men: see this ground. Two men come to it with a quarrel. Let the iron say which of them the gods favour.'
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: drum
+    Fx: 
+    Fade: 
+  - Caption: Eydis at the edge of the cloak, three linden shields stacked against her knees, her jaw set like a trap.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Sigtrygg by the rope, arms folded, his beard braided tight again. He looks at you once, and nods, and then looks at nothing.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Hrolf across the cloak, wrapped in his bearskin, not cold at all. He is not watching his nephew. He is watching you.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Morning, Saxon! Did you say your prayers? Which god did you pray to? I've been wondering all night.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Thorvald raises his rune-staff. The crowd goes still. Breath smokes from a thousand mouths.
+    Backdrop: holmgang_dawn
+    Camera: zoomIn
+    Ambient: 
+    Sfx: horn
+    Fx: snow
+    Fade: 

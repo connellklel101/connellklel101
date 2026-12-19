@@ -1,0 +1,563 @@
+// act1/prologue.saga: converted from the prototype by Tools/saga-export/convert.mjs. After the first conversion this file is the source (tech 6.2).
+
+=== dlg_pro_start
+// Prologue · Born Saxon
+chapter pro "The Night of Wolves" place=haldwick year=867
+[music: title]
+[amb: sea]
+cutscene cs_pro_start_1
+goto dlg_pro_feast
+
+=== dlg_pro_feast
+[stage: place=haldwick_hall, look=haldwick_hall_feast, fx=embers, cam=drift]
+[amb: crowd]
+[music: feast]
+{ codex aldric_child; codex eadwulf }
+[stage: The great hall of Haldwick is thick with smoke and noise. Rushes on the floor, ale on the rushes, dogs under every table. Forty torches burn along the carved posts, and the long fire down the middle of the hall spits fat from a whole roasting ox.]
+[stage: At the far end, beneath a hanging of blue cloth stitched with gold boars and ships, stands the high seat of Haldwick: oak black with age, its arms carved into two wolves biting their own tails.]
+[stage: A scop with a six-stringed harp stands by the fire and waits, patient as a heron, until the hall gives him its silence.]
+[sfx: drum]
+godric_scop(mood=smile): *Hear of the rock that the sea cannot swallow, hear of the hall where the hearth never dies...* #ln:pro_0001
+godric_scop(mood=smile): *Three hundred winters the waves have come hungry, three hundred winters they broke on the stone...* #ln:pro_0002
+godric_scop(mood=smile): *Gold for the giver and ale for the shield-men, and woe to the stranger who knocks with a blade.* #ln:pro_0003
+[sfx: cheer]
+[stage: The hall roars and pounds the tables. Someone throws the scop a silver penny; he catches it without missing a note.]
+eadwulf(mood=smile): Aldric! There you are. Come here, before some drunk thegn mistakes you for a footstool. #ln:pro_0004
+[stage: Your father sits in the wolf-armed chair like he grew out of it: broad, brown-bearded, a gold torc at his throat and a blue cloak pinned with a garnet brooch the size of an egg. His hand is warm and heavy on your head.]
+eadwulf(mood=neutral): Look at them, son. Every man in this hall eats because Haldwick stands. That is what a lord is. Not the chair. The *wall*. #ln:pro_0005
+eadwulf(mood=smile): One day this will all be your trouble. Tonight, though, it's mine, and you may ask me one question before your mother's ghost tells me to send you to bed. #ln:pro_0006
+choice "Ask your father:":
+    -> "“Will the Danes come here?”" { set pro_asked_danes } #ln:pro_0007
+        [stage: The table nearest the high seat goes a little quieter. Your father does not.]
+        eadwulf(mood=neutral): They might. They've taken Jorvik, and a wolf that's eaten once comes back hungry. #ln:pro_0008
+        eadwulf(mood=smile): But Haldwick has a wall, a gate, forty good spears, and a lord who does not frighten. Let them come. The sea will be glad of the company. #ln:pro_0009
+        think: Father isn't afraid of anything. So I won't be either. #ln:pro_0010
+    -> "“When can I have a real sword?”" { set pro_asked_sword } #ln:pro_0011
+        eadwulf(mood=smile): Ha! When Cenwulf says so, and not a day before. He taught *me*, you know. I wanted a real sword at eight as well. #ln:pro_0012
+        eadwulf(mood=neutral): I got one at twelve, and a scar to go with it the same afternoon. A sword is a promise, Aldric. You don't make promises you can't keep. #ln:pro_0013
+        think: Twelve. That's forever away. #ln:pro_0014
+    -> "“Tell me about Grandfather again. The one who fought the Picts.”" { set pro_asked_grandfather } #ln:pro_0015
+        eadwulf(mood=smile): Again? Saints, you'll know it better than the scop soon. #ln:pro_0016
+        eadwulf(mood=neutral): Eadbald of Haldwick held the postern for a whole night with six men while the Picts burned the boats on the strand. In the morning there were six men and forty dead Picts, and he said only one thing. #ln:pro_0017
+        player(mood=smile): “Somebody bar the gate. I'm tired.” #ln:pro_0018
+        eadwulf(mood=smile): That's my boy. Never forget it: a gate is only as strong as the man who holds the bar. #ln:pro_0019
+[stage: A thegn leans over to whisper in your father's ear. Eadwulf's smile thins. He nods and pats your shoulder.]
+eadwulf(mood=neutral): Go on, then. Eat something that isn't honey. Find Cenwulf; he's been threatening to teach you all evening. #ln:pro_0020
+goto dlg_pro_hall
+
+=== dlg_pro_hall
+[stage: place=haldwick_hall, look=haldwick_hall_feast, fx=embers, cam=drift]
+if !pro_hall_seen:
+    [stage: The feast swirls around you: harp and laughter, the smell of roast fat and wet wool, Hwita barking somewhere under the tables, the sea-wind thumping on the shutters like a drunk who wants to come in.]
+    { set pro_hall_seen }
+else:
+    [stage: The feast roars on. Somebody has started a song about a goat and the scop has given up trying to stop them.]
+choice "Where do you go?":
+    -> "Crawl under the high table to Leofrun and the dog." if !pro_saw_leofrun #ln:pro_0021
+        goto dlg_pro_hall_leofrun
+    -> "Watch Uncle Osric charming the guests." if !pro_saw_osric #ln:pro_0022
+        goto dlg_pro_hall_osric
+    -> "Steal a honey cake from the bishop's end of the table." if !pro_saw_bishop #ln:pro_0023
+        goto dlg_pro_hall_bishop
+    -> "Find Cenwulf. He promised you a lesson." #ln:pro_0024
+goto dlg_pro_scar
+
+=== dlg_pro_hall_leofrun
+[stage: place=haldwick_hall, look=haldwick_hall_feast, fx=embers, cam=zoom_in]
+{ codex leofrun_child; set pro_saw_leofrun }
+[stage: Under the high table it is a different country: a forest of legs, a carpet of dropped bread, and in the middle of it your sister Leofrun, four years old, cross-legged, with the hall dog's great white head in her lap.]
+[stage: Hwita is a hound bred for wolves and raised as a pillow. She thumps her tail when she sees you and does not get up.]
+leofrun_child(mood=smile): Aldric! This is my castle. You have to say the password. #ln:pro_0025
+player: What's the password? #ln:pro_0026
+leofrun_child(mood=smile): It's “Leofrun is the wolf-queen and Hwita is her wolf.” #ln:pro_0027
+player: That's not a password, that's a whole song. #ln:pro_0028
+leofrun_child(mood=angry): Say it or you can't come in. #ln:pro_0029
+choice "Your little sister waits, very serious.":
+    // hint: A promise. Leofrun will remember the white dog, if nothing else.
+    -> "“Leofrun is the wolf-queen, and I'll guard her castle for ever. I promise.”" { bond.leofrun +1; set pro_promised_leofrun } #ln:pro_0030
+        [stage: She considers this with tremendous gravity, then throws both arms around your neck. She smells of honey and dog.]
+        leofrun_child(mood=smile): For ever and ever? Even when you're old and smelly like Cenwulf? #ln:pro_0031
+        player: For ever and ever. #ln:pro_0032
+        think: It was easy to say. It was the easiest thing in the world. #ln:pro_0033
+    -> "(Teach Hwita to “speak” for a crust of bread.)" { bond.leofrun +1; set pro_hwita_trick } #ln:pro_0034
+        [stage: You hold up a crust. Hwita's ears lift. “Speak,” you whisper, and she gives one deep, solemn *woof* that makes three thegns above you spill their ale.]
+        leofrun_child(mood=smile): Again! Make her do it again! Hwita, *speak*! #ln:pro_0035
+        [stage: Hwita speaks. Hwita speaks eleven more times. Leofrun laughs until she gets hiccups, and you laugh at her hiccups, and for a little while the world is exactly the size of the space beneath a table.]
+    -> "“Wolf-queens don't have hiccups.” (Tease her.)" { set pro_teased_leofrun } #ln:pro_0036
+        leofrun_child(mood=angry): I DON'T have hiccups! *Hic.* That one was Hwita! #ln:pro_0037
+        [stage: She pelts you with bread until you surrender. Hwita eats the ammunition.]
+leofrun_child(mood=smile): Hwita's been looking at the bishop's fish all night. Like this. #ln:pro_0038
+[stage: She makes a face of such pure, devoted greed that you have to bite your sleeve not to laugh out loud.]
+think: If Hwita steals that fish, Father will have to pretend to be angry. That'll be worth seeing. #ln:pro_0039
+goto dlg_pro_hall
+
+=== dlg_pro_hall_osric
+[stage: place=haldwick_hall, look=haldwick_hall_feast, fx=embers, cam=pan_right]
+{ codex osric; set pro_saw_osric }
+[stage: Your uncle Osric never sits still at a feast. He moves down the tables like a man walking through his own orchard, touching a shoulder here, filling a cup there, laughing at jokes before they are finished.]
+[stage: He is handsomer than your father, people say. His beard is neat and greying, his robe is a green so deep it looks wet, and his voice could talk a cat out of a tree.]
+[stage: Tonight he has his arm around a fat Frisian merchant with ink on his fingers.]
+radbod(mood=sad): The roads south are closed, lord. Closed! Every cart from Jorvik pays the heathens twice before it pays the king once. #ln:pro_0040
+osric(mood=smile): And yet here you are, Radbod, with a new cloak and a full belly. The Danes are terrible for trade, I hear, and wonderful for traders. #ln:pro_0041
+radbod(mood=smile): Ha! Well. A man has to eat. #ln:pro_0042
+osric(mood=smile): He does. And a sensible man pays for his supper instead of arguing with the cook. Silver is cheaper than blood, my friend. I keep telling my brother so. #ln:pro_0043
+[stage: He sees you. His face lights up as if you were the guest he had been waiting for all night.]
+osric(mood=smile): Nephew! Come here, let me look at you. Radbod, this is the heir of Haldwick. Bow, man, he'll be your lord one day. #ln:pro_0044
+radbod(mood=smile): My lord. #ln:pro_0045
+osric(mood=smile): You've grown a hand's breadth since harvest. You'll be taller than your father. Taller than me, certainly, which is no great feat. #ln:pro_0046
+[stage: He presses something cold into your palm: a new silver penny, bright as a fish-scale.]
+osric(mood=smile): For you. Don't tell your father. He thinks silver spoils boys. I think boys who have never held silver grow into men who can't count it. #ln:pro_0047
+choice "The penny is warm from his hand.":
+    -> "Take it. “Thank you, Uncle.”" { set pro_took_osric_penny; silver +1 } #ln:pro_0048
+        osric(mood=smile): There. Our secret. Uncles and nephews must have secrets, or what are uncles for? #ln:pro_0049
+        think: Uncle Osric always gives the best presents. Father only gives lessons. #ln:pro_0050
+    -> "Give it back. “Father says I'm not to take gifts at table.”" { set pro_refused_osric_penny } #ln:pro_0051
+        [stage: For a moment, only a moment, something goes still behind Osric's smile, like a fish turning deep under water.]
+        osric(mood=neutral): Does he. Your father says a great many things, Aldric. #ln:pro_0052
+        osric(mood=smile): ...And he is quite right, of course. Quite right. You're his son through and through. #ln:pro_0053
+        [stage: He laughs and ruffles your hair, and turns back to the merchant. The penny vanishes into his sleeve.]
+[stage: As he raises his cup to the next table, his rings click against the silver rim. He wears a great many rings.]
+goto dlg_pro_hall
+
+=== dlg_pro_hall_bishop
+[stage: place=haldwick_hall, look=haldwick_hall_feast, fx=embers, cam=pan_left]
+{ set pro_saw_bishop }
+[stage: Bishop Wigmund of Haldwick is round and pink and smells of beeswax. He sits at the end of the high table with a platter in front of him that holds a whole baked sea-trout, glistening with butter and decorated with leeks, which he is saving for after the blessing.]
+[stage: Next to the trout, unguarded, sits a pyramid of honey cakes.]
+[stage: You go low. You go slow. You are a wolf in the reeds. Your hand closes on the top cake...]
+bishop_wigmund(mood=neutral): Thou shalt not steal, young Aldric. Exodus, twenty, verse fifteen. #ln:pro_0054
+[stage: He has not even turned his head.]
+choice "Caught.":
+    -> "“I'm sorry, Father Bishop. It was me.” (Confess.)" { church +2; set pro_confessed_cake } #ln:pro_0055
+        bishop_wigmund(mood=smile): Hm. An honest thief. That's rarer than an honest bishop, though don't repeat that. #ln:pro_0056
+        bishop_wigmund(mood=smile): Take the cake. Penance: you will say one Pater Noster before you sleep, and you will say it *properly*, not in that gabble your nurse taught you. #ln:pro_0057
+    -> "“It was Hwita, Father Bishop. She's very clever.” (Lie.)" { set pro_lied_cake } #ln:pro_0058
+        bishop_wigmund(mood=neutral): Hwita. Hwita has learned to use her paws as hands, has she, and to wear a blue tunic? #ln:pro_0059
+        bishop_wigmund(mood=smile): Take the cake, little liar. God sees everything, but He is also, mercifully, very patient. I am only moderately patient. #ln:pro_0060
+bishop_wigmund(mood=smile): In two winters, your father tells me, you're to go to the brothers at St. Cuthred's to learn your letters. They will make a scholar of you yet. #ln:pro_0061
+player: I don't want to be a scholar. I want to be a shield-man like Cenwulf. #ln:pro_0062
+bishop_wigmund(mood=smile): Cenwulf cannot write his own name. He signs with a little drawing of a sword. Badly. #ln:pro_0063
+bishop_wigmund(mood=neutral): A man who can read, Aldric, can find out what other men have hidden. Never forget that. #ln:pro_0064
+[stage: You escape with your cake. Behind you, the bishop returns to his blessing with one eye on the trout.]
+think: St. Cuthred's is far up the coast. Two winters is ages. Anything could happen in two winters. #ln:pro_0065
+goto dlg_pro_hall
+
+=== dlg_pro_scar
+[stage: place=haldwick_hall, look=haldwick_hall_feast, fx=embers, cam=zoom_in]
+[music: feast]
+{ codex cenwulf }
+[stage: Cenwulf has claimed a quiet corner by the doors, away from the fire, where the rushes are dry and there is room to swing. He is your father's oldest shield-man: grey-streaked beard, a face like a split log, and two wooden practice swords across his knees.]
+cenwulf(mood=smile): There he is. The terror of the honey cakes. Pick it up, lord. Show me what you remember. #ln:pro_0066
+[stage: You take the wooden sword. You swing. He taps it aside without looking.]
+cenwulf(mood=neutral): Again. Feet apart. No, lad, you're standing like a heron. Again. #ln:pro_0067
+[sfx: shield_hit]
+[stage: Swing. Tap. Swing. Tap. Your arms burn. He hasn't even stood up.]
+cenwulf(mood=neutral): Better. Now your elbow's flapping like washing. A sword-arm is a gate: you keep it shut till you want something through it. #ln:pro_0068
+player: Wooden swords are for babies. Let me hold yours. #ln:pro_0069
+cenwulf(mood=smile): When you've a beard. #ln:pro_0070
+think: He always says that. Father had a real sword at twelve. I'm nearly nine. That's nearly twelve. #ln:pro_0071
+[stage: His real sword hangs at his belt in a scabbard of worn red leather. The hilt is bound in silver wire. It is the most beautiful thing you have ever seen.]
+cutscene cs_pro_scar_1
+[stage: Cenwulf is on his knees in an instant. He tears a strip from his own sleeve with his teeth and binds your hand, tight and quick, the way he must have bound a hundred wounds on a hundred battlefields.]
+cenwulf(mood=neutral): There. #ln:pro_0072
+cenwulf(mood=smile): First lesson of the sword, and the only one that matters: the sharp end belongs to the other fellow. #ln:pro_0073
+[stage: He grins at you, gap-toothed, and squeezes your bound fist.]
+cenwulf(mood=smile): You'll carry that mark all your life. Every time you see it, think of old Cenwulf telling you so. #ln:pro_0074
+// quest pro_scar: The First Lesson
+{ set scar_given; quest pro_scar done "You grabbed Cenwulf's sword by the blade and opened your palm. “The sharp end belongs to the other fellow.” You will carry the scar all your life." }
+choice "Your hand throbs under the bandage.":
+    -> "“It doesn't even hurt.”" #ln:pro_0075
+        cenwulf(mood=smile): Liar. It hurts like the devil's kiss. But you said it with a straight face, and that's half of being a shield-man. #ln:pro_0076
+    -> "“Will Father be angry?”" #ln:pro_0077
+        cenwulf(mood=smile): With you? No. With me? Oh, aye. He'll make me muck out the stables till Easter. #ln:pro_0078
+        cenwulf(mood=neutral): Worth it. Every lord of Haldwick has a scar from old Cenwulf. You're in good company now. #ln:pro_0079
+    -> "“Teach me the second lesson.”" #ln:pro_0080
+        cenwulf(mood=smile): Ha! Bleeding on my boots and asking for more. You're your grandfather all over. #ln:pro_0081
+        cenwulf(mood=neutral): Second lesson: always know where the door is. In a hall, on a ship, in a fight. Always know your way out, and who's standing in it. #ln:pro_0082
+        think: I'll remember that. I'll remember everything. #ln:pro_0083
+[sfx: footstep]
+[stage: Small feet slap across the rushes. Leofrun arrives at full gallop, braids flying, face scarlet with joy and outrage.]
+leofrun_child(mood=smile): Aldric! Hwita stole a whole fish off the bishop's plate! #ln:pro_0084
+player(mood=smile): Good dog. #ln:pro_0085
+if pro_saw_bishop:
+    think: The *trout*. The whole buttered trout, before the blessing. Hwita, you hero. #ln:pro_0086
+cenwulf(mood=smile): Ha! The bishop's fish? That dog has more courage than half the fyrd. #ln:pro_0087
+[stage: Across the hall, Bishop Wigmund is standing, purple, holding an empty platter. A white shape streaks between the benches with something silver and dripping in its jaws, and vanishes behind the great blue hanging at the back of the hall.]
+leofrun_child(mood=smile): She went behind the tapestry! Get her, Aldric, get her before the bishop excommunicates her! #ln:pro_0088
+cenwulf(mood=neutral): Go on. Keep that hand up. And Aldric? #ln:pro_0089
+cenwulf(mood=smile): Not a word to your father about the sword. I'll tell him myself. Tomorrow. When he's sober and I'm not. #ln:pro_0090
+goto dlg_pro_tapestry
+
+=== dlg_pro_tapestry
+[stage: place=haldwick_hall, look=haldwick_hall_feast, fx=smoke, cam=zoom_in]
+[music: tension]
+[amb: fire]
+[stage: Behind the great hanging there is a narrow gap and a door to the side chamber where your father keeps his tally-sticks and his strongbox. It is dark back here, and it smells of dust and fish.]
+[stage: Hwita is under a bench, working on the trout with tremendous concentration. You crouch to grab her collar.]
+[stage: Then voices, close, on the other side of the half-open door. Low and angry. Your father, and your uncle.]
+think: If they find me back here, I'll be sent to bed. Or worse, they'll stop talking. #ln:pro_0091
+choice "Hwita's tail is thumping against the bench.":
+    -> "Hold Hwita's muzzle and keep perfectly still." #ln:pro_0092
+        [stage: You wrap both arms around the dog. She sighs fishily into your ear and goes quiet. You make yourself small. You make yourself into a shadow.]
+    -> "Creep closer and peek through the gap in the door." { set pro_osric_saw_you } #ln:pro_0093
+        [stage: You leave Hwita to her fish and inch forward until you can see through the crack: your father with his back to the wall, your uncle with his back to you, a single lamp between them.]
+osric(mood=angry): The Danes hold Jorvik, brother. *Jorvik!* They'll be at our walls by harvest. Pay them. Silver is cheaper than blood. #ln:pro_0094
+eadwulf(mood=angry): You feed a wolf once and it comes back every winter, hungrier. #ln:pro_0095
+eadwulf(mood=angry): Haldwick has never paid tribute. Not to Picts, not to Mercians, and not to heathens. #ln:pro_0096
+osric(mood=angry): Then Haldwick will burn, and you can have your principles carved on your gravestone. #ln:pro_0097
+osric(mood=angry): Half the lords of Northumbria have already paid. The king himself pays! Do you think you're holier than the king? Braver than Jorvik? #ln:pro_0098
+eadwulf(mood=neutral): I think Jorvik paid and Jorvik fell anyway. I think every penny we send south buys an axe that comes back north. #ln:pro_0099
+[stage: A long silence. The lamp gutters. When your father speaks again, his voice is tired, and gentler.]
+eadwulf(mood=sad): Osric. You are my brother. There'll always be a place for you at my table. #ln:pro_0100
+[stage: A pause.]
+eadwulf(mood=neutral): But never in my seat. #ln:pro_0101
+cutscene cs_pro_tapestry_1
+// quest pro_ring: The Boar's-Head Ring
+{ quest pro_ring active "A silver ring shaped like a boar's head, on your uncle Osric's hand while he begged your father to pay the Danes. You did not know then why you remembered it." }
+[stage: Your father pushes past him and back into the noise of the hall. Your uncle stays a moment longer, alone with the lamp. Then he follows.]
+if pro_osric_saw_you:
+    [stage: At the door he stops. He turns his head, very slowly, and looks straight through the gap at you.]
+    osric(mood=smile): Well, well. Little pitchers have big ears. #ln:pro_0102
+    [stage: He crouches. He is smiling, the warm, crinkled smile he wears for guests, and his voice is soft as fleece.]
+    osric(mood=smile): Grown men say foolish things when they've drunk, Aldric. Your father and I love each other very much. Brothers quarrel. You and Leofrun quarrel, don't you? #ln:pro_0103
+    player: Yes, Uncle. #ln:pro_0104
+    osric(mood=smile): There. So this is nothing. And nothing is not worth repeating, is it? Not to your father. Not to Cenwulf. Not to anyone. #ln:pro_0105
+    [stage: He taps your nose with one finger. The boar's-head ring is very cold.]
+    osric(mood=smile): Good boy. Off to bed with you. It's a long night, and wolves are about. #ln:pro_0106
+    think: I didn't know why my stomach felt like ice. He was smiling. Uncle Osric is always smiling. #ln:pro_0107
+else:
+    [stage: He does not see you. He passes so close that the hem of the green robe brushes Hwita's nose, and is gone.]
+    think: *Never in my seat.* I thought it was about the chair. Uncle Osric always wants to sit in Father's chair when Father is out hunting. I thought that was all. #ln:pro_0108
+goto dlg_pro_night
+
+=== dlg_pro_night
+[stage: place=haldwick_yard, look=haldwick_yard_night, fx=fog, cam=drift]
+[amb: night]
+[music: tension]
+[stage: The feast ends the way feasts end: a slow collapse of songs into snores. Thegns sleep where they fall, on benches, under tables, in the straw by the doors.]
+[stage: Your nurse puts you to bed in the bower beside the hall, with Leofrun curled against your back like a hot little loaf. Your bandaged hand throbs with every heartbeat.]
+[stage: From the bower's shutter you watched Cenwulf walk the wall at dusk, as he does every night, and test the postern bar with both hands. Strong as the rock itself.]
+[stage: You wake in the dead of the night. Something is wrong. It takes you a moment to know what.]
+[stage: Hwita always sleeps across the bower door. The door is open a crack, and Hwita is not there.]
+leofrun_child(mood=sad): *(mumbling, asleep)* ...wolf-queen... Hwita... #ln:pro_0109
+if pro_promised_leofrun:
+    think: I promised to guard her castle. Hwita is part of the castle. I'll find her and bring her back before Leofrun wakes up. #ln:pro_0110
+else:
+    think: If Hwita's out in the yard, the bishop's men will catch her and beat her for the fish. I have to find her first. #ln:pro_0111
+[stage: You slip out of the blankets. The floor is freezing. You take your cloak and nothing else and ease the door open.]
+[stage: The yard is a lake of fog and moonlight. Torches gutter on the wall-walk. A few guards drowse by the brazier at the main gate; a few drunks are still singing in the stables. You must cross the yard without being seen and sent back to bed.]
+// The Night Yard
+encounter stealth enc_pro_yard mission=pro_yard armour=wool place=haldwick_yard look=haldwick_yard_night:
+    win:
+        [stage: You reach the seaward corner of the yard, where the wall runs down to the postern. No one saw you. You are a wolf in the reeds.]
+goto dlg_pro_postern
+
+=== dlg_pro_postern
+[stage: place=haldwick_yard, look=haldwick_yard_night, fx=fog, cam=zoom_in]
+[amb: night]
+[music: tension]
+[stage: The postern is a low, black door in the seaward wall, sunk deep in the stone and barred with a beam of oak as thick as your body. Beyond it is a steep path down to the strand. You have never once seen it open.]
+[stage: You hear a sound. It is very small and very clear in the fog: the scrape of wood on iron. A bolt sliding.]
+cutscene cs_pro_postern_1
+{ codex hooded_man }
+think: The ring. I know that ring. I *know* that ring. #ln:pro_0112
+choice "The Danes are in the yard. They have not seen you yet." timer=10:
+    -> "Scream for the guards!" { set pro_postern_screamed } #ln:pro_0113
+        [sfx: scream]
+        [stage: You scream until your throat tears. “DANES! DANES AT THE POSTERN!” A guard by the brazier lurches to his feet, fumbles for his spear, turns towards your voice—]
+        [stage: An axe takes him in the chest before he can shout. Another guard runs for the horn. You scream again. You scream until someone, somewhere on the wall, finally blows it.]
+        think: I warned them. I did. It was already too late. #ln:pro_0114
+    -> "Run for the hall. Run for Father." { set pro_postern_ran } default #ln:pro_0115
+        [stage: You run. You run as you have never run in your life, bare feet slapping the frozen mud, your bandaged hand clutched to your chest. Behind you, a Dane shouts something in a language you don't know, and laughs.]
+        [stage: A horn finally blows on the wall. Too late. Far too late.]
+    -> "“Hwita!” Call the dog." { set pro_postern_hwita } #ln:pro_0116
+        [stage: “Hwita!” From somewhere in the fog comes a deep, furious bark, and a great white shape hurls itself at the first Dane through the gate and bears him to the ground.]
+        [stage: The man howls. You hear the dog snarl, and then you are running, because Cenwulf told you, always know where the door is, and the door is full of axes.]
+        [stage: You do not see what happens to Hwita. You never find out.]
+goto dlg_pro_attack
+
+=== dlg_pro_attack
+cutscene cs_pro_attack_1
+goto dlg_pro_table
+
+=== dlg_pro_table
+[stage: place=haldwick_hall, look=haldwick_hall_burning, fx=embers, cam=shake]
+[amb: fire]
+[music: battle]
+[stage: Through the gap between the table and the floor you can see the hall: a red cave full of smoke and running shapes. You can see your father's legs, planted wide. You can see his sword.]
+[sfx: sword]
+[stage: The first Dane who comes at him falls across the hearth. The second loses his hand. The third gets inside his guard and your father kills him with the pommel, the way Cenwulf taught you never to do because it's a trick for old men.]
+[stage: Three Danes dead at his feet. The rest hang back, shouting to each other, waiting.]
+think: He's winning. Father's winning. Nobody can beat Father. #ln:pro_0117
+[stage: Then the shouting stops. Through the smoke, through the burning doorway, a man steps into the hall.]
+cutscene cs_pro_table_1
+{ codex hrolf }
+think: Don't move. Whatever you hear. Don't move. Don't move. Don't move. #ln:pro_0118
+[sfx: fire_whoosh]
+[stage: The huge man wipes his axe on your father's cloak. Then he turns, and puts his boot against the high table, and kicks it over.]
+[stage: place=haldwick_hall, look=haldwick_hall_burning, fx=embers, cam=zoom_in]
+[stage: Light and heat crash down on you. You are on your back in the rushes with your bloody hand in your mouth, and the scarred man is looking down at you.]
+hrolf(mood=smile, lang=norse): There's the whelp. Our friend paid for the whole litter. #ln:pro_0119
+think: I didn't understand the words. I understood the axe. He lifted it the way you'd lift a stick to kill a rat. #ln:pro_0120
+[sfx: heartbeat]
+[stage: A huge hand closes on his wrist and stops the axe at the top of its arc.]
+cutscene cs_pro_table_2
+{ codex sigtrygg }
+hrolf(mood=angry, lang=norse): He doesn't need to say it. A boy grows. A boy remembers. #ln:pro_0121
+sigtrygg(mood=neutral, lang=norse): A boy forgets, if he's raised right. Look at him, Hrolf. Look. He's chewing his own hand to keep quiet. #ln:pro_0122
+[stage: The grey-bearded man lets go of the axe and crouches in front of you, close, so close you can smell the smoke and sweat on him. His eyes are pale and hard and, somehow, not unkind.]
+sigtrygg(mood=neutral, lang=english): Name, boy? #ln:pro_0123
+think: He speaks English. Badly, like a Frisian. He killed my father. No. The other one killed my father. They're the same. They're all the same. #ln:pro_0124
+choice "The grey Dane waits for your answer. The hall burns around you." timer=15:
+    -> "“Aldric. Son of Eadwulf.”" { set name_said; name +1 } #ln:pro_0125
+        [stage: Your voice comes out cracked and small, but it comes out. You say it the way your father would have said it.]
+        sigtrygg(mood=smile, lang=norse): Brave. A brave fool, like his father. #ln:pro_0126
+        hrolf(mood=angry, lang=norse): Brave fools grow into brave men with long memories. #ln:pro_0127
+    -> "(Say nothing. Stare at him.)" { set stayed_silent; name -1 } default #ln:pro_0128
+        [stage: You say nothing. You look at him. You look at him with everything you have, and you do not blink, and you do not cry.]
+        sigtrygg(mood=smile, lang=norse): Not a word. Not a tear. Look at those eyes, Hrolf. #ln:pro_0129
+        hrolf(mood=angry, lang=norse): I see them. I've seen them on wolves, right before I killed them. #ln:pro_0130
+    -> "(Spit in his face.)" { set spat_at_sigtrygg; name -1 } #ln:pro_0131
+        [stage: You spit. It is mostly blood from your hand. It hits him square in the beard.]
+        [stage: For a moment the whole hall seems to hold its breath. Then the grey Dane throws back his head and laughs, a great bark of a laugh, and wipes his beard with the back of his fist.]
+        sigtrygg(mood=smile, lang=norse): Ha! Odin's ravens, he has teeth. #ln:pro_0132
+        hrolf(mood=angry, lang=norse): Then pull them. #ln:pro_0133
+sigtrygg(mood=neutral, lang=norse): This one has wolf's eyes. #ln:pro_0134
+[stage: He stands and lifts you under one arm like a sack of meal. You kick. It makes no difference at all.]
+sigtrygg(mood=smile, lang=norse): Ulfr, then. That's your name now. #ln:pro_0135
+hrolf(mood=angry, lang=norse): Sigtrygg— #ln:pro_0136
+sigtrygg(mood=angry, lang=norse): Touch him, Hrolf, and you'll answer to me. #ln:pro_0137
+think: “Ulfr.” I didn't know it was a word. I didn't know it was going to be my name for the next fifteen years. #ln:pro_0138
+// quest pro_night: The Night of Wolves
+{ quest pro_night done "Haldwick fell in a single night. A hooded man opened the postern. A scarred Dane killed your father in front of the high table. A grey-bearded jarl carried you out of the fire and called you Ulfr." }
+goto dlg_pro_carried
+
+=== dlg_pro_carried
+cutscene cs_pro_carried_1
+[stage: look=longship_sea_night, fx=ash, cam=drift]
+[amb: sea]
+[music: sorrow]
+if pro_promised_leofrun:
+    think: I promised her. For ever and ever. I promised. #ln:pro_0139
+else:
+    think: She's alone in there. She's four. She's alone in there. #ln:pro_0140
+choice "The ship is pulling away from the strand.":
+    -> "Scream her name across the water." { set pro_called_for_leofrun; name +1 } #ln:pro_0141
+        player(mood=hurt): LEOFRUN! *LEOFRUN!* #ln:pro_0142
+        [stage: You scream it until your voice is gone. The Danes at the oars glance at you and then away, the way men look away from a dog howling over a dead master.]
+        [stage: The grey Dane says nothing. He sits down beside you on the sea-chest and puts his cloak over your shoulders, and you hate him, and you are too cold to throw it off.]
+    -> "Go still. Stare at the fire until there is nothing left to see." { name -1 } #ln:pro_0143
+        [stage: You do not scream. You sit on the sea-chest where they dropped you and you watch Haldwick burn until it is only a red star on the edge of the world, and then not even that.]
+        sigtrygg(mood=neutral, lang=norse): Wolf's eyes. Ha. Not one tear. #ln:pro_0144
+        [stage: He puts his cloak over your shoulders. You hate him. You are too cold to throw it off.]
+[stage: Haldwick sinks into the dark behind you. Ahead there is only the sea.]
+goto dlg_pro_montage_871
+
+=== dlg_pro_montage_871
+cutscene cs_pro_montage_871_1
+goto dlg_pro_training
+
+=== dlg_pro_training
+[stage: place=sigtrygg_steading, look=training_yard, fx=dust, cam=drift]
+[amb: wind]
+[music: title]
+[stage: The training yard is a square of beaten earth between the longhall and the byre, fenced with wattle and littered with broken practice-shields. In the summer it is dust. In the winter it is mud. Today it is both.]
+[stage: Jarl Sigtrygg the Grey stands in the middle of it with a wooden sword in one hand and a linden shield on his arm, and he is grinning the way he only grins at a fight.]
+sigtrygg(mood=smile): Four winters you've been watching my men in this yard. Four winters with your nose on that fence like a calf at a gate. Today you come in. #ln:pro_0145
+sigtrygg(mood=smile): Pick it up. No, the *small* shield. You're not Thor. #ln:pro_0146
+[stage: He tosses you a practice sword. It is heavier than Cenwulf's wooden swords were. Everything here is heavier.]
+think: Cenwulf used to say feet apart. Sigtrygg says the same thing in a different language. I hate that they're the same. #ln:pro_0147
+sigtrygg(mood=neutral): First, words. A man who can't name his tools can't use them. What do we call this? #ln:pro_0148
+[stage: He raps his sword against your shield.]
+choice "What do you call the sword?":
+    -> "“*Sverð.*” (Answer in Norse.)" { bond.sigtrygg +1; set pro_norse_answer; name -1 } #ln:pro_0149
+        sigtrygg(mood=smile): *Sverð.* Good. And when a skald sings of it? #ln:pro_0150
+        player: The wound-wand. The blood-snake. Odin's flame. #ln:pro_0151
+        sigtrygg(mood=smile): Ha! Listen to him. You've been sneaking into the skald's corner, haven't you? Good. A man should know what he'll be called when he's dead. #ln:pro_0152
+    -> "“Sword.” (Answer in English.)" { set pro_english_answer; name +1 } #ln:pro_0153
+        [stage: Sigtrygg's grin goes away. Not angry. Just gone, like a lamp turned down.]
+        sigtrygg(mood=neutral): In this yard we speak the tongue the gods understand, boy. #ln:pro_0154
+        sigtrygg(mood=sad): ...Your Saxon word is fine. Keep it. Keep it somewhere safe. But when you fight beside my men, you'll shout in Norse, or they'll take you for the enemy in the dark. #ln:pro_0155
+        think: He didn't take the word from me. He told me to keep it. I don't understand him at all. #ln:pro_0156
+    -> "“A stick.” (He's holding a wooden sword.)" { bond.sigtrygg +1 } #ln:pro_0157
+        [stage: Sigtrygg looks at the wooden sword in his hand. He looks at you. Then he laughs so loud that the goats in the byre start bleating.]
+        sigtrygg(mood=smile): A stick! He's right, the little bastard. A stick! Hah! #ln:pro_0158
+        sigtrygg(mood=smile): Fine. When I hit you with this *stick*, you'll call it whatever you like. #ln:pro_0159
+[sfx: footstep]
+[stage: Someone vaults the wattle fence. A girl of ten with red-gold hair in two lopsided braids, a scraped chin, and a knife in her belt that is far too big for her.]
+{ codex eydis }
+eydis_young(mood=angry): Father! You said *I* could fight him first! You promised! #ln:pro_0160
+sigtrygg(mood=smile): I said you could fight him when he was ready. He's not ready. Look at him. He holds a sword like a spoon. #ln:pro_0161
+eydis_young(mood=smile): Then I'll win quicker. #ln:pro_0162
+[stage: She turns that grin on you: sharp, gap-toothed, fearless. It is the same girl who sang to you in the dark. She has never once mentioned it, in daylight.]
+eydis_young(mood=smile): Saxon. Here. You can borrow it. #ln:pro_0163
+[stage: She holds out the too-big knife, hilt first.]
+choice "Eydis holds out her knife.":
+    -> "Take it. “I'll give it back when I beat you.”" { bond.eydis +1; set pro_eydis_friend } #ln:pro_0164
+        eydis_young(mood=smile): Then you'll be keeping it for ever. Ha! #ln:pro_0165
+        [stage: She punches your arm, hard, and climbs the fence to watch, swinging her legs.]
+        think: Nobody here has ever given me anything they didn't have to. Except her. And the songs. #ln:pro_0166
+    -> "“I'm not a Saxon.” (Don't take it.)" { name -1 } #ln:pro_0167
+        eydis_young(mood=smile): Ha. Then why do you talk Saxon in your sleep? #ln:pro_0168
+        [stage: Before you can answer she is back on top of the fence, swinging her legs and humming one of the night-songs, loudly, just to annoy you.]
+        think: I don't. I don't talk Saxon in my sleep. ...Do I? #ln:pro_0169
+sigtrygg(mood=neutral): Enough. Shield up, Ulfr. Show me your feet. #ln:pro_0170
+sigtrygg(mood=neutral): I'll go slow. Watch my shoulders, not my sword; the shoulder moves first. Block when I strike. Strike when I've struck. Don't be a hero. #ln:pro_0171
+[music: battle]
+// The First Lesson: Sigtrygg
+encounter combat enc_pro_training mode=duel enemies=sigtrygg_training lose=retry tutorial=true place=sigtrygg_steading look=training_yard:
+    win:
+        [sfx: cheer]
+        [stage: Your wooden sword gets past his shield and raps him on the knuckles. Not hard. But it gets there.]
+        [stage: Sigtrygg looks at his hand for a long moment. Eydis, on the fence, has stopped humming.]
+        sigtrygg(mood=smile): ...Well. Well, well. #ln:pro_0172
+        eydis_young(mood=angry): He was going *slow*, Father said so! #ln:pro_0173
+        sigtrygg(mood=smile): I was. Not that slow. #ln:pro_0174
+        { bond.sigtrygg +1; xp +10 }
+[music: title]
+[stage: Afterwards you sit together on the edge of the horse-trough, the jarl and the boy, while Eydis practises throwing her knife at the byre door and misses with tremendous enthusiasm.]
+sigtrygg(mood=neutral): You fight like someone taught you before. Someone who knew his trade. The feet. The way you keep your elbow in. #ln:pro_0175
+player: Cenwulf. My father's shield-man. #ln:pro_0176
+sigtrygg(mood=neutral): Hm. Then he taught you well. I hope I didn't kill him. #ln:pro_0177
+[stage: He says it simply, the way he says everything. Not cruel. Not sorry. Just a thing that might have happened.]
+choice "Something has been sitting on your chest for four years.":
+    -> "Tell him about the man at the postern." { set pro_told_sigtrygg_gate } #ln:pro_0178
+        player: That night. Before you came. I saw a man open the little gate. A Saxon, in a hood. He had a silver ring. Like a boar. #ln:pro_0179
+        [stage: Sigtrygg does not move. He is looking at the byre door, where Eydis's knife has finally stuck, quivering.]
+        [stage: He is quiet for a long time. Long enough that you think he hasn't heard. Long enough that you start to wish you hadn't said it.]
+        sigtrygg(mood=neutral): Children dream, Ulfr. #ln:pro_0180
+        player: It wasn't a dream. I saw him. I saw his ring. #ln:pro_0181
+        sigtrygg(mood=sad): You were eight, and it was dark, and the world was burning. Children dream. #ln:pro_0182
+        [stage: He gets up. He puts his big scarred hand on your head, the way your father used to, and then takes it away quickly, as if the hair were hot.]
+        sigtrygg(mood=sad): Let the dead sleep, boy. They've earned it. #ln:pro_0183
+        think: He didn't say I was lying. He never said I was lying. He just said children dream. #ln:pro_0184
+    -> "Ask him why he saved you." #ln:pro_0185
+        player: Why did you stop him? The one with the scar. Why didn't you let him kill me? #ln:pro_0186
+        sigtrygg(mood=neutral): Hrolf. #ln:pro_0187
+        [stage: He says the name like a man spitting out a bone.]
+        sigtrygg(mood=sad): Because you had wolf's eyes. Because I had a daughter and no son. Because I'd done enough that night that I wanted to carry one thing out of the fire instead of into it. #ln:pro_0188
+        sigtrygg(mood=neutral): Pick whichever reason you like. They're all true. #ln:pro_0189
+        think: He said “enough that night”. I didn't ask what he meant. I was twelve. I didn't want to know. #ln:pro_0190
+    -> "Say nothing. Watch Eydis miss." #ln:pro_0191
+        [stage: You say nothing. Sigtrygg says nothing. Eydis misses the door eleven times in a row and invents a new curse for every miss.]
+        [stage: It is the most comfortable silence you have had in four years.]
+sigtrygg(mood=neutral): Listen to me now, because I'll say this once and then I'll deny it to anyone who asks. #ln:pro_0192
+sigtrygg(mood=neutral): Four winters you've answered to Ulfr like a dog answers to a whistle: slow, and looking over its shoulder. No more of that. #ln:pro_0193
+sigtrygg(mood=smile): The boy from that hall is ash. I watched it burn. The one standing in my yard with a stick in his hand and my daughter's knife in his belt is Ulfr, and he eats at my table, and any man who calls him anything else answers to me. #ln:pro_0194
+choice "“What is your name?”":
+    -> "“Ulfr.”" { bond.sigtrygg +1; name -1 } #ln:pro_0195
+        sigtrygg(mood=smile): Ulfr. Good. Say it like that every time. #ln:pro_0196
+        think: It's easier. That's the terrible thing. It's so much easier. #ln:pro_0197
+    -> "“...Ulfr. Here.”" #ln:pro_0198
+        sigtrygg(mood=neutral): Here. Hm. That's a Saxon answer, boy, but it's an honest one. It'll do. #ln:pro_0199
+        think: Here, I'm Ulfr. Somewhere else, there might still be someone called Aldric. Somewhere very far away. #ln:pro_0200
+    -> "(Look him in the eye and say nothing.)" { name +1 } #ln:pro_0201
+        [stage: Sigtrygg waits. You say nothing. He snorts, half annoyed and half proud.]
+        sigtrygg(mood=smile): Stubborn. Fine. I'll call you Ulfr, and you'll answer when you're hungry. Which will be about supper. #ln:pro_0202
+        [stage: He is right. When the horn blows for supper and he bellows “ULFR!”, you come.]
+        think: I came. Every time. That's how it happens. Not all at once. One supper at a time. #ln:pro_0203
+{ playerAge teen; playerName Ulfr }
+goto dlg_pro_montage_875
+
+=== dlg_pro_montage_875
+cutscene cs_pro_montage_875_1
+{ codex ulfr_teen }
+[stage: look=army_march, fx=dust, cam=shake]
+sigtrygg(mood=angry): Shoulder to my shoulder, Ulfr. Shield over Asgeir's. When they push, you lean. When I say stab, you stab. When I say nothing, you do nothing and you *stay alive*. #ln:pro_0204
+think: There are Saxons on the other side of that stream. Farmers. They look like the men who used to sing in my father's hall. #ln:pro_0205
+think: They look like they want to kill me. That makes it simpler. A little. #ln:pro_0206
+// First Shield-Wall: The Mercian Stream
+encounter shieldwall enc_pro_wall_training mission=training tutorial=true look=army_march:
+    lose:
+        [sfx: shield_hit]
+        { set pro_wall_broke; hp -10 }
+        [stage: Your shield gets hooked down. A spear-butt takes you in the mouth and you are on your back in the stream with the water closing over your face.]
+        [stage: A fist grabs your mail and hauls you up and backwards. Sigtrygg, roaring, swinging his axe one-handed over you while the line closes up again.]
+        sigtrygg(mood=angry): Up! UP! The wall bent, it didn't break! Get back in it! #ln:pro_0207
+        [stage: The fyrd breaks a little after that. Not because of you. You stand in the second rank, spitting blood and stream-water, and you do not move your feet again.]
+        sigtrygg(mood=neutral): Everyone falls in the first wall, boy. The ones worth anything get up. #ln:pro_0208
+    win:
+        [sfx: cheer]
+        { set pro_wall_held; xp +15 }
+        [stage: The fyrd breaks. It happens all at once, the way ice breaks: one man runs, and then the whole wall is running, throwing down shields, splashing back across the stream.]
+        sigtrygg(mood=angry): HOLD! Hold the wall! Let them run! You don't chase a broken fyrd into a wood, not unless you want to learn what a Saxon billhook does to your knees! #ln:pro_0209
+        sigtrygg(mood=smile): ...You held. First wall, and you held. Your feet never moved. #ln:pro_0210
+goto dlg_pro_farmstead
+
+=== dlg_pro_farmstead
+[stage: place=first_raid_farmstead, look=burning_farmstead, fx=embers, cam=drift]
+[amb: fire]
+[music: tension]
+[stage: Afterwards, the farms. That is what the fyrd was for: to stand between the Danes and the farms. Now nothing does.]
+[stage: The steading by the stream is burning when you reach it. Hrolf's men are already in the byre, dragging out a squealing pig. Somebody has fired the thatch for no reason except that thatch burns.]
+[stage: You go round the back of the longhouse, because there might be silver buried by the back door, because Asgeir says Saxons always bury silver by the back door.]
+[stage: There is no silver. There is a boy.]
+{ codex saxon_boy }
+[stage: He is about your age. Filthy, barefoot, in a tunic that was once blue. He has backed himself into the angle of the wall and the woodpile, and he is holding a pitchfork at you with both hands, and the pitchfork is shaking.]
+saxon_boy(mood=shock, lang=english): Please. Please, I've a mother, I've two sisters, please... #ln:pro_0211
+think: English. Northumbrian English, almost. The way the fishermen spoke at Haldwick. #ln:pro_0212
+think: I understand every word. None of the others do. #ln:pro_0213
+[sfx: footstep]
+[stage: Hooves behind you. Hrolf, on a captured horse much too small for him, his bearskin over the saddle, his axe resting across his thighs. Two of his men walk beside him, grinning.]
+hrolf(mood=smile, lang=norse): Well, pup? Show us whose son you are. #ln:pro_0214
+saxon_boy(mood=shock, lang=english): Please. *Please.* I didn't fight, I never fought, I only stayed for the pigs. Please, for the love of Christ... #ln:pro_0215
+think: Whose son. He knows exactly what he's asking. They all do. They're waiting to see which one I am. #ln:pro_0216
+choice "The boy's pitchfork is shaking. Hrolf is watching.":
+    -> "Spare him. (In English, quietly: “Run. Now.”)" { set spared_saxon_boy; folk +5; kin -5; name +1 } #ln:pro_0217
+        [stage: You step aside. Just one step, enough to leave a gap between you and the woodpile.]
+        player(mood=neutral, lang=english): Run. Now. #ln:pro_0218
+        [stage: He stares at you. He understands. You see him understand: a Dane, in Danish mail, speaking to him in his own tongue.]
+        [stage: Then he drops the pitchfork and runs, past the woodpile, over the ditch, into the trees by the stream, and is gone.]
+        hrolf(mood=smile, lang=norse): Ha! He *slipped* you, pup! Thor's balls, did you see that? Too slow. Too slow, or too soft. #ln:pro_0219
+        [stage: His men laugh. Hrolf doesn't, quite. He looks at you a moment longer than the joke needs, then wheels the little horse away.]
+        think: He knows. He didn't hear the words, but he knows. #ln:pro_0220
+    -> "Kill him." { army +10; set killed_saxon_boy; kin +5; name -1 } #ln:pro_0221
+        [stage: You step in. He jabs with the pitchfork, wild and too late. You take it on your shield the way Sigtrygg taught you, and you step through, and it is over very quickly.]
+        [sfx: sword]
+        [stage: He makes a small sound. Then nothing. He was about your age. He had a mother and two sisters.]
+        hrolf(mood=smile, lang=norse): Maybe the Saxon pup has teeth after all. #ln:pro_0222
+        [stage: Hrolf sounds almost surprised. He nods to you, once, the way one warrior nods to another, and rides on. His men slap your back as they pass.]
+        think: It was easy. I keep waiting for it to have been hard. It was easy. #ln:pro_0223
+goto dlg_pro_ships
+
+=== dlg_pro_ships
+[stage: look=longship_sea_night, fx=fog, cam=drift]
+[amb: sea]
+[music: sorrow]
+[stage: That night the ships lie on a Mercian mud-bank with fires burning along the shore. The men drink the farm's ale and sing about the fyrd running. You sit by yourself on a sea-chest and clean blood out of the rings of your mail with a stick.]
+[stage: Sigtrygg finds you there. He sits down beside you, heavily, the way he always sits, as if the ground had personally offended him.]
+if spared_saxon_boy:
+    sigtrygg(mood=neutral): Hrolf's telling the story of the pig-boy who slipped past you. He tells it well. Everyone's laughing. #ln:pro_0224
+    sigtrygg(mood=neutral): I heard you, Ulfr. I was by the byre. I heard what you said to him. #ln:pro_0225
+    [stage: Your hands go still on the mail.]
+    sigtrygg(mood=sad): Mercy is a luxury, boy. Be sure you can afford it. #ln:pro_0226
+    choice "Sigtrygg waits for your answer.":
+        -> "“He was no threat to anyone.”" #ln:pro_0227
+            sigtrygg(mood=neutral): Today. Boys grow. Boys remember. Hrolf said that to me once, about another boy. #ln:pro_0228
+            [stage: He looks at you sidelong. Then away, out at the dark water.]
+            sigtrygg(mood=smile): I didn't listen to him either. #ln:pro_0229
+        -> "“It won't happen again.”" { name -1 } #ln:pro_0230
+            sigtrygg(mood=neutral): Hm. Don't make promises to me. Make them to yourself, and see which ones you keep. #ln:pro_0231
+        -> "“I couldn't. He spoke like home.”" { bond.sigtrygg +1; name +1 } #ln:pro_0232
+            [stage: Sigtrygg is quiet for a long time.]
+            sigtrygg(mood=sad): Aye. I thought it might be that. #ln:pro_0233
+            sigtrygg(mood=neutral): Don't say that to anyone else, Ulfr. Not to Eydis. Not to Hrolf. *Especially* not to Hrolf. #ln:pro_0234
+else:
+    sigtrygg(mood=neutral): Hrolf's singing your praises. Did you know? Sigtrygg's pup has teeth. He's made it into a verse. It's a bad verse. #ln:pro_0235
+    [stage: He doesn't sound proud. He doesn't sound anything.]
+    sigtrygg(mood=neutral): First kill that wasn't in a wall? #ln:pro_0236
+    choice "Sigtrygg waits.":
+        -> "“He had a pitchfork. It was him or me.”" { name -1 } #ln:pro_0237
+            sigtrygg(mood=neutral): Aye. That's what you tell yourself. It's even true, mostly. #ln:pro_0238
+            sigtrygg(mood=sad): Keep telling it. It gets easier to believe each time. That's the trouble with it. #ln:pro_0239
+        -> "“He begged. In English. I understood all of it.”" { bond.sigtrygg +1; name +1 } #ln:pro_0240
+            [stage: Sigtrygg puts one hand on the back of your neck and squeezes, once, hard. He doesn't say anything for a long while.]
+            sigtrygg(mood=sad): Then you'll carry him. That's fair. Every man should carry one or two. #ln:pro_0241
+            sigtrygg(mood=neutral): Just don't carry so many you can't stand up. #ln:pro_0242
+        -> "(Say nothing. Keep scrubbing.)" #ln:pro_0243
+            [stage: You scrub at the rings. The blood has dried into them. It does not come out.]
+            sigtrygg(mood=neutral): Hm. #ln:pro_0244
+            [stage: He sits with you until the fires burn down, and then he goes to sleep, and you don't.]
+think: Sixteen winters. Eight of them Saxon, eight of them Dane. I'm exactly half of each. I don't know which half is holding the sword. #ln:pro_0245
+cutscene cs_pro_ships_1
+goto dlg_ch01_start

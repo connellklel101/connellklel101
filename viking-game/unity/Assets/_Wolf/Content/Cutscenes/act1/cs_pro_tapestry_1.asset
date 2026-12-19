@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_pro_tapestry_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_pro_tapestry_1
+  Sequence: dlg_pro_tapestry
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Your uncle does not answer. He only lifts his cup.
+    Backdrop: haldwick_hall_feast
+    Camera: zoomIn
+    Ambient: 
+    Sfx: heartbeat
+    Fx: smoke
+    Fade: 
+  - Caption: His hand tightens on the silver until the knuckles whiten. On his finger, a ring worked into the shape of a boar's head catches the lamplight.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 
+  - Caption: Of course, brother. Of course. I only want what's best for Haldwick.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

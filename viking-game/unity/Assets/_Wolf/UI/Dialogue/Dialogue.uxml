@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Shared/Theme.uss" />
+    <Style src="Dialogue.uss" />
+    <ui:VisualElement name="root" class="dlg-root" picking-mode="Ignore">
+        <ui:VisualElement name="fade" class="dlg-fade" picking-mode="Ignore" />
+        <ui:VisualElement name="caption" class="dlg-caption dlg-hidden" picking-mode="Ignore">
+            <ui:Label name="caption-text" class="dlg-caption-text" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bottom" class="dlg-bottom" picking-mode="Ignore">
+            <ui:VisualElement name="choices" class="dlg-choices dlg-hidden">
+                <ui:Label name="prompt" class="dlg-prompt" />
+                <ui:VisualElement name="timer" class="dlg-timer">
+                    <ui:VisualElement name="timer-fill" class="dlg-timer-fill" />
+                </ui:VisualElement>
+                <ui:VisualElement name="options" class="dlg-options" />
+            </ui:VisualElement>
+            <ui:VisualElement name="line" class="dlg-line dlg-hidden" picking-mode="Ignore">
+                <ui:Label name="speaker" class="dlg-speaker" />
+                <ui:Label name="text" class="dlg-text" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="skip" class="dlg-skip dlg-hidden" picking-mode="Ignore">
+            <ui:VisualElement name="skip-fill" class="dlg-skip-fill" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

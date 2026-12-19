@@ -1,0 +1,826 @@
+// act1/ch01.saga: converted from the prototype by Tools/saga-export/convert.mjs. After the first conversion this file is the source (tech 6.2).
+
+=== dlg_ch01_start
+// Act I: The Wolf · Fifteen winters later
+chapter ch01 "Ulfr Sigtryggsson" place=sigtrygg_steading year=882
+{ codex ulfr; playerAge adult; playerName Ulfr }
+[music: title]
+[amb: wind]
+cutscene cs_ch01_start_1
+goto dlg_ch01_arrive
+
+=== dlg_ch01_arrive
+[stage: place=sigtrygg_steading, look=steading_winter, fx=snow, cam=drift]
+[amb: wind]
+[music: feast]
+[stage: The snow in the yard is trampled to brown slush by a hundred boots. Sleighs and horses crowd the fence; half the Danes between here and the river have come to Sigtrygg's Yule, and some of them have brought their whole households and all their dogs.]
+[stage: Kolfaxi, your black warhorse, snorts at the smell of so many strangers and tries to bite a sleigh-pony. You let him. It is Yule.]
+[sfx: footstep]
+[stage: Old Asgeir, Sigtrygg's hirdman since before you were born, limps across the yard with a torch. He looks at the stag. He looks at you.]
+asgeir(mood=smile): One stag. All day in the woods and you bring back *one* stag. When I was your age I'd have brought back three and a bear. #ln:ch01_0001
+player(mood=smile): When you were my age the bears were afraid of your breath. #ln:ch01_0002
+asgeir(mood=smile): Ha! They still are. Get inside, Saxon. The jarl's been asking for you since noon, and your sister's been asking for you since breakfast, and *she* has a knife. #ln:ch01_0003
+think: Saxon. Asgeir has called me that since I was eight. From him it's a pet name, like calling a big dog “Tiny”. From other men it isn't. #ln:ch01_0004
+choice "Asgeir takes Kolfaxi's bridle.":
+    -> "“Give the stag to the cooks. Tell them the liver's for you.”" { kin +2 } #ln:ch01_0005
+        asgeir(mood=smile): The *liver*? Odin's eye, boy, you'll make an old man weep. May your shield never split. #ln:ch01_0006
+    -> "“Who's here tonight?”" #ln:ch01_0007
+        asgeir(mood=neutral): Everyone who owes the jarl a favour, and everyone he owes one to. Thorvald the godi came down from the grove at noon, smelling like a goat. The skald Hallbjorn's drunk already. #ln:ch01_0008
+        asgeir(mood=angry): And Hrolf came. With his whole crew. And that nephew of his. #ln:ch01_0009
+        [stage: He spits into the snow.]
+        asgeir(mood=neutral): Guest-right. The jarl says guest-right. So we smile, and we pour, and we count the spoons after. #ln:ch01_0010
+        think: Hrolf. Here. Under this roof. Every Yule I hope he won't come, and every Yule he comes. #ln:ch01_0011
+    -> "(Say nothing. Look up at the hall.)" #ln:ch01_0012
+        [stage: You look up at the hall. Its roof is a long black ridge against the stars, its gable-ends carved into dragon heads. Its walls are built on the stones of an older Saxon house that stood here once and burned.]
+        think: Danish roof, Saxon stones. Somebody should carve that on my grave. #ln:ch01_0013
+[stage: You stamp the snow from your boots. The doors swing open on a wall of heat, smoke and noise.]
+goto dlg_ch01_hall_entry
+
+=== dlg_ch01_hall_entry
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=zoom_in]
+[amb: crowd]
+[music: feast]
+[sfx: door]
+[stage: Sigtrygg's hall at Yule is a world. Fifty men and women at the long tables, a hundred more crammed on the benches along the walls. The long-fire down the middle roars under a whole roasting boar. Shields hang on every post: red, white, black, the painted beasts of a dozen crews.]
+[stage: Over the high seat hang Sigtrygg's own shield and the antlers of a stag he killed the year Eydis was born. Somebody has hung mistletoe on the antlers. Somebody else has hung a sock.]
+[stage: You take your place at the high table, to the right of the empty high seat. A horn of ale is already waiting there. You don't get to drink it.]
+[stage: Eydis drops onto the bench beside you like a falling tree and takes your drinking horn out of your hand.]
+{ codex eydis }
+eydis(mood=smile): You're brooding again. You brood like a Christian. #ln:ch01_0014
+player: I'm thinking. #ln:ch01_0015
+eydis(mood=smile): Same thing, with you. #ln:ch01_0016
+[stage: She drinks. Deeply. Your ale. Twenty-one winters old, red-gold braids wound with silver wire, a shieldmaiden's arms and a grin like a drawn knife. She is wearing her good dress tonight, and her seax over it.]
+eydis(mood=smile): Father's going to make a speech. Look proud. He's been practising. #ln:ch01_0017
+player: Practising? #ln:ch01_0018
+eydis(mood=smile): In the byre. To the cows. I heard him. He does a voice. #ln:ch01_0019
+eydis(mood=smile): He got to the end and the brindle cow mooed and he said “thank you” to her. *Thank you.* To a cow, Ulfr. #ln:ch01_0020
+think: Fifteen winters at this table. She's been stealing my ale for all of them. #ln:ch01_0021
+[sfx: door]
+[amb: wind]
+cutscene cs_ch01_hall_entry_1
+{ codex hrolf; codex bjarki }
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=drift]
+think: The hand that held the axe. Fifteen Yules he's drunk in this hall, and every Yule I've smiled at him, because Sigtrygg asked me to. #ln:ch01_0022
+think: Sigtrygg made me swear it when I was twelve. Never under his roof. Never at his table. The Army is our bread, he said. Hrolf is the Army. #ln:ch01_0023
+eydis(mood=neutral): Breathe, brother. You're crushing my wrist. #ln:ch01_0024
+[stage: You look down. Your hand is on her wrist, under the table, and it is white at the knuckles. You let go.]
+eydis(mood=smile): Hrolf's a pig in a bearskin. Ignore him. It's Yule. Nobody kills anybody at Yule; it's bad luck for the harvest. #ln:ch01_0025
+eydis(mood=smile): Father won't stand for a while yet. He's waiting until they've all had enough ale to laugh at his jokes. Go on, make the rounds. Be charming. Try, anyway. #ln:ch01_0026
+// quest ch1_yule: Yule at Sigtrygg’s Hall
+{ quest ch1_yule active "It is Yule at the steading. Sigtrygg is going to make a speech. Hrolf Bone-Breaker, who killed your father, has come with his crew and his nephew Bjarki. Keep the peace." }
+goto dlg_ch01_hall
+
+=== dlg_ch01_hall
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=drift]
+[amb: crowd]
+[music: feast]
+if ch1_hall_seen:
+    [stage: The feast roars on. The boar is down to its ribs. At the high seat, Sigtrygg is mouthing words to himself and pretending to be interested in his cup.]
+else:
+    { set ch1_hall_seen }
+    [stage: Smoke, song, the smell of pork fat and wet fur. A dog steals a rib. Two of Hrolf's men are arm-wrestling across a trestle with a pile of hack-silver between them. The skald is tuning his harp, badly.]
+choice "The hall is yours, for a little while.":
+    -> "Stay with Eydis a while." if !ch1_talked_eydis #ln:ch01_0027
+        goto dlg_ch01_hall_eydis
+    -> "Go up to Sigtrygg at the high seat." if !ch1_talked_sigtrygg #ln:ch01_0028
+        goto dlg_ch01_hall_sigtrygg
+    -> "Listen to Hallbjorn the skald." if !ch1_heard_skald #ln:ch01_0029
+        goto dlg_ch01_hall_skald
+    -> "Follow the thrall woman carrying the ale." if !ch1_met_gytha #ln:ch01_0030
+        goto dlg_ch01_hall_thrall
+    -> "Pay your respects to Thorvald the Godi." if !ch1_met_godi #ln:ch01_0031
+        goto dlg_ch01_hall_godi
+    -> "Cross the hall to Hrolf's table. Guest-right demands a greeting." if !ch1_greeted_hrolf #ln:ch01_0032
+        goto dlg_ch01_hall_hrolf
+    -> "Take your seat. Sigtrygg is getting to his feet." #ln:ch01_0033
+goto dlg_ch01_toast
+
+=== dlg_ch01_hall_eydis
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=zoom_in]
+{ set ch1_talked_eydis }
+eydis(mood=smile): You're staying? With me? Not off to brood in a corner with the dogs? #ln:ch01_0034
+player: The dogs don't steal my ale. #ln:ch01_0035
+eydis(mood=smile): The dogs don't *love* you like I do. #ln:ch01_0036
+[stage: She pulls her seax from its sheath and spins it once on the table, point down, so it stands quivering in the board.]
+eydis(mood=smile): Father's going to tell the knife-throwing story. He always tells the knife-throwing story. I want a rematch first, so that when he tells it, it's *out of date*. #ln:ch01_0037
+eydis(mood=smile): The knot on the third roof-post. One throw each. Loser drinks Asgeir's home-brewed mead. #ln:ch01_0038
+think: Asgeir's mead could strip tar off a ship. She's serious. #ln:ch01_0039
+[stage: She throws first. The seax turns twice in the smoky air and thunks into the post a finger's width from the knot. A few people at the nearest table cheer.]
+eydis(mood=smile): Beat that, Saxon. #ln:ch01_0040
+choice "You weigh her seax in your hand.":
+    -> "Take your time. Breathe out. Throw." { bond.eydis +1; set ch1_beat_eydis_knives } #ln:ch01_0041
+        [sfx: arrow]
+        [stage: You let the breath out of your chest until the hall goes quiet inside your head. The knife leaves your hand without you deciding it should.]
+        [stage: *Thunk.* Dead centre of the knot. The handle hums.]
+        eydis(mood=angry): ...Lucky. #ln:ch01_0042
+        [stage: She glares at the post for a long moment. Then she laughs, and punches you hard in the shoulder, and takes the cup of Asgeir's mead and drinks the whole thing in one long swallow without blinking.]
+        eydis(mood=smile): *Gods.* Oh, gods. That's not mead, that's a *curse*. Fine. Fine! Twice. You've beaten me twice. I'm going to have to kill you in your sleep. #ln:ch01_0043
+    -> "Throw hard and fast, the way you would in a fight." #ln:ch01_0044
+        [sfx: arrow]
+        [stage: You throw it like you mean it. The seax slams into the post so hard the beam shivers, a hand's breadth below the knot.]
+        eydis(mood=smile): Ha! Below the knot! You'd have hit him in the belly instead of the heart. Drink, Saxon, drink! #ln:ch01_0045
+        [stage: Asgeir's mead tastes like burning pine-pitch and regret. Eydis laughs so hard she has to hold onto the table.]
+        eydis(mood=smile): Though to be fair, a man stabbed in the belly is still having a very bad Yule. #ln:ch01_0046
+    // hint: Eydis hates being handed anything.
+    -> "Miss on purpose. Let her have it." { bond.eydis -1; set ch1_let_eydis_win } #ln:ch01_0047
+        [stage: You throw it wide. Deliberately wide. It clatters off the post and skids under a bench.]
+        [stage: Eydis does not cheer. She looks at the knife. She looks at you. Her eyes go narrow.]
+        eydis(mood=angry): Don't you *ever* do that to me again. #ln:ch01_0048
+        player: Do what? I missed. #ln:ch01_0049
+        eydis(mood=angry): You hit a raven off a branch at forty paces last summer. You didn't miss. You *gave*. I don't want anything you give me because you feel sorry for me. #ln:ch01_0050
+        [stage: She drinks Asgeir's mead herself, the whole cup, out of pure spite, and coughs until her eyes stream.]
+[stage: She retrieves the seax and sheathes it, then sits back down, close, her shoulder against yours. For a while she just watches the hall.]
+eydis(mood=sad): Mother would have liked this Yule. She liked it loud. #ln:ch01_0051
+[stage: At the high seat, beside Sigtrygg's cup, there is a second cup, full, that nobody touches. There has been one every Yule for five winters.]
+choice "Eydis is looking at the cup.":
+    -> "“Tell me about her. Tell me something I don't know.”" { bond.eydis +1; set ch1_asked_eydis_mother } #ln:ch01_0052
+        eydis(mood=neutral): Something you don't know? You were *there*, Ulfr. You knew her as long as I did, almost. #ln:ch01_0053
+        eydis(mood=smile): ...She was afraid of geese. Did you know that? Ragnhild Sharp-Tongue, who once broke a man's nose with a ladle, was afraid of *geese*. She made me promise never to tell Father. #ln:ch01_0054
+        eydis(mood=sad): Five winters dead and there's still no stone for her. Father keeps saying next year. A good rune-stone costs more silver than we've got after the harvest we had. #ln:ch01_0055
+        eydis(mood=smile): One day I'm going to carve it myself. With my own hands. And it's going to have a goose on it, just to annoy her. #ln:ch01_0056
+        think: Ragnhild used to slap my ears for talking English in her kitchen, and then slip me honey when Sigtrygg wasn't looking. I miss her too. #ln:ch01_0057
+    -> "“She'd have liked seeing you beaten at knives, too.”" #ln:ch01_0058
+        eydis(mood=smile): She'd have liked seeing you *try*. #ln:ch01_0059
+        [stage: But she bumps your shoulder with hers, and some of the sadness goes out of her face.]
+    -> "(Say nothing. Just sit with her.)" { bond.eydis +1 } #ln:ch01_0060
+        [stage: You say nothing. After a while, she leans her head on your shoulder, just for a moment, and then sits up straight as though it never happened.]
+        eydis(mood=smile): If you tell anyone I did that, I'll tell everyone you cried at your first blot. #ln:ch01_0061
+        player: I didn't cry at my first blot. #ln:ch01_0062
+        eydis(mood=smile): You did. A *goat*, Ulfr. You cried over a goat. #ln:ch01_0063
+goto dlg_ch01_hall
+
+=== dlg_ch01_hall_sigtrygg
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=zoom_in]
+{ set ch1_talked_sigtrygg }
+[stage: Jarl Sigtrygg the Grey sits in his high seat like an old oak someone has thrown a cloak over. The two braids of his beard are white now, not grey. He is turning his cup round and round in his big scarred hands and moving his lips.]
+sigtrygg(mood=neutral): Don't. Whatever you're going to say, don't. I'm remembering. #ln:ch01_0064
+player: Eydis says you practised. To the cows. #ln:ch01_0065
+sigtrygg(mood=angry): Eydis is a liar and a sneak and the gods' own punishment for my youth. #ln:ch01_0066
+sigtrygg(mood=smile): ...The brindle cow liked it. #ln:ch01_0067
+[stage: He sets down the cup. His eyes go past you, down the hall, to where Hrolf has taken the best bench nearest the fire as though it were his own.]
+sigtrygg(mood=neutral): You saw who came. #ln:ch01_0068
+choice "Sigtrygg is watching your face.":
+    -> "“The man who killed my father is drinking your ale.”" { name +1 } #ln:ch01_0069
+        [stage: Sigtrygg doesn't flinch. He never flinches.]
+        sigtrygg(mood=neutral): Aye. And the man who burned your father's hall is pouring it. #ln:ch01_0070
+        sigtrygg(mood=sad): I was there too, Ulfr. You know that. I've never hidden it. Hrolf killed a lot of fathers in his time. So have I. So, by now, have you. #ln:ch01_0071
+        sigtrygg(mood=neutral): That's war. It isn't murder. If it were, we'd all hang, and there'd be nobody left to cut the rope. #ln:ch01_0072
+        think: He says it like a lesson he learned so long ago it's worn smooth. I've heard it a hundred times. Tonight it doesn't fit in my ear right. #ln:ch01_0073
+    -> "“I'll keep the peace. For you.”" { bond.sigtrygg +1; kin +3 } #ln:ch01_0074
+        sigtrygg(mood=neutral): For me. Hm. #ln:ch01_0075
+        [stage: He reaches out and grips your forearm, warrior to warrior, and holds it a moment longer than he needs to.]
+        sigtrygg(mood=smile): You're a better son than I deserve. Don't tell Eydis I said that; she'll want it carved on something. #ln:ch01_0076
+    -> "“Why do you still drink with him?”" #ln:ch01_0077
+        sigtrygg(mood=neutral): Because the Army is our bread, and Hrolf is the Army now. #ln:ch01_0078
+        sigtrygg(mood=neutral): Old Arnbjorn speaks at the Thing, but Arnbjorn is seventy winters old and walks with two sticks. Hrolf has eight ships and a thousand spears who'd follow him into Hel if he promised them silver on the other side. #ln:ch01_0079
+        sigtrygg(mood=sad): You don't refuse a man like that a seat at Yule. Not unless you want to see what he does with a refusal. #ln:ch01_0080
+sigtrygg(mood=smile): Now go away. I have a speech, and you're in it, and if you stand there looking at me like that I'll forget all the good parts and only remember the part about the bite. #ln:ch01_0081
+player: What bite? #ln:ch01_0082
+sigtrygg(mood=smile): Go *away*, boy. #ln:ch01_0083
+goto dlg_ch01_hall
+
+=== dlg_ch01_hall_skald
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=pan_right]
+{ set ch1_heard_skald }
+[stage: Hallbjorn the skald has taken the stool by the long-fire, where the heat makes his red face redder. He is a small round man with a voice three times his size and a harp with a cracked frame that he refuses to replace, because, he says, it has *character*.]
+[stage: Hrolf's men are throwing him hack-silver and shouting for the old songs. He gives them one.]
+[sfx: drum]
+hallbjorn(mood=smile): *Hear how the Bone-Breaker came to the rock-hall, where the Saxon sat swollen on silver and pride...* #ln:ch01_0084
+hallbjorn(mood=smile): *The sea-steeds were stabled at moon-dark beneath it; the wall that had stood for three hundred winters opened, as if the gods themselves lifted the bar.* #ln:ch01_0085
+hallbjorn(mood=smile): *Then the wound-wand was red and the ring-giver fell, and the raven was fed on the meat of the hall-lord, and the fire-wolf ate the roof!* #ln:ch01_0086
+[sfx: cheer]
+[stage: Hrolf's crew bellow and drum the tables with their fists. Hrolf himself doesn't cheer. He only lifts his cup, slowly, towards the skald.]
+think: *As if the gods themselves lifted the bar.* Not the gods. A man with a ring. I saw him. #ln:ch01_0087
+think: ...I was eight. Sigtrygg says children dream. #ln:ch01_0088
+{ set ch1_skald_haldwick }
+choice "The skald bows to the applause and his eye falls on you.":
+    -> "Toss him silver. “Something else. Something with a woman in it.”" { set ch1_paid_skald; kin +2; silver -5 } #ln:ch01_0089
+        hallbjorn(mood=smile): Ah! Sigtrygg's son has taste! The Lay of Thrym, then, where mighty Thor wears a wedding-veil and eats a whole ox! #ln:ch01_0090
+        [stage: The hall howls with laughter before he has sung three lines. Even some of Hrolf's men are grinning. The rock-hall is forgotten.]
+        hallbjorn(mood=smile): *(aside, low, as you pass)* For a generous man, I'll put you in a verse one day, Ulfr. A good one. With *no* goats in it. #ln:ch01_0091
+        think: Five silver to make a song go away. I'd have paid fifty. #ln:ch01_0092
+    -> "Ask him for the rest of it. All of it." { name +1 } #ln:ch01_0093
+        player: Sing the rest. What happened to the hall-lord's children? #ln:ch01_0094
+        [stage: The skald blinks. He is drunk, but not so drunk that he doesn't know whose foster son is asking.]
+        hallbjorn(mood=sad): The... the song doesn't say, lord. Songs don't bother with children. Children don't swing swords. #ln:ch01_0095
+        hallbjorn(mood=neutral): Though men say a daughter lived. Raised by kin, in the rebuilt hall. Men say a great many things in Jorvik market. #ln:ch01_0096
+        think: A daughter. Leofrun. *Men say.* They say a great many things. I've heard that twice in fifteen years, and both times from drunks. #ln:ch01_0097
+        think: I promised myself, the second time, that I'd stop listening for it. #ln:ch01_0098
+    -> "Laugh along. Raise your cup to the Bone-Breaker's verse." { army +2; name -1 } #ln:ch01_0099
+        [stage: You lift your cup. Across the hall, Hrolf sees it and lifts his, a sliver of a smile in that black beard.]
+        [stage: The ale tastes of nothing at all.]
+        think: Ulfr laughs at the song. Ulfr always laughs at the song. That's how you know he's Ulfr. #ln:ch01_0100
+goto dlg_ch01_hall
+
+=== dlg_ch01_hall_thrall
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=pan_left]
+{ codex gytha; set ch1_met_gytha }
+[stage: A thrall woman is working her way down the long tables with a heavy jug of ale: a Saxon by her look, thirty-odd winters, headscarf, iron collar, eyes kept down. Gytha. She came to the steading with the autumn tribute from somewhere up the coast.]
+[stage: At the end of the table where Hrolf's crew sit, a huge drunk with a belly like a barrel grabs her wrist as she pours. Orm, they call him. Orm Ale-Belly. The jug tips. Ale soaks his lap.]
+orm_ale_belly(mood=angry, lang=norse): Clumsy Saxon *bitch*. Look what you've done. Look at it! #ln:ch01_0101
+gytha(mood=shock, lang=english): Forgive me, lord. Forgive me. I didn't understand, I... #ln:ch01_0102
+[stage: Orm hauls back his fist. The men around him grin and lean in to watch.]
+choice "Nobody else is moving.":
+    -> "(In Norse, loud and flat:) “Not under my father's roof, Orm.”" { army -3; set ch1_defended_gytha; folk +3 } #ln:ch01_0103
+        player(mood=angry, lang=norse): Not under my father's roof, Orm. It's Yule. Hit a thrall in Sigtrygg's hall and you're hitting Sigtrygg's silver. #ln:ch01_0104
+        [stage: Orm turns his head. He is drunk, but not drunk enough to forget who he is speaking to, or how many of Sigtrygg's men are within a sword's reach.]
+        orm_ale_belly(mood=angry, lang=norse): Saxons stick together, eh? Like flies on dung. #ln:ch01_0105
+        player(mood=smile, lang=norse): Saxons pour your ale, Orm. I'd be nice to them. They know where you sleep. #ln:ch01_0106
+        [stage: Laughter, along the table. Not with Orm. At him. He lets go of her wrist with a shove and wipes at his lap, muttering.]
+        think: Hrolf's men will remember that. Good. Let them. #ln:ch01_0107
+    -> "Say nothing now. Help her afterwards, quietly." { set ch1_spoke_english_gytha; folk +2 } #ln:ch01_0108
+        [stage: You say nothing. Orm's fist comes down; not hard, by his standards. She staggers against the bench and doesn't cry out. The men laugh and turn back to their ale.]
+        [stage: When she crouches to gather the spilled cups, you crouch beside her as though you've dropped something yourself.]
+        player(mood=neutral, lang=english): Are you hurt? #ln:ch01_0109
+    -> "Laugh with Hrolf's men. It isn't your business." { army +2; set ch1_laughed_at_gytha; folk -3 } #ln:ch01_0110
+        [stage: You laugh. It is easy; everyone else is laughing. Orm's blow knocks her against the bench. She does not cry out. She gathers the cups and moves on down the table.]
+        [stage: As she passes you, she lifts her eyes for one moment. There is nothing in them at all.]
+        think: She heard me laugh. She doesn't know I understood every word she said. Better that way. ...Isn't it? #ln:ch01_0111
+if ( ch1_defended_gytha || ch1_spoke_english_gytha ):
+    [stage: Later, by the ale-barrels in the shadows at the back of the hall, she finds you. She keeps her eyes down. Her voice is so low you almost miss it.]
+    gytha(mood=sad, lang=english): You speak like home, lord. #ln:ch01_0112
+    gytha(mood=neutral, lang=english): I heard it before. In the yard, when the horse kicked you in the autumn. You swore at it in English. Good Northumbrian English, like a fisherman's son. #ln:ch01_0113
+    player(mood=smile, lang=english): Fishermen swear better than Danes. #ln:ch01_0114
+    [stage: Something like a smile, there and gone.]
+    gytha(mood=sad, lang=english): Thank you. I won't forget it. #ln:ch01_0115
+    gytha(mood=sad, lang=english): Lord... if a Saxon were to ask a Saxon for help. Not for herself. For... for two others. Would he listen? #ln:ch01_0116
+    [stage: Before you can answer, a steward bellows for ale at the far end of the hall. She flinches, and is gone.]
+    think: Two others. She didn't say who. Thralls don't have much, but most of them had someone, once. #ln:ch01_0117
+    think: In this hall I'm a jarl's son. In her eyes I'm something else. I don't know which of us is right. #ln:ch01_0118
+goto dlg_ch01_hall
+
+=== dlg_ch01_hall_godi
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=smoke, cam=zoom_in]
+{ codex thorvald; set ch1_met_godi }
+[stage: Thorvald the Godi sits alone, as he always does, in the darkest corner of the hall, where the smoke gathers under the roof. He wears his antlered hood even indoors. His white beard is braided with small bones, and his rune-staff leans against the wall beside him like a second, quieter old man.]
+[stage: People leave a space around him at every feast. Nobody says why.]
+thorvald(mood=neutral): Sigtrygg's wolf. Sit. You smell of the forest. Good. Better than smelling of the Christ-god's incense. #ln:ch01_0119
+thorvald(mood=neutral): Midwinter comes in nine nights. We go up to the grove for the great blot. Odin has given this steading a good year: fat harvest, no sickness, ships home whole. He will want his due. #ln:ch01_0120
+player: He always wants his due. #ln:ch01_0121
+thorvald(mood=neutral): He always *gets* his due. The wanting is ours. Remember that, when you are standing in the grove. #ln:ch01_0122
+[stage: His old eyes go to your right hand, to the white line across your palm.]
+thorvald(mood=neutral): Odin marks his own. Some with a lost eye, some with a hanging-scar. Some with a cut across the hand where a man holds his sword. #ln:ch01_0123
+thorvald(mood=neutral): Do you want to know what the runes say of you, Saxon-born? Yule is a thin night. They speak clearly when the year turns. #ln:ch01_0124
+choice "Thorvald is already reaching for the bag at his belt.":
+    -> "“Cast them.”" { set ch1_rune_reading } #ln:ch01_0125
+        [sfx: drum]
+        [stage: He spills the little bone tiles onto a square of white linen and stirs them with one long finger, murmuring in a Norse so old you only catch one word in three. Then he draws three, without looking, and lays them in a row.]
+        thorvald(mood=neutral): ᚦ. *Thurs.* The thorn. The giant at the gate. Danger, and a thing that must be broken through. #ln:ch01_0126
+        thorvald(mood=neutral): ᚱ. *Raido.* The road. A long riding. A journey further than you think. #ln:ch01_0127
+        thorvald(mood=neutral): And... ᛟ. *Othala.* Inheritance. Land. The hall of the fathers. #ln:ch01_0128
+        [stage: He looks at the three runes for a long time. He does not look pleased.]
+        thorvald(mood=neutral): A thorn, a road, and a home. You will go a very long way, wolf, to come back to where you started. And something waits at the gate. #ln:ch01_0129
+        think: The hall of the fathers. Whose fathers? I have two. One's ash and one's drunk. #ln:ch01_0130
+    -> "“I'd rather not know.”" #ln:ch01_0131
+        thorvald(mood=smile): Ha. Wise. Most men who hear their runes spend the rest of their lives running towards them, or away. Both roads end in the same place. #ln:ch01_0132
+        [stage: He ties the bag shut again, but you notice he keeps his hand on it.]
+    -> "“The Christ-priests say fortune-telling is a sin.” (Bait him.)" { name +1 } #ln:ch01_0133
+        [stage: Thorvald's face does not change. Only the bones in his beard click, very softly, as he turns his head to look at you properly.]
+        thorvald(mood=angry): Do they. And which Christ-priest taught you that, Sigtrygg's son? Some fat bishop in a hall that burned? #ln:ch01_0134
+        thorvald(mood=neutral): Careful. The gods hear what you say at Yule. They are patient, but they keep count. #ln:ch01_0135
+        think: I don't know why I said that. It came out of somewhere very old. #ln:ch01_0136
+goto dlg_ch01_hall
+
+=== dlg_ch01_hall_hrolf
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=smoke, cam=zoom_in]
+[music: tension]
+{ set ch1_greeted_hrolf }
+[stage: Every step down the hall to Hrolf's table feels like walking out onto thin ice. His crew watch you come. Some grin. Some put their hands on the table, near their knives, not quite touching.]
+[stage: Hrolf does not get up. He sits with his back to a post, the bearskin open, a bone in one hand. He finishes chewing before he looks at you.]
+hrolf(mood=neutral): Sigtrygg's pup. #ln:ch01_0137
+hrolf(mood=smile): You've grown. I remember when you fit under a table. #ln:ch01_0138
+[stage: A couple of his older men laugh. Bjarki, beside him, laughs loudest, without knowing what the joke is.]
+think: He remembers. Of course he remembers. He wants me to know he remembers. #ln:ch01_0139
+choice "Hrolf waits, chewing.":
+    -> "“And I remember who kicked it over.”" { army -5; set ch1_defied_hrolf; name +1 } #ln:ch01_0140
+        [stage: The laughter at the table stops. Hrolf puts down the bone. He wipes his fingers on his beard, very carefully, one at a time.]
+        hrolf(mood=neutral): Good. #ln:ch01_0141
+        hrolf(mood=smile): A man should remember the things that happen to him. It keeps him careful. #ln:ch01_0142
+        hrolf(mood=neutral): I remember things too, pup. I remember every man who ever looked at me the way you're looking at me now. I could tell you where every one of them is buried. #ln:ch01_0143
+        think: My hand is on my knife. I don't remember putting it there. Under Sigtrygg's roof. Never under Sigtrygg's roof. #ln:ch01_0144
+    -> "“Welcome to my father's hall, Hrolf. Drink deep.”" { army +5; set ch1_welcomed_hrolf; name -1 } #ln:ch01_0145
+        [stage: You pour for him yourself, from the jug on his table, the way a host's son should. Your hand does not shake. You are proud of that and ashamed of it at the same time.]
+        hrolf(mood=smile): Guest-right from Sigtrygg's pup. Well, well. He's taught you manners. #ln:ch01_0146
+        hrolf(mood=smile): Some Saxons are wiser than others, you know. Some of them pay us to stay away. Silver every spring, and we leave their fields alone. A sensible arrangement. #ln:ch01_0147
+        hrolf(mood=smile): You should meet one or two, pup. You'd have a lot to talk about. #ln:ch01_0148
+        think: I don't know what he means. I know he means something. #ln:ch01_0149
+    -> "(Say nothing. Hold his eye until he looks away.)" { set ch1_stared_hrolf } #ln:ch01_0150
+        [stage: You say nothing. You look at him. The way you looked at a grey-bearded Dane once, on your back in the rushes, a long time ago.]
+        [stage: Hrolf looks back. The noise of the hall seems to fall away around the two of you. A heartbeat. Two. Five.]
+        [stage: Hrolf does not look away. Hrolf never looks away. But at the end of it he smiles, slowly, and that is somehow worse.]
+        hrolf(mood=smile): Wolf's eyes. Sigtrygg always said so. #ln:ch01_0151
+        hrolf(mood=neutral): I've killed a lot of wolves. #ln:ch01_0152
+[stage: Bjarki leans across the table. Up close he is younger than you thought, a year or two younger than you, with a fresh blue line tattooed up the side of his throat that is still scabbed at the edges.]
+bjarki(mood=smile): Is it true you still pray to the nailed god when you think no one's looking? My cousin says he saw you cross yourself before the Pictish fight. #ln:ch01_0153
+player: Your cousin was hiding behind the baggage carts during the Pictish fight. I'm surprised he saw anything. #ln:ch01_0154
+[stage: Hrolf's men roar. Bjarki goes red to the roots of his shaved scalp. Hrolf doesn't laugh. He watches his nephew's face, then yours, like a man watching two dogs circle.]
+bjarki(mood=angry): Laugh now, Saxon. It's a long winter. #ln:ch01_0155
+think: There it is. He's been wanting this all night. He wants it more than he wants his supper. #ln:ch01_0156
+goto dlg_ch01_hall
+
+=== dlg_ch01_toast
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=zoom_in]
+[amb: crowd]
+[music: feast]
+[stage: You take your place at the high table. Eydis slides your drinking horn back to you, empty, with enormous dignity.]
+[sfx: toast]
+[stage: Sigtrygg stands, and bangs his cup three times on the table. The hall goes quiet in waves, from the high seat back to the doors, until even Hrolf's men have stopped talking.]
+sigtrygg(mood=smile): Fifteen winters ago I sailed home with a gift nobody wanted. #ln:ch01_0157
+sigtrygg(mood=smile): A Saxon whelp who bit me on the hand the first night. #ln:ch01_0158
+[sfx: cheer]
+[stage: Laughter rolls down the hall. Sigtrygg holds up his left hand and shows them the little white crescent of teeth-marks at the base of his thumb, and the laughter doubles.]
+if spat_at_sigtrygg:
+    sigtrygg(mood=smile): And that was *after* he spat in my beard. Odin's ravens, I said, he has teeth. I didn't know he meant to prove it. #ln:ch01_0159
+if stayed_silent:
+    sigtrygg(mood=smile): Not a word out of him for a whole winter. Not one. I thought I'd brought home a mute. Then he learned Norse, and now I can't shut him up. #ln:ch01_0160
+if name_said:
+    sigtrygg(mood=smile): He told me his name like a jarl's son, with the roof burning over his head. I knew then I'd have trouble with him. #ln:ch01_0161
+think: He tells it like a saga. Like it happened to somebody else. Maybe, for him, it did. #ln:ch01_0162
+sigtrygg(mood=smile): That whelp has stood in eleven shield-walls, killed a Pictish chief, and beaten my daughter at knife-throwing. #ln:ch01_0163
+sigtrygg(mood=smile): Once. #ln:ch01_0164
+if ch1_beat_eydis_knives:
+    eydis(mood=angry): TWICE! *Twice*, now, as of tonight, and I let him both times! #ln:ch01_0165
+    sigtrygg(mood=smile): Twice? Ha! She did not. She did not, either time. Look at her face! #ln:ch01_0166
+else:
+    eydis(mood=smile): I let him! #ln:ch01_0167
+    sigtrygg(mood=smile): She did not. #ln:ch01_0168
+[sfx: cheer]
+[stage: The whole hall is laughing now. Even Hrolf's men. Sigtrygg waits for it to settle, and when he speaks again his voice has changed. Not loud. It doesn't need to be.]
+sigtrygg(mood=smile): The gods gave me one child of my body, and she is a great trial to me. #ln:ch01_0169
+sigtrygg(mood=neutral): Then they gave me another, out of the fire. I didn't ask for him. I wasn't sure I wanted him. I've been sure every day since. #ln:ch01_0170
+[stage: He raises his cup to you.]
+sigtrygg(mood=smile): Ulfr Sigtryggsson. My son. #ln:ch01_0171
+[sfx: cheer]
+[stage: The hall roars. Fists on tables, cups raised, a hundred voices shouting your name. Eydis is shouting loudest of all, standing on the bench.]
+[stage: Sigtrygg reaches up and lifts something from around his own neck: a small iron hammer on a thong, black with age and smooth with handling. Thor's hammer. You have never once seen him without it.]
+sigtrygg(mood=neutral): This was my father's. It's stood in every shield-wall I ever stood in. Eleven of them, I'd have said, until you passed me. #ln:ch01_0172
+sigtrygg(mood=smile): It's warm. Don't let it get cold. #ln:ch01_0173
+cutscene cs_ch01_toast_1
+{ bond.sigtrygg +1; set thor_hammer_given; give thor_hammer }
+choice "The hammer is warm in your hand.":
+    -> "Put it on. Let them see it." { set ch1_hammer_worn; kin +5; name -1 } #ln:ch01_0174
+        [stage: You hang it around your neck, outside your mail, where every man in the hall can see it. A fresh roar goes up. Sigtrygg's eyes are suspiciously bright.]
+        think: Sigtrygg's hammer. Sigtrygg's son. It fits. Why does it fit so easily? #ln:ch01_0175
+    -> "Without thinking, touch it to your lips." { set ch1_hammer_kissed; name +1 } #ln:ch01_0176
+        [stage: You lift it to your mouth and kiss it, quickly, before you hang it round your neck. It is only afterwards that you realise where that gesture came from.]
+        [stage: Bishop Wigmund, in Haldwick chapel, kissing the gold cross before the Mass. Every man in the hall in a line behind him, doing the same.]
+        [stage: Thorvald, in his dark corner, is watching you. So is Eydis, with an odd look on her face. Nobody else seems to have noticed.]
+        think: Some things go deeper than names. #ln:ch01_0177
+    -> "Close your scarred fist around it. Say nothing." { bond.sigtrygg +1 } #ln:ch01_0178
+        [stage: You close your fist around the hammer and say nothing at all, because you do not trust your voice. Sigtrygg sees. He nods once, gruffly, and sits down very fast.]
+        think: Cenwulf gave me this scar. Sigtrygg gave me this hammer. Two fathers' gifts in one hand. Neither of them asked me first. #ln:ch01_0179
+goto dlg_ch01_insult
+
+=== dlg_ch01_insult
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=drift]
+[music: tension]
+[stage: The cheering is still dying away when a bench scrapes, loudly, at the table by the fire.]
+cutscene cs_ch01_insult_1
+if spared_saxon_boy:
+    bjarki(mood=smile): I heard about you, Saxon. Your first raid. You let a pig-boy run squealing back to his sty because he cried at you in your mother's tongue. #ln:ch01_0180
+if killed_saxon_boy:
+    bjarki(mood=smile): Oh, I know, I know, my uncle says you killed a farm boy once. A farm boy with a *fork*. The skalds are still singing about it. #ln:ch01_0181
+if ch1_hammer_kissed:
+    bjarki(mood=smile): And did you all see him kiss Thor's hammer like a Christ-priest kissing his little cross? I saw it. *Everyone* saw it. #ln:ch01_0182
+eydis(mood=angry): *(under her breath)* Oh, he's dead. #ln:ch01_0183
+think: Every man in this hall is looking at me. Danes and Saxon thralls. Sigtrygg. Hrolf. They're all waiting to see whose son I am. #ln:ch01_0184
+think: Same question as the farmstead. Different man asking. #ln:ch01_0185
+choice "Your answer:":
+    -> "“Say that with a sword in your hand, Bjarki.”" { set ch1_answer_sword } #ln:ch01_0186
+        [stage: You don't stand up. You don't raise your voice. You don't need to; the hall is so quiet that a whisper would carry.]
+        player: Say that with a sword in your hand, Bjarki. #ln:ch01_0187
+        bjarki(mood=smile): Gladly, Saxon. *Gladly.* Name the ground. #ln:ch01_0188
+        [sfx: cheer]
+        [stage: The hall erupts. Half of it is cheering you. Half of it is cheering him. All of it is cheering the fight.]
+    -> "“I'd answer you, but I don't speak goat.”" { set ch1_answer_goat; kin +5 } #ln:ch01_0189
+        player: I'd answer you, Bjarki, but I don't speak goat. #ln:ch01_0190
+        [sfx: cheer]
+        [stage: For one heartbeat nothing happens. Then Asgeir, of all people, makes a long, mournful bleat, and the hall explodes.]
+        [stage: Men are laughing so hard they fall off benches. Eydis has her face in her hands and her shoulders are shaking. Even some of Hrolf's crew are grinning into their beards.]
+        [stage: Bjarki's face goes through red, to white, to something worse. He throws down his horn so hard it splits.]
+        bjarki(mood=angry): Then I'll teach you to speak iron. *Holmgang*, Saxon! I call you to the cloak! Before the gods and all these witnesses, I call you! #ln:ch01_0191
+    -> "Ignore him. Drink your ale." { army -5; set ch1_answer_ignored; kin -5 } #ln:ch01_0192
+        [stage: You pick up your horn, and find it empty, and pretend to drink anyway. You do not look at Bjarki. You do not look at anyone.]
+        [stage: Some of Hrolf's men start to laugh. It is not a nice sound.]
+        [stage: Then Sigtrygg sets down his cup. Very gently. Every man in the hall hears it.]
+        sigtrygg(mood=angry): My son does not sit while he is called a dog. #ln:ch01_0193
+        [stage: He does not look at you when he says it. He does not need to. You feel it like a slap.]
+        think: He's right. Gods, he's right. If I let it pass, every man in the Army will be saying it by the thaw. #ln:ch01_0194
+        player(mood=angry): Holmgang, then, Bjarki. Since you want it so badly. #ln:ch01_0195
+        bjarki(mood=smile): Ha! Took the old man to make you stand up, Saxon. I'll remember that, when I'm wiping your blood off my boots. #ln:ch01_0196
+[stage: Thorvald the Godi rises from his dark corner. He is so seldom seen standing that the hall falls quiet again just to watch him do it. He strikes his rune-staff once on the floor.]
+[sfx: drum]
+thorvald(mood=neutral): A challenge is made under this roof at Yule, before the god-posts and the fire. The gods have heard it. It cannot be unsaid. #ln:ch01_0197
+thorvald(mood=neutral): Holmgang, at dawn, on the river-meadow. One cloak, five ells square, pegged at its corners with hazel. Three shields each. The fight ends at first blood, at yielding, or at death. #ln:ch01_0198
+thorvald(mood=neutral): A man who steps off the cloak with one foot gives ground, and his honour with it. A man who steps off with both feet has fled. The victor chooses what becomes of the loser. That is the law. #ln:ch01_0199
+[stage: Hrolf stands at last. He stretches, slowly, like a bear coming out of a winter's sleep, and looks at Sigtrygg across the length of the hall.]
+hrolf(mood=smile): Let the gods judge, then. It's what they're for. #ln:ch01_0200
+sigtrygg(mood=neutral): Aye. Let them. #ln:ch01_0201
+[stage: Hrolf's eyes come to you. Then to his nephew. Then back to you. His smile doesn't move at all.]
+// quest ch1_holmgang: The Holmgang
+{ quest ch1_holmgang active "Bjarki, nephew of Hrolf, called you a Saxon dog at Sigtrygg's Yule feast. You meet him on the cloak at dawn: three shields each, first blood, yielding or death." }
+[music: feast]
+[stage: The feast goes on, after a fashion. It is louder than before, and much less merry. Men keep looking at you sidelong, the way you look at a horse you are thinking of betting on.]
+goto dlg_ch01_night
+
+=== dlg_ch01_night
+[stage: place=sigtrygg_steading, look=steading_winter, fx=snow, cam=drift]
+[amb: night]
+[music: sorrow]
+[stage: Long after midnight, you sit on the edge of the smithy forge in the yard, where the coals still give out a little heat. The snow has stopped. The stars are hard and white over the river. Behind you, the hall is a long hump of sleep and snoring.]
+[stage: Your weapons are laid out on the anvil in front of you. You have been looking at them for an hour without seeing them.]
+think: Bjarki is fast. Faster than me, probably. Reckless. He fights like he wants everyone to watch him do it. #ln:ch01_0202
+think: If I kill him, Hrolf will want my blood. If I spare him, Hrolf will say I'm soft, and every man in his crew will believe it. If I lose... #ln:ch01_0203
+think: If I lose, at least it's over. That's a coward's thought. I'm thinking it anyway. #ln:ch01_0204
+[sfx: footstep]
+[stage: Crunching snow. Eydis, wrapped in her father's spare cloak, which drags behind her like a bridal train. She has a jug in one hand and two cups in the other.]
+eydis(mood=smile): Not Asgeir's. I swear by Freyja. Real mead. I stole it from Father's own barrel. #ln:ch01_0205
+[stage: She sits down beside you on the forge, pours, and hands you a cup. For a while neither of you says anything.]
+eydis(mood=neutral): You know why he did it, don't you? Bjarki. It isn't about you being Saxon. Not really. #ln:ch01_0206
+eydis(mood=neutral): Hrolf's been in the south all autumn. Came back with more silver than he left with, and nobody knows where it came from. He's building something. He needs men who aren't Father's men. #ln:ch01_0207
+eydis(mood=angry): Everybody in the Army knows you're the best fighter in Father's house. If Bjarki beats you, then Father's house is weak, and Hrolf's is strong. That's the real holmgang. You're just standing on the cloak for it. #ln:ch01_0208
+think: She's right. She's usually right about things like this. She just usually says them while punching somebody. #ln:ch01_0209
+eydis(mood=neutral): So. Are you afraid? #ln:ch01_0210
+choice "Eydis is watching your face in the forge-glow.":
+    -> "“Yes.”" { bond.eydis +1; set ch1_told_eydis_afraid } #ln:ch01_0211
+        player: Yes. #ln:ch01_0212
+        [stage: She doesn't laugh. She doesn't tease. She just nods, slowly, as if you've told her something she already knew and was glad to hear anyway.]
+        eydis(mood=neutral): Good. The ones who aren't afraid are the ones who die stupid. Father says that. #ln:ch01_0213
+        eydis(mood=smile): I'm afraid too, if you want to know. Not of Bjarki. Of having to be nice to Father all winter if you get yourself killed. #ln:ch01_0214
+        eydis(mood=sad): So don't. #ln:ch01_0215
+    -> "“Of Bjarki? He fights like a drunk dancing.”" #ln:ch01_0216
+        eydis(mood=smile): Ha! He does, a bit. With that little hop before he swings. Did you see? Like a goat on a roof. #ln:ch01_0217
+        eydis(mood=neutral): ...But drunks dancing still break things, Ulfr. Don't get cocky. That's *my* job. #ln:ch01_0218
+    -> "“I'm afraid of what I'll do if I win.”" { bond.eydis +1 } #ln:ch01_0219
+        eydis(mood=neutral): Kill him, you mean. #ln:ch01_0220
+        player: Or not kill him. Either way, it's a choice. Either way, Hrolf's watching. #ln:ch01_0221
+        [stage: Eydis is quiet a long while. She turns her cup in her hands, a gesture so like her father's it makes your chest ache.]
+        eydis(mood=neutral): Then choose what you can live with. Not what Hrolf can live with. Not even what Father can. You're the one who has to sleep after. #ln:ch01_0222
+        eydis(mood=smile): That's the trouble with you, you know. You *think*. Most men just swing. #ln:ch01_0223
+eydis(mood=neutral): I'm holding your shields tomorrow, by the way. Don't argue. Asgeir's hands shake and anyone else would drop them on purpose for a share of Hrolf's silver. #ln:ch01_0224
+player: I wasn't going to argue. #ln:ch01_0225
+eydis(mood=smile): You were going to argue. You had the arguing face. #ln:ch01_0226
+[stage: She reaches past you and picks up each of your weapons in turn, weighing them the way she weighs everything: sceptically.]
+goto dlg_ch01_weapon
+
+=== dlg_ch01_weapon
+[stage: place=sigtrygg_steading, look=steading_winter, fx=snow, cam=zoom_in]
+eydis(mood=neutral): So. What are you taking onto the cloak? #ln:ch01_0227
+[stage: Three weapons on the anvil. Your sword, a gift from Sigtrygg when you came of age, with a plain iron hilt and a good Frankish blade. Your bearded axe, the one you carried against the Picts. And the long Dane axe, the two-hander, its haft as tall as your chin.]
+eydis(mood=smile): I say the big axe. Three shields don't last long against a Dane axe. Split them like kindling, one, two, three, and then he's got nothing between you and him but his pretty face. #ln:ch01_0228
+[sfx: footstep]
+[stage: Another set of boots in the snow, heavier. Sigtrygg, a cloak thrown over his nightshirt, his beard-braids undone for once. He looks older with them loose.]
+sigtrygg(mood=smile): The big axe. Ha. That's your mother speaking, girl. She'd have taken the big axe to a wedding. #ln:ch01_0229
+sigtrygg(mood=neutral): Take the sword, Ulfr. I've watched Bjarki fight since he was in swaddling. He's fast, but he's reckless. He overcommits after three missed blows: he swings, he misses, he swings harder, he misses, and the third time he throws his whole weight in. #ln:ch01_0230
+sigtrygg(mood=neutral): That third swing is your door. A sword finds a door better than an axe does. Parry, wait, parry, and *then*. #ln:ch01_0231
+eydis(mood=smile): Or, *or*, he hooks Bjarki's shield down with the bearded axe and bashes his teeth in. That's what you did to the Pict, isn't it? Hook and bash. Everyone talks about it. #ln:ch01_0232
+sigtrygg(mood=smile): That too. Gods help me, I've raised two of you who think a fight is a debate. #ln:ch01_0233
+sigtrygg(mood=neutral): It's your cloak, son. Your fight. Pick what your hand trusts. #ln:ch01_0234
+choice "What do you take onto the cloak?":
+    -> "The sword. Parry, wait, and find the door." { weapon sword } #ln:ch01_0235
+        [stage: You pick up the sword. It settles into your hand like it was waiting for you.]
+        sigtrygg(mood=smile): Good. Watch his shoulders, not his blade. Count his misses. *Three*, Ulfr. #ln:ch01_0236
+        eydis(mood=smile): Boring. Sensible and boring. You'll probably win. #ln:ch01_0237
+    -> "The bearded axe. Hook his shield, and break him." { weapon bearded_axe } #ln:ch01_0238
+        [stage: You pick up the bearded axe. The hooked edge of the blade, the beard, gleams in the forge-light.]
+        eydis(mood=smile): Ha! Hook and bash. He'll never see it coming. He never sees anything coming. #ln:ch01_0239
+        sigtrygg(mood=neutral): Keep your own shield close. He'll try to hook yours back, and he's quicker than you on the pull. #ln:ch01_0240
+    -> "The Dane axe. Split his shields like kindling." { weapon dane_axe } #ln:ch01_0241
+        [stage: You heft the Dane axe in both hands. Heavy. Slow. And when it lands, nothing on the cloak will stand in front of it.]
+        eydis(mood=smile): YES. That's my brother. Split him to the saddle! #ln:ch01_0242
+        sigtrygg(mood=neutral): Two hands on the haft means Eydis holds your shield in front of you, the old way, the way holmgangs were fought when I was young. Trust her arm. And every swing you miss, he gets a free one. Don't miss. #ln:ch01_0243
+        eydis(mood=smile): He won't miss. And if he does, I'll hit Bjarki with the shield. Nobody said I couldn't. #ln:ch01_0244
+sigtrygg(mood=neutral): Now. Bed, the both of you. You'll want to have slept, Ulfr, even if you don't sleep. #ln:ch01_0245
+[stage: Eydis goes. At the door of the hall she turns and looks back at you, and opens her mouth as if she means to say something more, and doesn't. Then she's gone.]
+[stage: Sigtrygg lingers a moment. He looks down at the hammer around your neck, and something passes over his face too quickly to name.]
+sigtrygg(mood=neutral): Whatever happens on that cloak, you're my son. Hrolf doesn't get to decide that. Nor Bjarki. Nor any god. #ln:ch01_0246
+sigtrygg(mood=smile): ...Get some sleep. #ln:ch01_0247
+[stage: He goes in. You stay by the forge until the coals are grey.]
+goto dlg_ch01_vigil
+
+=== dlg_ch01_vigil
+[stage: place=sigtrygg_steading, look=steading_winter, fx=snow, cam=drift]
+[amb: night]
+[music: sorrow]
+[stage: The cold comes up through the stone of the forge. Somewhere out on the river, ice cracks with a sound like a far-off sword-blow.]
+think: *A Saxon dog in mail.* Bjarki isn't clever. He doesn't need to be. He only said what half the Army thinks. #ln:ch01_0248
+think: I don't remember my mother's face. I remember my father's hands. I remember a hall with blue cloth and golden boars, and a dog called Hwita, and a little girl who said she was the wolf-queen. #ln:ch01_0249
+if pro_promised_leofrun:
+    think: I promised her for ever and ever. I was eight. Eight-year-olds promise everything. #ln:ch01_0250
+think: I remember all of it in English. Everything after that, I remember in Norse. #ln:ch01_0251
+think: Which one of me is going onto that cloak tomorrow? #ln:ch01_0252
+[stage: Without quite deciding to, you close your hand around the hammer at your throat. The iron is cold now. You think of the gods, and find that more than one answers.]
+choice "Before dawn, a man prays, or doesn't.":
+    -> "Pray to Thor. Strength for the arm, and a straight eye." { set ch1_prayed_thor; name -1 } #ln:ch01_0253
+        [stage: You pray to Thor the way Sigtrygg taught you: not on your knees, but standing, with your face to the north and the hammer in your fist. Red-beard, thunder-driver, giant-killer. Make my arm strong. Make my eye straight.]
+        [sfx: thunder]
+        [stage: Far off, over the hills to the west, something rumbles. Thunder, in winter. Or the ice on the river. Or nothing at all.]
+        think: Thor doesn't care where I was born. Thor cares whether I can swing. That's simpler. I like simpler. #ln:ch01_0254
+    -> "The old words come back without asking. *Pater noster, qui es in caelis...*" { set ch1_prayed_christ; name +1 } #ln:ch01_0255
+        [stage: You don't mean to. It is like a tune heard in childhood, coming back all at once. *Pater noster, qui es in caelis, sanctificetur nomen tuum...*]
+        if pro_confessed_cake:
+            [stage: One Pater Noster, before you sleep, said *properly*. Bishop Wigmund's penance, fifteen years late. You say it properly.]
+        else:
+            [stage: You get as far as *panem nostrum* and lose the rest. Fifteen years. You say the bit you remember twice.]
+        think: I'm wearing Thor's hammer and saying the Christ-prayer. If Thorvald saw me, he'd cut my throat himself. If Bishop Wigmund saw me, he'd faint. #ln:ch01_0256
+        think: Neither of them is here. Just me. Just both of me. #ln:ch01_0257
+    -> "No prayer. Gods didn't help Haldwick. Sharpen the blade instead." { set ch1_prayed_none } #ln:ch01_0258
+        [sfx: sword]
+        [stage: You take the whetstone from your belt and draw it along the edge, long and slow, the way Cenwulf did once, and Sigtrygg did after him. The sound is very loud in the frozen yard.]
+        think: Haldwick had a bishop and a chapel and a gold cross. Danes came anyway. Thor's men burned it, and Thor didn't save the Danes I watched die at the stream either. #ln:ch01_0259
+        think: The sharp end belongs to the other fellow. That's the only prayer I trust. #ln:ch01_0260
+[stage: Near dawn, you sleep a little, sitting up against the cold stone. You dream.]
+cutscene cs_ch01_vigil_1
+goto dlg_ch01_holmgang
+
+=== dlg_ch01_holmgang
+cutscene cs_ch01_holmgang_1
+{ codex bjarki_brother }
+[stage: place=sigtrygg_steading, look=holmgang_dawn, fx=snow, cam=zoom_in]
+bjarki_brother(mood=neutral): Three shields, Bjarki. Make them count. Uncle's watching. #ln:ch01_0261
+[stage: Behind Bjarki, holding his spare shields, stands one of his brothers: heavier, older, quieter, with the same blue lines on his arms. Two more just like him stand at the rope. They have the look of men who never forget a debt.]
+eydis(mood=neutral): *(low, handing you the first shield)* His left shoulder drops before he swings. Watch the shoulder. And don't you dare die, or I'll never forgive you. #ln:ch01_0262
+if ch1_told_eydis_afraid:
+    eydis(mood=smile): *(even lower)* Be afraid. Just be afraid *after*. #ln:ch01_0263
+if weapon == dane_axe:
+    think: Cloak under my boots. The Dane axe in both hands. Eydis at my shoulder with the shield, the old way. Bjarki in front of me. #ln:ch01_0264
+elif weapon == sword:
+    think: Cloak under my boots. Shield on my arm. Sigtrygg's sword in my hand. Bjarki in front of me. #ln:ch01_0265
+else:
+    think: Cloak under my boots. Shield on my arm. The bearded axe in my hand, the one that hooked the Pict. Bjarki in front of me. #ln:ch01_0266
+think: Fifteen winters of Ulfr, and eight of Aldric, and none of it matters now except my feet. #ln:ch01_0267
+thorvald(mood=neutral): Begin. #ln:ch01_0268
+// Holmgang: Ulfr vs Bjarki
+encounter holmgang enc_ch01_holmgang enemies=bjarki lose=branch yield=true firstblood=true shields=3 place=sigtrygg_steading look=holmgang_dawn:
+    lose:
+        { army +5; set lost_to_bjarki; kin -5 }
+        goto dlg_ch01_after_loss
+    win:
+        goto dlg_ch01_win
+    yield:
+        { army +5; set lost_to_bjarki; set yielded_to_bjarki; kin -10 }
+        goto dlg_ch01_after_yield
+goto dlg_ch01_win
+
+=== dlg_ch01_win
+[stage: place=sigtrygg_steading, look=holmgang_dawn, fx=snow, cam=zoom_in]
+[amb: crowd]
+[music: tension]
+cutscene cs_ch01_win_1
+thorvald(mood=neutral): First blood! The gods have spoken. Bjarki Hrolf's-kin is beaten on the cloak. #ln:ch01_0269
+[stage: Bjarki is on his knees. His shield-arm hangs useless, blood running from a deep cut across his shoulder and down his tattooed arm. His axe lies an arm's length away. He doesn't reach for it.]
+thorvald(mood=neutral): By the law of the holmgang, the victor chooses. His life is yours, Ulfr Sigtryggsson. Take it, give it, or sell it. #ln:ch01_0270
+bjarki(mood=hurt): Finish it. #ln:ch01_0271
+[stage: He spits blood into the frost and looks up at you, and for the first time he looks his age. Twenty winters, maybe. Younger than you.]
+[stage: Across the cloak, Hrolf has not moved. His face shows nothing at all. Behind him, Bjarki's brothers have their hands on their axes.]
+think: Kill him, and every Dane in Northumbria says Sigtrygg's son has teeth. Hrolf will never forgive it. Never. #ln:ch01_0272
+think: Spare him, and Hrolf's men will call it Saxon softness. Sigtrygg will call it wisdom. Which of them do I want to be right? #ln:ch01_0273
+choice "Bjarki kneels on the bloody cloak. The choice is yours.":
+    // hint: Hrolf will never forgive this.
+    -> "Kill him. He called the duel. He knew the rules." { army +10; set bjarki_dead } #ln:ch01_0274
+        goto dlg_ch01_kill
+    -> "Spare him. Lower your blade." { army -5; set bjarki_spared; kin +10 } #ln:ch01_0275
+        goto dlg_ch01_after_spare
+    // hint: The holmgang law allows it. Hrolf will have to pay in front of everyone.
+    -> "Spare him, for a ransom. Three marks of silver, paid by his uncle." { army -5; set bjarki_spared; set ch1_bjarki_ransomed; kin +5; silver +30 } #ln:ch01_0276
+goto dlg_ch01_after_ransom
+
+=== dlg_ch01_kill
+cutscene cs_ch01_kill_1
+// quest ch1_holmgang: The Holmgang
+{ quest ch1_holmgang done "You beat Bjarki on the cloak and killed him, as the law allowed. Hrolf watched his sister's son die, and said nothing. Yet." }
+goto dlg_ch01_after_kill
+
+=== dlg_ch01_after_kill
+[stage: place=sigtrygg_steading, look=holmgang_dawn, fx=snow, cam=drift]
+[amb: wind]
+[music: tension]
+[stage: Hrolf ducks under the rope and walks out onto the cloak. Nobody stops him. Nobody would dare. He stands over his nephew's body and looks down at it for a long time.]
+hrolf(mood=neutral): He was my sister's son. #ln:ch01_0277
+[stage: Very calm. That is the worst part. Very, very calm.]
+player: He called the duel. He knew the rules. #ln:ch01_0278
+hrolf(mood=neutral): Yes. #ln:ch01_0279
+[stage: He looks at you for a long moment. The scar through his eye is white in the cold.]
+hrolf(mood=neutral): So do I. #ln:ch01_0280
+[stage: He turns and walks away across the frost. His crew part for him and close behind him. Bjarki's three brothers stay a moment longer, staring at you, before they lift their brother's body between them and follow.]
+[sfx: footstep]
+[stage: Eydis lets out a breath you didn't know she had been holding. It smokes in the air between you.]
+eydis(mood=neutral): You just made the most dangerous man in Northumbria into your enemy. #ln:ch01_0281
+player: He was my enemy already. Now he knows that I know it. #ln:ch01_0282
+eydis(mood=neutral): Hm. #ln:ch01_0283
+eydis(mood=neutral): He had three brothers, you know. Three. You just saw them. They looked at you like they were measuring you for a grave-mound. #ln:ch01_0284
+[stage: Bjarki's axe still lies on the cloak where it fell: a fine thing, its blade inlaid with silver wire in the shape of a running beast. By the law of the holmgang, the loser's weapons belong to the victor.]
+choice "Bjarki's axe lies in the frost.":
+    -> "Take it. By holmgang-right, it's yours." { army +2; set ch1_took_bjarki_axe; give bjarki_axe } #ln:ch01_0285
+        [stage: You pick it up. It's lighter than it looks, beautifully balanced. Some of Hrolf's men see you do it, and you see them see you.]
+        eydis(mood=neutral): Well. That won't help. #ln:ch01_0286
+        player: It's the law. #ln:ch01_0287
+        eydis(mood=neutral): So is blood-feud. #ln:ch01_0288
+    -> "Leave it. Send it after him, for his pyre." { kin +3 } #ln:ch01_0289
+        [stage: You pick up the axe and walk it to the rope, and hand it, haft-first, to the last of Bjarki's brothers before he can follow the others.]
+        player(mood=neutral): For his pyre. He should have it with him. #ln:ch01_0290
+        [stage: The brother looks at the axe, and at you. Something moves in his heavy face. Not forgiveness. But not nothing, either.]
+        bjarki_brother(mood=angry): That changes nothing, Saxon. #ln:ch01_0291
+        bjarki_brother(mood=neutral): ...But I'll remember you did it. #ln:ch01_0292
+        eydis(mood=smile): *(quietly)* That was well done. Father will be proud. #ln:ch01_0293
+[stage: Sigtrygg comes last. He looks at the red patch of frost on the cloak, and at you, and his face is very still.]
+sigtrygg(mood=neutral): You did what the law allowed. No man can say otherwise. #ln:ch01_0294
+sigtrygg(mood=sad): But you've opened a door, son. I've seen what comes through doors Hrolf's standing behind. #ln:ch01_0295
+think: I wanted to see his face. Hrolf's. When it happened. I wanted to see something in it. #ln:ch01_0296
+think: There was nothing there. Nothing at all. That's what frightens me. #ln:ch01_0297
+goto dlg_ch01_fireside
+
+=== dlg_ch01_after_spare
+[stage: place=sigtrygg_steading, look=holmgang_dawn, fx=snow, cam=drift]
+[amb: crowd]
+[music: tension]
+// quest ch1_holmgang: The Holmgang
+{ quest ch1_holmgang done "You beat Bjarki on the cloak and spared his life. “Your uncle needs you alive to carry his excuses.” Sigtrygg's house honoured you for it. Hrolf's men called it a Saxon habit." }
+[stage: You lower your blade. Bjarki stares at it. Then at you.]
+bjarki(mood=hurt): Finish it. #ln:ch01_0298
+player: Your uncle needs you alive to carry his excuses. #ln:ch01_0299
+[sfx: cheer]
+[stage: A great shout goes up from Sigtrygg's men by the rope. From Hrolf's side of the meadow comes something else: a low, angry muttering, like surf on stones.]
+[stage: Sigtrygg steps over the rope and raises one hand, and the whole meadow quiets.]
+sigtrygg(mood=neutral): First blood. The gods have judged. It is done. #ln:ch01_0300
+sigtrygg(mood=neutral): Bjarki Hrolf's-kin lives by my son's gift. Let no man say there's a debt of blood between our houses this Yule. Let it end on the cloak, where the law ends it. #ln:ch01_0301
+[stage: Bjarki's brothers duck under the rope and haul him to his feet. He shakes them off, sways, and stands on his own, his good hand pressed to his shoulder. He will not look at you.]
+[stage: Hrolf walks across the cloak to collect his nephew. As he passes you he does not stop or turn his head. He only speaks, quietly, so that only you can hear it.]
+hrolf(mood=neutral): Mercy. #ln:ch01_0302
+hrolf(mood=smile): That's a very Saxon habit. #ln:ch01_0303
+think: He wanted me to kill him. I see it now. He wanted me to kill his own nephew, so he'd have a reason. #ln:ch01_0304
+think: I didn't give him one. I don't know if that makes me Aldric, or just clever. #ln:ch01_0305
+[sfx: footstep]
+[stage: Eydis throws herself at you so hard you nearly go over backwards off the cloak, and hugs you, and then punches you in the chest.]
+eydis(mood=smile): You idiot. You *beautiful* idiot. You had him and you let him go. #ln:ch01_0306
+choice "Eydis is grinning at you with tears freezing on her lashes.":
+    -> "“Disappointed?”" #ln:ch01_0307
+        eydis(mood=smile): Gods, no. Do you know how much worse it is for him this way? He has to *live* with it. He has to walk around Jorvik for the rest of his life as the man Sigtrygg's Saxon didn't bother to kill. #ln:ch01_0308
+        eydis(mood=smile): That's worse than dying. For Bjarki, that's *much* worse than dying. #ln:ch01_0309
+    -> "“I didn't want to start a blood-feud at Yule.”" { bond.eydis +1 } #ln:ch01_0310
+        eydis(mood=neutral): No. You wanted to finish one. With *Hrolf*. I saw how you were looking at him. #ln:ch01_0311
+        eydis(mood=neutral): Not today, brother. Not on a cloak, in front of the whole Army, with the law against you. When you do it, do it properly. #ln:ch01_0312
+        think: She's my sister. She knows me better than I like. #ln:ch01_0313
+[stage: Sigtrygg says nothing at all. He only takes your face between his two big hands, the way he did when you were twelve, and holds it a moment, and lets go.]
+{ bond.sigtrygg +1 }
+goto dlg_ch01_fireside
+
+=== dlg_ch01_after_ransom
+[stage: place=sigtrygg_steading, look=holmgang_dawn, fx=snow, cam=drift]
+[amb: crowd]
+[music: tension]
+// quest ch1_holmgang: The Holmgang
+{ quest ch1_holmgang done "You beat Bjarki on the cloak and spared him for a ransom of three marks of silver, which his uncle Hrolf had to pay out of his own purse in front of the whole Army." }
+[stage: You lower your blade, and raise your voice so the whole meadow can hear.]
+player: I'll take his life's price, not his life. Three marks of silver, by holmgang-law. His uncle can pay it. #ln:ch01_0314
+[stage: A ripple goes round the crowd: shock, then laughter, then a great deal of excited muttering. A ransom on the cloak is legal. It is also, for a man like Hrolf, a public humiliation of the most exquisite kind.]
+thorvald(mood=neutral): It is the law. Three marks. Who pays for Bjarki Hrolf's-kin? #ln:ch01_0315
+[stage: Every eye in the meadow turns to Hrolf.]
+[stage: For one long moment he doesn't move. Then he unfastens a fat leather purse from his belt and tosses it underhand across the cloak. It lands at your feet with a heavy chink.]
+hrolf(mood=smile): Count it, pup. I'd hate for you to be cheated. #ln:ch01_0316
+player(mood=smile): I trust you, Hrolf. #ln:ch01_0317
+hrolf(mood=neutral): No. You don't. #ln:ch01_0318
+[stage: He walks onto the cloak and hauls his nephew up by the collar, one-handed, like a puppy. Bjarki stumbles against him, white-faced. Hrolf pauses beside you.]
+hrolf(mood=smile): Mercy, and a price. You've learned the Saxon habits *and* the Frisian ones. Sigtrygg must be very proud. #ln:ch01_0319
+sigtrygg(mood=neutral): I am, as it happens. #ln:ch01_0320
+[stage: Hrolf and Sigtrygg look at each other across the cloak. Neither of them blinks. Then Hrolf walks away, and his crew go with him, and the meadow breathes again.]
+eydis(mood=smile): Three *marks*. Ulfr. Three marks of Hrolf's silver! #ln:ch01_0321
+eydis(mood=smile): That's half a rune-stone, you know. Just saying. Just *saying*. #ln:ch01_0322
+if ch1_asked_eydis_mother:
+    think: Half a rune-stone. She said it like a joke. It wasn't. #ln:ch01_0323
+goto dlg_ch01_fireside
+
+=== dlg_ch01_after_yield
+[stage: place=sigtrygg_steading, look=holmgang_dawn, fx=snow, cam=drift]
+[amb: crowd]
+[music: sorrow]
+// quest ch1_holmgang: The Holmgang
+{ quest ch1_holmgang done "You yielded to Bjarki on the cloak. Hrolf's men cheered. Eydis knew at once that you had let him win." }
+cutscene cs_ch01_after_yield_1
+thorvald(mood=neutral): He has yielded. The gods have judged. Bjarki Hrolf's-kin is the victor on the cloak. #ln:ch01_0324
+[stage: Bjarki struts once round the cloak with his arms raised. He spits on the oxhide beside your knee. You let him.]
+bjarki(mood=smile): Remember this, Saxon. Every time you see me. Remember who knelt. #ln:ch01_0325
+think: He was overcommitting. Three wild swings, and then the fourth. I saw the door. I saw it, and I didn't walk through. #ln:ch01_0326
+think: Kill him, and Hrolf has his blood-feud. Shame him, and Hrolf has his grudge. Let him win, and Hrolf has... nothing. A happy nephew. Nothing to hold against Sigtrygg's house. #ln:ch01_0327
+think: It was the right thing. It felt like swallowing a stone. #ln:ch01_0328
+[sfx: footstep]
+[stage: Eydis is suddenly in front of you, hauling you to your feet by the front of your mail.]
+eydis(mood=angry): You let him win. #ln:ch01_0329
+eydis(mood=angry): Don't lie to me, Ulfr, I've watched you fight since we were children. *Why?* #ln:ch01_0330
+if ch1_let_eydis_win:
+    eydis(mood=angry): Twice in one day. First the knives and now this. Is that who you are now? The man who *gives* things away? #ln:ch01_0331
+choice "Eydis is shaking with fury.":
+    -> "“It wasn't worth starting a blood-feud with Hrolf.”" { kin +5 } #ln:ch01_0332
+        [stage: Eydis stares at you. Her jaw works. You watch her turn it over, the way she turns over everything: furious first, then thoughtful, then furious again that she had to think.]
+        eydis(mood=angry): ...Clever. #ln:ch01_0333
+        eydis(mood=neutral): I hate it, but it's clever. #ln:ch01_0334
+        eydis(mood=neutral): Hrolf wanted a feud. You can see it on him. He's got nothing now. Just a nephew strutting round a cloak like a cockerel. #ln:ch01_0335
+        eydis(mood=angry): Don't you *ever* do it again, though. Not in front of me. I nearly died of shame for you. #ln:ch01_0336
+    -> "“He was better today.”" #ln:ch01_0337
+        eydis(mood=angry): Then train harder. You're embarrassing me. #ln:ch01_0338
+        [stage: She lets go of your mail so suddenly you stagger, and stalks away through the crowd with her three shields under one arm.]
+        think: She doesn't believe me. She's right not to. #ln:ch01_0339
+[stage: Later, at the hall, the story is already spreading: Sigtrygg's Saxon knelt to Hrolf's nephew. Hrolf's men buy you ale, mockingly, and drink to your health. Sigtrygg's men don't meet your eye.]
+{ bond.sigtrygg -1 }
+goto dlg_ch01_fireside
+
+=== dlg_ch01_after_loss
+[stage: place=sigtrygg_steading, look=holmgang_dawn, fx=snow, cam=drift]
+[amb: crowd]
+[music: sorrow]
+// quest ch1_holmgang: The Holmgang
+{ hp -15; quest ch1_holmgang done "Bjarki beat you on the cloak, fairly, at first blood. Hrolf's men cheered. Sigtrygg hauled you to your feet himself." }
+cutscene cs_ch01_after_loss_1
+thorvald(mood=neutral): First blood. The gods have judged. Bjarki Hrolf's-kin is the victor on the cloak. #ln:ch01_0340
+bjarki(mood=smile): Saxon blood. Look at it. Thin as whey. #ln:ch01_0341
+[stage: He stands over you, grinning, his axe dripping. By the law, your life is his to take, give or sell. For a moment, looking up at him, you are not sure which he will choose.]
+hrolf(mood=neutral): Leave it, nephew. You've won. Don't be greedy. #ln:ch01_0342
+[stage: Hrolf does not raise his voice. Bjarki steps back at once, still grinning.]
+hrolf(mood=smile): The gods have spoken, Sigtrygg. They seem to know a Dane from a Saxon, even if some men don't. #ln:ch01_0343
+[stage: Sigtrygg doesn't answer him. He ducks under the rope, crosses the cloak in three strides, and hauls you up himself by your good arm.]
+sigtrygg(mood=neutral): Up. Stand up. Every man who ever held a sword has been put on his back once. Stand up, so they see you stand. #ln:ch01_0344
+[stage: You stand. The meadow sways. Eydis is there on your other side, her shoulder under your arm, her face like thunder.]
+eydis(mood=angry): He hooked you. That cheating little goat hooked your shield on the third swing, exactly like Father said he would, and you *watched it happen*. #ln:ch01_0345
+choice "Eydis is half-carrying you off the cloak.":
+    -> "“He was better today. Next time he won't be.”" { bond.eydis +1 } #ln:ch01_0346
+        eydis(mood=neutral): Next time I'm going to train you so hard you'll forget your own name. Both of them. #ln:ch01_0347
+        eydis(mood=sad): ...You fought well, you know. Until the end. You fought well. He just fought dirty. #ln:ch01_0348
+    -> "“Say it. I shamed the house.”" #ln:ch01_0349
+        eydis(mood=angry): You lost a fight. That's not shame. Shame is running. Shame is kneeling. You did neither. #ln:ch01_0350
+        eydis(mood=angry): Anyone who says different can say it to me. I'm in a mood to hit someone, and you're too bloody to enjoy it. #ln:ch01_0351
+think: First blood. Mine. On a cloak, in front of the whole Army, in front of Hrolf. #ln:ch01_0352
+think: Saxon blood, Bjarki said. Thin as whey. It looked just like his, on the frost. #ln:ch01_0353
+goto dlg_ch01_fireside
+
+=== dlg_ch01_fireside
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=drift]
+[amb: fire]
+[music: sorrow]
+[stage: That night the hall is quiet. The Yule guests have gone back to Jorvik, or to their own steadings, or into the straw to sleep it off. Only the long-fire is still awake, burned low to a bed of red coals.]
+[stage: Sigtrygg sits beside it on a low stool, alone, as he does most nights when the hall is asleep. He has a cup in his hands that he isn't drinking from.]
+[stage: You sit down on the floor beside him with your back against the bench, the way you used to sit when you were twelve.]
+if bjarki_dead:
+    sigtrygg(mood=neutral): Hrolf's men are building a pyre on the river-bank. They'll burn him at moonrise. Three of his brothers will stand by it all night. #ln:ch01_0354
+    sigtrygg(mood=neutral): You'll not go near it. Not tonight. Not any night. Promise me. #ln:ch01_0355
+if bjarki_spared:
+    sigtrygg(mood=smile): Bjarki's been stitched. He'll keep the arm, Thorvald says. Bad luck for whoever he hits with it next. #ln:ch01_0356
+if yielded_to_bjarki:
+    sigtrygg(mood=neutral): I know what you did on the cloak today. #ln:ch01_0357
+    sigtrygg(mood=sad): I'll not say I liked it. I'll say I understand it. That's harder for me, and you should know that. #ln:ch01_0358
+if ( lost_to_bjarki && !yielded_to_bjarki ):
+    sigtrygg(mood=neutral): How's the arm? #ln:ch01_0359
+    player: Thorvald says I'll keep it. #ln:ch01_0360
+    sigtrygg(mood=smile): Thorvald says that about everything. He said it about Asgeir's leg. #ln:ch01_0361
+[stage: He reaches down, without looking, and touches the hammer at your throat with one finger, as if to make sure it is still there.]
+choice "The fire ticks and settles. Sigtrygg is in a talking mood, for once.":
+    -> "“Tell me about the hammer. Eleven shield-walls.”" { bond.sigtrygg +1 } #ln:ch01_0362
+        sigtrygg(mood=smile): Eleven? Ha. More like twenty. I stopped counting after Eydis was born; it seemed bad luck. #ln:ch01_0363
+        sigtrygg(mood=neutral): My father wore it at the Danevirke, when the Franks came north. I wore it in Frisia, in Ireland, in Northumbria. Hrolf's father and I stood shoulder to shoulder with it in the wall at a place I won't name, and I was the only one of us who walked away. #ln:ch01_0364
+        sigtrygg(mood=sad): It's seen a great deal. More than I'd want you to see. #ln:ch01_0365
+    -> "“Do you ever think about Haldwick?”" { set ch1_asked_haldwick } #ln:ch01_0366
+        [stage: Sigtrygg does not answer.]
+        [stage: He leans forward and takes up the poker and stirs the coals. Slowly. Carefully. Far more carefully than coals have ever needed stirring.]
+        [stage: A log collapses into sparks. He watches them go up into the dark of the roof until every one is out.]
+        sigtrygg(mood=neutral): No. #ln:ch01_0367
+        [stage: It is a long time before he says anything else. When he does, his voice is ordinary again, and he is talking about something different.]
+        think: He didn't look at me. Fifteen years, and that's the first question I've ever asked him that he wouldn't look at me to answer. #ln:ch01_0368
+        if pro_told_sigtrygg_gate:
+            think: *Children dream, Ulfr.* He said that too, when I told him about the gate. He wouldn't look at me then either. #ln:ch01_0369
+    -> "“Hrolf won't forget today.”" #ln:ch01_0370
+        sigtrygg(mood=neutral): Hrolf forgets nothing. It's his great gift, and his curse. He remembers every slight from the cradle up. #ln:ch01_0371
+        sigtrygg(mood=neutral): But Hrolf needs ships in the spring, and I have three, and the best crews on the river. As long as he needs me, he'll smile at you. #ln:ch01_0372
+        player: And when he doesn't need you? #ln:ch01_0373
+        [stage: Sigtrygg drinks, finally. A long swallow.]
+        sigtrygg(mood=neutral): Then we'll see which of us is the old wolf, and which is the old dog. #ln:ch01_0374
+sigtrygg(mood=neutral): The ice will be out of the river by the time the geese come north, if the winter breaks early. We sail then. #ln:ch01_0375
+sigtrygg(mood=neutral): There's a monastery on the coast north of here. St. Cuthred's. Monks, and a church roof covered in lead, and a gold altar-cross that men say is as tall as a boy. Fat as a goose at Yule, and as well defended. #ln:ch01_0376
+if pro_saw_bishop:
+    think: *St. Cuthred's.* “In two winters you're to go to the brothers at St. Cuthred's to learn your letters.” The bishop said that, at the last feast in my father's hall. Fifteen years ago. #ln:ch01_0377
+    think: I'm going to St. Cuthred's after all. Just not the way anyone planned. #ln:ch01_0378
+else:
+    think: St. Cuthred's. I've heard the name before. Long ago. In English. #ln:ch01_0379
+sigtrygg(mood=neutral): Hrolf has asked for my ships for it. I've said yes. You'll steer the *Sea-Wolf*. #ln:ch01_0380
+choice "Sigtrygg watches you sidelong.":
+    -> "“I'll be ready.”" { kin +3; name -1 } #ln:ch01_0381
+        sigtrygg(mood=smile): I know you will. You always are. That's what worries me. #ln:ch01_0382
+    -> "“Monks don't fight back.”" { name +1 } #ln:ch01_0383
+        sigtrygg(mood=neutral): No. That's why Hrolf likes them. #ln:ch01_0384
+        [stage: He looks at you a long moment, as if trying to see something at the bottom of a well.]
+        sigtrygg(mood=sad): You don't have to like it, son. You only have to do it. Most of life is like that. #ln:ch01_0385
+[stage: He stands, and his knees crack like kindling, and he swears at them by Thor's goats. He rests one hand on your head, briefly, the way your father used to. The way he did once in a training yard. Then he takes it away.]
+sigtrygg(mood=smile): Go to bed, Ulfr. Long winter yet. #ln:ch01_0386
+[stage: He goes. You stay by the fire.]
+goto dlg_ch01_end
+
+=== dlg_ch01_end
+if bjarki_dead:
+    cutscene cs_ch01_end_1
+elif bjarki_spared:
+    cutscene cs_ch01_end_2
+else:
+    cutscene cs_ch01_end_3
+cutscene cs_ch01_end_4
+// quest ch1_yule: Yule at Sigtrygg’s Hall
+{ quest ch1_yule done "Sigtrygg named you his son before the whole hall and gave you his father's Thor's hammer. Bjarki called you a Saxon dog, and the holmgang followed. In the spring, the ships sail for St. Cuthred's." }
+think: Winter at the steading. Time to put my house in order before the ice breaks. #ln:ch01_0387
+goto dlg_hub_winter

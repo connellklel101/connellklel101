@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Parses every condition and effect convert.mjs emitted with the real Wolf.Rules grammar (tech 4.3). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <BaseOutputPath>..\out\check-grammar\bin\</BaseOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Only the story core files that exist now; never the Saga subfolder. -->
+    <Compile Include="..\..\..\Assets\_Wolf\Code\Rules\Story\StoryState.cs" />
+    <Compile Include="..\..\..\Assets\_Wolf\Code\Rules\Story\Factions.cs" />
+    <Compile Include="..\..\..\Assets\_Wolf\Code\Rules\Story\Value.cs" />
+    <Compile Include="..\..\..\Assets\_Wolf\Code\Rules\Story\Lexer.cs" />
+    <Compile Include="..\..\..\Assets\_Wolf\Code\Rules\Story\Condition.cs" />
+    <Compile Include="..\..\..\Assets\_Wolf\Code\Rules\Story\Effects.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+</Project>

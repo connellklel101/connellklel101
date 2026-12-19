@@ -1,0 +1,34 @@
+.dlg-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.dlg-hidden { display: none; }
+.dlg-fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgb(0, 0, 0); opacity: 0; transition-property: opacity; transition-duration: 0.6s; }
+
+.dlg-bottom { position: absolute; left: 0; right: 0; bottom: 56px; align-items: center; }
+
+.dlg-line { width: 1100px; max-width: 90%; padding: 14px 22px; background-color: var(--iron-soft); border-radius: 4px; margin-top: 12px; }
+.dlg-speaker { color: var(--ember); font-size: 24px; -unity-font-style: bold; margin-bottom: 4px; }
+.dlg-text { color: var(--parchment); font-size: 28px; white-space: normal; }
+/* Two Tongues (5.7.4): Norse in a square, rune-bordered frame; English in a rounded one; Latin in italics. */
+.lang-norse { border-left-width: 6px; border-right-width: 6px; border-color: var(--norse); border-radius: 0; }
+.lang-norse .dlg-text { color: var(--norse); }
+.lang-english { border-left-width: 6px; border-right-width: 6px; border-color: var(--english); border-radius: 18px; }
+.lang-latin .dlg-text { -unity-font-style: italic; }
+.dlg-thought .dlg-text { -unity-font-style: italic; color: var(--parchment-dim); }
+
+.dlg-choices { width: 900px; max-width: 86%; padding: 16px 20px; background-color: var(--iron-soft); border-color: var(--ember-dim); border-width: 2px; border-radius: 4px; }
+.dlg-key { border-color: var(--ember); }
+.dlg-prompt { color: var(--parchment-dim); font-size: 22px; margin-bottom: 8px; white-space: normal; }
+.dlg-timer { height: 6px; background-color: var(--ember-dim); margin-bottom: 10px; border-radius: 3px; }
+.dlg-timer-fill { height: 100%; width: 100%; background-color: var(--ember); border-radius: 3px; }
+.dlg-option { flex-direction: row; align-items: center; padding: 8px 12px; margin-top: 4px; border-radius: 3px; border-width: 2px; border-color: rgba(0, 0, 0, 0); background-color: rgba(0, 0, 0, 0); }
+.dlg-option:hover, .dlg-option--focus { background-color: rgba(214, 112, 46, 0.18); border-color: var(--ember); }
+.dlg-option-num { color: var(--ember); font-size: 22px; width: 34px; }
+.dlg-option-text { color: var(--parchment); font-size: 24px; flex-grow: 1; flex-shrink: 1; white-space: normal; }
+.dlg-option-hint { color: var(--parchment-dim); font-size: 18px; margin-left: 10px; }
+.dlg-option--locked .dlg-option-text, .dlg-option--locked .dlg-option-num { color: rgb(110, 106, 98); }
+.dlg-option-reason { color: rgb(150, 110, 90); font-size: 18px; margin-left: 10px; }
+
+.dlg-caption { position: absolute; left: 10%; right: 10%; bottom: 120px; align-items: center; }
+.dlg-caption-text { color: var(--parchment); font-size: 30px; white-space: normal; -unity-text-align: middle-center; background-color: rgba(0, 0, 0, 0.55); padding: 12px 20px; border-radius: 4px; }
+
+.dlg-skip { position: absolute; right: 48px; bottom: 48px; width: 120px; height: 8px; background-color: var(--ember-dim); border-radius: 4px; }
+.dlg-skip-fill { height: 100%; width: 0; background-color: var(--ember); border-radius: 4px; }

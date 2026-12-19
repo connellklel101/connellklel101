@@ -60,7 +60,13 @@ namespace Wolf.Story
                     i++;
                     while (i < s.Length && s[i] != '"')
                     {
-                        if (s[i] == '\\' && i + 1 < s.Length) i++;
+                        if (s[i] == '\\' && i + 1 < s.Length)
+                        {
+                            i++;
+                            sb.Append(s[i] == 'n' ? '\n' : s[i]); // \n is a newline (Saga text rule); \" and \\ are themselves
+                            i++;
+                            continue;
+                        }
                         sb.Append(s[i++]);
                     }
                     if (i >= s.Length) throw new GrammarException("unclosed string", Source);

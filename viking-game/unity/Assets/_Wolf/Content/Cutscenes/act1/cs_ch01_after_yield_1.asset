@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch01_after_yield_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch01_after_yield_1
+  Sequence: dlg_ch01_after_yield
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: You lower your shield. You kneel on the oxhide. You say the word.
+    Backdrop: holmgang_dawn
+    Camera: zoomIn
+    Ambient: 
+    Sfx: shield_hit
+    Fx: snow
+    Fade: 
+  - Caption: He YIELDS! You heard him! The Saxon dog yields!
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: cheer
+    Fx: 
+    Fade: 
+  - Caption: Hrolf's men roar. Hrolf himself only smiles, and nods, very slightly, as though a sum has come out the way he expected.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Sigtrygg turns his back on the cloak and walks away through the crowd. He does not say a word.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

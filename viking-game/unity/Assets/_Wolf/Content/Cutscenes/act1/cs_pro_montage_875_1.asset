@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_pro_montage_875_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_pro_montage_875_1
+  Sequence: dlg_pro_montage_875
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Four more winters. Wooden swords become iron. You grow a hand's breadth every summer and eat like a famine.
+    Backdrop: training_yard
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: dust
+    Fade: black
+  - Caption: 'You learn the shield-wall: shoulder to shoulder, rim over rim, the stink of the man beside you. You learn to stab low over a shield-rim and pull back before the axe comes.'
+    Backdrop: training_yard
+    Camera: panRight
+    Ambient: 
+    Sfx: shield_hit
+    Fx: dust
+    Fade: 
+  - Caption: You learn to braid your hair at the sides like any Danish lad, and to swear by Thor's goats, and to dream in Norse. Most nights.
+    Backdrop: steading_spring
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: none
+    Fade: 
+  - Caption: "It's not *fair*. I'm better with a spear than he is, and he gets to go raiding because he's got a\u2014 because he's a *boy*?"
+    Backdrop: steading_spring
+    Camera: zoomIn
+    Ambient: 
+    Sfx: 
+    Fx: none
+    Fade: 
+  - Caption: The Year of Our Lord 875. You are sixteen. Spring, and the ships go out.
+    Backdrop: longship_sea_day
+    Camera: panLeft
+    Ambient: sea
+    Sfx: horn
+    Fx: none
+    Fade: white
+  - Caption: Three ships of Sigtrygg's, five of Hrolf's, down the coast and up a Mercian river to where the farms are fat and the fyrd is slow.
+    Backdrop: longship_sea_day
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: none
+    Fade: 
+  - Caption: So. Sigtrygg's Saxon pup goes raiding Saxons. The gods do love a joke.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: 'The local fyrd comes out to meet you at a stream: farmers with spears, a thegn on a horse, a wall of mismatched shields. Your first shield-wall.'
+    Backdrop: army_march
+    Camera: zoomIn
+    Ambient: battle
+    Sfx: drum
+    Fx: dust
+    Fade: black

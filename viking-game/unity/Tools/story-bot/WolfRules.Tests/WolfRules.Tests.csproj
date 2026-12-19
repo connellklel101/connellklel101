@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the Unity EditMode tests for Wolf.Rules outside Unity (same files, linked). -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\..\Assets\_Wolf\Tests\EditMode\StoryCoreTests.cs" Link="EditMode\%(Filename)%(Extension)" />
+    <Compile Include="..\..\..\Assets\_Wolf\Tests\EditMode\Saga*.cs" Link="EditMode\%(Filename)%(Extension)" />
+    <Compile Include="..\..\..\Assets\_Wolf\Tests\EditMode\Bot*.cs" Link="EditMode\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WolfRules\WolfRules.csproj" />
+  </ItemGroup>
+</Project>

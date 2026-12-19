@@ -1,0 +1,26 @@
+{
+    "name": "Wolf.Editor",
+    "rootNamespace": "Wolf",
+    "references": [
+        "Wolf.Rules",
+        "Wolf.Gameplay",
+        "Wolf.Core",
+        "Wolf.UI",
+        "Wolf.AI",
+        "Unity.InputSystem",
+        "Unity.Cinemachine",
+        "Unity.Timeline",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

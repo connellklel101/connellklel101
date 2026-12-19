@@ -1,0 +1,18 @@
+/* Starter theme (tech 5.15): parchment, iron and ember. No gap, z-index, box-shadow or inline styles. */
+:root {
+    --parchment: rgb(232, 220, 190);
+    --parchment-dim: rgb(170, 160, 135);
+    --iron: rgb(28, 30, 33);
+    --iron-soft: rgba(20, 22, 25, 0.82);
+    --ember: rgb(214, 112, 46);
+    --ember-dim: rgb(120, 66, 32);
+    --norse: rgb(196, 214, 230);
+    --english: rgb(236, 222, 180);
+}
+
+.wolf-panel {
+    background-color: var(--iron-soft);
+    border-color: var(--ember-dim);
+    border-width: 2px;
+    border-radius: 4px;
+}

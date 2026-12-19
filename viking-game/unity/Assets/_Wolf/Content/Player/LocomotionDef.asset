@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f352bc8d61165f40b05b1d56a9b3676, type: 3}
+  m_Name: LocomotionDef
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Player.LocomotionDef
+  Walk: 1.5
+  Jog: 3.5
+  Sprint: 6
+  Crouch: 1
+  SprintSeconds: 8
+  SprintRecovery: 4
+  SprintLimited: 1
+  AccelerateTime: 0.15
+  DecelerateTime: 0.1
+  TurnSpeed: 900
+  WalkTilt: 0.5
+  CoyoteTime: 0.1
+  Gravity: -20
+  Height: 1.8
+  CrouchHeight: 1.2
+  Radius: 0.35

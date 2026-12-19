@@ -1,0 +1,46 @@
+// A sample in the shape of tech 7.1 (format only, not real story text).
+=== dlg_sample_eve place=sigtrygg_steading checkpoint=sample_cp3
+[stage: night; the hall emptying; Eydis by the hearth]
+[music: night_before]
+eydis(mood=worried): You haven't slept. #ln:sample_0001
+player: Neither have you. #ln:sample_0002
+think: Bjarki is faster than me. He is not smarter. #ln:sample_0003 voiced
+choice "What do you tell Eydis?" timer=10:
+    -> "I'm afraid." { set told_afraid; bond.eydis +1 } #ln:sample_0004
+        eydis(mood=soft): Good. Afraid men keep their shields up. #ln:sample_0005
+    -> "[N] Thor will guide my axe." { set prayed_thor } if weapon == dane_axe #ln:sample_0006
+        goto dlg_sample_dawn
+    -> "Pay the smith." { silver -5 } requires silver >= 5 "Not enough silver" #ln:sample_0007
+    -> "Leave me be." default #ln:sample_0008
+call dlg_sample_aside
+goto dlg_sample_dawn
+
+=== dlg_sample_aside
+if told_afraid:
+    think: She will not tell the others. #ln:sample_0009
+elif prayed_thor:
+    think: The gods listen, or they do not. #ln:sample_0010
+else:
+    think: Sleep, then. #ln:sample_0011
+return
+
+=== dlg_sample_dawn
+cutscene cs_sample_cloak part=a
+beat sample_b07_holmgang type=C,D minutes=4.5 systems=CombatDirector,DialogueRunner
+encounter holmgang enc_sample_holmgang mode=duel lose=retry:
+    win:
+        choice "Bjarki yields." key:
+            -> "Kill him." { set bjarki_dead } #ln:sample_0020
+            -> "Spare him." { set bjarki_spared } #ln:sample_0021
+    lose:
+        { set lost_to_bjarki }
+        hrolf(mood=sneer, lang=norse, name="Hrolf the \"Loud\""): The fosterling falls.\nAgain. #ln:sample_0030
+checkpoint sample_cp4
+quest sq_sample active "Face Bjarki"
+chapter ch_sample "The Morning After" place=sigtrygg_steading year=871
+goto dlg_sample_after
+
+=== dlg_sample_after
+if bjarki_dead || bjarki_spared || lost_to_bjarki:
+    player: It is done. #ln:sample_0040
+end act1

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_pro_scar_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_pro_scar_1
+  Sequence: dlg_pro_scar
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: 'You lunge for it. Not the hilt: the blade, where it shows bright above the scabbard''s mouth.'
+    Backdrop: haldwick_hall_feast
+    Camera: zoomIn
+    Ambient: 
+    Sfx: sword
+    Fx: embers
+    Fade: 
+  - Caption: The edge opens your palm like a letter. For a moment there is no pain at all. Then there is a great deal of it.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: red
+  - Caption: Blood runs down your wrist. You gasp. You do not cry. You will not cry, not in front of Cenwulf, not in your father's hall.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Christ's bones, boy! Give it here. Give it *here*.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

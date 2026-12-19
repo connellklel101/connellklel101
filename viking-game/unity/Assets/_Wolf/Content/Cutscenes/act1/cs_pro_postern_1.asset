@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_pro_postern_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_pro_postern_1
+  Sequence: dlg_pro_postern
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: There is a man at the postern.
+    Backdrop: haldwick_yard_night
+    Camera: zoomIn
+    Ambient: night
+    Sfx: heartbeat
+    Fx: fog
+    Fade: 
+  - Caption: He wears a Saxon cloak, deep-hooded. His face is a hole of shadow. He moves like someone who knows exactly where every guard is standing.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: footstep
+    Fx: 
+    Fade: 
+  - Caption: He sets his shoulder under the oak bar and lifts. It comes up out of its brackets as if it weighed nothing at all.
+    Backdrop: haldwick_yard_night
+    Camera: static
+    Ambient: 
+    Sfx: door
+    Fx: fog
+    Fade: 
+  - Caption: A gleam of moonlight on his hand. Silver. A ring, shaped like a boar's head.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 
+  - Caption: The postern swings open. Cold air off the sea rolls in, and with it the sound of the surf, and of oars.
+    Backdrop: haldwick_yard_night
+    Camera: shake
+    Ambient: 
+    Sfx: door
+    Fx: fog
+    Fade: 
+  - Caption: Shadows pour through the gate. Many shadows. Helmeted, silent, with shields on their backs and axes in their hands.
+    Backdrop: haldwick_yard_night
+    Camera: zoomOut
+    Ambient: 
+    Sfx: 
+    Fx: fog
+    Fade: 
+  - Caption: The hooded man steps aside to let them pass, like a host at his own door. Then he is gone into the fog, and you never see his face.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

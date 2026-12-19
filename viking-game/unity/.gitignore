@@ -16,3 +16,12 @@
 *.pdb.meta
 *.mdb.meta
 crashlytics-build.properties
+
+# saga-export build output (tech design 6.2)
+/Tools/saga-export/out/
+
+# Tools/story-bot (dotnet): keep its project files, ignore build output
+!Tools/**/*.csproj
+!Tools/**/*.slnx
+Tools/**/bin/
+Tools/**/obj/

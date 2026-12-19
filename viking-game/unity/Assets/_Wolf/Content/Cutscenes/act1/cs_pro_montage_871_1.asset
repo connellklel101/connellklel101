@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_pro_montage_871_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_pro_montage_871_1
+  Sequence: dlg_pro_montage_871
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: The ship brings you south, and then up a wide brown river, to a steading in the fields outside Jorvik.
+    Backdrop: longship_sea_day
+    Camera: panRight
+    Ambient: sea
+    Sfx: 
+    Fx: none
+    Fade: black
+  - Caption: The first winter, you do not speak at all. Not English, not Norse. You bite the hand of the first man who tries to cut your hair.
+    Backdrop: steading_winter
+    Camera: drift
+    Ambient: wind
+    Sfx: 
+    Fx: snow
+    Fade: 
+  - Caption: Every night you dream of the postern. The bolt sliding. The silver glint. Every night you wake screaming in a language nobody in the hall understands.
+    Backdrop: sigtrygg_hall_yule
+    Camera: zoomIn
+    Ambient: fire
+    Sfx: 
+    Fx: embers
+    Fade: 
+  - Caption: Every night, the jarl's small daughter creeps across the sleeping-platform and sits by you in the dark, and sings until you sleep. You don't understand the songs. You learn them anyway.
+    Backdrop: sigtrygg_hall_yule
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: embers
+    Fade: 
+  - Caption: Spring comes. Then another winter. Then another. The words come back to you, but they come back in Norse.
+    Backdrop: steading_spring
+    Camera: panLeft
+    Ambient: 
+    Sfx: 
+    Fx: none
+    Fade: black
+  - Caption: Sigtrygg's steading. The Year of Our Lord 871, though nobody here counts years that way. You are twelve.
+    Backdrop: training_yard
+    Camera: zoomIn
+    Ambient: 
+    Sfx: 
+    Fx: dust
+    Fade: white

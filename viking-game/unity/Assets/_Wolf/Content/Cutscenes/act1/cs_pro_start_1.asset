@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_pro_start_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_pro_start_1
+  Sequence: dlg_pro_start
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Northumbria. The Year of Our Lord 867.
+    Backdrop: title
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: fog
+    Fade: in
+  - Caption: Two summers ago a Great Army of Danes came over the whale-road. Last winter they took Jorvik, and set a frightened Saxon on its throne to collect their silver.
+    Backdrop: title
+    Camera: panRight
+    Ambient: 
+    Sfx: 
+    Fx: fog
+    Fade: 
+  - Caption: Their ships go wherever the rivers go. Men say the Danes do not sleep in winter. Men say a great many things, and lock their doors.
+    Backdrop: longship_sea_night
+    Camera: panLeft
+    Ambient: sea
+    Sfx: horn
+    Fx: fog
+    Fade: 
+  - Caption: Haldwick stands on a fist of black rock above the sea. Its walls have never fallen. Not to Picts. Not to Mercians. Not to anyone.
+    Backdrop: haldwick_yard_night
+    Camera: zoomIn
+    Ambient: wind
+    Sfx: 
+    Fx: fog
+    Fade: black
+  - Caption: On the seaward side there is a small gate, the postern, barred with oak. At dusk each night an old shield-man named Cenwulf tests the bar with both hands.
+    Backdrop: haldwick_yard_night
+    Camera: panLeft
+    Ambient: 
+    Sfx: 
+    Fx: fog
+    Fade: 
+  - Caption: He has done it for twenty years. Tonight he did it too. The bar was sound.
+    Backdrop: haldwick_yard_night
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Tonight is the Winterfylleth feast, the first full moon of winter. Ealdorman Eadwulf has opened his hall to every thegn, priest and fisherman in his lands.
+    Backdrop: haldwick_hall_feast
+    Camera: zoomIn
+    Ambient: crowd
+    Sfx: cheer
+    Fx: embers
+    Fade: black
+  - Caption: Eat! Drink! The harvest is in, the walls are high, and the Danes are a long way south. Haldwick toasts its own!
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: At his right hand sits his younger brother Osric, who smiles at every guest and remembers every name.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Under the high table, his daughter Leofrun, four years old, is feeding the hall dog things she should not.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: And his son Aldric, eight winters old, is about to learn the first lesson of the sword.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: out
