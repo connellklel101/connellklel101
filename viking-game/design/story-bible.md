@@ -52,9 +52,14 @@ stays canon.
 | C5 | Gytha's daughter is **Wilgyth**. | "Hild" in `sidequests_act1.js` | Hild is the name of a major character in the drama that inspired the game. Saxon mothers and daughters often shared a name element (Gytha, Wilgyth). |
 | C6 | The settler in The Boar of Hagwood is **Oddi of Hagwood**. | "Ottar of Hagwood" | The prototype also has Ottar the Law-Speaker in Ch 4. One name, one person. |
 | C7 | The combat document's "raid on a Pictish fort" (Ch 1 flashback) becomes an **optional** playable saga flashback in the Act I hub (activity A2). | critical path | Keeps Ch 1 tight; the flashback still exists and pays off Sigtrygg's toast. |
-| C8 | "Both" in the final choice is available if Kin **and** Crown are Trusted or higher, **or** the player owns the Wolf of Two Bloods capstone. | storyline: standings only; combat doc: capstone "even if the Name meter is in the middle" | Merges the two rules into one. |
+| C8 | "Both" in the final choice is available if Kin **and** Crown are Trusted or higher, **or** the player owns the Wolf of Two Bloods capstone **and** at least one of Kin or Crown is Trusted. | storyline: standings only; combat doc: capstone "even if the Name meter is in the middle" | Merges the two rules into one. The capstone itself needs Kin and Crown Trusted when it is bought, so "capstone OR both Trusted" added nothing; now the capstone keeps "Both" open for a player whose Kin **or** Crown has since slipped below Trusted (audit F12, v2). |
 | C9 | Endings are checked in a fixed order, and two **"uneasy" variants** (of Lord and of Jarl) catch every state that matches no ending (section 7). | some states matched no ending | Every playthrough must reach an ending. |
-| C10 | The Red Ground's "frontal assault with no allies" means: frontal assault **and every faction below Trusted**. Losing the final duel leads to the Red Ground only if the player chooses "Let the saga end here" on the death screen (default is Retry). | undefined | In a real-time action game a single lost fight must not silently end the story. |
+| C10 | The Red Ground's "frontal assault with no allies" means: frontal assault **and, at the Ch 14 map-table snapshot (`a4_muster_*`), no faction Sworn (≥ 75) and at least three factions below Trusted (< 10)**. Losing the final duel leads to the Red Ground only if the player chooses "Let the saga end here" on the death screen (default is Retry). | v1 of this bible: frontal **and all five factions below 10 on the final values** | In a real-time action game a single lost fight must not silently end the story. The v1 rule could not be reached: several Act III–IV choices have no neutral option, so no tested playthrough (8,000 targeted searches) ever had all five factions below 10 at the end. Measured on the snapshot, the v2 rule is reached by 65% of runs that aim for it and by 3.4% of random runs (audit F03). |
+| C14 | **Crown rebalance** (audit F02). The King's Ch 10 thanks is **Crown +15** (was +30); Witan case strength gives Crown +0/+3/+6/+10 (was +0/+5/+10/+15); capturing Eydis (Ch 8) **+15** (was +20); SQ8 won **+10** (was +15); Ch 12 *bind* **+10** (was +25) and *kill* **Crown −10** (was +15: the King wanted a living jarl to bargain with, and a truce broken in his name shames him). New Crown costs: shield Tette the herb-wife (Ch 7, −15), defy the reeve's levy (Ch 8, −20), hide the Ottersey refugees (Ch 11, −20), tear up the King's writ (Ch 13, −25). | storyline and Scene 9 numbers | With v1 numbers Crown ended Sworn in 79% of 24,000 random playthroughs, was Trusted or better at the map table in 99.3%, and was Hostile once; all Crown Hostile and Blood-Enemy content was dead. After the change (faction model v2): Sworn 17%, Crown ≤ −10 in 10%, Hostile or worse 2%, the siege route opens in 45% of runs (was 96%). |
+| C15 | **Folk rebalance** (audit F05). Large side-quest Folk rewards are +10 (SQ7 pray, SQ12 split, SQ13 recruit, SQ14 steal, SQ17 kill; were +15 or +20); small repeated grants are smaller (B3 +2 a raid, SQ19 +2 a retainer, Ch 8 bargain +5, Ch 15 surrenders +1 each to +5 and freed thralls up to +5). Brutal options cost more: seizing eels or boats in Ch 11 −15 (−10 if Crown ≥ 10), taking food in Ch 14 −20, firing the harbour village in Ch 15 −30, using Cola as bait (SQ21) −20; new costs: enforcing the reeve's levy (Ch 8, −15), turning the Ottersey refugees away (Ch 11, −5), and killing Sigtrygg under the truce the fen-folk carried (Ch 12, −20). | storyline numbers | v1 Folk ended at a median of 73 and was ≤ −40 in 0.05% of runs, so Folk-Hostile content and the Kinslayer were dead. v2: median 46, ≤ −10 in 10% of runs. |
+| C16 | **Ending thresholds** (audit F04, F05, F12). The Kinslayer needs **Folk ≤ −10** (was ≤ −40). The Wolf Alone is **Kin ≤ −10 AND Crown ≤ 9 AND the final answer is not Both** (was Kin ≤ −10 AND Crown ≤ −10). The Hall needs **Folk ≥ 40 AND (Church ≥ 10 OR Army ≥ 10)** as well as "Both", Kin ≥ 10 and Crown ≥ 10. | section 7 v1 | Random play reached the Kinslayer in 0.01% and the Wolf Alone in 0.00% of runs; the Hall was nearly "chose Both" (Folk ≥ 40 held in 83%). v2 random shares: Kinslayer 1.2%, Wolf Alone 3.8%, Hall 8.6%, Red Ground 3.4%; every ending is reached by every targeted strategy (section 7.5). |
+| C17 | **Bonds are clamped and scarcer** (audit F06, F07). Every bond and trust change is clamped on apply (bonds and `trust.wynstan` 0–5, `trust.cenwulf` 0–3), in the Unity `StoryState.Apply` and in the prototype's `state.js`. Act I keeps `+1` only on about five key beats per companion (act1 11, canon change 21); the other prototype `+1`s become memory flags. `eydis_saw_betrayal` is set by one explicit Ch 5 choice, not by `bond.eydis` ≥ 2. At the start of Act II `bond.leofrun` is set to min(`bond.leofrun`, 2). | prototype: no clamp; five Act I Leofrun sources | Unclamped, `bond.eydis` was above 5 in 90% of prototype runs (median 10) and `eydis_saw_betrayal` was set in 99.9%; later bond gates no longer depended on the player. |
+| C18 | **Oath-Tokens are only Eadwulf's sworn men** (audit F09). No personal vow spends a token. The Ch 13 vow to Eydis costs Kin −5 and sets `a3_sworn_to_eydis` instead. | act3 v1: "one Oath-Token spent" | A token is a retainer's oath (4.4); spending one on a private vow broke that meaning and silently closed the postern route. |
 | C11 | Leofrun's birthday is 20 September 863: she is four at the fall of Haldwick, 19 when Aldric meets her in Ch 7, and 20 from Ch 8 on. | "19" only | Makes every age in the sources true at once. |
 | C12 | Sigtrygg was born in 832 and went grey before thirty (hence "the Grey"). He is 35 at the fall of Haldwick and 51 in 883. | unstated; Prologue calls him grey-bearded | Matches the prototype line "I'm fifty-one years old" (Ch 4, 883). |
 | C13 | The Ford at Ashby Ridge is in August 883; Act II starts at the end of that month. | "late summer" | Needed for the dated timeline. |
@@ -99,7 +104,8 @@ which is why he can claim at the Witan (Ch 9) that "any kinsman might wear a boa
 
 Ages are counted at five fixed moments: the fall of Haldwick (Oct 867), the first raid
 (Aug 875), Ch 1 (Dec 882), Ashby Ridge (Aug 883) and the Siege of Haldwick (Jun 884).
-"c." means only the year is fixed (assume a July birthday).
+"c." means only the year is fixed (assume a July birthday). "Jun 884" means **23 June 884**, Midsummer
+Eve, the night of the siege; the two June birthdays are fixed before it (Eadric 2 June, Cenwulf 2 June).
 
 | id | Name | Born | Oct 867 | Aug 875 | Dec 882 | Aug 883 | Jun 884 |
 |---|---|---|---|---|---|---|---|
@@ -110,9 +116,9 @@ Ages are counted at five fixed moments: the fall of Haldwick (Oct 867), the firs
 | `osric` | Osric of Haldwick | May 830 | 37 | 45 | 52 | 53 | 54 |
 | `leofrun` | Leofrun | Sep 863 | 4 | 11 | 19 | 19 | 20 |
 | `wynstan` | Brother Wynstan | Feb 858 | 9 | 17 | 24 | 25 | 26 |
-| `eadric` | King Eadric of Wessex | Jun 840 | 27 | 35 | 42 | 43 | 44 |
+| `eadric` | King Eadric of Wessex | 2 Jun 840 | 27 | 35 | 42 | 43 | 44 |
 | `beornoth` | Beornoth the thegn | Mar 845 | 22 | 30 | 37 | 38 | 39 |
-| `cenwulf` | Cenwulf | Jun 815 | 52 | 60 | 67 | 68 | 69 |
+| `cenwulf` | Cenwulf | 2 Jun 815 | 52 | 60 | 67 | 68 | 69 |
 | `eadwulf` | Ealdorman Eadwulf | Aug 826 | 41 | dead | dead | dead | dead |
 | `bjarki` | Bjarki Hallgerdsson | May 862 | 5 | 13 | 20 | 21 | 22 |
 | `aethelhard` | Bishop Aethelhard | Apr 822 | 45 | 53 | 60 | 61 | 62 |
@@ -280,7 +286,7 @@ Prototype names (Act I) are kept. Act II–IV names are new and may be extended 
 | Id | Name | Role | Faction | Acts | Note |
 |---|---|---|---|---|---|
 | `orm_ale_belly` | Orm Ale-Belly | Hrolf's drunk crewman; abuses Gytha; hides her children | Great Army | I | Ch 1, Ch 2, SQ1 |
-| `grim` | Grim | Hrolf's man who catches you at the bathhouse | Great Army | I | Ch 4 (caught branch), Ch 5 |
+| `grim` | Grim | Hrolf's man who catches you at the bathhouse | Great Army | I, III | Ch 2 (the porch, the fake gilding; act1 change 4), Ch 4 (caught branch), Ch 5, Ch 12 (leads the truce ambush and dies; act3 A3-11) |
 | `kolr`, `geirr`, `solvi` | Kolr, Geirr, Solvi | Bjarki's three brothers (`bjarki_brother` model) | Great Army | I | SQ3; Kolr is the eldest |
 | `svein_red_shield` | Svein Red-Shield | Danish warrior at the Thing | Great Army | I | Ch 4 |
 | `ottar_lawspeaker` | Ottar the Law-Speaker | Speaks the law at the Jorvik Thing | Great Army | I, IV | Ch 4 |
@@ -314,7 +320,7 @@ Prototype names (Act I) are kept. Act II–IV names are new and may be extended 
 | `ceadda_black` | Black Ceadda | Leads the fen outlaws if the Saxon boy died in 875 | Folk | III | SQ13 |
 | `bard_of_holm` | Bard of Holm | Danish steward of the herb island | Great Army | III | SQ14 |
 | `wermund_moneyer` | Wermund the Moneyer | Osric's agent minting false coin | Osric | III | SQ16 |
-| `thorkel_long_arm` | Thorkel Long-Arm | Hrolf's champion if Bjarki is dead or spared | Great Army | III | Ch 13 |
+| `thorkel_long_arm` | Thorkel Long-Arm | Hrolf's champion if Bjarki is dead or spared | Great Army | III–IV | Ch 13 champion; Ch 15 door-ward at Haldwick's great door (if he lived through Ch 13); Kinslayer Epilogue: your hired captain (act4 8.6) |
 | `ealdhun_captain` | Ealdhun | Captain of Osric's guard at Haldwick | Osric | IV | Ch 15 |
 | `cola_runaway` | Cola | Thrall who escapes Haldwick | Folk | IV | SQ21 |
 | `herald_cyneburh` | the herald | Announces Osric | Crown | II | Ch 7 |
@@ -360,6 +366,7 @@ ending if `a3_sigtrygg_killed`). Endings are defined in section 7.
 | Beornoth (if loyal) | Stays as the king's man and your friend | Leaves, swearing to meet you next across a shield-wall | Stays and teaches Danish boys to ride | You send him home; he goes, cursing | Refuses you and returns to Wessex | Carries your body out of the hall |
 | Cenwulf (if alive) | Dies old at Haldwick, buried beside Eadwulf | Serves you, grumbling | Dies old at Haldwick, buried beside Eadwulf | Stays to serve Leofrun | Walks out of the gate and does not come back | Dies in the hall beside you |
 | Hrolf | Dies in Ch 16 | Dies in Ch 16 | Dies in Ch 16 | Dies in Ch 16 | Dies in Ch 16 | Dies in Ch 16 (if you fell, Eydis or your father's men kill him moments later) |
+| Thorkel Long-Arm (if alive after Ch 13) | Beaten at the great door in Ch 15 and left alive on the steps; goes home to the Danelaw, not seen again | same | same | same | Sells his axe to you: your hired captain at the high table | Beaten at the great door; not seen again |
 | Osric | By the Ch 16 choice: killed, the king's justice (hanged), lifelong penance, exile or death by Leofrun's hand, or killed by Sigtrygg | same | same | same | Killed by you (required) | The highest-standing ally takes him: Crown hangs him, otherwise Leofrun exiles him |
 
 ---
@@ -521,7 +528,7 @@ and Trusted effects). "Act IV" effects are checked once, at the Ch 14 muster.
 | **Great Army** | Danish guards accept bluffs more easily; **Ch 13: Parley option** | Danish guards accept bluffs automatically; hirdmen hire on as mercenaries; **Act IV: half of Hrolf's men desert; Parley route at Haldwick**; counts for the Jarl ending | The Army sends a war-band to the final battle | Higher prices in Danish markets | Berserker ambushes in the wild; **Act IV: extra berserkers on the walls** | Army assassins; the Army fights against you at Haldwick |
 | **Crown** | Beornoth keeps quiet in Ch 8; bargain option (Ch 8); counts for "Both" and the Hall ending | Royal armoury (long mail, Fine swords); Beornoth joins every battle; **Ch 13: royal huscarls hold the centre (+20 Line Strength)**; **Act IV: royal thegns, Beornoth and siege equipment (full siege route)**; Lord ending; Shield of the Kingdom capstone | The king names you heir to Haldwick before the siege (extra troops) | Saxon guards watch you | Saxon patrols try to arrest you in Wessex; **Act IV: no royal troops; the king will not recognise your claim** | Crown assassins; royal troops oppose you |
 | **Church** | Free healing from monks; extra dialogue | Relics +25%; Abbess Hereswith respecs free; **Ch 13: monks carry relics (+20 Morale, fyrdmen stop fleeing)**; **Act IV: sanctuary banners; Osric's priests refuse to bless his men** | The bishop blesses the army in person | Monks charge for healing | Monks refuse to heal you; Wynstan may leave; fyrdmen take a morale penalty; **Act IV: the bishop calls your cause sinful; Saxon troops waver** | Church calls you excommunicate; the abbess will not respec you |
-| **Folk** | Villages share food (free healing on the road) | Scouts reveal enemy camps; **Ch 11: fen-folk bring food and scouts**; **Ch 13: fen archers ambush the Danish reserve**; **Act IV: fishermen show the sea-cave route** (guided by Saewine if `sq_thrall_helped`, otherwise by Wulfstan); counts for the Hall ending | Villages rise with you; the Haldwick harbour village opens a gate | Higher prices in villages | Villagers report you (ambushes); **Ch 11: the camp is betrayed once**; **Act IV: villagers warn Osric; sea-cave closed**; counts for the Kinslayer ending | Nobody will sell to you; villagers attack on sight |
+| **Folk** | Villages share food (free healing on the road) | Scouts reveal enemy camps; **Ch 11: fen-folk bring food and scouts**; **Ch 13: fen archers ambush the Danish reserve**; **Act IV: fishermen show the sea-cave route** (guided by Saewine if `sq_thrall_helped`, otherwise by Wulfstan); counts for the Hall ending | Villages rise with you; the Haldwick harbour village opens a gate | Higher prices in villages; counts for the Kinslayer ending (C16) | Villagers report you (ambushes); **Ch 11: the camp is betrayed once**; **Act IV: villagers warn Osric; sea-cave closed** | Nobody will sell to you; villagers attack on sight |
 
 Respec: the volva in Jorvik (Acts I and IV) needs Kin Neutral or higher, 200 silver; Abbess
 Hereswith (Acts II and III) needs Church Neutral or higher, 200 silver, free at Church Honoured.
@@ -547,6 +554,10 @@ Eadwulf's son. There are **six possible sources**, so the cap of 5 leaves one sp
 | **4+** | **The Postern route** opens in Ch 15: your father's men open the gate from inside. The opener is Cenwulf if he is inside Haldwick (freed in Act I, or bought and sent ahead in Ch 14); otherwise Wulfgar |
 | 5 | Postern route with no friendly losses; "the Oath of Haldwick" scene in Ch 16 (your father's men stand in the hall) |
 
+A token could only be lost by breaking an oath **to one of these men** (no v2 scene does this).
+Personal vows to anyone else (Eydis, Leofrun, the King) never spend or
+grant a token (C18).
+
 ### 4.5 The Name meter
 
 `state.name`, an integer clamped −10..+10. **Positive leans Aldric, negative leans Ulfr.**
@@ -562,17 +573,20 @@ Act I moves it by ±1 (sometimes ±2) dozens of times; later acts use ±1 to ±3
   follows the Ch 6 identity claim, then the Name band at the start of each chapter.
 - The **final answer** in Ch 16 ("Who are you now?") is a choice, not a meter reading:
   **Aldric** and **Ulfr** are always available; **Both** needs Kin ≥ 10 and Crown ≥ 10, or the
-  Wolf of Two Bloods capstone (C8). The answer is stored as `a4_final_aldric` / `a4_final_ulfr` /
+  Wolf of Two Bloods capstone with Kin ≥ 10 **or** Crown ≥ 10 (C8). The answer is stored as `a4_final_aldric` / `a4_final_ulfr` /
   `a4_final_both`.
 
 ### 4.6 Bonds and trust
 
-ENGINE keys are kept; one counter state field is added.
+ENGINE keys are kept; one counter state field is added. **Every change is clamped to the range
+below when it is applied** (`StoryState.Apply` in Unity; the prototype's `state.js` `apply()` must do
+the same when it is next touched), and Act I grants `+1` on about five key beats per companion only
+(C17).
 
 | Key | Range | Meaning | Main thresholds |
 |---|---|---|---|
-| `bond.eydis` | 0–5 | friendship with Eydis | 2: she sees the betrayal at Ashby (`eydis_saw_betrayal`); 3: sails with you in the Wolf Alone ending |
-| `bond.leofrun` | 0–5 | Leofrun's trust | 3: "Let Leofrun decide" (Ch 16) and her secret-agent role (SQ10); 5 and `a4_leofrun_knows_truth`: she kills Osric herself |
+| `bond.eydis` | 0–5 | friendship with Eydis | 2: she comes with you in Act IV (act4 2.1); 3: sails with you in the Wolf Alone ending. `eydis_saw_betrayal` is **not** a bond threshold: it is set by one explicit choice at Ashby (act1 9.6, C17) |
+| `bond.leofrun` | 0–5 | Leofrun's trust | set to min(value, 2) at the start of Act II (act2 1.4); 3: "Let Leofrun decide" (Ch 16) and her secret-agent role (SQ10); 5 and `a4_leofrun_knows_truth`: she kills Osric herself |
 | `bond.sigtrygg` | 0–5 | love between foster father and son | 3+: Sigtrygg's survival roll in Ch 16 gets a bonus |
 | `trust.wynstan` | 0–5 | Wynstan's trust | 2: "high" for the baptism question (Ch 6); 0 and Church Hostile: he leaves |
 | `trust.cenwulf` | 0–3 | Cenwulf's trust | 1: he will open the postern |
@@ -1035,7 +1049,7 @@ Generated from the prototype content: **290 flags** besides the 29 above (319 in
 
 | Flag | Set in | Read in | Meaning |
 |---|---|---|---|
-| `a2_ashby_held` *(number 0–3)* | Ch 6 start, from `ch5_held_short/mid/long` | Ch 6 (Crown +5 / +10 / +15) | How bravely you held the wall at Ashby |
+| `a2_ashby_held` *(number 0–3)* | Ch 6 start, from `ch5_held_short/mid/long` | Ch 6: Aldric's salute line and the Ashby-reeve barks only; **no faction change** (the Crown reward was granted once, in Ch 5: prototype `ch5.js` afterWall, act1 P5) | How bravely you held the wall at Ashby |
 | `a2_claimed_aldric` | Ch 6 | Ch 7, Ch 9, name | Said "I am Aldric, son of Eadwulf" |
 | `a2_claimed_ulfr` | Ch 6 | Ch 7, Ch 8 | Said "I am Ulfr Sigtryggsson" |
 | `a2_honest_with_eadric` | Ch 6 | Ch 9, Ch 10 | "I don't know any more, lord" (was `honest_with_eadric`) |
@@ -1058,18 +1072,26 @@ Generated from the prototype content: **290 flags** besides the 29 above (319 in
 | `a2_witness` *(string: `cenwulf` / `ealhstan` / `eydis`)* | Ch 9 | Ch 9, Epilogue | Who testified |
 | `a2_ring_how` *(string: `bribe` / `drinking` / `pickpocket`)* | Ch 9 | Ch 12 (you show the ring) | How you got the boar ring (item `boar_ring`) |
 | `a2_champion_beaten` | Ch 9 | Ch 10 | Beat Waldric the Frank |
-| `a2_saved_king` | Ch 10 | Act III, Act IV muster | Reached the King (Crown +30) |
+| `a2_saved_king` | Ch 10 | Act III, Act IV muster | Reached the King (Crown +15; was +30, C14) |
 | `a2_saved_leofrun` | Ch 10 | Act III (she is with you), Ch 16 | Reached Leofrun |
 | `a2_saved_wynstan` | Ch 10 | Act III, Ch 13 relics | Reached Wynstan and the monks (Church +25, Folk +10) |
 | `a2_monks_died` | Ch 10 | Epilogue | Some monks died because you went elsewhere |
 | `a2_knows_gate_leak` | Ch 10 | Ch 12 | Learned Osric sold the gate watch |
 | `a2_horse_returned` | Ch 6 | — | Beornoth gives you a horse (Kolfaxi if not sacrificed) |
+| `a2_cuthwine_vouched` | Ch 6 walk (if `ch5_spared_scout`; Crown +5) | Ch 7 witnesses, Ch 9 R3 | Cuthwine greeted you and vouched for you (the Crown +5 moved from Ch 5, act1 canon change 6) |
+| `a2_tette_shielded` / `a2_tette_given_up` | Ch 7 (C7.5) | Ch 9 last word; Ch 10 Wynstan route | Shielded the herb-wife from the reeve (Crown −15, Folk +5) or gave her up (Crown +3, Folk −5) |
+| `a2_hild_spared` | Ch 8 beat 3 (picket 2) | Ch 8 Scene 8; D1 talk 10 | Spared Eydis's shieldmaiden Hild (audit pass 2) |
+| `a2_levy_enforced` / `a2_levy_defied` | Ch 8 beat 2, on the ride (C8.0) | Ch 8 ride back; B3; Ch 11 (Mildgyth has heard) | Backed the reeve's levy at Brueford (Crown +5, Folk −15) or sent the men home to the harvest (Crown −20, Folk +10) |
+| `a2_memory_7` … `a2_memory_12` | B4 (Cyneburh memories #7–#12) | SQ10 questions 1–4; `a2_memory_9` opens the minster drain (Ch 10 Wynstan route) | Haldwick memories found in Act II (side-content 6.4); each also adds 1 to `memories` |
+| `a2_leofrun_wants_marriage` *(proposed)* | Act II herb-garth talk | Ch 16 Leofrun's choice (act4 A4-27) | Proposed in act4 open question 8; delete this row if Q8 is rejected |
 | `sq_relic_done`, `sq_relic_returned`, `sq_relic_prayed`, `sq_relic_danes` | SQ7 | trinket; Epilogue | The Bishop's Relic outcome |
 | `sq_wager_done`, `sq_wager_won` | SQ8 | every later battle (Beornoth joins) | The Thegn's Wager |
 | `sq_hostages_done`, `sq_hostages_protected`, `sq_hostages_reported`, `sq_hostages_ignored` | SQ9 | Act III (`sq_hostages_ignored` → Bersi spies for Hrolf in Ch 11) | The Danish Hostages |
 | `sq_letters_done`, `sq_letters_told_truth`, `sq_letters_agent`, `sq_letters_betrayed` | SQ10 | Ch 9 evidence help, Ch 16 | Letters for Leofrun |
 | `sq_hermit_done`, `sq_hermit_sobered`, `sq_hermit_threatened` | SQ11 | Ch 9 witness, Oath-Token | The Hermit Priest |
 | `sq_border_done`, `sq_border_saxon`, `sq_border_dane`, `sq_border_split` | SQ12 | Epilogue | The Border Court |
+| `sq_watch_done`, `sq_watch_protected`, `sq_watch_fled`, `sq_watch_left` | SQ-R1 (scheduled companion quest, audit pass 2; side-content 11.1) | Ch 9 Witan R2 (*The changed watch*), Ch 15 postern ravine patrol | The Changed Watch (Cenwulf's quest): Leodred protected (Crown +5), frightened off (Folk −2) or left |
+| `sq_memleofrun_done`, `sq_memleofrun_ring` | Leofrun's memory (scheduled, side-content 11.2) | Ch 16 standoff (one extra line from Leofrun to Osric if `_ring`; no change to `a4_leofrun_knows_truth`) | Played Leofrun's memory of 867; `_ring`: she remembers the boar ring at the postern |
 
 ### 6.5 Act III flags (to be extended by the Act III planner)
 
@@ -1082,14 +1104,19 @@ Generated from the prototype content: **290 flags** besides the 29 above (319 in
 | `a3_knows_sigtrygg_truth` | Ch 12 | Ch 13–16 | Heard Sigtrygg's confession |
 | `a3_sigtrygg_forgiven` | Ch 12 | Ch 13 (the Grey Ships), Ch 14, Ch 16 | Forgave him (was `sigtrygg_forgiven`) |
 | `a3_sigtrygg_rejected` | Ch 12 | Ch 13, Ch 14 | Rejected but spared him (was `sigtrygg_rejected`) |
-| `a3_sigtrygg_killed` | Ch 12 | Kinslayer ending; Eydis an enemy for good | Killed him (was `sigtrygg_killed`) |
-| `a3_sigtrygg_captive` | Ch 12 | Ch 13 plea | Handed him to Eadric (was `sigtrygg_captive`) |
+| `a3_sigtrygg_killed` | Ch 12 | Kinslayer ending; Eydis an enemy for good | Killed him (was `sigtrygg_killed`): Kin −60, Crown −10, Army +10, Folk −20 (C14, C15) |
+| `a3_sigtrygg_captive` | Ch 12 | Ch 13 plea | Handed him to Eadric (was `sigtrygg_captive`): Crown +10, Kin −40 (C14) |
+| `a3_flashback_seen` | Sigtrygg's flashback (thaw, forgive path only; scheduled, side-content 11.3) | Ch 14 last talk with Sigtrygg (one line); D1 talk 3 | Played the night he found you from his side (`bond.sigtrygg +1`) |
 | `a3_pleaded_for_sigtrygg` | Ch 13 | Ch 14, Epilogue | Spoke for Sigtrygg when Eydis pleaded |
+| `a3_sworn_to_eydis` | Ch 13 eve (plea option 3) | Ch 14 muster line, Ch 16 Eydis | Swore to Eydis to speak for Sigtrygg after the battle (bond.eydis +1, Kin −5; no Oath-Token, C18) |
+| `a3_refugees_hidden` / `a3_refugees_turned_away` | Ch 11 beat 1 | C4 talk (Mildgyth), Ch 11 beat 10 (Folk) | Hid the Ottersey families at Sedgeholt against the King's order (Crown −20, Folk +10) or let Beornoth's men turn them back (Folk −5) |
+| `a3_writ_torn` | Ch 13 speech (fourth register) | Ch 13 victory (Eadric's line), Ch 14 muster, Epilogue Eadric card | Tore up the King's writ to hang every Dane taken on the hill (Crown −25, Army +5) |
+| `a3_told_leofrun_truth` / `a3_told_leofrun_disbelieved` | Ch 11 (key choice) or Ch 13 eve | A3-13 (Leofrun goes north), `a4_leofrun_knows_truth` | Told Leofrun about Osric and **she believed it** / told her and she did not believe it yet |
 | `a3_truce_ambushed` | Ch 12 | Ch 13 | Hrolf's men attacked the truce |
 | `a3_grey_ships_turned` | Ch 13 | Ch 14 | Sigtrygg's ships attacked Hrolf's flank |
 | `a3_eydis_dueled_champion` | Ch 13 | Ch 16 | Eydis fought the champion for you |
 | `a3_relics_carried`, `a3_fen_archers`, `a3_parley_success`, `a3_huscarls_held` | Ch 13 | Ch 14, Epilogue | Which ally events happened |
-| `a3_leofrun_taken` / `a3_leofrun_went` | Ch 13 | Ch 15–16 | Why Leofrun is in Haldwick |
+| `a3_leofrun_taken` / `a3_leofrun_went` | Ch 13 | Ch 15–16 | Why Leofrun is in Haldwick. She **went** (to confront Osric) only if `a2_saved_leofrun` **and** (`a3_told_leofrun_truth` **or** (`sq_letters_told_truth` **and** `bond.leofrun` ≥ 3)); otherwise she was **taken** (act3 A3-13) |
 | `a3_wynstan_faith_broken` | SQ14 (failed or refused) | Ch 16, Epilogue | Wynstan's faith broke |
 | `a3_wynstan_left` | Act III | Act IV, Epilogue | Wynstan left you |
 | `sq_ferry_done`, `sq_ferry_recruited`, `sq_ferry_destroyed`, `sq_ferry_wulfmaer` | SQ13 | Ch 13 archers | The Ferryman's Toll |
@@ -1104,15 +1131,18 @@ Generated from the prototype content: **290 flags** besides the 29 above (319 in
 | Flag | Set in | Read in | Meaning |
 |---|---|---|---|
 | `a4_allies_kin`, `a4_allies_army`, `a4_allies_crown`, `a4_allies_church`, `a4_allies_folk` | Ch 14 muster (faction Honoured+) | Ch 15 routes | Which factions sent help |
+| `a4_muster_kin`, `a4_muster_army`, `a4_muster_crown`, `a4_muster_church`, `a4_muster_folk` *(numbers)* | Ch 14 map table (`MusterService.TakeSnapshot`, act4 2.1) | Ch 15–16 allies and routes; **Red Ground check (7.2 rule 1)** | The faction values when the route was chosen |
+| `a4_fire_eydis`, `a4_fire_wynstan`, `a4_fire_beornoth`, `a4_fire_cenwulf`, `a4_fire_sigtrygg`, `a4_fire_asgeir`, `a4_fire_misfits` | D1 (act4 9.4) | D1 once-only; `a4_fire_misfits`: Morale +5 in Ch 15's first wall | Which campfire talks on the road north were heard |
 | `a4_enemy_kin`, `a4_enemy_army`, `a4_enemy_crown`, `a4_enemy_church`, `a4_enemy_folk` | Ch 14 (faction Hostile or worse) | Ch 15 | Which factions work against you |
 | `a4_haldwick_sword` | SQ19 (Wulfgar) | Ch 16 | You carry your father's sword |
 | `a4_cenwulf_inside` | Ch 14 | Ch 15 postern opener | Cenwulf is inside the walls |
 | `a4_route` *(string: `postern` / `seacave` / `sea` / `siege` / `parley` / `frontal`)* | Ch 14 map table | Ch 15, ending check | How you take Haldwick |
-| `a4_leofrun_knows_truth` | Ch 15 start (derived) | Ch 16 | `sq_letters_told_truth` with bond 3+, or `a2_saved_leofrun` and told in Act III |
+| `a4_leofrun_knows_truth` | Ch 15 start (derived) | Ch 16 | (`sq_letters_told_truth` **and** `bond.leofrun` ≥ 3) **or** `a3_told_leofrun_truth` (set only when she believed). Always true if `a3_leofrun_went` |
 | `a4_eydis_together` | Ch 16 | Ch 16 | Fought Hrolf with Eydis |
 | `a4_hrolf_dead` | Ch 16 | Epilogue | Hrolf is dead |
 | `a4_osric_fate` *(string: `killed_by_you` / `king` / `church` / `exile` / `leofrun_killed` / `sigtrygg`)* | Ch 16 | ending check, Epilogue | Osric's fate |
 | `a4_sigtrygg_died` | Ch 16 (Sigtrygg duel roll) | Epilogue | Sigtrygg died settling his debt |
+| `a4_sigtrygg_roll` *(saved RNG stream, not a flag)* | the save's `rng` block (unity-technical-design 3.x) | Ch 16 Sigtrygg duel roll | The seed of the named random stream that decides `a4_sigtrygg_died`; listed here so the id is reserved |
 | `a4_fell_in_duel` | Ch 16 death screen ("Let the saga end here") | ending check | Chose to fall to Hrolf |
 | `a4_final_aldric` / `a4_final_ulfr` / `a4_final_both` | Ch 16 | ending check | "Who are you now?" |
 | `a4_ending` *(string)* | after Ch 16 | Epilogue | Which ending (section 7) |
@@ -1126,7 +1156,9 @@ Activities record completion per authored instance so the budget can be measured
 `hub_tafl_1` … `hub_tafl_3`, `hub_hunt_1` … `hub_hunt_3`, `hub_pictish_fort_done` (Act I);
 `a2_tafl_1`, `a2_tafl_2`, `a2_farm_raid_1`, `a2_farm_raid_2` (Act II); `a3_task_1` … `a3_task_5`,
 `a3_boat_raid_1` … `a3_boat_raid_3` (Act III); `a4_outpost_1`, `a4_outpost_2`, `a4_runestone_done`
-(Act IV). Activity planners extend this list.
+(Act IV). Activity planners extend this list. Audit pass 2 adds two A1 talk flags with story
+reads: `hub_w_verse_corrected` (W5 Hallbjorn; read in the Jarl ending) and `hub_s_raid_regret` (S4
+Asgeir; Kin −1, Wynstan's trust +1); side-content 4.1 and 18.
 
 ### 6.8 Key items
 
@@ -1171,7 +1203,7 @@ Activities record completion per authored instance so the budget can be measured
 |---|---|
 | Faction values | `kin`, `army`, `crown`, `church`, `folk` after the Ch 16 Osric choice (its standing changes apply first) |
 | Final answer | `a4_final_aldric` / `a4_final_ulfr` / `a4_final_both` |
-| Route | `a4_route` |
+| Route | `a4_route`; for the Red Ground also the map-table snapshot `a4_muster_*` (act4 2.1) |
 | Key flags | `a3_sigtrygg_killed`, `a4_osric_fate`, `a4_fell_in_duel` |
 
 Shorthand: Trusted = value ≥ 10; Honoured = value ≥ 40; Distrusted or worse = value ≤ −10;
@@ -1181,10 +1213,10 @@ Hostile or worse = value ≤ −40.
 
 | Order | Ending | Exact condition | Outcome |
 |---|---|---|---|
-| 1 | **The Red Ground** (tragic) | `a4_fell_in_duel` **OR** (`a4_route` = `frontal` **AND** kin < 10 **AND** army < 10 **AND** crown < 10 **AND** church < 10 **AND** folk < 10) | You die in your father's hall (on the frontal route you kill Hrolf and die of your wounds at dawn). Leofrun buries you under the name she chooses. |
-| 2 | **The Kinslayer** (dark) | `a3_sigtrygg_killed` **AND** `a4_osric_fate` = `killed_by_you` **AND** folk ≤ −40 | You rule Haldwick by fear. Eydis swears vengeance. Final shot: you alone at the high table, like Osric. |
-| 3 | **The Hall of Two Peoples** (best) | `a4_final_both` **AND** kin ≥ 10 **AND** crown ≥ 10 **AND** folk ≥ 40 | Danes and Saxons live together at Haldwick. Sigtrygg (if alive) grows old by your fire. Wynstan writes your story: the game is his chronicle. |
-| 4 | **The Wolf Alone** | kin ≤ −10 **AND** crown ≤ −10 | Both peoples reject you. You give Haldwick to Leofrun and sail west with your loyal misfits. |
+| 1 | **The Red Ground** (tragic) | `a4_fell_in_duel` **OR** (`a4_route` = `frontal` **AND**, at the map-table snapshot, every `a4_muster_<faction>` < 75 **AND** at least three `a4_muster_<faction>` < 10) | You die in your father's hall (on the frontal route you kill Hrolf and die of your wounds at dawn). Leofrun buries you under the name she chooses. |
+| 2 | **The Kinslayer** (dark) | `a3_sigtrygg_killed` **AND** `a4_osric_fate` = `killed_by_you` **AND** folk ≤ −10 | You rule Haldwick by fear. Eydis swears vengeance. Final shot: you alone at the high table, like Osric. |
+| 3 | **The Hall of Two Peoples** (best) | `a4_final_both` **AND** kin ≥ 10 **AND** crown ≥ 10 **AND** folk ≥ 40 **AND** (church ≥ 10 **OR** army ≥ 10) | Danes and Saxons live together at Haldwick. Sigtrygg (if alive) grows old by your fire. Wynstan writes your story: the game is his chronicle. |
+| 4 | **The Wolf Alone** | kin ≤ −10 **AND** crown ≤ 9 **AND NOT** `a4_final_both` | Both peoples reject you. You give Haldwick to Leofrun and sail west with your loyal misfits. |
 | 5 | **Lord of Haldwick** | `a4_final_aldric` **AND** crown ≥ 40 | You rule as a Saxon ealdorman; whispers of "the Dane" follow you. Leofrun marries for love. |
 | 6 | **Jarl of Haldwick** | `a4_final_ulfr` **AND** (kin ≥ 40 **OR** army ≥ 40) | Haldwick becomes a Danish jarldom; the king calls it treason and war will come again; your saga is sung in Jorvik. |
 | 7a | **Lord of Haldwick (uneasy)** — fallback | none of 1–6 matched **AND** (`a4_final_aldric` **OR** (`a4_final_both` **AND** crown ≥ max(kin, army))) | As Lord, but the king grants Haldwick only under a royal reeve who watches you. |
@@ -1197,8 +1229,12 @@ Notes:
   Jarl (6) cannot overlap because they need different final answers.
 - The uneasy variants are epilogue variations of their parent ending, not new endings; they count
   as that ending for achievements.
-- The Kinslayer needs a state that is reachable: killing Sigtrygg (Kin −60) and killing Osric,
-  with Folk Hostile. The Act III and IV planners must keep at least one Folk −40 route open.
+- The Kinslayer needs a state that is reachable: killing Sigtrygg (Kin −60, Folk −20) and killing
+  Osric, with Folk Distrusted or worse. The Act III and IV planners must keep at least one Folk −10
+  route open (C15 lists the Folk costs).
+- Rule 1 uses the **snapshot** (`a4_muster_*`, act4 2.1), not the final values: the frontal route is
+  chosen at the map table, so "nobody behind you" is judged there. Rule 4 now means "neither side
+  trusts you" (Kin Distrusted, Crown not Trusted) and excludes a player who answered "Both".
 
 ### 7.3 When the check runs
 
@@ -1211,6 +1247,26 @@ The result is stored in `a4_ending` with one of: `lord`, `lord_uneasy`, `jarl`, 
 
 Leofrun chooses: Name meter ≥ +3 → "Aldric, son of Eadwulf"; ≤ −3 → "Ulfr Sigtryggsson";
 between, with `bond.leofrun` ≥ 3 → "Aldric, whom the Danes called Ulfr"; otherwise "Ulfr".
+
+### 7.5 Reachability check (faction model v2, audit pass 2)
+
+A headless model plays the prototype's Act I (24,000 random walks) and continues each state through
+Acts II–IV with every choice, effect and condition in the design documents, then runs this resolver.
+Random policy: every offered option equally likely; side quests taken with a per-run probability
+between 20% and 95%. Act I bonds are clamped and halved to approximate C17.
+
+| Ending | Random play (24,000 runs) | Reached by a strategy that aims at it |
+|---|---|---|
+| Red Ground | 3.4% (1.0% of it from the death screen) | 65% of 8,000 targeted searches; 69% of strict greedy runs |
+| Kinslayer | 1.2% | 89% of targeted searches; 100% of strict greedy runs |
+| Hall of Two Peoples | 8.6% | 100% of strict greedy runs |
+| Wolf Alone | 3.8% | 81% of targeted searches; 100% of strict greedy runs |
+| Lord / Lord (uneasy) | 19.8% / 20.5% | 100% / 100% |
+| Jarl / Jarl (uneasy) | 29.9% / 12.8% | 100% / 84% |
+
+Faction spread at the end of the game (random play): Crown Sworn 17%, Crown ≤ −10 10%; Folk median
+46, Folk ≤ −10 10%; Kin ≤ −40 10%. Routes open at the map table: postern 40%, sea-cave 56%, sea 62%,
+full siege 45%, parley 51%, frontal 100%. Re-run the model after any change to a faction number.
 
 ---
 

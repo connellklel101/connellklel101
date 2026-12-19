@@ -48,7 +48,7 @@ gameplay; the line count may be trimmed to the target given (see [section 2.3](#
 ## 1. The answer in one table
 
 Every chapter's beats add up exactly to its row in `playtime-budget.md` section 2. Type codes:
-**E** explore / travel / menus, **C** combat, **S** stealth, **W** shield-wall, **D** dialogue and
+**E** explore / travel (menus and hub transit are reported separately, not counted), **C** combat, **S** stealth, **W** shield-wall, **D** dialogue and
 choices, **K** cutscenes, **I** puzzles and investigation.
 
 | Chapter | Year, season | E | C | S | W | D | K | I | **Critical path (min)** | Intensity (1–5) |
@@ -71,19 +71,21 @@ Side content placed by this document (minutes and take-up are the budget's, sect
 | SQ4 `sq_boar` | winter and spring hubs | 18 | 15 |
 | SQ5 `sq_cliffs` (needs `met_cenwulf`) | spring hub | 16 | 11 |
 | SQ6 `sq_hoard` | spring hub | 12 | 7 |
-| A1 hearth talks (`hub_w_*`, `hub_s_*`) | both hubs | 16 | 10 |
+| A1 hearth talks (`hub_w_*`, `hub_s_*`; 9 per player incl. W5 `hub_w_hallbjorn` and S4 `hub_s_asgeir`, audit pass 2) | both hubs | 20 | 12 |
 | A2 Pictish fort flashback (879) | winter hub (Hallbjorn) | 6 | 3 |
 | A3 hnefatafl with Sigtrygg (3 games) | both hubs | 5 | 2 |
 | A4 Hagwood hunts (3) | both hubs | 5 | 2 |
 | A5 Yule games | Ch 1 and winter hub | 4 | 2 |
-| **Act I side content** | | **124** | **75** |
+| **Act I side content** | | **128** | **77** |
 
-**Prologue + Act I totals:** critical path **165 min**; typical **240 min** (165 + 75);
-completionist **289 min** (165 + 124). These match the budget (Act I typical 205 and
-completionist 254, plus the 35-minute Prologue).
+**Prologue + Act I totals:** critical path **165 min**; typical **242 min** (165 + 77);
+completionist **293 min** (165 + 128). These match the budget (Act I typical 207 and
+completionist 258, plus the 35-minute Prologue).
 
-Hub transit (about 2 minutes per hub visit) is counted in the E minutes of the chapter that follows
-the hub (Ch 2 and Ch 4), as the budget requires.
+Hub transit (about 2 minutes per hub visit) and time spent in menus are **not** counted in any
+chapter's E minutes. They are not designed content, so the budget reports them separately
+(`playtime-budget.md` 1.6, audit F7): `PlaytimeTracker` logs them on their own lines, and every E
+minute in this document is walking, riding or looking at something placed there for the player.
 
 ---
 
@@ -163,8 +165,11 @@ So the rule for porting is:
 3. **Spoken lines** are cut to each scene's line target (given in each chapter's dialogue table).
    Cut repetition first, then jokes that repeat a joke already made, never a line that sets or
    reads a flag, and never a canon line (bible section 8.3 list).
-4. If a chapter's playtest still shows **dialogue + cutscenes above 45%**, cut words (budget 7.4);
-   never add combat to dilute.
+4. The 45% limit on **dialogue + cutscenes** applies to each **act** (budget 7.4, audit F1). A single
+   chapter may go up to **65%** (a talk-heavy chapter between two action chapters is good pacing);
+   the named exceptions above 65% are Ch 12 (Sigtrygg's confession) and the Epilogue. If an act's
+   playtest is above 45%, or a chapter above its ceiling, cut words; never add combat to dilute.
+   Prologue + Act I is 44.2% (D 43 + K 30 = 73 of 165); the highest Act I chapter is Ch 1 at 58% (14 of 24).
 
 ### 2.4 Language on screen: "Two Tongues"
 
@@ -354,7 +359,7 @@ pigsty, orchard.
 | 6 | The yard and the postern | S 3, K 1 | 4 | Cross the yard past 2 (or 3) watchmen; reach the postern; `cs_pro_postern`: the hooded man lifts the bar, the ring catches the torch; 10 s timed choice | StealthDirector (child stealth), Timeline | short stealth 2.5 min x 1.2 = 3; cutscene 60 s with the timed choice inside it | ports from prototype:pro_night (stealth `pro_yard`), pro_postern |
 | 7 | Escape through the burning yard and hall | S 2 | 2 | Danes pour through the postern; Cenwulf: "TO THE HALL!"; Aldric runs back across the yard (fire, raiders, falling thatch); main door or kitchen passage; Godric hides him for a moment | StealthDirector (hide-and-run), Timeline inserts | chase 1.7 min x 1.2 | ports from prototype:pro_attack (10 shots staged as in-game events) + **new** kitchen-passage moment |
 | 8 | Under the high table | K 2, D 1 | 3 | `cs_pro_table`: Eadwulf kills three Danes; Hrolf; Eadwulf falls; "Our friend paid for the whole litter"; Sigtrygg lifts the cloth: "Name, boy?" (15 s timed); `cs_pro_carried`: the ship, Leofrun crying across the water; scream her name or go still | Timeline, DialogueRunner | cinematics 70 s + 50 s; 2 choices + reactions ~60 words | ports from prototype:pro_table, pro_carried; scripts:Prologue D |
-| 9 | Montage 871: the sword lesson | E 2, C 2, D 1 | 5 | Walk the steading with Sigtrygg (Norse lesson as walk-and-talk; little Eydis gives a knife); wooden-sword duel; the trough talk; "What is your name?" | Traversal, DialogueRunner, CombatDirector (tutorial duel) | walk ~250 m at 1.5 m/s with stops = 2 min; duel 1.5 x 1.25 = ~2; trough talk ~120 words + 2 choices | ports from prototype:pro_montage_871, pro_training |
+| 9 | Montage 871: the sword lesson | E 2, C 2, D 1 | 5 | Walk the steading with Sigtrygg (Norse lesson as walk-and-talk; little Eydis gives a knife); wooden-sword duel; the trough talk; "What is your name?" | Traversal, DialogueRunner, CombatDirector (tutorial duel) | walk ~170 m at 1.5 m/s = 1.9 min (the Norse lesson is spoken over it; v1 said 250 m, which is 2.8 min, audit F6); duel 1.5 x 1.25 = ~2; trough talk ~120 words + 2 choices | ports from prototype:pro_montage_871, pro_training |
 | 10 | Montage 875: the wall and the first raid | E 1, W 3, C 3, D 1 | 8 | Training wall 8 v 8; row to the farmstead and back (walk-and-talk with Sigtrygg on the way home); two waves; the Saxon boy in the byre | ShieldWallDirector (`training`), CombatDirector (waves), DialogueRunner | small wall 2.5 x 1.2 = 3; 2 waves x 1.2 x 1.25 = 3; key choice 30 s + ~60 words; ship walk 1 min with Sigtrygg's "Mercy is a luxury" talk | ports from prototype:pro_montage_875, pro_farmstead, pro_ships; scripts:Prologue E |
 | 11 | Transitions; "Fifteen winters" | K 2 | 2 | `cs_pro_871` (into the steading), `cs_pro_875` (into the training yard), `cs_pro_seven_winters`, title card | Timeline | 35 + 35 + 40 + 10 s | ports from prototype:pro_montage_871, pro_montage_875, pro_ships (closing shots) |
 | | **Total** | E 7, C 5, S 6, W 3, D 6, K 7, I 1 | **35** | | | | |
@@ -573,7 +578,7 @@ hint only). Checkpoints: C1 the toast, C2 the forge at night, C3 the cloak.
 | # | Beat | Type | Min | What happens | Systems | Assumptions | Source |
 |---|---|---|---|---|---|---|---|
 | 1 | Arrival | K 1, E 1 | 2 | `cs_ch01_arrival`; ride Kolfaxi from the gate to the hall with Asgeir alongside (walk-and-talk; 1 ordinary choice) | Timeline, Traversal (riding), DialogueRunner | 60 s cutscene; 120 m road at a trot plus dismount = ~60 s; ~90 words of Asgeir | ports from prototype:ch1_start, ch1_arrive |
-| 2 | Yule free roam | E 3, D 3 | 6 | Eydis at the door (the cow speech); 5 hotspots, player picks 4 (Eydis's knife-throwing in the yard, Sigtrygg, Hallbjorn the skald, Gytha and Orm, Thorvald); after the 2nd hotspot Hrolf arrives (dialogue-camera event with a 3-way choice) | DialogueRunner, Interaction, A5 mini-game (knife post) | ~380 words + 5 ordinary choices = 3 min D; walking hall and yard, the knife-throwing (5 throws), looking around = 3 min E | ports from prototype:ch1_hall_entry, ch1_hall, ch1_hall_eydis, ch1_hall_sigtrygg, ch1_hall_skald, ch1_hall_thrall, ch1_hall_godi (invitation part), ch1_hall_hrolf |
+| 2 | Yule free roam | E 3, D 3 | 6 | Eydis at the door (the cow speech); 5 hotspots, player picks 4 (Eydis's knife-throwing in the yard, Sigtrygg, Hallbjorn the skald, Gytha and Orm, Thorvald); after the 2nd hotspot Hrolf arrives (dialogue-camera event with a 3-way choice) | DialogueRunner, Interaction, A5 mini-game (knife post) | ~300 words (trimmed from ~380: the cow speech and the Hrolf event keep every flag line; the skald and Thorvald hotspots lose one exchange each) ÷ 150 x 1.1 = 2.2 + 5 ordinary choices x 10 s = 0.8 → 3.0 min D (v1's 380 words came to 3.6, audit F6); walking hall and yard, the knife-throwing (5 throws), looking around = 3 min E | ports from prototype:ch1_hall_entry, ch1_hall, ch1_hall_eydis, ch1_hall_sigtrygg, ch1_hall_skald, ch1_hall_thrall, ch1_hall_godi (invitation part), ch1_hall_hrolf |
 | 3 | The toast and the hammer | K 2, D 1 | 3 | `cs_ch01_toast`: Sigtrygg's toast (variants by Prologue flags), the hammer around Ulfr's neck; choice: wear it, kiss it, close a fist on it | Timeline, DialogueRunner | toast ~180 words acted with crowd = 2 min; choice + reactions ~60 words | ports from prototype:ch1_toast; scripts:Yule |
 | 4 | Bjarki's insult | D 1 | 1 | Bjarki's jab (variants by the Saxon boy and the hammer); key choice; Thorvald states the holmgang law | DialogueRunner | ~100 words + key choice 30 s | ports from prototype:ch1_insult; scripts:Yule |
 | 5 | The night before | E 1, D 2, I 1 | 4 | The forge with Eydis ("Are you afraid?"); weapon choice (sword, bearded axe, Dane axe); walk the icy hill path; the grove: a prayer (Thor, Christ, none); Thorvald casts the staves: pick 3 of 9 and read them | DialogueRunner, Traversal, InvestigationSystem (rune casting) | forge + weapon ~220 words + 2 choices = 2 min D (vigil prayer inside); hill path 150 m at 1.5–3.5 m/s with a raven and a lantern-post bark = 1 min E; rune casting 60 s | ports from prototype:ch1_night, ch1_weapon, ch1_vigil; rune casting ports from prototype:ch1_hall_godi (restaged in the grove) |
@@ -785,7 +790,10 @@ wave 3), C2 the archive door, C3 the cloister (start of the running fight).
 search has no hints). Skip, then the late dash (`ch2_archive_late`, 2-minute search of 3
 burning chests): about 27 min (−10%). Skip and leave the archive to burn (`ch2_archive_left`,
 `ch2_charter_burned`): the burning-archive shot (30 s) and Wynstan's anger (40 s) replace the
-search, about 26 min (−13%). All branches are inside ±15%.
+search, then the **scriptorium dash** (I 1, E 1): as the roof goes, Wynstan (or Ulfr alone) runs
+the burning scriptorium for 60 s and pulls out the charter's **seal half** only (the grant text burns:
+`ch2_charter_burned` still holds; card *Half a seal* for the Ch 9 tablet). About 28 min (−7%; audit F12).
+All branches are inside ±15%.
 
 ### 6.5 Encounters
 
@@ -985,7 +993,7 @@ pen at night, C2 halfway (the woodpile), C3 the treeline.
 |---|---|---|---|---|---|
 | **Free** (expected ~55% of players) | prepare (wool or mail; bread, rope; take the key from the watch hut or Geir's belt); escort stealth from the pen to the treeline; if the alarm is raised, a non-lethal brawl with Geir, then Sigtrygg at the treeline (`ch3_free_caught`); if Geir only grew suspicious, the bluff (`ch3_free_partial`); farewell and gift (`ch3_free_success`); `cs_ch03_release` | E 1, S 6, C 1, D 1, K 1 | 10 (clean run 9; caught 10.5) | 21–22.5 | −5% to +2% |
 | **Buy** (~30%) | bargain with Sigtrygg (15 silver, the hammer, or a promise); go to the jetty: Folkmar has already paid earnest for the old ones and wants **his price**: collect Orm Ale-Belly's debt (search the brewhouse or face Orm) **or** win a wager (two falls of three against Folkmar's steersman on the jetty); Cenwulf's "Stories. Hm."; `cs_ch03_release` | debt: E 2, D 4, I 2, K 1; wager: E 2, D 4, C 2, K 1 | 9 (walk to the jetty E 1; Sigtrygg and Folkmar D 2; task 4 [debt: E 1, I 2, D 1; wager: E 1, C 2, D 1]; Cenwulf's oath D 1; cutscene K 1) | 21 | −5% |
-| **Leave** (~15%) | tell no one; walk the riverbank beside Folkmar's ship as it pulls out (Cenwulf's last words across the water); `cs_ch03_frisian_ship`; then, on entering the spring hub, the **empty pen** scene with Wynstan (or Eydis if bond.eydis ≥ 3): find the mark Cenwulf scratched in the post | D 1, E 2, K 1, D 2, I 1 | 7 | 19 | −14% |
+| **Leave** (~15%) | tell no one; walk the riverbank beside Folkmar's ship as it pulls out (Cenwulf's last words across the water); `cs_ch03_frisian_ship`; then, on entering the spring hub, the **empty pen** scene with Wynstan (or Eydis if bond.eydis ≥ 3): find the mark Cenwulf scratched in the post, then read the **tally beside it** on the memory board (three scratched words: a name, a ship, a port; place them to get *Folkmar – Frisa-wic*, read later by SQ20) | D 1, E 2, K 1, D 2, I 2.5 | 8.5 | 20.5 | −7% |
 
 The free route's mix (S 6, C 1) is the budget's row. The buy route replaces stealth with a
 bargain and a task; the leave route replaces it with a walk, a parting and a hub reaction scene,
@@ -1463,7 +1471,7 @@ C4 the moment the walls meet (after the crossing).
 | 3 | The scout | D 1, C 1 | 2 | Hrolf's outriders bring in Cuthwine at dusk; he grabs a knife and bolts into the hazel wood: chase and tackle; then Hrolf: "You're our tongue in Wessex"; translate true or soft; hang him, spare him, or a clean death | Chase (StealthDirector spline), CombatDirector (tackle), DialogueRunner | chase 0.8 x 1.25 = 1; ~90 words + 1 ordinary + 1 key choice = 1 | ports from prototype:ch5_scout; the chase is **new** |
 | 4 | The camp the night before | E 1, D 3 | 4 | Hrolf's fire: "Sigtrygg's son stands on the right. At the end of my line."; 3 answers; then 2 of 4 talks on the critical path (Eydis, Wynstan, Sigtrygg, the river sentry); the others optional | Traversal, DialogueRunner | walking between fires ~30 m apart = 1 min; Hrolf's fire ~100 words + key choice = 1; 2 talks x ~128 words = 2 | ports from prototype:ch5_camp, ch5_camp_menu, ch5_camp_eydis, ch5_camp_wynstan, ch5_camp_sigtrygg, ch5_camp_river |
 | 5 | Dawn and the wall at Ashby | K 0.5, W 8 | 8.5 | `cs_ch05_dawn` (the battle-cry choice inside it); the crossing under arrows; the walls meet; the push; Beornoth's bull; at 60% the ravens step back; the last stand | Timeline, ShieldWallDirector (`ashby_ridge`) | 30 s; large battle 6 min + last stand ~0.7 min = 6.7 x 1.2 = 8 | ports from prototype:ch5_battle_morning (shield-wall `ashby_ridge`) |
-| 6 | Betrayal, the river, Beornoth; End of Act I | K 4.5 | 4.5 | `cs_ch05_betrayal` (Eydis sees it, or does not); `cs_ch05_struck_down`; `cs_ch05_aftermath` (dialogue camera: "This one's breathing, lord"; "Who are you?"; the right of the line); `cs_ch05_cart`; the Act I summary | Timeline, DialogueRunner (inside the cutscene), summary screen | 50 + 25 + 105 + 20 s; summary 70 s (about 12 applicable lines, ~230 words at 200 wpm) | ports from prototype:ch5_collapse, ch5_aftermath (trimmed; see 9.8), ch5_cart, act1_end |
+| 6 | Betrayal, the river, Beornoth; End of Act I | K 4.5 | 4.5 | `cs_ch05_betrayal` (Eydis sees it, or does not); `cs_ch05_struck_down`; `cs_ch05_aftermath` (dialogue camera: "This one's breathing, lord"; "Who are you?"; the right of the line); `cs_ch05_cart`; **`cs_ch05_hrolf_tally`**: across the river at dusk, Hrolf and Grim count the Ashby dead on a tally-stick by the fires; Grim: "The ravens? All alive, lord. Every one." Hrolf snaps the stick; on the far bank Sigtrygg stands alone looking at the water | Timeline, DialogueRunner (inside the cutscene) | 50 + 25 + 105 + 20 + 70 s = 270 s = 4.5. The v1 Act I summary (70 s of reading) is now an optional, skippable journal screen after the act card, **not counted** (audit F8); the tally scene that replaces it is new story, not a recap | ports from prototype:ch5_collapse, ch5_aftermath (trimmed; see 9.8), ch5_cart, act1_end |
 | | **Total** | E 4, C 3, W 8, D 6, K 5 | **26** | | | | |
 
 ### 9.5 Encounters
@@ -1487,9 +1495,13 @@ C4 the moment the walls meet (after the crossing).
 
 Effects of earlier choices on the wall:
 
-- **bond.eydis ≥ 2 at the betrayal** sets `eydis_saw_betrayal` (prototype). Helping Eydis in P3
-  gives bond.eydis +1 at once (`ch5_covered_eydis`, new), so it can tip her over the threshold:
-  the player's own action decides whether she is watching.
+- **"Shout to Eydis" (explicit choice, canon change 21).** As the ravens step back, a 6 s timed
+  choice (pausable in Accessibility): **"EYDIS! LOOK RIGHT!"** (she turns her head in the press and
+  sees the ravens walking backwards: `eydis_saw_betrayal`) / **keep your eyes on the Saxon in front of
+  you** (she does not see it; nothing set). The 6 s sit inside the wall's rounding (6.7 x 1.2 = 8.04).
+  v1 set the flag whenever `bond.eydis` ≥ 2, which held in 99.9% of runs, so the player never
+  decided it. Helping Eydis in P3 still gives bond.eydis +1 (`ch5_covered_eydis`) and, if taken, adds
+  her line before the shout: "I owe you a shield." It no longer feeds the witness flag.
 - **Kin Honoured or higher:** in P5 two of Sigtrygg's household men fight their way toward you for
   10 s before they are driven back (counts toward survival time).
 - **`ch5_spared_scout`:** in P2 a young fyrdman with a bandaged nose recognises Ulfr and turns his
@@ -1520,12 +1532,12 @@ Sets `ch5_shouted_warning` (new). Arnbjorn's notice is `ch4_arnbjorn_respect` +
 | The scout: translate | tell Hrolf exactly (`ch5_scout_true`: Army +5), leave out the king (`ch5_scout_soft`: Crown +3) | Hrolf's reaction | Act II |
 | **The scout: his fate (key)** | spare him as a guide, then loosen the knot (`ch5_spared_scout`: Folk +3, Army −2), say nothing (`ch5_scout_died`: Army +2), a clean death (`ch5_scout_died`: Army +1, Folk +1; Hrolf: "On a farm, once") | | Ch 5 wall (P2); Ch 6 (moved scene); Cyneburh greeting |
 | Hrolf's placement | "I'll stand where the war-leader puts me." (Army +3), "...And I'll watch which way your men face." (`ch5_warned_hrolf`: Kin +2, Army −2), ask Arnbjorn to overrule him (`ch5_asked_sigtrygg_wall`: Kin +3) | Arnbjorn's whisper if `ch4_arnbjorn_respect` | the wall |
-| Eydis | "After the battle" / tell her your fear (`ch5_eydis_night`), stand with Sigtrygg (bond +1), stay close (`ch5_eydis_close`), sing the giantess (bond +1) | bond.eydis +1 | the wall; `eydis_saw_betrayal` |
+| Eydis | "After the battle" / tell her your fear (`ch5_eydis_night`), stand with Sigtrygg (bond +1), stay close (`ch5_eydis_close`), sing the giantess (bond +1) | bond.eydis +1 (clamped 0–5, canon change 21) | the wall |
 | Wynstan | pray for me (Church +3, trust +1); write my name: Aldric (`ch5_wynstan_name_aldric`, Name +2), Ulfr (`ch5_wynstan_name_ulfr`, Name −2), both (`ch5_wynstan_name_both`); run tonight (trust +2, Folk +2) | | the chronicle (endings) |
 | Sigtrygg | "Tell me now" (Name +1) or "After" (bond.sigtrygg +1, Kin +2); `ch5_sigtrygg_almost`; the hammer returned if traded (`ch5_hammer_returned`) | | Ch 12 |
 | The river sentry | answer in English (`ch5_spoke_across_river`, Name +1; "Someone sold them", Name +1), in Norse (Name −1), say nothing | | Ch 6 (moved scene) |
 | Battle cry | Odin (`ch5_battle_odin`: Army +2, Name −1), the Paternoster (`ch5_battle_prayer`: Church +2, Name +1), hammer and cross (`ch5_battle_both`; needs both items), silence | | |
-| The wall | `ch5_held_short` / `_mid` / `_long` (Crown +5 / +10 / +15); `eydis_saw_betrayal`; `ch5_covered_eydis`; `ch5_shouted_warning` | | Act II `a2_ashby_held`, `a2_eydis_witness` |
+| The wall | `ch5_held_short` / `_mid` / `_long` (Crown +5 / +10 / +15, paid here only; Act II does not pay it again); **"Shout to Eydis" (timed 6 s): `eydis_saw_betrayal`** or eyes front; `ch5_covered_eydis`; `ch5_shouted_warning` | | Act II `a2_ashby_held` (lines only), `a2_eydis_witness` |
 | **Beornoth: who are you? (key)** | Aldric (`ch5_told_beornoth_aldric`, Name +2; Crown +3 if `ch4_cenwulf_tells_wessex`), Ulfr (`ch5_told_beornoth_ulfr`, Name −2), silence (`ch5_told_beornoth_silent`) | | Ch 6 |
 | Beornoth: the right of the line | name Hrolf (`ch5_named_hrolf`: Name +1, Crown +2), "Lines break." (Name −1), silence | `captured_by_beornoth` always | Act II |
 
@@ -1539,7 +1551,8 @@ Sets `ch5_shouted_warning` (new). Arnbjorn's notice is `ch4_arnbjorn_respect` +
 | `cs_ch05_struck_down` | 25 s | Timeline | A spear-shaft across the back of the helmet; knees in red water; the shield gone; the sky full of ravens; the scar on the open palm under running water; memory voice: "The sharp end belongs to the other fellow."; black |
 | `cs_ch05_aftermath` | 105 s | dialogue camera inside a Timeline | Evening; Saxons stripping the dead. Saebald: "This one's breathing, lord." Ulfr, aloud, in English: "Christ. Christ and all His saints, that hurts." Beornoth leans in: "Swearing in English, is he." "Who are you?" (key choice). Beornoth on what he saw from the ridge (variant by `ch5_held_*`). The right of the line (choice). Ulfr asks after the shield-woman; Saebald: no women among the dead on this bank. Beornoth: "The king will want to see that. He collects odd things." |
 | `cs_ch05_cart` | 20 s | Timeline | Night; a cart of wounded men, Saxon and Dane together, going south; Beornoth singing a hymn badly beside it; Ulfr in the straw, looking at the stars. One voiced thought: "I know who I'm going to find out." |
-| Act I summary | 70 s | UI screen over a slow pan of the ford | the applicable lines from prototype:act1_end (about 12 of 50), then "End of Act I: The Wolf" |
+| `cs_ch05_hrolf_tally` | 70 s | Timeline | 1. Dusk, the Danish fires across the ford (10 s). 2. Hrolf on a stool, Grim notching a tally-stick, one notch per name read out (25 s). 3. Grim: "The ravens? All alive, lord. Every one." Hrolf takes the stick, looks at it, snaps it (15 s). 4. The far bank: Sigtrygg alone at the water's edge, looking at the river where Ulfr fell (15 s). 5. Card: "End of Act I: The Wolf" (5 s) |
+| Act I summary | optional, not counted | UI screen over a slow pan of the ford, after the card; skippable | the applicable lines from prototype:act1_end (about 12 of 50) |
 
 ### 9.8 Dialogue scenes
 
@@ -1637,7 +1650,7 @@ beat 1 is the walk in from the ships).
 | SQ2 `sq_odin`: Odin's Due | Thorvald at the god-post, after the grove night | night theft of the captive and the pig's blood for the fake offering in the sacred grove | 14 / 8 | ports from prototype:sidequests_act1 (sq_odin) |
 | SQ3 `sq_feud`: Bjarki's Blood-Feud (only if `bjarki_dead`) | Bjarki's brother at the gate | the ford ambush, the district Thing | 12 / 3 | ports from prototype:sidequests_act1 (sq_feud) |
 | SQ4 `sq_boar`: The Boar of Hagwood | Eydis at the smithy | tracking (spoor, wind, bait); the boar fight; carving Ragnhild's stone | 18 / 15 | ports from prototype:sidequests_act1 (sq_boar) |
-| A1 winter hearth talks | `hub_w_eydis`, `hub_w_sigtrygg`, `hub_w_thorvald`, `hub_w_walk` (the dusk walk; Kolbeinn) | walk-and-talk | part of 16 / 10 | ports from prototype:hubs |
+| A1 winter hearth talks | `hub_w_eydis`, `hub_w_sigtrygg`, `hub_w_thorvald`, `hub_w_walk` (the dusk walk; Kolbeinn), **`hub_w_hallbjorn`** (NEW, audit pass 2: the Yule-hall lines Ch 1 beat 2 trimmed; side-content 4.1 W5) | walk-and-talk | part of 20 / 12 | ports from prototype:hubs; W5 new |
 | A2 the Pictish fort (879) | Hallbjorn at the hearth | uphill wall fight as a told flashback (W 3, C 2, K 1) | 6 / 3 | new (budget A2) |
 | A3 hnefatafl | Sigtrygg's board | 3 games; each win unlocks one deniable memory | 5 / 2 (both hubs) | new (budget A3) |
 | A4 Hagwood hunts | the Hagwood track | 3 authored hunts (wolves threatening Wealdham's sheep) | 5 / 2 (both hubs) | new (budget A4) |
@@ -1652,8 +1665,8 @@ beat 1 is the walk in from the ships).
 | SQ4 (if not done) | as above | as above | (above) | |
 | SQ5 `sq_cliffs`: Haldwick's Shadow (needs `met_cenwulf`) | the jetty (a fishing boat) | sail-and-climb approach past Osric's patrols; look down on the hall (Leofrun described, never shown) | 16 / 11 | ports from prototype:sidequests_act1 (sq_cliffs) |
 | SQ6 `sq_hoard`: The Silver Hoard | a Wealdham man at the gate | read the bounds, the church plate and the layers of the hoard pit | 12 / 7 | ports from prototype:sidequests_act1 (sq_hoard) |
-| A1 spring talks | `hub_s_wynstan`, `hub_s_wynstan_letters`, `hub_s_wynstan_anger`, `hub_s_cenwulf`, `hub_s_pen`, `hub_s_eydis` (conditions as in the prototype) | walk-and-talk | rest of 16 / 10 | ports from prototype:hubs |
-| Empty-pen scene (leave route only) | the pen, on first entry | `dlg_hub_s_empty_pen` (7.8); find the mark (`hub_s_pen_mark`) | about 2 (counted in Ch 3's leave route) | new |
+| A1 spring talks | `hub_s_wynstan`, `hub_s_wynstan_letters`, `hub_s_wynstan_anger`, `hub_s_cenwulf`, `hub_s_pen`, `hub_s_eydis` (conditions as in the prototype), **`hub_s_asgeir`** (NEW, audit pass 2: the St Cuthred's raid lines Ch 2 trimmed; side-content 4.1 S4) | walk-and-talk | rest of 20 / 12 | ports from prototype:hubs; S4 new |
+| Empty-pen scene (leave route only) | the pen, on first entry | `dlg_hub_s_empty_pen` (7.8); find the mark (`hub_s_pen_mark`) | about 3.5 with the tally card (counted in Ch 3's leave route) | new |
 | A3, A4 | as above | | (above) | |
 
 Hub rule checks: every hotspot is within 60 s at a jog of the longhall door; the war-arrow board
@@ -1674,8 +1687,8 @@ Each change needs design sign-off. None renames a flag or changes an ending cond
 | 5 | **Ch 3 buy route:** Folkmar the Frisian has already paid Sigtrygg earnest for the old captives; to buy Cenwulf, Ulfr pays Sigtrygg (as in the prototype) **and** pays Folkmar's price: collect Orm Ale-Belly's two-mark debt, or win two falls of three against Folkmar's steersman. New fact: Orm owes Folkmar money. Cenwulf swears his oath (Oath-Token #1) on the jetty. | the budget's branch rule requires a ~4-minute task on the buy route |
 | 6 | **Ch 5 aftermath is split.** Beornoth's "Who are you?" and "the right of the line" choices, and the shield-woman exchange, stay in Ch 5. Cuthwine's arrival (Crown +5 if `ch5_spared_scout`) and Saebald recognising the river voice (if `ch5_spoke_across_river`) move to the start of Ch 6 (beat 1, the escorted walk). | the prototype scene is about 1,240 spoken words; Ch 5 has K 5 minutes in total |
 | 7 | **Ch 5 camp: 2 of the 4 talks are on the critical path** (the budget says 3 of 4); talks 3 and 4 stay available as optional (+1 min each). | Hrolf's fire scene uses 1 of the 3 D minutes |
-| 8 | **Act I summary is 70 s** (the budget says 2 min), and the 9 opening shots of Ch 5 become a playable march (E) instead of a cutscene. K stays at 5 minutes because `cs_ch05_dawn` (30 s) now sits before the wall. | keeps the chapter at 26 minutes |
-| 9 | **New Ch 5 gameplay:** camp-follower looters at the village (no faction cost); Cuthwine tries to escape (chase; `ch5_scout_outran` if he is ridden down by Hrolf's men instead); the **shout** to Arnbjorn in the last stand (`ch5_shouted_warning`); helping Eydis in the wall can raise bond.eydis by 1 (`ch5_covered_eydis`) before the `eydis_saw_betrayal` check. | budget C 3 for the road; gives the player a hand in who witnesses the betrayal |
+| 8 | **The Act I summary is optional and not counted** (audit pass 2, F8; v1 counted it as 70 s). Its 70 s go to a new scene, `cs_ch05_hrolf_tally` (Hrolf and Grim counting the dead; Sigtrygg on the far bank). The 9 opening shots of Ch 5 become a playable march (E) instead of a cutscene. K stays at 5 minutes because `cs_ch05_dawn` (30 s) now sits before the wall. | keeps the chapter at 26 minutes with every counted minute holding new story |
+| 9 | **New Ch 5 gameplay:** camp-follower looters at the village (no faction cost); Cuthwine tries to escape (chase; `ch5_scout_outran` if he is ridden down by Hrolf's men instead); the **shout** to Arnbjorn in the last stand (`ch5_shouted_warning`); helping Eydis in the wall can raise bond.eydis by 1 (`ch5_covered_eydis`); `eydis_saw_betrayal` is now the explicit "Shout to Eydis" choice (change 21). | budget C 3 for the road; gives the player a hand in who witnesses the betrayal |
 | 10 | **Ashby thresholds** are defined in seconds of the last stand: under 30 s short, 30–59 s mid, 60 s or more long; capped at 90 s. | the prototype's thresholds are hidden in functions |
 | 11 | **Prologue:** the 10-shot `pro_attack` cutscene becomes in-game events during the hide-and-run; Godric the Scop briefly hides Aldric in the kitchen passage (his fate is not shown). | budget beat 7 (S 2) |
 | 12 | **Prologue child choices** keep the prototype's timers (10 s at the postern, 15 s for "Name, boy?") instead of the budget's 6–8 s timed-choice rate. | an 8-year-old's choice under a burning table should not be a reflex test |
@@ -1686,6 +1699,9 @@ Each change needs design sign-off. None renames a flag or changes an ending cond
 | 17 | **Prologue 875:** Eydis (14) appears at the training wall (on the fence); Kolbeinn's scripted rescue in Ch 2 wave 3 (nobody dies). | companion presence; teaching the "help an ally" prompt used at Ashby |
 | 18 | **Ch 2 hub exit:** the boarding at the steading jetty is inside Ch 2 beat 1's E 2 (the budget's Ch 2 beat sheet has no separate transit row). | budget consistency |
 | 19 | **Ch 3 leave route:** a new spring-hub scene in the empty pen (`dlg_hub_s_empty_pen`) uses the existing flag `hub_s_pen_mark`; Cenwulf scratched Eadwulf's seal (a boar on a ship) into the post. | the budget's branch rule ("a spring-hub reaction scene") |
+| 20 | **Grim appears in Ch 2** (change 4) and leads the Ch 12 truce ambush (act3 A3-11); the bible's cast table now lists Ch 2, Ch 4, Ch 5 and Ch 12 for him. | closes open question 5 |
+| 21 | **Bonds are clamped and scarcer** (story bible C17, audit F06). Every bond change is clamped on apply (0–5). In Act I a companion's bond rises by +1 only on about five key beats (Eydis: the Yule knife game won or lost gracefully, the forge talk, the holmgang aftermath, the Ch 5 camp talk, helping her in the wall; Sigtrygg, Leofrun and Wynstan likewise); the prototype's other `+1`s become memory flags (`mem_*`) that change lines but not bonds. `eydis_saw_betrayal` is set by the **explicit Ch 5 choice "Shout to Eydis"** (9.5), not by `bond.eydis` ≥ 2. The browser prototype (`state.js`, outside this folder) still uses the old rules; the Unity build follows this document. | unclamped prototype bonds were above 5 in 90% of runs, so the bond gates and the witness flag no longer depended on the player |
+| 22 | **Ch 2 and Ch 3 short routes get real content** (audit F12). Ch 2 skip-and-leave: a 2-minute **scriptorium dash** (I 1, E 1) saves the seal half of the charter only, so `ch2_charter_burned` still holds but Wynstan has the seal-half card for Ch 9. Ch 3 leave: the empty-pen scene adds a **memory-board card** (I 1.5): Cenwulf's scratched tally beside the boar reads "Folkmar – Frisa-wic", which SQ20 (act4 9.2) reads to find him. | v1 short routes were −13% and −14% of their chapters; both are now −7% |
 
 ---
 
@@ -1699,15 +1715,16 @@ Each change needs design sign-off. None renames a flag or changes an ending cond
    higher number is right, the alternative to trimming is to give Ch 4 and Ch 5 more D minutes,
    which would lengthen the critical path (good for the 10-hour target) but push Ch 4 over the
    45% dialogue-and-cutscene rule.
-2. **Ch 6 hand-off.** Does the Act II planner accept the moved Cuthwine / Saebald scene (change 6)
-   at the start of Ch 6, with Crown +5 applied there?
-3. **Arnbjorn as a witness.** `ch5_shouted_warning` with `ch4_arnbjorn_respect` means Arnbjorn
-   saw the gap. Should Act II or III read it (for example as a fourth witness option beside
-   `a2_witness` = cenwulf / ealhstan / eydis)? If not, it stays an Act I callback.
+2. **Ch 6 hand-off (closed, audit pass 2).** Accepted: act2 Ch 6 beat 2 plays Cuthwine's vouching with
+   `Crown +5` and `a2_cuthwine_vouched` (act2 A2-20, audit F11).
+3. **Arnbjorn as a witness (closed, audit pass 2).** Act III reads it: in the Whitestone parley
+   (act3 6.9, round 2) "At Ashby I shouted a warning to Danes" is a **strong** argument with
+   Arnbjorn. It is not a fourth Ch 9 witness (Arnbjorn is not at the Witan).
 4. **Orm's debt and SQ1.** If SQ1 (`sq_thrall`) can end with Orm dead or gone before Ch 3, the
    buy route's debt task needs a fallback (the wager only). Which SQ1 outcome flags should it
    check?
-5. **Grim in Ch 2.** Add Ch 2 to Grim's row in the bible's cast table?
+5. **Grim in Ch 2 (closed, audit pass 2).** Yes: the bible's cast table now lists Ch 2, Ch 4, Ch 5
+   and Ch 12 (change 20).
 6. **The farmstead line** (change 13): confirm "On a farm, once."
 7. **Checkpoints.** The Prologue spans four Unity scenes; is the "2–4 checkpoints per chapter" rule
    meant per scene (as used here) or per chapter?
@@ -1742,7 +1759,7 @@ the prototype already sets keeps its name; this table lists only flags this docu
 | `ch4_arg_jarls` | bool | Ch 4 beat 2, Eydis's willows | Ch 4 beat 3 (round 3: speak to Hauk) |
 | `ch4_arg_ships` | bool | Ch 4 beat 2, Hrolf's ships | Ch 4 beat 3 (debate round 2) |
 | `ch5_scout_outran` | bool | Ch 5 beat 3 (did not catch Cuthwine within 60 s) | Act II, Cuthwine's greeting in Cyneburh (callback candidate) |
-| `ch5_covered_eydis` | bool | Ch 5 beat 5, wall phase P3 (helped Eydis; bond.eydis +1) | Ch 5 (feeds the `eydis_saw_betrayal` bond check); Act III SQ15 `sq_eydis` (callback candidate) |
+| `ch5_covered_eydis` | bool | Ch 5 beat 5, wall phase P3 (helped Eydis; bond.eydis +1) | Ch 5 (her "I owe you a shield" line; no longer feeds `eydis_saw_betrayal`, change 21); Act III SQ15 `sq_eydis` (callback candidate) |
 | `ch5_shouted_warning` | bool | Ch 5 beat 5, last stand (the shout) | Ch 5 (Arnbjorn's cut-in if `ch4_arnbjorn_respect`); Acts II–III (open question 3) |
 
 **Existing flags given a new read by this document** (no renames): `pro_osric_saw_you` (Ch 3

@@ -10,8 +10,10 @@ and raised Dane. Inspired by Viking-age dramas, with an original story and chara
 | File | What's in it |
 |---|---|
 | `README.md` (this file) | Premise, characters, factions, chapter list, endings |
+| [`storyline.md`](storyline.md) | The full 10-hour storyline: factions and tiers, Oath-Tokens, the Name meter, the Prologue, Acts I–IV (16 chapters), 21 side quests, 6 endings, playtime table, twists |
 | [`dialogue-scripts.md`](dialogue-scripts.md) | Full scripts for the 10 key scenes, with choices and faction effects |
 | [`combat-and-skills.md`](combat-and-skills.md) | Combat, shield-wall battles, skill trees, faith trinkets, difficulty |
+| [`design/`](design/README.md) | The Unity (third-person 3D) build plan: story bible, playtime budget (482 min critical path, about 757 typical, 900–941 completionist), world and hubs, mission designs for all four acts and the endings, side content, cutscene and dialogue master list, Unity technical design, asset list and production roadmap. Start with [`design/README.md`](design/README.md); where it differs from the files above, the design folder is the current plan |
 
 ## Premise
 

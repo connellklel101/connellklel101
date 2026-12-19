@@ -13,12 +13,12 @@ prototype names, flags and lines from Act I are reused wherever Act II calls bac
 
 | Chapter | Title | Critical path (budget) | Critical path (this doc) | Optional content it unlocks | Intensity |
 |---|---|---|---|---|---|
-| 6 | Heathen in a Christian Hall | 20 | **20** | 39 | 2 calm |
+| 6 | Heathen in a Christian Hall | 21 | **21** | 39 | 2 calm |
 | 7 | The Ealdorman's Welcome | 25 | **25** | 55 | 3 build |
 | 8 | The King's Errand | 24 | **24** | 21 | 4 build |
 | 9 | Proof | 30 | **30** | 0 | 4 peak |
 | 10 | Twelfth Night | 26 | **26** | 0 | 5 peak |
-| **Act II** | | **125** | **125** | **115** (SQ7–SQ12 87 + B1–B4 28) | |
+| **Act II** | | **126** | **126** | **119** (SQ7–SQ12 87 + B1–B4 32) | |
 
 Every chapter hits its budget exactly, every branch lands within ±15% of its chapter (section 11),
 and the type mix of each chapter matches the budget row (section 12).
@@ -128,7 +128,7 @@ pickpocket at Mass. The act still has its action peaks: the river fight with Eyd
 
 | Ch | Title | Dates | Location ids | Critical (E C S W D K I) | Key choice (flags) | Twist or reveal |
 |---|---|---|---|---|---|---|
-| 6 | Heathen in a Christian Hall | 27–29 Aug 883 | `cyneburh` | 20 (4 2 0 0 8 5 1) | identity (`a2_claimed_*`, `a2_honest_with_eadric`); baptism (`a2_baptized_*`) | Wessex remembers Haldwick; Osric is coming |
+| 6 | Heathen in a Christian Hall | 27–29 Aug 883 | `cyneburh` | 21 (5 2 0 1 8 4 1) | identity (`a2_claimed_*`, `a2_honest_with_eadric`); baptism (`a2_baptized_*`) | Wessex remembers Haldwick; Osric is coming |
 | 7 | The Ealdorman's Welcome | 6–8 Sep 883 | `cyneburh` | 25 (3 3 3 0 6 4 6) | answer to Osric (`a2_played_along` / `a2_pushed_osric` / `a2_osric_warned`) | **twist 2: Leofrun is alive and loves Osric** |
 | 8 | The King's Errand | 14–15 Oct 883 | `cyneburh`, `brueford` | 24 (5 6 0 3 6 4 0) | Eydis (`a2_eydis_captured` / `_freed` / `_bargain`) | Eydis leads the war-band; Hrolf's "ravens" watch her |
 | 9 | Proof | 26–28 Dec 883 | `cyneburh` | 30 (3 7 4 0 6 4 6) | evidence routes (`a2_witness`, `a2_ring_how`, `a2_stole_osric_charter`); Waldric's fate | the Witan hears the proof; Osric claims the judgment of God |
@@ -157,10 +157,10 @@ the act's two peaks; the eight days between them pass on a chapter card.
 
 | Input (flag or counter) | Where Act II reads it | What changes |
 |---|---|---|
-| `ch5_held_short` / `_mid` / `_long` → `a2_ashby_held` (1/2/3) | Ch 6 start | Crown +5 / +10 / +15; Beornoth's and the King's lines |
+| `ch5_held_short` / `_mid` / `_long` → `a2_ashby_held` (1/2/3) | Ch 6 start | **no faction change** (Ch 5 already applied Ashby's Crown reward; story bible 6.4, audit F01); Beornoth's and the King's lines; thegns from the ridge salute you in the yard if long |
 | `ch5_told_beornoth_aldric` / `_ulfr` / `_silent` | Ch 6 walk and interrogation | what Beornoth wrote in his report; the King's opening |
 | `ch5_named_hrolf` | Ch 6 interrogation, Ch 9 rebuttal 3 | the King already knows Hrolf's wing stepped back |
-| `ch5_spared_scout` | Ch 6 walk, Ch 7 witnesses, Ch 9 rebuttal 3, Ch 10 companion | Cuthwine greets and vouches for you |
+| `ch5_spared_scout` | Ch 6 walk, Ch 7 witnesses, Ch 9 rebuttal 3, Ch 10 companion | Cuthwine greets and vouches for you: `Crown +5`, `a2_cuthwine_vouched` (Ch 6 beat 2; moved here from Ch 5 by act1 canon change 6, audit F11) |
 | `ch5_spoke_across_river` | Ch 6 walk | Saebald jokes about the talking Dane |
 | `ch4_cenwulf_tells_wessex` | Ch 6 walk and interrogation | Cenwulf is already in Cyneburh and has told everyone your name; it backs your claim |
 | `ch4_told_cenwulf`, `cenwulf_freed` / `cenwulf_bought` / `cenwulf_sold` | Ch 6–10 | whether and when Cenwulf is at court; Ch 9 witness; Ch 10 companion |
@@ -202,6 +202,9 @@ Everything else in the source documents is kept. Each change below is deliberate
 | A2-16 | **Cenwulf in Act II.** If `ch4_told_cenwulf`, he is in Cyneburh from Ch 6 (a "pilgrim with a bad knee" at the minster guest-house). Otherwise, if freed or bought, he arrives after Ch 7, drawn by talk of Osric's embrace. If freed, he leaves for Haldwick after Ch 10 (`a2_cenwulf_north`); if bought, he stays with you. | his Act II whereabouts unstated | Needed for the Ch 9 witness and the story bible's Ch 15 opener rule. |
 | A2-17 | Ch 6 **lodging** follows the identity claim: minster guest-house (Aldric, backed), Beornoth's hall (Aldric unbacked, or "I don't know"), the hostages' house (Ulfr). New flag `a2_lodging`. | unstated | Cheap, visible reactivity; seeds SQ9. |
 | A2-18 | Ch 6's yard test grants **1 bonus skill point ("Beornoth's lesson")** for the Thegn tree. | tutorial only | Part of the ~8 story bonus points (combat doc 3.1); it teaches the player to try the Saxon tree. |
+| A2-19 | **Saving the King is `Crown +15`**, not +30; the Witan's Crown reward is +0/+3/+6/+10; capturing Eydis is `Crown +15`; and Act II adds two Crown costs: shielding Tette from the reeve (C7.5, −15) and defying the Brueford levy (C8.0, −20). | canon `Crown +30`; no Crown costs in Act II | Story bible C14: with v1 values Crown ended Sworn in 79% of random runs and Hostile almost never; Crown content below Trusted was dead. |
+| A2-20 | **No Crown at the Ch 6 gate for Ashby** (`a2_ashby_held` changes lines only); Cuthwine's vouching (`ch5_spared_scout`) gives `Crown +5` in the Ch 6 walk. | `Crown +5/+10/+15` at the gate | Ch 5 already paid Ashby's Crown (double count, audit F01); act1 canon change 6 moved Cuthwine's +5 here (audit F11). |
+| A2-21 | **Ch 6 is 21 minutes** with a fyrd drill (W 1) and a walked baptism procession; Ch 8's pickets carry the first hint of Eydis (Hild) and of Hrolf's ravens (the token); Ch 9's witness beat is a fetch walk (E 1, D 1) and the Witan walk starts at the minster close (90 m); the Ch 10 recap is uncounted and replaced by Osric's ship leaving the water-gate. | v1 beats | Audit pass 2 (F1, F8, F10, F11). |
 
 ---
 
@@ -444,10 +447,10 @@ does not fail; it decides `a2_case_strength` and the Crown reward. Full rules in
 | Chapter | **6. Heathen in a Christian Hall** (Act II opens) |
 | When | 27–29 August 883, late summer. The baptism is on 29 August, the feast of the Beheading of St John the Baptist. |
 | Location ids | `cyneburh` (`cyneburh_south_gate`, `cyneburh_market`, `cyneburh_kings_hall`, `cyneburh_courtyard`, `cyneburh_thegns_halls`, `cyneburh_minster`, `cyneburh_river_steps`, `cyneburh_stables`); hub state `cyneburh_summer` |
-| Critical path | **20 min** (E 4, C 2, S 0, W 0, D 8, K 5, I 1) |
+| Critical path | **21 min** (E 5, C 2, S 0, W 1, D 8, K 4, I 1) |
 | Optional unlocked | **39 min**: SQ7 The Bishop's Relic (13), SQ9 The Danish Hostages (11), B1 Court conversations (10), B4 Reading lessons and Haldwick memories (5) |
 | Intensity | **2 (calm)**. The breath after Ashby Ridge. |
-| Checkpoints | CP6.1 King's hall door; CP6.2 practice yard; CP6.3 river steps; autosave at the start of free roam |
+| Checkpoints | CP6.1 King's hall door; CP6.2 practice yard (after the drill); CP6.3 minster door (procession); autosave at the start of free roam |
 | Companions | Beornoth (escort), Wynstan (from the interrogation on) |
 
 ### 4.2 Player goals and story purpose
@@ -509,15 +512,22 @@ the evening; B4 (reading lessons) at the scriptorium.
 | # | Beat | Type | What happens | Min | Systems | Assumptions |
 |---|---|---|---|---|---|---|
 | 1 | The cart (`cs_ch06_cart`) | K 1 | The cart of wounded reaches Cyneburh at dusk; Beornoth's bad hymn; Ceolberht at the gate wants "the Danes in the pit"; "This one's the king's." | 1 | `CutscenePlayer` | 1 Timeline shot list, 60 s |
-| 2 | The walk in chains (`dlg_ch06_walk`) | E 2 | Escorted walk-and-talk with Beornoth up Market Street. Four stops: a child with a wooden sword ("Dane!"); Cuthwine (if spared) or Saebald; Cenwulf shouting your name from the minster porch (if `ch4_cenwulf_tells_wessex`) or two Danish hostage boys at the well; Kolfaxi (or a Saxon grey) in the royal stables | 2 | `PlayerController` (chained: walk only), `DialogueRunner` walk-and-talk, `CrowdDirector` | 180 m at 1.5 m/s = 120 s; ~200 words spoken across the walk |
+| 2 | The walk in chains (`dlg_ch06_walk`) | E 2 | Escorted walk-and-talk with Beornoth up Market Street. Four stops: a child with a wooden sword ("Dane!"); Cuthwine (if spared: he tells Beornoth in front of the street "He had my life at Ashby and gave it back", `Crown +5`, `a2_cuthwine_vouched`) or Saebald; Cenwulf shouting your name from the minster porch (if `ch4_cenwulf_tells_wessex`) or two Danish hostage boys at the well; Kolfaxi (or a Saxon grey) in the royal stables | 2 | `PlayerController` (chained: walk only), `DialogueRunner` walk-and-talk, `CrowdDirector` | 180 m at 1.5 m/s = 120 s; ~200 words spoken across the walk |
 | 3 | Before the King (`cs_ch06_hall_entry` then `dlg_ch06_king`) | K 1, D 3 | Pushed to your knees; Eadric reads Beornoth's report; reactivity lines; **key choice: who are you?**; backing; lodging; the bishop's offer; "The bishop wants your soul. I only want your sword." | 4 | `CutscenePlayer`, `DialogueRunner`, `FactionService` | entry 60 s; ~330 words + key choice 30 s + reactions = ~3 min |
 | 4 | Beornoth's yard test (`enc_ch06_yard`) | C 2 | Next morning: blunted swords, first to three touches. Teaches parry, counter, shield bash, the sword's wider parry window; grants "Beornoth's lesson" (+1 Thegn point) | 2 | `CombatDirector` (sparring rules: no wounds, no death) | duel 1.5 min × 1.25 (tutorial fights use the skirmish factor, budget Prologue beat 9) = 1.9 |
-| 5 | The water and the word (`dlg_ch06_baptism`) | D 2 | 29 August. Knee-deep in the river, the bishop asks the renunciation. **Key choice: accept, refuse or pretend.** Wynstan's follow-up if pretended | 2 | `DialogueRunner` | ~180 words + key choice 30 s + follow-up |
-| 6 | The baptism (`cs_ch06_baptism_accept` / `_pretend` / `_refuse`) | K 3 | Three variants (see 4.8); a memory flash of the Haldwick chapel; the King's nod or dry line; on refusal the bishop baptises two Danish hostage boys instead | 3 | `CutscenePlayer` | 180 s each variant |
+| 4b | The fyrd drill (`enc_ch06_drill`) | W 1 | After the bout Beornoth puts you in the front rank of twenty fyrdmen: "You'll stand in a Saxon wall before Yule. Learn the words." Two commands taught by doing: **"Scyldas!"** (shields: lock and brace) and **"Stæpe!"** (step: the whole rank pushes one pace); one 30 s practice push against Saebald's rank. The same commands are called by Beornoth in Ch 8's wall and Ch 10's yard wall | 1 | `ShieldWallDirector` (drill rules: no Line Strength loss, no failure) | 2 commands × 15 s + one 30 s push = 60 s; no retry factor because the drill cannot be failed |
+| 5 | The procession and the water (`dlg_ch06_baptism`) | E 1, D 2 | 29 August. **Walk the procession** from the minster door down to the river steps behind the bishop's cross and choir: townsfolk line the lane, children play "baptise the Dane", Wynstan falls in beside you for two lines, and you wade out yourself. Then, knee-deep in the river, the bishop asks the renunciation. **Key choice: accept, refuse or pretend.** Wynstan's follow-up if pretended | 3 | `PlayerController` (procession pace), `CrowdDirector`, `DialogueRunner` | walk 90 m at 1.5 m/s = 60 s, choir and crowd barks over it (no wait) = E 1; ~180 words + key choice 30 s + follow-up = D 2 |
+| 6 | The baptism (`cs_ch06_baptism_accept` / `_pretend` / `_refuse`) | K 2 | Three variants (see 4.8); a memory flash of the Haldwick chapel; the King's nod or dry line; on refusal the bishop baptises two Danish hostage boys instead | 2 | `CutscenePlayer` | 120 s each variant (the walk down and the wade, which v1 showed as 27 s of cutscene, are now played in beat 5) |
 | 7 | Wynstan (`dlg_ch06_wynstan`) | D 1 | At the scriptorium: Wynstan's tablet ("you can't read yet"); the thor's hammer returned (if laid down); the wooden cross (if trust ≥ 2); the collar (thrall path) | 1 | `DialogueRunner`, `InvestigationBoard` intro | ~110 words + 1 choice |
 | 8 | The infirmary (`dlg_ch06_hereswith`) | D 1 | Abbess Hereswith binds the cracked ribs from Ashby; explains healing, rest and respec; her view of Osric's gifts to the minster | 1 | `DialogueRunner`, wound system, respec menu intro | ~110 words; the wound is cured on the spot |
 | 9 | Ear to the crowd (`dlg_ch06_rumours`) | E 2, D 1, I 1 | Free roam to the market: overhear 3 of 5 rumours at eavesdrop spots; each makes a tablet card; link two cards into the first Deduction ("Osric of Haldwick is coming to court, with a ward to marry"). Objective completes at 3 rumours + 1 deduction; the hub is then fully open | 4 | `PlayerController`, `BarkSystem`, `InvestigationBoard` | walking between spots ~2 min (minster → market 150 m and around the square, with menus); 3 rumours × ~20 s speech = 1 min D; 2 cards read + 1 deduction ~1 min I |
-| | **Chapter total** | E 4, C 2, D 8, K 5, I 1 | | **20** | | |
+| | **Chapter total** | E 5, C 2, W 1, D 8, K 4, I 1 | | **21** | | |
+
+**Why 21 (audit F1, pass 2).** v1 Ch 6 was 65% dialogue and cutscene (D 8 + K 5 of 20): an act opener with
+almost nothing to do. The pass keeps every line, makes the baptism procession playable (K 1 becomes E 1),
+and adds one minute of real play that later chapters use: the fyrd drill teaches the Saxon wall commands
+before Ch 8 and Ch 10 call them. Ch 6 is now 57% D + K (12 of 21), under the 65% chapter ceiling
+(playtime-budget 7.4).
 
 ### 4.5 Encounters
 
@@ -768,11 +778,11 @@ private thought plays: "A northern girl. Her people all dead. Leofrun." Otherwis
 |---|---|---|---|---|
 | `cs_ch06_cart` | 60 s | in-engine Timeline | 1. Wide, dusk: the cart of wounded crawling over the downs, Beornoth riding alongside on a horse too small for him (8 s). 2. POV from the straw: Cyneburh's palisade on its rise, the gold dragon lifting in the wind (8 s). 3. Medium: the South Gate; Ceolberht the gate-captain with a tally-stick counting heads (10 s). 4. Two-shot Ceolberht / Beornoth (15 s). 5. Insert: the scarred palm on the cart rail (5 s). 6. Low angle: the gate closing behind the cart; townsfolk staring (14 s). | **CEOLBERHT:** Danes in the cart? Put 'em in the pit. **BEORNOTH:** This one's the King's. Count him twice. |
 | `cs_ch06_hall_entry` | 60 s | Timeline, then hands off to the dialogue camera | 1. Tracking behind the player through the hall door into smoke and light (10 s). 2. Wide: the hall falls quiet; thegns on benches (10 s). 3. Saebald kicks the back of the player's knee; he goes down (6 s). 4. Slow push on Eadric at the high table, reading, ink on his fingers (12 s). 5. Aethelhard beside him, crozier, watching (8 s). 6. Wynstan by a pillar, catching your eye, a tiny shake of the head (8 s). 7. Close-up Eadric, not looking up (6 s). | (into Scene 6) |
-| `cs_ch06_baptism_accept` | 180 s | Timeline | 1. Wide: the river steps, the town on the bank, the bishop waist-deep (12 s). 2. The player wades out; water to the chest (15 s). 3. Over-shoulder: Aethelhard's hand on the player's head; Latin (20 s). 4. Under the water, silence; **memory flash** (prototype `ch5` memory): a chapel of grey stone above the sea, candles, Father's hand on the back of the neck, Mother singing, Leofrun asleep on her shoulder (30 s). 5. He breaks the surface; sound rushes back; the bishop's "The prodigal returns" (15 s). 6. Close-up Wynstan on the bank, not hiding his face (12 s). 7. Eadric gives one nod (8 s). 8. A white linen robe is put on the player; a small lead cross (20 s). 9. Children on the bank splashing each other, playing "baptise the Dane" (18 s). 10. The player alone on the steps, wringing out his hair; the hammer (if laid down) on the stone beside him (30 s). | **AETHELHARD:** The prodigal returns. |
-| `cs_ch06_baptism_pretend` | 180 s | Timeline | Same staging as accept, but shot 4 (under water) is a flash of **Sigtrygg's Yule toast** and the hammer, and the private-thought text "Forgive me, Odin. It's only water." holds on screen. Shot 10 adds Wynstan watching too long (if trust ≥ 2). | "Forgive me, Odin. It's only water." |
-| `cs_ch06_baptism_refuse` | 180 s | Timeline | 1. The player wades back out of the river (15 s). 2. A gasp on the bank (8 s). 3. Aethelhard, dripping, denounces "the hardness of the heathen heart" (35 s). 4. Eadric's dry line (12 s). 5. The bishop, not to be cheated of a Danish soul, has two Danish hostage boys brought down from the hostages' house (20 s). 6. Tosti, small and solemn, baptised; Bersi struggling, held under by the steward Heahmund (40 s). 7. Close-up Bersi coming up coughing, staring at the player (15 s). 8. The player alone on the steps (35 s). | **EADRIC:** Honest, again. It's becoming a bad habit. *(or, without `a2_honest_with_eadric`:)* Honest. I could grow used to it. |
+| `cs_ch06_baptism_accept` | 120 s | Timeline (starts as the player, already in the river, reaches the bishop; the procession and the wade are played in beat 5) | 3. Over-shoulder: Aethelhard's hand on the player's head; Latin (20 s). 4. Under the water, silence; **memory flash** (prototype `ch5` memory): a chapel of grey stone above the sea, candles, Father's hand on the back of the neck, Mother singing, Leofrun asleep on her shoulder (30 s). 5. He breaks the surface; sound rushes back; the bishop's "The prodigal returns" (15 s). 6. Close-up Wynstan on the bank, not hiding his face (12 s). 7. Eadric gives one nod (8 s). 8. A white linen robe is put on the player; a small lead cross (20 s). 10. The player alone on the steps, wringing out his hair; the hammer (if laid down) on the stone beside him (15 s). (v1 shots 1, 2 and 9 are now played in beat 5.) | **AETHELHARD:** The prodigal returns. |
+| `cs_ch06_baptism_pretend` | 120 s | Timeline | Same staging as accept, but shot 4 (under water) is a flash of **Sigtrygg's Yule toast** and the hammer, and the private-thought text "Forgive me, Odin. It's only water." holds on screen. Shot 10 adds Wynstan watching too long (if trust ≥ 2). | "Forgive me, Odin. It's only water." |
+| `cs_ch06_baptism_refuse` | 120 s | Timeline (starts after the player has turned and waded out himself, at the end of beat 5) | 2. A gasp on the bank (8 s). 3. Aethelhard, dripping, denounces "the hardness of the heathen heart" (25 s). 4. Eadric's dry line (12 s). 5. The bishop, not to be cheated of a Danish soul, has two Danish hostage boys brought down from the hostages' house (20 s). 6. Tosti, small and solemn, baptised; Bersi struggling, held under by the steward Heahmund (30 s). 7. Close-up Bersi coming up coughing, staring at the player (15 s). 8. The player alone on the steps (10 s). | **EADRIC:** Honest, again. It's becoming a bad habit. *(or, without `a2_honest_with_eadric`:)* Honest. I could grow used to it. |
 
-Total K: 60 + 60 + 180 = 300 s = 5 min on every branch.
+Total K: 60 + 60 + 120 = 240 s = 4 min on every branch.
 
 ### 4.9 Side content unlocked and companion moments
 
@@ -812,8 +822,8 @@ moment with no prompt text).
 1. **Who backs your claim** (A2-3): the charter, Wynstan (`monks_freed` / trust) or Cenwulf's rumour; or nobody, and you are mocked.
 2. **Beornoth's report** reads `ch5_told_beornoth_*` and `ch5_named_hrolf`; the King's opening changes.
 3. **The Thing** (`argued_for_war` / `argued_against_war`) is gossip the King has already heard.
-4. **`a2_ashby_held`** (from `ch5_held_*`): `Crown +5 / +10 / +15` applied as the cart enters (shown as a toast "Wessex remembers Ashby"); thegns from the ridge salute you in the yard if long.
-5. **Cuthwine** greets you if `ch5_spared_scout`; **Cenwulf** shouts your name if `ch4_cenwulf_tells_wessex`.
+4. **`a2_ashby_held`** (from `ch5_held_*`): **no faction change** here (Ch 5 already paid Ashby's Crown; v1 paid it twice, audit F01). It changes lines only: Beornoth's report, the King's "Wessex remembers Ashby", and thegns from the ridge salute you in the yard if long.
+5. **Cuthwine** greets you if `ch5_spared_scout` and tells Beornoth so in the street (`Crown +5`, `a2_cuthwine_vouched`); **Cenwulf** shouts your name if `ch4_cenwulf_tells_wessex`.
 6. **St Cuthred's**: the bishop's cold line if `monastery_burned`; the collar scene if `wynstan_thrall`.
 7. **The hammer** at the font if `thor_hammer` is carried (it is not carried if `ch3_hammer_traded`); "the old words" if `ch1_prayed_christ`.
 8. **Kolfaxi or the Saxon grey** by `horse_sacrificed`.
@@ -893,7 +903,7 @@ poison."
 | 6 | Who poisoned the cup? (investigation, day) | I 4 | Hereswith names the poison (wolfsbane). The tablet opens. Question 4 of 6 witnesses (40 s each) and search the buttery (40 s): 3 objects. Two deductions available | 4 | `InvestigationBoard`, `DialogueRunner` (Ask / Press), examine mode | 4 witnesses × 40 s = 160 s; buttery 40 s; 2 deductions × 20 s = 40 s; total 240 s. Walking infirmary → buttery is 110 m (~30 s), counted in beat 9's E |
 | 7 | The night tail (`tail_ch07_bassa`) | S 3 | Bassa slips out of the guest-hall at midnight. Follow him through the back lanes to Tanners' lane | 3 | `TailController`, `StealthDirector` | tail 2.5 min × 1.2 = 3 |
 | 8 | Cynewald's knives (`enc_ch07_tannery`) | C 3 | Four hired knives are waiting to silence Bassa. Fight them; keep Bassa alive; he confesses (if alive) | 3 | `CombatDirector` (escort sub-goal), environmental kills (lime pits) | skirmish 4 enemies, 2.4 min × 1.25 = 3 |
-| 9 | The herb-wives and the steward | E 1, I 2, D 1 | Morning: walk to the market (E1, includes the menu/tablet review); **Accusation: which herb-wife sold the wolfsbane?** (3 suspects, deduce from 3 clues); Tette's testimony; confront Cynewald in the guest-hall yard (Osric intervenes); the trail stops at the steward | 4 | `InvestigationBoard`, `DialogueRunner` | walking 60 s; 3 suspects × 20 s + accusation 30 s + Tette 30 s = 2 min I; Cynewald scene ~130 words = 1 min D |
+| 9 | The herb-wives and the steward | E 1, I 2, D 1 | Morning: walk to the market (E 1: the walk, with the infirmary-to-buttery leg of beat 6; menus are not counted, budget 1.6); **Accusation: which herb-wife sold the wolfsbane?** (3 suspects, deduce from 3 clues); Tette's testimony; confront Cynewald in the guest-hall yard (Osric intervenes); the trail stops at the steward | 4 | `InvestigationBoard`, `DialogueRunner` | walking 60 s; 3 suspects × 20 s + accusation 30 s + Tette 30 s = 2 min I; Cynewald scene ~130 words = 1 min D; C7.5 (the reeve's men, ~40 words + 10 s choice ≈ 25 s) is taken from the walking minute: the reeve's men meet you in Tanners' lane, so the walk back to the guest-hall yard is 25 s shorter |
 | | **Chapter total** | E 3, C 3, S 3, D 6, K 4, I 6 | | **25** | | |
 
 **Variant: `a2_osric_warned`** ("the poisoning comes sooner and is harder to survive"). Bassa
@@ -1037,6 +1047,16 @@ Osric's penny (plays inside the embrace, before the choice):
 The canon scene sets `a2_met_leofrun` and `bond.leofrun +1` and starts SQ10 Letters for Leofrun.
 
 **C7.3 The herb-wife accusation** (section 5.5): correct → `a2_tette_found`; wrong → `Folk −3`.
+
+**C7.5 Tette and the reeve** (only if `a2_tette_found`; ordinary choice, 10 s, inside beat 9's Tette
+minute). As Tette finishes her confession, the town reeve's two men come down Tanners' lane: "Poison
+sold in the King's burh. She hangs at Michaelmas." Tette looks at you, not at them.
+
+| Option | Effects | Long-term |
+|---|---|---|
+| Stand in the doorway: "She sold herbs. The man who bought them is the one you want." | `Crown −15` (you defied the King's reeve in front of the lane), `Folk +5`, `a2_tette_shielded` | Ch 9: the poison card's last word gains "and the woman who sold it is still alive to say so" (no favour change); Ch 10 Wynstan route: Tette hides two monks in her dye-vats (one bark). Story bible C14 |
+| Step aside. | `Crown +3`, `Folk −5`, `a2_tette_given_up` | Ch 9: the last word is unchanged; Ch 10: Tette's hut is dark and the vats are cold (set dressing) |
+| (Say nothing.) | as "step aside" | — |
 
 **C7.4 Cynewald (`dlg_ch07_cynewald`, end of beat 9)**
 
@@ -1261,8 +1281,8 @@ from the road." → "Break the raiders' wall in the lane." → "Face the war-ban
 | # | Beat | Type | What happens | Min | Systems | Assumptions |
 |---|---|---|---|---|---|---|
 | 1 | The King's test (`dlg_ch08_test`) | D 1 | Eadric: a Danish war-band burns Somerset; "Take Beornoth. Deal with it. I want to see what you do." Kolfaxi saddled | 1 | `DialogueRunner` | ~130 words |
-| 2 | The ride (`dlg_ch08_ride`) | E 3 | Walk 60 m to the stables, mount; card "Two days west, through Selwood"; ride the last 1.2 km of the Somerset road at a canter with Beornoth beside you, talking; the smoke grows | 3 | `RideController`, `DialogueRunner` (mounted walk-and-talk) | stables 30 s; card 10 s; 1.2 km ÷ 9 m/s = 133 s; dismount and menus ~10 s; ~3 min. ~250 words spoken during the ride (≈100 s of the 133) |
-| 3 | Raider pickets (`enc_ch08_ditch`, `enc_ch08_farm`) | C 4 | Picket 1: the cart barricade at the causeway head (3 raiders + 1 bowman). Picket 2: looters at a farmstead (4 raiders + 1 shieldmaiden), with a Norse bluff option to send two of them away | 4 | `CombatDirector`, language bluff, companion orders | 2 skirmishes × 1.6 min × 1.25 = 4 |
+| 2 | The ride and the levy (`dlg_ch08_ride`, C8.0) | E 3 | Walk 60 m to the stables, mount; card "Two days west, through Selwood"; ride the last 1.0 km of the Somerset road at a canter with Beornoth beside you, talking; the smoke grows. Halfway, at the Brueford barley field, the hundred's reeve and his men are dragging harvesters off the field for the King's levy while the women shout that the barley will rot. The horses stop; **C8.0 the levy** (key choice, below) | 3 | `RideController`, `DialogueRunner` (mounted walk-and-talk) | stables 30 s; card 10 s; 1.0 km ÷ 9 m/s = 111 s; the levy stop ~60 words + key choice 30 s; dismount ~10 s; total 191 s ≈ 3.2 → 3. ~200 words spoken during the ride (≈80 s of the 111). The ride was 1.2 km in v1; 200 m are cut to pay for the stop |
+| 3 | Raider pickets (`enc_ch08_ditch`, `enc_ch08_farm`) | C 4 | Picket 1: the cart barricade at the causeway head (3 raiders + 1 bowman). The bowman wears a **raven-feather token** on a thong (Skuli's mark); Beornoth, turning it over: "Hrolf's mark. What's Hrolf's man doing in this band?" (seeds the ravens, A2-7). Picket 2: looters at a farmstead (4 raiders + 1 shieldmaiden, **Hild**, of Eydis's own crew), with a Norse bluff option to send two of them away. When Hild yields she lets slip (N) "The jarl's daughter leads us. She'll have your ears.": the first hint of the reveal. **Spare her** (`a2_hild_spared`) and she runs to the landing to warn Eydis (Scene 8 opens with Eydis: (N) "Hild said it was you. I told her she was drunk."); kill her and the line is not said | 4 | `CombatDirector`, language bluff, companion orders | 2 skirmishes × 1.6 min × 1.25 = 4 |
 | 4 | The lane (`enc_ch08_lane`) | W 3 | Eydis's rearguard locks shields across the lane to cover the boats. Beornoth's wall, with you in it, pushes them 40 m to the landing. Kolbeinn in the enemy line | 3 | `ShieldWallDirector` | small wall 2.5 min × 1.2 = 3 |
 | 5 | Eydis at the river (`cs_ch08_eydis_turns`, `dlg_ch08_river`) | K 2, D 3 | The raiders' leader turns: Eydis. **Scene 8**, with reactivity; "She's... surrendering terms." **Key choice: capture, free, or bargain** | 5 | `CutscenePlayer`, `DialogueRunner` | cutscene 60 s + mid-scene acting shot 60 s; ~380 words + key choice 30 s = 3 min |
 | 6 | The branch (see 6.5) | C 2, D 1, K 1 | Capture: duel with Eydis in the shallows. Free: Hrolf's ravens attack you on the jetty and Eydis fights beside you. Bargain: the translated negotiation, then the ravens attack the captives | 4 | `CombatDirector`, `MiniGameHost` (translation), `CutscenePlayer` | fight 2 min (duel 1.5 × 1.4 = 2.1 / skirmish 1.6 × 1.25 = 2.0); ~110 words; branch cutscene 60 s |
@@ -1321,9 +1341,18 @@ Each branch is **8 minutes** across beats 6–8 (C 2, D 2, K 2, E 2).
 
 | Option | Requires | Immediate effects | Flags and items | Long-term consequences |
 |---|---|---|---|---|
-| **Fight her and take her prisoner.** | — | `Crown +20`, `Kin −25` | `a2_eydis_captured` | Ch 9: Eydis cannot testify; she is held in the hostages' house (SQ9 reacts). Ch 10: Hrolf's raiders break her out; she spares you in the burning yard (`a2_eydis_escaped`). Act III: SQ15 Eydis's Choice reads it (she hates you; harder to win); Ch 13: she does not duel the champion for you unless won back; Act IV: with Kin Hostile, her ships fight for Hrolf. |
+| **Fight her and take her prisoner.** | — | `Crown +15` (story bible C14), `Kin −25` | `a2_eydis_captured` | Ch 9: Eydis cannot testify; she is held in the hostages' house (SQ9 reacts). Ch 10: Hrolf's raiders break her out; she spares you in the burning yard (`a2_eydis_escaped`). Act III: SQ15 Eydis's Choice reads it (she hates you; harder to win); Ch 13: she does not duel the champion for you unless won back; Act IV: with Kin Hostile, her ships fight for Hrolf. |
 | **Let her escape; tell Beornoth she slipped away.** | — | `Kin +20`. If Crown ≥ 10 **or** `sq_wager_won`: Beornoth covers (`a2_beornoth_covered`). Otherwise Beornoth saw: `Crown −15` | `a2_eydis_freed`; `a2_eydis_witness` and item `eydis_wire` if `eydis_saw_betrayal` | Ch 9: Eydis can be summoned as a witness. SQ8: Beornoth's first line reads `a2_beornoth_covered`. Act III: SQ15, Ch 13 (she duels Hrolf's champion in your place). |
-| **Negotiate: the Saxon captives for her safe retreat.** | Kin ≥ 10 or Crown ≥ 10 (shown locked otherwise, with the reason) | `Crown +5`, `Kin +10`, `Folk +10`; `Folk +5` more if 6+ captives survive the ravens | `a2_eydis_bargain`; `a2_eydis_witness` and `eydis_wire` if `eydis_saw_betrayal`; `a2_translated_straight` if 2+ of the 3 translations were True | Ch 9 witness as above. SQ8 and the ride home: Beornoth's Norse reveal. Act III: SQ15, Ch 13. |
+| **Negotiate: the Saxon captives for her safe retreat.** | Kin ≥ 10 or Crown ≥ 10 (shown locked otherwise, with the reason) | `Crown +5`, `Kin +10`, `Folk +5`; `Folk +5` more if 6+ captives survive the ravens (story bible C15) | `a2_eydis_bargain`; `a2_eydis_witness` and `eydis_wire` if `eydis_saw_betrayal`; `a2_translated_straight` if 2+ of the 3 translations were True | Ch 9 witness as above. SQ8 and the ride home: Beornoth's Norse reveal. Act III: SQ15, Ch 13. |
+
+**C8.0 The levy at Brueford** (key choice, beat 2). The reeve: "The King's levy, lord. Every man of
+the hundred, harvest or no." A woman with a sickle: "Then the King can eat the straw."
+
+| Option | Effects | Long-term |
+|---|---|---|
+| "The King needs spears. Bring them." | `Crown +5`, `Folk −15`, `a2_levy_enforced`; six levied men join Beornoth's wall in the lane (+5 Line Strength) | ride back: the women at the field edge turn their backs; B3 raid barks; Ch 11: Mildgyth has heard ("You took men from a harvest. We have one harvest.") |
+| "Let them cut their barley. I'll answer for it." | `Crown −20` (you overruled the King's reeve on the King's own errand), `Folk +10`, `a2_levy_defied` | ride back: bread and ale held up from the field; Ch 10: Eadric's dawn line "I hear you have opinions about my levies"; Ch 11 Mildgyth: "You sent the harvesters home. Sit down." |
+| "The King's reeve, the King's business." (ride on) | none | none |
 
 **C8.2 Kolbeinn** (inside the lane wall): Shove (`Kin +3`, `a2_kolbeinn_spared`) or Strike
 (`a2_kolbeinn_wounded`). Kolbeinn lives either way (story bible: "Lives unless the frontal
@@ -1575,7 +1604,7 @@ charter is held.
 | 5 | `cyneburh_stables` / the guest-hall porch | stables 30 × 15 m | Tidwine the groom mucking out the grey; the laver (wash-basin) in the porch | — | ring by bribe |
 | 6 | `cyneburh_guest_hall` at night | yard 40 × 25 m; hall 30 × 14 m, two floors | the hound's kennel; the iron-bound chests in the upper solar; the bronze boar candle-stand | see map | charter theft (CP9.2) |
 | 7 | `cyneburh_minster` scriptorium at night | 18 × 8 m + cloister 30 × 30 m | the armarium (book-press) where the charter is kept; lecterns; one lamp | see map | charter defence (CP9.2) |
-| 8 | Main Street → `cyneburh_witan_hall` | 220 m walk | the Christmas fair packing up; thegns' horses | — | beat 5 (point of no return, CP9.3) |
+| 8 | minster close → `cyneburh_witan_hall` | 90 m walk (Day 3 starts at the close) | the Christmas fair packing up beyond the close gate; thegns' horses | — | beat 5 (point of no return, CP9.3) |
 | 9 | `cyneburh_witan_hall` | 25 × 10 m | benches in a horseshoe; the King's chair; the gallery; a lectern for proofs | — | beat 6 |
 | 10 | `cyneburh_courtyard`, the lists | lists 24 × 16 m inside hazel rods; crowd on three sides | the marshal's staff; two braziers | — | boss (CP9.4, CP9.5) |
 | 11 | `cyneburh_east_gate` wall-walk | 60 m of wall | Eorlsdun beacon 3 km north-east | — | beat 10 (CP9.6) |
@@ -1641,10 +1670,10 @@ re-read as the new one: twist 4 in hindsight). Taking the tally gives card *The 
 | # | Beat | Type | What happens | Min | Systems | Assumptions |
 |---|---|---|---|---|---|---|
 | 1 | The tablet (`dlg_ch09_board`) | I 1, D 1 | Wynstan lays out the three empty slots (Charter, Witness, Ring) and fills what you hold. He brings the minster's own 864 Haldwick grant: card *Eadwulf's true seal* (a whole boar). "Three days, three proofs, and one very angry ealdorman." | 2 | `InvestigationBoard`, `DialogueRunner` | ~120 words (50 s); examine the 864 seal and the charter seal side by side 40 s; slot check and route cards 30 s |
-| 2 | The witness (`dlg_ch09_witness_*`) | D 1 | Secure one witness (C9.1): Cenwulf, Ealhstan or Eydis; or none (you testify yourself) | 1 | `DialogueRunner` | ~120 words + choice 10 s; travel inside the same minute by district fast-travel |
+| 2 | The witness (`dlg_ch09_witness_*`) | E 1, D 1 | Secure one witness (C9.1): Cenwulf, Ealhstan or Eydis; or none (you testify yourself). **Fetch walk:** go to the witness yourself, with Wynstan reading the case aloud from the tablet as you walk (minster guest-house for Cenwulf, the hermit's cell by the river gate for Ealhstan, the hostages' house for Eydis; ~90 m from the scriptorium to each) | 2 | `PlayerController`, `DialogueRunner` (walk-and-talk) | walk 90 m at 1.5 m/s = 60 s with ~60 words of Wynstan over it (E 1); ~120 words + choice 10 s at the door (D 1). v1 said "travel inside the same minute by district fast-travel", which hid the walk (audit F11) |
 | 3 | The ring (route by choice) | I 2 | **Drinking** at the feast (Horn and Hold), **Pax** at Mass, or **bribe** (Bassa or Tidwine). Then examine the ring: cards *OSRIC MEC AH* and *The nicked boar*; optional deduction *Osric's ring sealed the charter* | 2 | `MiniGameHost`, `InvestigationBoard` | each route ~80 s of play (see 7.5.3) + examine 30 s + deduction 10 s |
 | 4 | The charter (route by item) | S 4 | **Theft:** Osric's chest in the guest-hall during the vigil. **Defence:** Cynewald's hired knives come for your charter in the scriptorium | 4 | `StealthDirector`, `CombatDirector` (takedowns), `InvestigationBoard` | stealth 3.3 min × 1.2 = 4.0 (both routes) |
-| 5 | The walk to the Witan | E 2 | Day 3. Wynstan and Beornoth at your door. A walk down Main Street (220 m) with last stops: smith, shrine, skill tree. Bark lines from townsfolk by Folk tier. **Point of no return** prompt at the Witan door | 2 | `PlayerController`, `BarkSystem`, `CheckpointService` | 220 m ÷ 1.5 m/s = 147 s ≈ 2.5 min if walked straight; jogging or fewer stops ~2 min |
+| 5 | The walk to the Witan | E 1 | Day 3. Wynstan and Beornoth meet you at the minster close (Day 3 opens there after the vigil). A walk of 90 m across the close and up to the King's hall; the smith and the shrine are at the close gate for last stops. Bark lines from townsfolk by Folk tier. **Point of no return** prompt at the Witan door | 1 | `PlayerController`, `BarkSystem`, `CheckpointService` | 90 m ÷ 1.5 m/s = 60 s; the barks play over it. v1 counted 220 m (147 s) as 2 min (audit F11); the start point moves instead of the minutes stretching |
 | 6 | The Witan opens (`cs_ch09_witan_opens`) | K 1 | The council sits; Osric enters smiling; Waldric at the door | 1 | `CutscenePlayer` | 60 s |
 | 7 | The case (`dlg_ch09_witan`) | I 3, D 2 | **Present** the three proofs in an order you choose (links); the witness testifies; **answer** Osric's three rebuttals with cards; the **last word** (the poison card, if held) | 5 | `InvestigationBoard` (court mode), `DialogueRunner`, Witan favour | ordering 3 × 20 s = 1 min; rebuttals 3 × 40 s = 2 min (I 3); witness ~120 words 50 s + Osric's answer and demand ~100 words 45 s + last word 25 s = 2 min (D 2) |
 | 8 | The judgment of God (`cs_ch09_judgment_of_god`) | K 1 | Osric invokes the Frankish custom; the Witan is split; Eadric allows it. The lists are set | 1 | `CutscenePlayer` | 60 s |
@@ -1777,7 +1806,7 @@ guest-hall laver every dawn; the towel-boy stands next to it.
 | If | Who | Price | Notes |
 |---|---|---|---|
 | `a2_bassa_alive` and not `a2_bassa_fled` | Bassa (Cynewald dismissed him to the laundry rather than draw notice) | free | "I owe you a life. I'd rather owe you a ring." He swaps the ring for a brass one from the smith that you pay for (10 silver) |
-| otherwise | Tidwine the groom (`tidwine_groom`) | 40 silver (or any item worth 40; Beornoth lends it if `sq_wager_won`: "Pay me back in Danish heads.") | Tidwine wants the decoy too |
+| otherwise | Tidwine the groom (`tidwine_groom`) | 25 silver (world-and-hubs 3.4 economy; or any item worth 25; Beornoth lends it if `sq_wager_won`: "Pay me back in Danish heads.") | Tidwine wants the decoy too |
 
 **The decoy.** Buy a brass boar ring from the smith (10 silver, `brass_boar_ring`) and the
 servant leaves it on the laver: Osric does not miss his ring until the Witan, where he reaches for
@@ -1878,7 +1907,7 @@ is not used; Wynstan whispers a hint after 30 s on Story and Normal.
 | Rebuttal | Osric says | Strong answers | Weak answers | Changes |
 |---|---|---|---|---|
 | **R1 Forgery** | "A parchment found in a Dane's shirt, among stolen things. Any clerk with a knife and a candle can cut a seal." | deduction *Osric's ring sealed the charter*; Ealhstan (sobered) "I held the wax"; *From your own chest* (theft route: "Then it's your forgery, lord. I took it out of your chest two nights ago.") | *Eadwulf's true seal* alone; Wynstan's word that he found it at St Cuthred's | `a2_theft_bloody`: one strong answer of your choice counts weak. Decoy missing: "a ring stolen from me two days ago" (needs a strong answer or −5). Drinking fail-forward: "robbed me in my cups" (same) |
-| **R2 The boar** | "The boar is my father's sign. My brother wore it. My cousins wear it. Half the thegns of Haldwick have a boar on their belts." | *OSRIC MEC AH* (Wynstan reads it aloud to the Witan; the hall goes quiet); Cenwulf "I buried Eadwulf's ring on his hand" | *The nicked boar* alone | `a2_osric_warned` (prepared): "And the letters? Scratched last week by a smith my nephew paid." Now a strong answer needs **two** cards (*OSRIC MEC AH* + Cenwulf, or + the deduction); one is weak |
+| **R2 The boar** | "The boar is my father's sign. My brother wore it. My cousins wear it. Half the thegns of Haldwick have a boar on their belts." | *OSRIC MEC AH* (Wynstan reads it aloud to the Witan; the hall goes quiet); Cenwulf "I buried Eadwulf's ring on his hand" | *The nicked boar* alone | `a2_osric_warned` (prepared): "And the letters? Scratched last week by a smith my nephew paid." Now a strong answer needs **two** cards (*OSRIC MEC AH* + Cenwulf, or + the deduction, or + *The changed watch*); one is weak. *The changed watch* (SQ-R1, `sq_watch_protected`; side-content 11.1): Leodred at the back of the hall, "He moved me off the postern that night. Him. With that ring on his hand." counts as one strong card here |
 | **R3 Hrolf's creature** | "And who brings this? A man raised by the Danes who killed my brother. Who stood in Hrolf's army this year. The Danes would pay well to see Wessex hang its loyal men." | Beornoth stands (needs Crown ≥ Trusted or `sq_wager_won`): "I stood next to him at Ashby. Hrolf's wing stepped back and left him to die. Hrolf's creature, is it?"; Eydis (as witness); Cuthwine (`ch5_spared_scout`): "He had my life at Ashby and gave it back"; *The thief's confession* | Beornoth when he does not trust you yet ("He fought well. That's all I'll swear to."); *Hrolf's wing stepped back* card alone | `a2_claimed_ulfr`: Osric adds "He told this King himself he is Sigtrygg's son." Strong now needs **two** answers; one is weak. Eydis as witness without Crown ≥ Trusted: R3 gains "He brings a Danish raider into the council" (Beornoth's or Cuthwine's answer still strong) |
 
 `a2_played_along`: Osric underestimates you and fumbles one rebuttal (the first one the player
@@ -1903,9 +1932,12 @@ against Osric's household:
 | Favour | `a2_case_strength` | Crown | What the Witan does |
 |---|---|---|---|
 | < 50 | 0 | +0 | the benches are split; Wighelm and Sigeweard back Osric openly |
-| 50–69 | 1 | +5 | most benches lean your way; Sigeweard wavers |
-| 70–89 | 2 | +10 | the Witan is with you; Wighelm alone speaks for Osric |
-| ≥ 90 | 3 | +15 | Wighelm himself turns away from Osric |
+| 50–69 | 1 | +3 | most benches lean your way; Sigeweard wavers |
+| 70–89 | 2 | +6 | the Witan is with you; Wighelm alone speaks for Osric |
+| ≥ 90 | 3 | +10 | Wighelm himself turns away from Osric |
+
+(Crown rewards were +0/+5/+10/+15 in v1; story bible C14 lowers them so that a strong case is no longer a
+near-certain step to Crown Sworn.)
 
 **However the case goes, Osric demands the judgment of God** (canon): a guilty verdict at any
 strength would end him, and he gambles on his champion. At strength 3 he is desperate; at 0 he is
@@ -1947,7 +1979,7 @@ defence route)**: rules in 7.5.4.
 | Id | Choice | Options | Immediate effects | Long-term consequences |
 |---|---|---|---|---|
 | C9.1 | **The witness** | Cenwulf / Ealhstan / Eydis / yourself (7.5.2) | `a2_witness`; Eydis: `Kin +5` (you trusted her before Saxons), `bond.eydis +1` | Epilogue (who testified); Ealhstan threatened drinks himself to death in 884 (canon); Eydis's hint about ships is remembered in Ch 10 ("Upriver. She said upriver.") |
-| C9.2 | **The ring route** | drinking / Pax / bribe | `a2_ring_how`; Pax: `Church −3` if `a2_baptized_true` (Wynstan knows: "At the *Pax*?"), none otherwise; bribe with Tidwine: −40 silver; drinking win: `Army +2` (the story reaches the hostages) | Ch 12: you show the ring to Sigtrygg (`a2_ring_how` gives one line: "You stole it at Mass? You *are* my son."/"You drank him under the table? Better."/"You paid a groom? Sensible. Boring."); Tidwine appears in Act IV as a groom at Haldwick who knows you |
+| C9.2 | **The ring route** | drinking / Pax / bribe | `a2_ring_how`; Pax: `Church −3` if `a2_baptized_true` (Wynstan knows: "At the *Pax*?"), none otherwise; bribe with Tidwine: −25 silver; drinking win: `Army +2` (the story reaches the hostages) | Ch 12: you show the ring to Sigtrygg (`a2_ring_how` gives one line: "You stole it at Mass? You *are* my son."/"You drank him under the table? Better."/"You paid a groom? Sensible. Boring."); Tidwine appears in Act IV as a groom at Haldwick who knows you |
 | C9.3 | **Guards: kill or choke** (theft route) | non-lethal / lethal | lethal: `a2_theft_bloody` | Witan R1; the Leofrun route in Ch 10: one of Osric's men says "You killed Wulfric in the yard. He had children." |
 | C9.4 | **The order of proof** | six orders | favour ±, see 7.5.5 | `a2_case_strength` |
 | C9.5 | **The last word** | play the poison card / hold it | as 7.5.5 | `a2_cynewald_hanged` |
@@ -2189,7 +2221,7 @@ is the point). Every route is about 300 m long.
 | 6 | Through the burning burh (route) | C 6, I 2 | Three fights and one fire puzzle on the chosen route; the Eydis moment if she was captured | 8 | `CombatDirector`, `InvestigationBoard`-free puzzle (world interaction), `FactionService` | 3 skirmishes × 1.6 × 1.25 = 6; route puzzle 2 min |
 | 7 | Reach them (route final) | C 4 | The large fight at the bower stair, the jetty, or the chapel doors | 4 | `CombatDirector` | large skirmish 3.2 × 1.25 = 4 |
 | 8 | The rescue (`cs_ch10_rescue_king` / `_leofrun` / `_wynstan`) | K 1 | The one you reached; Osric's escape seen or heard; the twist 4 line for this route | 1 | `CutscenePlayer` | 60 s |
-| 9 | Dawn (`cs_ch10_dawn`, `dlg_ch10_dawn`) | K 1.5, D 2.5 | The riverbank. Who you saved; who remembers you did not come; the King's decision: west, into the Fens. The Act II recap | 4 | `CutscenePlayer`, `DialogueRunner` | cutscene 90 s (60 s scene + 30 s recap); ~340 words + 2 small choices (2.5 min) |
+| 9 | Dawn (`cs_ch10_dawn`, `dlg_ch10_dawn`) | K 1.5, D 2.5 | The riverbank. Who you saved; who remembers you did not come; the King's decision: west, into the Fens. Osric's ship slipping out of the water-gate | 4 | `CutscenePlayer`, `DialogueRunner` | cutscene 90 s (60 s scene + 30 s Osric's ship); ~340 words + 2 small choices (2.5 min). The Act II recap is now an optional, skippable journal screen after the title card and is **not counted** (audit F8) |
 | | **Chapter total** | E 2, C 10, W 3, D 4, K 5, I 2 | | **26** | | |
 
 ### 8.5 The three routes (beats 6–8)
@@ -2293,7 +2325,7 @@ stick is in the Dane's belt (`watch_tally`, optional).
 
 | Option | Immediate effects | Flags | Long-term consequences |
 |---|---|---|---|
-| **The King** | `Crown +30` (canon) | `a2_saved_king` | Act III: Eadric owes you his life; the Fen hub's war council listens to you first; Act IV muster (story bible). Leofrun: taken north by Osric (`bond.leofrun −1`, A2-14). Wynstan: `trust.wynstan −1`, `Church −5`, `a2_monks_died` (A2-14). |
+| **The King** | `Crown +15` (was +30 in canon; A2-19, story bible C14) | `a2_saved_king` | Act III: Eadric owes you his life; the Fen hub's war council listens to you first; Act IV muster (story bible). Leofrun: taken north by Osric (`bond.leofrun −1`, A2-14). Wynstan: `trust.wynstan −1`, `Church −5`, `a2_monks_died` (A2-14). |
 | **Leofrun** | `bond.leofrun +2`, she begins to doubt Osric (canon) | `a2_saved_leofrun` | Act III: she is with you in the Fens; Ch 16. The King: `Crown −5` ("I will remember it all the same."). Wynstan: as above. |
 | **Wynstan and the monks** | `Church +25`, `Folk +10` (canon) | `a2_saved_wynstan` | Act III: Ch 13 relics (story bible); the monks of Cyneburh pray for you. The King: `Crown −5`. Leofrun: taken north (`bond.leofrun −1`). No monks die. |
 
@@ -2425,7 +2457,7 @@ of a line.)*
 | `cs_ch10_rescue_king` | 60 s | Timeline | 1. The last raider falls down the burning stair (8 s). 2. The player climbs through fire (10 s). 3. Eadric at the top, seax red, one huscarl dead beside him (10 s). 4. The twist 4 line (14 s). 5. The player and Beornoth carry/drag Eadric down as the stair collapses behind them (18 s). | **EADRIC:** I never ordered it. It had my seal on it. |
 | `cs_ch10_rescue_leofrun` | 60 s | Timeline | 1. The last guard into the river (6 s). 2. The boat 10 m out; Osric standing, holding out his hand to Leofrun (10 s). 3. Leofrun looks at Osric, then at the player on the jetty (8 s). 4. She jumps; the player catches her wrist; she is pulled onto the jetty soaked (12 s). 5. Osric's twist 4 line, unhurried, as the oars take the boat into the dark (14 s). 6. Leofrun, shaking, watching the boat go (10 s). | **OSRIC:** Every gate has a man who can be bought, nephew. I should know. I bought two. |
 | `cs_ch10_rescue_wynstan` | 60 s | Timeline | 1. The vestry door opens; monks pour out into the snow (10 s). 2. Wynstan last, carrying a book under each arm and one in his teeth (8 s). 3. He drops the books to grip the player's arms (8 s). 4. The chapel roof falls in behind them (10 s). 5. From the burning minster gate, the player sees Osric's boat slide past on the river, far off (12 s). 6. Wynstan counting monks (12 s). | **WYNSTAN:** All of them. All of them. |
-| `cs_ch10_dawn` | 90 s | Timeline | 1. Dawn on the riverbank; smoke over Cyneburh (10 s). 2. Survivors in the snow; Beornoth hauling punts (10 s). 3. The saved person beside the player (variant) (15 s). 4. Eadric looking west at the frozen Levels (15 s), then **the Act II recap** (30 s): Wynstan's tablet, its cards turning over one by one in his hand: the claim, the baptism, Osric's embrace, Eydis, the ring, the champion, the fire; each card shows the player's choice. 5. Title card: "Act III: The Broken Winter." (10 s) | none (the dialogue follows the scene, before the title card in play order) |
+| `cs_ch10_dawn` | 90 s | Timeline | 1. Dawn on the riverbank; smoke over Cyneburh (10 s). 2. Survivors in the snow; Beornoth hauling punts (10 s). 3. The saved person beside the player (variant) (15 s). 4. Eadric looking west at the frozen Levels (15 s), then **Osric's ship** (30 s): through the smoke, a long ship slipping out of the burh's water-gate on the black river; Osric in green at the stern, `{IF NOT a2_saved_leofrun}` a cloaked girl beside him; he does not look back. (The v1 recap of Wynstan's tablet is an optional journal screen after the title card, not counted.) 5. Title card: "Act III: The Broken Winter." (10 s) | none (the dialogue follows the scene, before the title card in play order) |
 
 Total K per route: 60 + 60 + 30 + 60 + 90 = 300 s = 5 min.
 
@@ -2471,7 +2503,7 @@ here: who is beside you at dawn is who walks into the Fens with you.
 7. **Wynstan's "remembers" line** reads `a2_objected_to_release`; Leofrun's reads `a2_leofrun_promise_kept` and `sq_letters_told_truth`.
 8. **The monk with the reliquary** appears if `sq_relic_returned`.
 9. **Cenwulf's farewell** reads `cenwulf_freed` / `cenwulf_bought`.
-10. **The recap** shows every Act II key choice.
+10. **The recap** (optional journal screen, skippable, not counted) shows every Act II key choice.
 
 ---
 
@@ -2490,11 +2522,11 @@ the budget's take-up-weighted figure.
 | SQ10 | `sq_letters` | Letters for Leofrun | Ch 7, after beat 3 | your lodging (her maid's letter); 4 secret meetings | 20 / 17 | E 4, S 2, D 10, K 2, I 2 | the Ch 10 feast (meeting 4 can happen there) | `sq_letters_done`, `_told_truth`, `_agent`, `_betrayed` | Ch 9 (Leofrun's help, or +2 guards when betrayed); Ch 10 lines |
 | SQ11 | `sq_hermit` | The Hermit Priest | end of Ch 7 | Selwood (`selwood_forest`) | 16 / 10 | E 4, C 3, D 6, K 1, I 2 | Witan door | `sq_hermit_done`, `_sobered`, `_threatened` | Ch 9 witness (Ealhstan) |
 | SQ12 | `sq_border` | The Border Court | after Ch 8 | Thornford (`thornford`) | 13 / 7 | E 2, D 6, K 1, I 4 | Witan door | `sq_border_done`, `_saxon`, `_dane`, `_split` | Epilogue |
-| B1 | — | Court conversations | Ch 6 evening | King's hall, Beornoth's hall, minster, hostages' house | 10 / 6 | D 9, K 1 | Witan door | (bond and trust changes) | Crown and Church trust; Eadric's lines |
+| B1 | — | Court conversations | Ch 6 evening | King's hall, Beornoth's hall, minster, hostages' house, south gate, infirmary | 14 / 8 | D 13, K 1 | Witan door | (bond and trust changes) | Crown and Church trust; Eadric's lines |
 | B2 | `a2_tafl_1`, `a2_tafl_2` | Tafl at the King's table | Ch 7, after beat 9 | King's bower | 5 / 2 | I 4, D 1 | Witan door | `a2_tafl_1`, `a2_tafl_2` (story bible activity flags) | Eadric's Ch 10 feast line ("You play like a hostage: always looking for the edge of the board.") |
 | B3 | `a2_farm_raid_1`, `a2_farm_raid_2` | Defend the Somerset farms | after Ch 8 | around Brueford | 8 / 3 | E 2, C 5, D 1 | Witan door | `a2_farm_raid_1`, `a2_farm_raid_2` | Folk |
 | B4 | — | Reading lessons and Haldwick memories | Ch 6, beat 7 | scriptorium and around the hub | 5 / 2 | E 2, I 2, D 1 | Witan door | `memories` (+1 each) | Letters for Leofrun options; Ch 9 (Wynstan reads the ring unless you can); Ch 10 drain |
-| | | **Act II side total** | | | **115 / 70** | | | | |
+| | | **Act II side total** | | | **119 / 72** | | | | |
 
 ### 9.2 Hub windows
 
@@ -2508,7 +2540,7 @@ the budget's take-up-weighted figure.
 A card at each window shows what is open and what the next chapter will close, so nothing closes
 without warning.
 
-### 9.3 B1 Court conversations (10 min: D 9, K 1)
+### 9.3 B1 Court conversations (14 min: D 13, K 1)
 
 | # | When | Who | Min | What it is about | Effect |
 |---|---|---|---|---|---|
@@ -2518,9 +2550,11 @@ without warning.
 | 4 | after Ch 7 | Beornoth, his hall | 1.5 | the men he lost at Ashby, by name | `Crown +2` |
 | 5 | after Ch 8 | Eadric, evening audience 3 (with a 1 min cutscene in his private chapel: he prays in Norse, badly, for the hostages) | 2 | Eydis and the King's test result | `Crown +3` |
 | 6 | after Ch 8 | Leofrun in the herb garth (if `a2_met_leofrun`) | 1 | Wilfrith; whether she wants the marriage | `bond.leofrun +1` |
+| 7 | from Ch 6 | Cuthwine at the south gate (if `ch5_spared_scout`) / Saebald | 2 | the Ashby night from the Saxon side, the longer talk that Ch 6 beat 2's short meeting only opens (~250 words: who carried the Dane up the bank, what the thegns said, the King's first question; audit F2) | `Crown +2` if you ask after the men who fell |
+| 8 | from Ch 6 | Abbess Hereswith, infirmary garden | 2 | the Ch 6 infirmary lines trimmed from beat 8: her years at Haldwick's sister-house, Osric's gifts, what wolfsbane does (audit F2) | `Church +2`; one extra Ch 7 card, *Hereswith's herbal* |
 
 If `a2_eydis_captured`, the two cell visits (2 min each, section 6.10) replace talks 4 and 6
-(B1 then totals 10.5 min).
+(B1 then totals 14.5 min).
 
 ### 9.4 B4 Haldwick memories in Cyneburh (#7–#12)
 
@@ -2607,15 +2641,15 @@ Budget rule: every branch within ±15% of its chapter's minutes.
 
 | Chapter | E | C | S | W | D | K | I | Total | Budget | Match |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 6 Heathen in a Christian Hall | 4 | 2 | 0 | 0 | 8 | 5 | 1 | **20** | 20 (E 4, C 2, D 8, K 5, I 1) | exact |
+| 6 Heathen in a Christian Hall | 5 | 2 | 0 | 1 | 8 | 4 | 1 | **21** | 21 (E 5, C 2, W 1, D 8, K 4, I 1) | exact |
 | 7 The Ealdorman's Welcome | 3 | 3 | 3 | 0 | 6 | 4 | 6 | **25** | 25 (E 3, C 3, S 3, D 6, K 4, I 6) | exact |
 | 8 The King's Errand | 5 | 6 | 0 | 3 | 6 | 4 | 0 | **24** | 24 (E 5, C 6, W 3, D 6, K 4) | exact |
 | 9 Proof | 3 | 7 | 4 | 0 | 6 | 4 | 6 | **30** | 30 (E 3, C 7, S 4, D 6, K 4, I 6) | exact |
 | 10 Twelfth Night | 2 | 10 | 0 | 3 | 4 | 5 | 2 | **26** | 26 (E 2, C 10, W 3, D 4, K 5, I 2) | exact |
-| **Act II** | **17** | **28** | **7** | **6** | **30** | **22** | **15** | **125** | **125** | exact |
+| **Act II** | **18** | **28** | **7** | **7** | **30** | **21** | **15** | **126** | **126** | exact |
 
-Share of play by type (Act II critical path): action (C + S + W) 41 min (33%); dialogue and
-cutscenes (D + K) 52 min (42%); investigation (I) 15 min (12%); exploring (E) 17 min (14%). Act II
+Share of play by type (Act II critical path): action (C + S + W) 42 min (33%); dialogue and
+cutscenes (D + K) 51 min (40.5%); investigation (I) 15 min (12%); exploring (E) 18 min (14%). Act II
 is the game's talk-and-intrigue act by design (budget section 6); the two finales (Ch 9 boss,
 Ch 10 burning burh) give it its two action peaks.
 
@@ -2623,15 +2657,15 @@ Ch 10 burning burh) give it its two action peaks.
 
 | Measure | Minutes | Hours |
 |---|---|---|
-| Critical path (5 chapters) | 125 | 2.1 |
+| Critical path (5 chapters) | 126 | 2.1 |
 | Side quests SQ7–SQ12, all | 87 | 1.5 |
-| Activities B1–B4, all | 28 | 0.5 |
-| **Completionist Act II** | **240** | **4.0** |
+| Activities B1–B4, all | 32 | 0.5 |
+| **Completionist Act II** | **245** | **4.1** |
 | Side quests, typical | 57 | |
-| Activities, typical | 13 | |
-| **Typical Act II** (critical 125 + side 70) | **195** | **3.25** |
+| Activities, typical | 15 | |
+| **Typical Act II** (critical 126 + side 72) | **198** | **3.3** |
 
-These match the budget's Act II row (4.4: side 70 typical / 115 all) and chapter rows (3.2).
+These match the budget's Act II row (4.4: quests 57 / 87 + activities 15 / 32 = side 72 typical / 119 all, after audit pass 2 added B1 talks 7–8) and chapter rows (3.2). The two scheduled companion pieces set in Act II, SQ-R1 The Changed Watch (12 / 7) and Leofrun's playable memory (6 / 4; side-content 11.1–11.2), are counted in the budget's scheduled-companion column (11 typical / 18 all), not here; with them Act II is 209 typical / 263 completionist (budget 5.1).
 Act II supplies about a third of the ~10-hour typical playthrough.
 
 ### 12.3 Where the minute estimates come from (summary)
@@ -2640,7 +2674,7 @@ Act II supplies about a third of the ~10-hour typical playthrough.
 |---|---|---|
 | Voiced dialogue | words ÷ 150 × 1.1, plus 10 s per small choice and 30 s per key choice | Ch 9 Witan witness: ~120 words = 53 s |
 | Reading | 200 wpm | the rune-tally, clue cards |
-| Walking | 1.5 m/s walk, 3.5 m/s jog, 9 m/s canter | Ch 9 Witan walk: 220 m ÷ 1.5 = 147 s |
+| Walking | 1.5 m/s walk, 3.5 m/s jog, 9 m/s canter | Ch 9 Witan walk: 90 m ÷ 1.5 = 60 s |
 | Fights | budget 2.2 first-try times × retry factor (skirmish ×1.25, duel/boss ×1.4, stealth ×1.2, wall ×1.2) | Waldric 5 × 1.4 = 7 |
 | Investigation | examine 30–40 s; question 40 s; deduction 20 s; accusation 30 s; rebuttal 40 s | Ch 9 rebuttals 3 × 40 s = 2 min |
 | Cutscenes | Timeline length | 60 s each unless stated |
@@ -2800,6 +2834,7 @@ New flags introduced by this document (all prefixed `a2_`; story bible rule C2).
 | `a2_translated_straight` | bool | Ch 8 branch C (2+ True) | Ch 8 Beornoth's look; Act III (proposal: Beornoth trusts your translations) | translated honestly in the bargain |
 | `a2_skuli_dead` | bool | Ch 8 branches B and C (jetty or pen) | Ch 10 King route final; Ch 12 (proposal) | Skuli the Crow is dead |
 | `a2_theft_bloody` | bool | Ch 9 beat 4 (a lethal takedown in the guest-hall) | Ch 9 Witan R1; Ch 10 Leofrun route bark | killed one of Osric's men stealing the charter |
+| `a2_hild_spared` (**NEW**, audit pass 2) | bool | Ch 8 beat 3 (picket 2: Hild yields and is spared) | Ch 8 Scene 8 (Eydis's first line); D1 talk 10 (side-content 10.1) | Eydis's shieldmaiden Hild lived |
 | `a2_thief_confessed` | bool | Ch 9 beat 4 (defence; a knife taken alive) | Ch 9 Witan R3 and last word | a hired knife named Cynewald |
 | `a2_case_strength` | number 0–3 | Ch 9 beat 7 (Witan favour) | Ch 9 Crown reward; Ch 10 verdict line, door thegns; Act III (proposal) | how well the Witan was convinced |
 | `a2_cynewald_hanged` | bool | Ch 9 beat 7 (poison card kept for the Witan, trail `steward`) | Ch 10 Leofrun route; Act IV | Cynewald was seized and hanged on 30 December |
@@ -2815,7 +2850,8 @@ read in Ch 9 (favour −10) and the Epilogue.
 
 | Flag | Set in this document | Read in this document |
 |---|---|---|
-| `a2_ashby_held` | Ch 6 start (from `ch5_held_*`) | Ch 6 Crown |
+| `a2_ashby_held` | Ch 6 start (from `ch5_held_*`) | Ch 6 lines only (no faction change) |
+| `a2_cuthwine_vouched` | Ch 6 beat 2 (`ch5_spared_scout`) | Crown +5; Ch 7 witness; Ch 9 R3 |
 | `a2_claimed_aldric`, `a2_claimed_ulfr`, `a2_honest_with_eadric`, `a2_identity_backed` | Ch 6 beat 3 | Ch 7, Ch 8, Ch 9 favour, Ch 10 verdict |
 | `a2_baptized_true`, `a2_baptized_false`, `a2_baptism_refused`, `a2_lied_to_wynstan` | Ch 6 beats 5–6 | Ch 8 Eydis, Ch 9 Pax and blessing |
 | `a2_horse_returned` | Ch 6 beat 2 | Ch 8 ride |

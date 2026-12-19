@@ -9,14 +9,21 @@ and flags come from [`story-bible.md`](story-bible.md), which wins if the two ev
 
 | Kind of playthrough | Who | Minutes | Hours |
 |---|---|---|---|
-| **Critical path** | main story only, average player, Normal difficulty | **480** | **8.0 h** |
-| **Typical** | main story + about 60% of side content (254 of 420 side minutes) | **734** | **12.2 h** |
-| **Completionist** | main story + every side quest and activity in one run | **900** | **15.0 h** |
+| **Critical path** | main story only, average player, Normal difficulty | **482** | **8.0 h** |
+| **Typical** | main story + about 60% of side content (275 of 459 side minutes, including 13 of 24 minutes of scheduled companion content) | **about 757** | **12.6 h** |
+| **Completionist** | main story + every side quest, activity and scheduled companion piece one run can open | **900–941** | **15.0–15.7 h** |
 
 Targets from the brief: critical path about 480 minutes (8 h), typical at least 660 (11 h),
 completionist about 900 (15 h). All three are met. A typical player gets
-**74 minutes more than the 11-hour target** and **134 minutes more than
+**about 97 minutes more than the 11-hour target** and **about 157 minutes more than
 the 10-hour hard requirement**, which leaves room for playtest surprises (section 8).
+
+**Ranges, not points (audit pass 2, F14).** Completionist depends on conditional content: 941 needs
+`bjarki_dead` (SQ3), `monastery_burned` (SQ18), Kin Trusted at the thaw (SQ15) and
+`a3_sigtrygg_forgiven` (the flashback); a merciful completionist who opens none of them plays
+941 − 12 − 9 − 14 − 6 = **900**. Typical is the sum of per-row rounded figures; summed without
+rounding it lands within ±2 minutes, so it is given as "about 757". Main story only is 8.0 h; 10 h
+needs about 118 side minutes, just under half of a typical player's side content.
 
 All tables in this file are generated from one data sheet, so every total is a sum of the rows
 above it. If a number changes, regenerate the tables rather than editing a total by hand.
@@ -31,6 +38,7 @@ above it. If a number changes, regenerate the tables rather than editing a total
 6. [Pacing curve](#6-pacing-curve)
 7. [How we will measure it](#7-how-we-will-measure-it)
 8. [Content added to reach the targets](#8-content-added-to-reach-the-targets)
+9. [Final verification (fresh-eyes pass)](#9-final-verification-fresh-eyes-pass)
 
 ---
 
@@ -133,21 +141,24 @@ Times are for one **successful attempt** on Normal. Retries are added with the f
 Checkpoints come at least every 3 minutes of action, so one retry never costs more than about 3
 minutes. **All combat, stealth and shield-wall minutes in the tables already include these factors.**
 
-Other difficulties change only the action minutes (combat + stealth + shield-wall = 162
+Other difficulties change only the action minutes (combat + stealth + shield-wall = 163
 minutes on the critical path, about 128 before retries at an average factor of 1.27):
 
 | Difficulty | Average retry factor | Action minutes | Critical path |
 |---|---|---|---|
-| Skald (Story) | 1.05 | 134 | about 452 |
-| **Warrior (Normal)** | **1.27** | **162** | **480** |
-| Berserker (Hard) | 1.6 | 204 | about 522 |
+| Skald (Story) | 1.05 | 135 | about 454 |
+| **Warrior (Normal)** | **1.27** | **163** | **482** |
+| Berserker (Hard) | 1.6 | 205 | about 524 |
 
 ### 1.6 Menus, inventory and hub time
 
-- **Menus and inventory** (skills, gear, map, journal): about **1 minute per chapter**, counted
-  inside the Explore / travel column (17 minutes from the Prologue to Ch 16).
-- **Critical-path transit through a hub**: about 2 minutes per visit (walking to the next mission,
-  a quick shop), counted in the next chapter's Explore / travel column.
+- **Menus and inventory** (skills, gear, map, journal) and **critical-path transit through a hub**
+  (walking to the next mission, a quick shop) are **not budget content** (audit pass 2, F7). The
+  beat sheets never contained them. `PlaytimeTracker` already tags menu time; it now tags hub
+  transit too, and both are **reported separately** beside the content minutes and left out of
+  the 600-minute check. Expect about 1 minute of menus per chapter and about 2 minutes of transit
+  per hub visit (~17 + ~10 minutes in a typical run), so real session clocks run ~27 minutes
+  longer than the content figures.
 - **Optional hub time** (talks, side quests, activities, shopping) is not in the critical path. It
   is counted only in section 4, quest by quest and activity by activity.
 
@@ -155,7 +166,8 @@ minutes on the critical path, about 128 before retries at an average factor of 1
 
 ## 2. Critical path: minutes per chapter by gameplay type
 
-The critical path is everything a player must do to see an ending. It totals **480 minutes**.
+The critical path is everything a player must do to see an ending. It totals **482 minutes**
+(audit pass 2 added 1 minute each to Ch 6 and Ch 13; every row equals its act document).
 Ch 15 differs by route; its row is the weighted average of the six routes (section 3).
 
 | Chapter | Title | When | Explore / travel | Combat | Stealth | Shield-wall | Dialogue & choices | Cutscenes | Puzzles / investigation | **Total** |
@@ -166,27 +178,27 @@ Ch 15 differs by route; its row is the weighted average of the six routes (secti
 | Ch 3 | The Old Man in Chains | spring 883 | 3 | 1 | 6 | · | 7 | 4 | 1 | **22** |
 | Ch 4 | The Spear-Thing | Midsummer 883 | 6 | 1 | 7 | · | 8 | 4 | 2 | **28** |
 | Ch 5 | The Ford at Ashby Ridge | August 883 | 4 | 3 | · | 8 | 6 | 5 | · | **26** |
-| **Act I subtotal** | | | **22** | **18** | **13** | **8** | **37** | **23** | **9** | **130** |
-| Ch 6 | Heathen in a Christian Hall | late August 883 | 4 | 2 | · | · | 8 | 5 | 1 | **20** |
+| **Act I subtotal (Ch 1–5; the Prologue is its own row)** | | | **22** | **18** | **13** | **8** | **37** | **23** | **9** | **130** |
+| Ch 6 | Heathen in a Christian Hall | late August 883 | 5 | 2 | · | 1 | 8 | 4 | 1 | **21** |
 | Ch 7 | The Ealdorman's Welcome | early September 883 | 3 | 3 | 3 | · | 6 | 4 | 6 | **25** |
 | Ch 8 | The King's Errand | October 883 | 5 | 6 | · | 3 | 6 | 4 | · | **24** |
 | Ch 9 | Proof | Christmas 883 | 3 | 7 | 4 | · | 6 | 4 | 6 | **30** |
 | Ch 10 | Twelfth Night | 5-6 January 884 | 2 | 10 | · | 3 | 4 | 5 | 2 | **26** |
-| **Act II subtotal** | | | **17** | **28** | **7** | **6** | **30** | **22** | **15** | **125** |
+| **Act II subtotal** | | | **18** | **28** | **7** | **7** | **30** | **21** | **15** | **126** |
 | Ch 11 | The Fen Kingdom | January-February 884 | 8 | 6 | · | · | 7 | 3 | 6 | **30** |
 | Ch 12 | Sigtrygg's Truth | late February 884 | 3 | 3 | · | · | 8 | 5 | 1 | **20** |
-| Ch 13 | The Whitestone Hill | April 884 | 2 | 8 | · | 15 | 3 | 7 | · | **35** |
-| **Act III subtotal** | | | **13** | **17** | **0** | **15** | **18** | **15** | **7** | **85** |
+| Ch 13 | The Whitestone Hill | April 884 | 2 | 8 | · | 15 | 5 | 6 | · | **36** |
+| **Act III subtotal** | | | **13** | **17** | **0** | **15** | **20** | **14** | **7** | **86** |
 | Ch 14 | The Road North | May 884 | 8 | 4 | · | · | 6 | 3 | 1 | **22** |
 | Ch 15 | The Siege of Haldwick | Midsummer Eve 884 | 3 | 10 | 6 | 6 | 4 | 5 | 1 | **35** |
 | Ch 16 | Blood Price | Midsummer night 884 | 2 | 10 | · | · | 7 | 7 | 2 | **28** |
 | **Act IV subtotal** | | | **13** | **24** | **6** | **6** | **17** | **15** | **4** | **85** |
-| Epilogue | Endings | Midsummer 884 to Yule 884; coda 900 | 4 | · | · | · | 5 | 11 | · | **20** |
-| **CRITICAL PATH TOTAL** | | | **76** | **92** | **32** | **38** | **113** | **93** | **36** | **480** |
-| Share of total | | | 16% | 19% | 7% | 8% | 24% | 19% | 8% | 100% |
+| Epilogue | Endings | Midsummer 884 to Yule 884; coda 900 | 4 | · | · | · | 6 | 10 | · | **20** |
+| **CRITICAL PATH TOTAL** | | | **77** | **92** | **32** | **39** | **116** | **90** | **36** | **482** |
+| Share of total | | | 16% | 19% | 7% | 8% | 24% | 19% | 7% | 100% |
 
 **Reading the mix.** About 57% of the critical path is hands-on play (explore, fight,
-sneak, hold the wall, investigate) and 43% is dialogue and cutscenes. That suits a
+sneak, hold the wall, investigate) and 43% (206 of 482) is dialogue and cutscenes. That suits a
 story-driven action RPG, but it is the upper limit: if a chapter's dialogue and cutscenes go over
 their budget in playtests, cut words before adding gameplay.
 
@@ -280,19 +292,24 @@ spring-hub reaction scene.
 | 3 | The captured scout Cuthwine; Hrolf's orders | D 1, C 1 | 2 | escape attempt chase 0.8 x 1.25 |
 | 4 | Camp night: Eydis, Wynstan's book, Sigtrygg's almost-confession, the river sentry | E 1, D 3 | 4 | 3 of 4 conversations, ~400 words |
 | 5 | The wall at Ashby Ridge: it holds, then Hrolf's section steps back; survive | W 8 | 8 | large battle 6 min + collapse hold ~0.7 min = 6.7 x 1.2 |
-| 6 | Betrayal camera; struck down; "This one's breathing"; End of Act I summary | K 5 | 5 | cinematic 3 min + Act summary screen 2 min |
+| 6 | Betrayal camera; struck down; "This one's breathing"; Hrolf's tally across the river | K 5 | 5 | `cs_ch05_dawn` 30 s before the wall + betrayal to cart 200 s + `cs_ch05_hrolf_tally` 70 s = 300 s (act1 5.4). The End of Act I summary screen is optional and **not counted** (audit pass 2, F8) |
 | | **Chapter total** | E 4, C 3, W 8, D 6, K 5 | **26** | |
 
-#### Ch 6: Heathen in a Christian Hall (20 min)
+#### Ch 6: Heathen in a Christian Hall (21 min)
 
 | # | Beat | Minutes by type | Min | Assumptions |
 |---|---|---|---|---|
-| 1 | Arrival in chains at Cyneburh; Beornoth's escort through the burh | E 2, K 1 | 3 | escorted walk 2 min (the burh is introduced on foot) |
-| 2 | Before the King: who are you? | D 3, K 1 | 4 | interrogation ~350 words + key choice |
-| 3 | Beornoth's yard test: sword and shield the Saxon way | C 2 | 2 | tutorial sparring 1.5 x 1.25 (teaches the Thegn style) |
-| 4 | The baptism: accept, refuse or fake | D 2, K 3 | 5 | key choice; ceremony 3 min |
-| 5 | Free(ish) in Cyneburh: Wynstan, Abbess Hereswith, the market; rumours that Osric is coming | E 2, D 3, I 1 | 6 | hub intro 2 min; ~350 words; overhear 3 rumours |
-| | **Chapter total** | E 4, C 2, D 8, K 5, I 1 | **20** | |
+| 1 | The cart reaches Cyneburh at dusk | K 1 | 1 | `cs_ch06_cart`, 60 s |
+| 2 | The walk in chains with Beornoth up Market Street (Cuthwine's greeting if `ch5_spared_scout`) | E 2 | 2 | ~200 m at a walk with four stops and walk-and-talk |
+| 3 | Before the King: who are you? | K 1, D 3 | 4 | hall entry 60 s; interrogation ~350 words + key choice |
+| 4 | Beornoth's yard test: sword and shield the Saxon way | C 2 | 2 | tutorial sparring 1.5 x 1.25 (teaches the Thegn style) |
+| 4b | The fyrd drill: the Saxon wall commands ("Scyldas!", "Stæpe!") | W 1 | 1 | two commands taught in a 20-man wall, 50 s x 1.2 (audit pass 2, F1) |
+| 5 | The baptism procession: walk behind the bishop's cross to the river steps | E 1, D 2 | 3 | ~90 m at a walk with the choir + key choice and ~200 words |
+| 6 | The baptism (accept, pretend or refuse) | K 2 | 2 | one of three 120 s cutscenes |
+| 7 | Wynstan at the scriptorium | D 1 | 1 | ~130 words |
+| 8 | Abbess Hereswith in the infirmary | D 1 | 1 | ~130 words (her longer lines moved to B1 talk 8) |
+| 9 | Ear to the crowd: overhear 3 of 5 rumours | E 2, D 1, I 1 | 4 | market free roam 2 min; ~130 words; 3 rumours x 20 s |
+| | **Chapter total** | E 5, C 2, W 1, D 8, K 4, I 1 | **21** | act2 4.4; D+K 57% |
 
 #### Ch 7: The Ealdorman's Welcome (25 min)
 
@@ -311,8 +328,8 @@ spring-hub reaction scene.
 
 | # | Beat | Minutes by type | Min | Assumptions |
 |---|---|---|---|---|
-| 1 | Eadric's test; ride out with Beornoth | D 1, E 3 | 4 | ~1.2 km at a canter with walk-and-talk (no silent ride) |
-| 2 | Raider pickets on the road | C 4 | 4 | 2 skirmishes x 1.6 x 1.25 |
+| 1 | Eadric's test; ride out with Beornoth; the levy at Brueford (C8.0) | D 1, E 3 | 4 | 60 m walk to the stables + the last 1.0 km at a canter with walk-and-talk (~2 min) + the levy key choice (30 s) on the ride; D 1 is the King's test ~130 words (act2 6.4 beats 1–2) |
+| 2 | Raider pickets on the road (Hild; the raven token) | C 4 | 4 | 2 skirmishes x 1.6 x 1.25 |
 | 3 | The burning village at the river: hold the rearguard | W 3 | 3 | small shield-wall 2.5 x 1.2 (skipped on the bargain path, replaced by talk) |
 | 4 | Eydis at the river | D 3, K 2 | 5 | ~400 words |
 | 5 | Capture, free or bargain; Beornoth's look; ride back | C 2, D 2, K 2, E 2 | 8 | capture path duel with Eydis 1.5 x 1.4; key choice |
@@ -323,13 +340,16 @@ spring-hub reaction scene.
 | # | Beat | Minutes by type | Min | Assumptions |
 |---|---|---|---|---|
 | 1 | The evidence board with Wynstan: what do you already hold? | I 1, D 1 | 2 | checks charter, witness, ring |
-| 2 | Gather what is missing: steal Osric's charter, fetch a witness, win the ring | S 4, D 1, I 2 | 7 | route mix: chest theft stealth 3.3 x 1.2; ring by bribe, drinking game or pickpocket |
-| 3 | Walk the burh to the Witan | E 2 | 2 | last chance to prepare (shop, skills) |
-| 4 | The Witan: present the case, answer Osric's rebuttals | I 3, D 2, K 1 | 6 | order 3 pieces of evidence; 3 rebuttals x 40 s |
-| 5 | Osric demands trial by combat | K 1 | 1 | — |
-| 6 | Boss: Waldric the Frank (2 phases) | C 7 | 7 | boss 5 min first try x 1.4 |
-| 7 | Horns in the night | K 2, D 2, E 1 | 5 | — |
-| | **Chapter total** | E 3, C 7, S 4, D 6, K 4, I 6 | **30** | |
+| 2 | The witness: fetch Cenwulf, Ealhstan or Eydis | E 1, D 1 | 2 | a fetch walk of ~90 m with walk-and-talk + ~130 words (audit pass 2, F10) |
+| 3 | The ring: drinking, the Pax or a bribe (25 silver) | I 2 | 2 | examine the ring 40 s + route mini-game ~80 s |
+| 4 | The charter: chest theft or the defence | S 4 | 4 | stealth 3.3 x 1.2 |
+| 5 | Walk to the Witan from the minster close | E 1 | 1 | 90 m at a walk with Wynstan and Beornoth + the last-chance prompt |
+| 6 | The Witan opens | K 1 | 1 | 60 s |
+| 7 | The case: present proofs, answer Osric's rebuttals | I 3, D 2 | 5 | order 3 pieces of evidence; 3 rebuttals x 40 s; ~250 words |
+| 8 | Osric demands trial by combat | K 1 | 1 | 60 s |
+| 9 | Boss: Waldric the Frank (2 phases), and the yield | C 7, D 1 | 8 | boss 5 min first try x 1.4; spare/kill choice + ~100 words |
+| 10 | Horns in the night | K 2, D 1, E 1 | 4 | 120 s of cutscene; ~130 words; 60 s walk to the gate |
+| | **Chapter total** | E 3, C 7, S 4, D 6, K 4, I 6 | **30** | act2 7.4 |
 
 #### Ch 10: Twelfth Night (26 min)
 
@@ -340,20 +360,23 @@ spring-hub reaction scene.
 | 3 | Hold the hall door with Beornoth | W 3 | 3 | doorway wall 2.5 x 1.2 |
 | 4 | Fight through the burning burh; find a way through the fire | C 6, I 2 | 8 | 3 skirmishes x 1.6 x 1.25; route puzzle 2 min |
 | 5 | Reach one: the King, Leofrun, or Wynstan and the monks | C 4 | 4 | large skirmish 3.2 x 1.25 |
-| 6 | Who you saved; who remembers you did not come; Osric escapes | K 3, D 3 | 6 | key choice already made; ~400 words |
+| 6 | Who you saved; who remembers you did not come; Osric's ship leaves the water-gate | K 3, D 3 | 6 | key choice (Three fires) 30 s + ~300 words; rescue 60 s + dawn 90 s + Osric's ship 30 s. The old recap screen is optional and not counted (audit pass 2, F8) |
 | | **Chapter total** | E 2, C 10, W 3, D 4, K 5, I 2 | **26** | |
 
 #### Ch 11: The Fen Kingdom (30 min)
 
 | # | Beat | Minutes by type | Min | Assumptions |
 |---|---|---|---|---|
-| 1 | Flight into the frozen fens by punt | E 2, K 1 | 3 | punt ride with talk |
-| 2 | Hartsey camp: council with Eadric; Mildgyth of the fen-folk | D 3, K 1 | 4 | ~400 words |
-| 3 | Learn the fen: punt routes, ice, the map | E 4 | 4 | travel to 3 sites, ~1.3 min each, each with a pickup or talk |
-| 4 | Secure the camp: a Danish foraging party | C 4 | 4 | large skirmish 3.2 x 1.25 |
-| 5 | Three required tasks: food, weapons, boats | I 6, D 2 | 8 | 3 tasks x 2 min, each with a choice |
-| 6 | Folk decides: scouts bring news, or the camp is betrayed once (ambush) | C 2, K 1, D 2, E 2 | 7 | ambush weighted ~40% of players: 3.2 x 1.25 x 0.4 ~ 1.6 |
-| | **Chapter total** | E 8, C 6, D 7, K 3, I 6 | **30** | |
+| 1 | Flight into the frozen fens; the Ottersey refugees (ordinary choice) | K 1, E 2 | 3 | 60 s cutscene; the last leg by punt ~250 m at 2.5 m/s with the choice on the way |
+| 2 | Hartsey camp: council with Eadric; Mildgyth of the fen-folk | K 1, D 3 | 4 | ~400 words |
+| 3 | To Sedgeholt: skates and the ice | E 2 | 2 | pole 150 m (1 min) + ~200 m on skates at 4 m/s with the skating lesson (1 min) |
+| 4 | Secure the camp: the Danish foragers at the eel-stores | C 4 | 4 | large skirmish 3.2 x 1.25 |
+| 5 | Task 1: eels under the ice | I 2, D 0.5 | 2.5 | read the ice; ~60 words |
+| 6 | Across Black Mere; the watch-willow at Withy Lode (map and landing-stage reveal) | E 2 | 2 | 400 m at 4 m/s = 100 s + the climb 20 s |
+| 7 | Task 2: the drowned wain | I 2, D 0.5 | 2.5 | sound the ice; ~60 words |
+| 8 | Task 3: the frozen boats | I 2, D 1 | 3 | cut a channel; ~130 words + ordinary choice |
+| 9 | Folk decides: scouts bring news, or the camp is betrayed once (ambush) | E 2, C 2, D 2, K 1 | 7 | ambush weighted ~40% of players: 3.2 x 1.25 x 0.4 ~ 1.6 |
+| | **Chapter total** | E 8, C 6, D 7, K 3, I 6 | **30** | act3 4.4 (its beat 8 is merged into beat 6) |
 
 #### Ch 12: Sigtrygg's Truth (20 min)
 
@@ -366,19 +389,19 @@ spring-hub reaction scene.
 | 5 | Back at camp | E 1, K 1 | 2 | — |
 | | **Chapter total** | E 3, C 3, D 8, K 5, I 1 | **20** | |
 
-#### Ch 13: The Whitestone Hill (35 min)
+#### Ch 13: The Whitestone Hill (36 min)
 
 | # | Beat | Minutes by type | Min | Assumptions |
 |---|---|---|---|---|
-| 1 | Eve of battle: Eydis pleads (if Sigtrygg is captive); the speech | D 2, K 1 | 3 | — |
+| 1 | The march; Eydis pleads (if Sigtrygg is captive); the speech in one of four registers | K 1, D 2 | 3 | `cs_ch13_march` 60 s; plea and speech ~250 words + key choice |
 | 2 | Deploy: formation, companions, opening tactic | E 2 | 2 | — |
 | 3 | Segment 1: the clash on the slope | W 5 | 5 | 4.2 x 1.2 |
 | 4 | Faction ally events (Grey Ships, relics, fen archers, huscarls) | K 3 | 3 | up to 4 events x 45 s |
 | 5 | Segment 2: hold the centre; parley option | W 5, D 1 | 6 | — |
 | 6 | The champion and the break: open melee | C 8 | 8 | champion duel 2.5 x 1.4 = 3.5, plus break melee 3.6 x 1.25 = 4.5 |
 | 7 | Segment 3: rout or rally | W 5 | 5 | — |
-| 8 | Victory; the Peace of Whitestone; Hrolf and Osric flee north | K 3 | 3 | — |
-| | **Chapter total** | E 2, C 8, W 15, D 3, K 7 | **35** | |
+| 8 | Victory; the Peace of Whitestone, played; Hrolf and Osric flee north | K 1.5, D 2.5 | 4 | `cs_ch13_victory` 90 s + `dlg_ch13_peace` ~225 words with one key choice (30 s) and ~20 s of walking to the table (audit pass 2, F1). The act summary is optional and not counted |
+| | **Chapter total** | E 2, C 8, W 15, D 5.5, K 5.5 | **36** | act3 6.4; shown in section 2 as D 5, K 6 (rounded, as in act3 section 10) |
 
 #### Ch 14: The Road North (22 min)
 
@@ -423,11 +446,11 @@ Ch 15 plays differently on each route, so it is budgeted per route. Every route 
 
 | # | Beat | Minutes by type | Min | Assumptions |
 |---|---|---|---|---|
-| 1 | Ending cinematic, part 1 | K 5 | 5 | — |
-| 2 | Playable ending vignette: walk Haldwick (or the ship, or the grave) and speak to whoever survived | E 4, D 5 | 9 | about 6 short talks, ~650 words |
-| 3 | Saga montage: what became of everyone (by flags) | K 5 | 5 | one card per character, ~10 x 30 s |
-| 4 | Final image: the rune-stone, or Wynstan closing his book | K 1 | 1 | — |
-| | **Chapter total** | E 4, D 5, K 11 | **20** | |
+| 1 | Ending cinematic, part 1 | K 5 | 5 | one Timeline of ~300 s |
+| 2 | Playable ending vignette: walk Haldwick (or the ship, or the grave) and speak to whoever survived | E 4, D 6 | 10 | up to 6 short talks plus one long talk per ending, ~770 words in all (act4 8.1) |
+| 3 | Saga montage: what became of everyone (by flags) | K 4 | 4 | 10–12 cards × ~20 s (≈ 45 words of narration at 150 wpm + 2 s settle); a card advances when its narration ends or on any input |
+| 4 | Final image: the rune-stone, or Wynstan closing his book | K 1 | 1 | 60 s |
+| | **Chapter total** | E 4, D 6, K 10 | **20** | act4 8.1 |
 
 ---
 
@@ -451,7 +474,7 @@ quest into a 3D one.
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `sq_thrall` | The Thrall's Bargain | Act I | steading, Jorvik water-gate | E 3, C 3, S 2, D 5, K 1, I 2 | 16 | 75% | 12 | trace the children to Orm's shed by the Jorvik water-gate |
 | 2 | `sq_odin` | Odin's Due | Act I | sacred grove | E 2, S 3, D 5, K 2, I 2 | 14 | 60% | 8 | night theft of the captive Tidhelm and pig's blood for the fake |
-| 3 | `sq_feud` | Bjarki's Blood-Feud | Act I | steading, the ford, the district Thing | E 2, C 5, D 4, K 1 | 12 | 28% | 3 | only if `bjarki_dead` (~35% of players) x 80% take-up |
+| 3 | `sq_feud` | Bjarki's Blood-Feud | Act I | steading, the ford, the district Thing | E 1.5, C 5, D 4.5, K 1 | 12 | 28% | 3 | only if `bjarki_dead` (~35% of players) x 80% take-up |
 | 4 | `sq_boar` | The Boar of Hagwood | Act I | Hagwood | E 4, C 5, D 5, K 2, I 2 | 18 | 85% | 15 | tracking the boar (spoor, wind, bait); carving the stone with Hallvard |
 | 5 | `sq_cliffs` | Haldwick's Shadow | Act I | Haldwick cliffs | E 3, C 2, S 5, D 4, K 2 | 16 | 70% | 11 | sail-and-climb approach past Osric's patrols |
 | 6 | `sq_hoard` | The Silver Hoard | Act I | Wealdham | E 2, D 5, K 1, I 4 | 12 | 55% | 7 | read the bounds, the church plate and the layers of the hoard pit |
@@ -470,11 +493,13 @@ quest into a 3D one.
 | 19 | `sq_oaths` | The Old Oaths | Act IV | Wear-mouth, the Tees, Haldwick village | E 8, C 6, D 9, K 3, I 2 | 28 | 80% | 22 | three retainers (Beorhtel, Ecca and Ebba, Wulfgar), ~8 min each, + 4 min reunion |
 | 20 | `sq_ships` | Ships for Silver | Act IV | Frisa-wic (Tyne mouth) | E 2, C 2, D 6, K 1, I 1 | 12 | 60% | 7 | find Radbod's slave ledger for the blackmail route |
 | 21 | `sq_runaway` | Hrolf's Thrall | Act IV | outside Haldwick | E 2, C 4, S 1, D 3, K 1 | 11 | 60% | 7 | protect Cola from Hrolf's hunters at night |
-| | | **All 21 side quests** | | | E 61, C 51, S 24, D 109, K 27, I 34 | **306** | 64% | **197** | |
+| | | **All 21 side quests** | | | E 60.5, C 51, S 24, D 109.5, K 27, I 34 | **306** | 64% | **197** | |
 
-**Completionist routes.** Two quests depend on earlier choices that exclude other content:
-SQ3 needs `bjarki_dead` and SQ18 needs `monastery_burned`. A completionist who spared Bjarki or
-freed the monks still has 879 minutes (14.7 h), so "about 15 hours" holds on every route.
+**Completionist routes.** Four pieces depend on earlier choices that exclude other content:
+SQ3 needs `bjarki_dead` (12), SQ18 needs `monastery_burned` (9), SQ15 needs Kin Trusted at the thaw
+(14) and Sigtrygg's flashback needs `a3_sigtrygg_forgiven` (6). A completionist who opens none of
+them still has **900 minutes (15.0 h)**; one who opens all has 941 (15.7 h). "About 15 hours" holds
+on every route (audit pass 2, F14 corrected the earlier 879, which left out SQ15).
 
 ### 4.3 Optional activities per region
 
@@ -484,23 +509,27 @@ anything a player repeats after that is free play and is never counted.
 
 | Code | Act | Activity | Region | Minutes by type | Completionist | Take-up (typical) | Typical | Why it belongs in the story |
 |---|---|---|---|---|---|---|---|---|
-| A1 | Act I | Hall and hearth conversations (the 9 prototype hub talks) | steading | D 14, K 2 | 16 | 60% | 10 | backstory: Ragnhild, the night Sigtrygg found you, Wynstan's name for you |
+| A1 | Act I | Hall and hearth conversations (7 prototype talks per player + W5 Hallbjorn and S4 Asgeir, audit pass 2) | steading | D 18, K 2 | 20 | 60% | 12 | backstory: Ragnhild, the night Sigtrygg found you, Wynstan's name for you |
 | A2 | Act I | Saga flashback: the Pictish fort (879) | steading (told by Hallbjorn) | W 3, C 2, K 1 | 6 | 50% | 3 | plays the deed Sigtrygg boasts of in his Yule toast |
 | A3 | Act I | Hnefatafl with Sigtrygg (3 games) | steading | I 4, D 1 | 5 | 40% | 2 | each game unlocks one memory Sigtrygg will not tell outright (seeds Ch 12) |
 | A4 | Act I | Hagwood hunts (3 authored hunts) | Hagwood | E 2, C 3 | 5 | 40% | 2 | pelts and meat for the steading; wolves threatening Wealdham sheep (Folk) |
 | A5 | Act I | Yule games: stone-skimming on the ice, knife-throwing, practice bouts | steading | I 2, C 2 | 4 | 50% | 2 | Eydis rivalry (bond); Kolbeinn's training (callback Ch 2) |
-| B1 | Act II | Court conversations (Wynstan, Beornoth, Leofrun, the King's evening audiences) | Cyneburh | D 9, K 1 | 10 | 60% | 6 | Crown and Church trust; Eadric's doubts |
+| B1 | Act II | Court conversations (Wynstan, Beornoth, Leofrun, the King's evening audiences; Cuthwine/Saebald and Hereswith added in audit pass 2) | Cyneburh | D 13, K 1 | 14 | 60% | 8 | Crown and Church trust; Eadric's doubts |
 | B2 | Act II | Tafl at the King's table (2 games) | Cyneburh | I 4, D 1 | 5 | 40% | 2 | Eadric learned tafl from a Danish hostage; he tests how you think |
 | B3 | Act II | Defend the Somerset farms (2 raider incursions) | Somerset | E 2, C 5, D 1 | 8 | 40% | 3 | Folk standing; some raiders know Eydis |
 | B4 | Act II | Reading lessons and Haldwick memories (collectibles) | Cyneburh | E 2, I 2, D 1 | 5 | 40% | 2 | each memory found adds a dialogue option in Letters for Leofrun |
 | C1 | Act III | Build the Fen Kingdom: 5 extra recruit and supply tasks | fens | E 3, I 4, D 2, C 1 | 10 | 50% | 5 | more troops and supplies at Whitestone |
 | C2 | Act III | Danish supply-boat raids and village defence (3 authored) | fens | E 2, C 6, S 2 | 10 | 40% | 4 | Folk and Crown; weakens the Danish reserve |
 | C3 | Act III | Fowling and eel-traps with the fen-folk | fens | E 2, I 2 | 4 | 40% | 2 | feeds the camp (Folk); Mildgyth's stories |
-| C4 | Act III | Fen campfire conversations | Hartsey camp | D 6 | 6 | 60% | 4 | companions react to Sigtrygg's truth |
-| D1 | Act IV | Campfire conversations on the road north | Northumbria | D 7, K 1 | 8 | 60% | 5 | last chance to settle bonds before the finale |
+| C4 | Act III | Fen campfire conversations (10 talks; talks 7–10 added in audit pass 2) | Hartsey camp | D 10 | 10 | 60% | 6 | companions react to Sigtrygg's truth |
+| D1 | Act IV | Campfire conversations on the road north (talks 10–12 added in audit pass 2) | Northumbria | D 10, K 1 | 11 | 60% | 7 | last chance to settle bonds before the finale |
 | D2 | Act IV | Clear Hrolf's outposts (2 beyond the required Tees crossing) | Northumbria | E 2, C 5, S 1 | 8 | 40% | 3 | fewer defenders on the walls in Ch 15 |
 | D3 | Act IV | Eadwulf's rune-stone: gather the words for your father's memorial | Northumbria | E 2, I 1, D 1 | 4 | 40% | 2 | the stone appears in the Lord and Hall endings |
-| | | **All activities** | | E 17, C 24, S 3, W 3, D 43, K 5, I 19 | **114** | 50% | **57** | |
+| | | **All activities** | | E 17, C 24, S 3, W 3, D 58, K 5, I 19 | **129** | 50% | **65** | |
+
+**Why the activities grew (audit pass 2).** Holding chapters under the 65% D+K ceiling (7.4) moved
+spoken lines off the critical path. Those lines were not cut: they became 15 minutes of new talks
+with named speakers, subjects and choices (side-content 4.1, 6.1, 8 and act3 7.10, act4 9.4).
 
 Rules for activities:
 - Each one must change something the story notices: a bond, a faction, a memory, troops in a later
@@ -511,15 +540,22 @@ Rules for activities:
 
 ### 4.4 Side content per act
 
-| Act | Side quests | Quest minutes (typical / all) | Activities (typical / all) | Side total (typical / all) |
-|---|---|---|---|---|
-| Act I | SQ1–SQ6 (6) | 56 / 88 | 19 / 36 | 75 / 124 |
-| Act II | SQ7–SQ12 (6) | 57 / 87 | 13 / 28 | 70 / 115 |
-| Act III | SQ13–SQ18 (6) | 48 / 80 | 15 / 30 | 63 / 110 |
-| Act IV | SQ19–SQ21 (3) | 36 / 51 | 10 / 20 | 46 / 71 |
-| **Total** | **21** | **197 / 306** | **57 / 114** | **254 / 420** |
+| Act | Side quests | Quest minutes (typical / all) | Activities (typical / all) | Scheduled companion content (typical / all) | Side total (typical / all) |
+|---|---|---|---|---|---|
+| Act I | SQ1–SQ6 (6) | 56 / 88 | 21 / 40 | 0 / 0 | 77 / 128 |
+| Act II | SQ7–SQ12 (6) | 57 / 87 | 15 / 32 | 11 / 18 (SQ-R1 7 / 12; Leofrun's memory 4 / 6) | 83 / 137 |
+| Act III | SQ13–SQ18 (6) | 48 / 80 | 17 / 34 | 2 / 6 (Sigtrygg's flashback) | 67 / 120 |
+| Act IV | SQ19–SQ21 (3) | 36 / 51 | 12 / 23 | 0 / 0 | 48 / 74 |
+| **Total** | **21** | **197 / 306** | **65 / 129** | **13 / 24** | **275 / 459** |
 
-Side content type mix (all 420 minutes): Explore / travel 78, Combat 75, Stealth 27, Shield-wall 3, Dialogue & choices 152, Cutscenes 32, Puzzles / investigation 53.
+Side content type mix (all 459 minutes): Explore / travel 81.5, Combat 77, Stealth 31, Shield-wall 3,
+Dialogue & choices 176.5, Cutscenes 35, Puzzles / investigation 55.
+
+**Scheduled companion content (audit pass 2).** Three items moved from the reserve list (8.3) to the
+schedule and are built and counted: SQ-R1 The Changed Watch (Cenwulf), Leofrun's memory of the night
+Haldwick fell, and Sigtrygg's flashback of the night he found Aldric (forgive path only). Beats,
+assumptions and flags are in side-content 11. Each gives a companion who had no playable content of
+their own a scene the story reads later.
 
 ---
 
@@ -534,43 +570,48 @@ Side content type mix (all 420 minutes): Explore / travel 78, Combat 75, Stealth
 | Ch 4: The Spear-Thing | 28 | 28 | 28 |
 | Ch 5: The Ford at Ashby Ridge | 26 | 26 | 26 |
 | Act I side quests (6) | 0 | 56 | 88 |
-| Act I activities | 0 | 19 | 36 |
-| **Act I subtotal** | **130** | **205** | **254** |
-| Ch 6: Heathen in a Christian Hall | 20 | 20 | 20 |
+| Act I activities | 0 | 21 | 40 |
+| **Act I subtotal (Ch 1–5 + Act I side content; the Prologue is counted on its own row)** | **130** | **207** | **258** |
+| Ch 6: Heathen in a Christian Hall | 21 | 21 | 21 |
 | Ch 7: The Ealdorman's Welcome | 25 | 25 | 25 |
 | Ch 8: The King's Errand | 24 | 24 | 24 |
 | Ch 9: Proof | 30 | 30 | 30 |
 | Ch 10: Twelfth Night | 26 | 26 | 26 |
 | Act II side quests (6) | 0 | 57 | 87 |
-| Act II activities | 0 | 13 | 28 |
-| **Act II subtotal** | **125** | **195** | **240** |
+| Act II activities | 0 | 15 | 32 |
+| Act II scheduled companion content (SQ-R1, Leofrun's memory) | 0 | 11 | 18 |
+| **Act II subtotal** | **126** | **209** | **263** |
 | Ch 11: The Fen Kingdom | 30 | 30 | 30 |
 | Ch 12: Sigtrygg's Truth | 20 | 20 | 20 |
-| Ch 13: The Whitestone Hill | 35 | 35 | 35 |
+| Ch 13: The Whitestone Hill | 36 | 36 | 36 |
 | Act III side quests (6) | 0 | 48 | 80 |
-| Act III activities | 0 | 15 | 30 |
-| **Act III subtotal** | **85** | **148** | **195** |
+| Act III activities | 0 | 17 | 34 |
+| Act III scheduled companion content (Sigtrygg's flashback) | 0 | 2 | 6 |
+| **Act III subtotal** | **86** | **153** | **206** |
 | Ch 14: The Road North | 22 | 22 | 22 |
 | Ch 15: The Siege of Haldwick | 35 | 35 | 35 |
 | Ch 16: Blood Price | 28 | 28 | 28 |
 | Act IV side quests (3) | 0 | 36 | 51 |
-| Act IV activities | 0 | 10 | 20 |
-| **Act IV subtotal** | **85** | **131** | **156** |
+| Act IV activities | 0 | 12 | 23 |
+| **Act IV subtotal** | **85** | **133** | **159** |
 | Epilogue: Endings | 20 | 20 | 20 |
-| **GRAND TOTAL (minutes)** | **480** | **734** | **900** |
-| **GRAND TOTAL (hours)** | **8.0 h** | **12.2 h** | **15.0 h** |
+| **GRAND TOTAL (minutes)** | **482** | **about 757** | **941** (900 on the merciful route, 4.2) |
+| **GRAND TOTAL (hours)** | **8.0 h** | **12.6 h** | **15.7 h** (15.0 h) |
 
 ### 5.1 Per-act summary
 
-| Act | Critical path | Side quests (typical / all) | Activities (typical / all) | Typical | Completionist | Typical hours | Completionist hours |
-|---|---|---|---|---|---|---|---|
-| Prologue | 35 | 0 / 0 | 0 / 0 | 35 | 35 | 0.58 | 0.58 |
-| Act I | 130 | 56 / 88 | 19 / 36 | 205 | 254 | 3.42 | 4.23 |
-| Act II | 125 | 57 / 87 | 13 / 28 | 195 | 240 | 3.25 | 4.00 |
-| Act III | 85 | 48 / 80 | 15 / 30 | 148 | 195 | 2.47 | 3.25 |
-| Act IV | 85 | 36 / 51 | 10 / 20 | 131 | 156 | 2.18 | 2.60 |
-| Epilogue | 20 | 0 / 0 | 0 / 0 | 20 | 20 | 0.33 | 0.33 |
-| **Total** | **480** | **197 / 306** | **57 / 114** | **734** | **900** | **12.23** | **15.00** |
+| Act | Critical path | Side quests (typical / all) | Activities (typical / all) | Scheduled companion (typical / all) | Typical | Completionist | Typical hours | Completionist hours |
+|---|---|---|---|---|---|---|---|---|
+| Prologue | 35 | 0 / 0 | 0 / 0 | 0 / 0 | 35 | 35 | 0.58 | 0.58 |
+| Act I | 130 | 56 / 88 | 21 / 40 | 0 / 0 | 207 | 258 | 3.45 | 4.30 |
+| Act II | 126 | 57 / 87 | 15 / 32 | 11 / 18 | 209 | 263 | 3.48 | 4.38 |
+| Act III | 86 | 48 / 80 | 17 / 34 | 2 / 6 | 153 | 206 | 2.55 | 3.43 |
+| Act IV | 85 | 36 / 51 | 12 / 23 | 0 / 0 | 133 | 159 | 2.22 | 2.65 |
+| Epilogue | 20 | 0 / 0 | 0 / 0 | 0 / 0 | 20 | 20 | 0.33 | 0.33 |
+| **Total** | **482** | **197 / 306** | **65 / 129** | **13 / 24** | **757** | **941** | **12.62** | **15.68** |
+
+The act documents report their own act totals without the scheduled companion column (act2 12.2:
+198 / 245; act3 section 10: 151 / 200); adding it gives the rows above.
 
 ---
 
@@ -589,14 +630,14 @@ breathe, explore and pick up side content.
 | Ch 3: The Old Man in Chains | 22 | 3 ■■■□□ | build | Spring hub (`hub_spring`) |
 | Ch 4: The Spear-Thing | 28 | 3 ■■■□□ | build | none (keeps momentum) |
 | Ch 5: The Ford at Ashby Ridge | 26 | 5 ■■■■■ | peak | Act break; Ch 6 is deliberately calm |
-| Ch 6: Heathen in a Christian Hall | 20 | 2 ■■□□□ | calm | Cyneburh hub opens (Act II side quests) |
+| Ch 6: Heathen in a Christian Hall | 21 | 2 ■■□□□ | calm | Cyneburh hub opens (Act II side quests) |
 | Ch 7: The Ealdorman's Welcome | 25 | 3 ■■■□□ | build | none (keeps momentum) |
 | Ch 8: The King's Errand | 24 | 4 ■■■■□ | build | Cyneburh hub (Letters for Leofrun, Hermit Priest) |
 | Ch 9: Proof | 30 | 4 ■■■■□ | peak | none (keeps momentum) |
 | Ch 10: Twelfth Night | 26 | 5 ■■■■■ | peak | Act break into the Fen hub |
 | Ch 11: The Fen Kingdom | 30 | 2 ■■□□□ | calm | Fen hub stays open until Ch 13 |
 | Ch 12: Sigtrygg's Truth | 20 | 3 ■■■□□ | emotional peak | Fen hub (Act III side quests) |
-| Ch 13: The Whitestone Hill | 35 | 5 ■■■■■ | peak | Act break; Ch 14 is the road-north hub |
+| Ch 13: The Whitestone Hill | 36 | 5 ■■■■■ | peak | Act break; Ch 14 is the road-north hub |
 | Ch 14: The Road North | 22 | 3 ■■■□□ | calm → build | Northumbria opens (Old Oaths, Ships for Silver) |
 | Ch 15: The Siege of Haldwick | 35 | 5 ■■■■■ | peak | none (keeps momentum) |
 | Ch 16: Blood Price | 28 | 5 ■■■■■ | peak | none (keeps momentum) |
@@ -639,8 +680,12 @@ per gameplay type. The gameplay systems tell it what the player is doing:
 | Investigation board, puzzles, mini-games (tafl, rune-reading) | I |
 
 What it records, per chapter, per quest and per activity:
-- **Active minutes per type.** Uses unscaled time; stops while paused, while the window is not
-  focused, and after 60 seconds without input (that time is logged as *idle* and excluded).
+- **Active minutes per type.** Uses unscaled time; stops while paused and while the window is not
+  focused. **Idle** (logged separately and excluded) is counted only (a) in the gameplay modes
+  (E, C, S, W, I; riding, punting and skating count as E) after 60 seconds without input, or (b) at
+  a choice prompt left untouched for more than 60 seconds. **Cutscene (K) and dialogue (D) time
+  always counts as played**, because a long cutscene or voiced scene needs no input (amended in the
+  technical review, unity-technical-design 5.20 and T-13; no minute in this budget changes).
 - **Deaths and retries** per checkpoint, and time lost to retries.
 - **Choice dwell time** per choice.
 - **Skips:** cutscenes skipped, dialogue lines skipped.
@@ -679,9 +724,9 @@ Chapter, quest and activity ids in telemetry are the ids in the story bible (`ch
 |---|---|---|
 | Each chapter, critical path | section 2 | median within ±15% |
 | Each act, critical path | section 5.1 | median within ±10% |
-| Critical path, whole game | 480 min | median 450–540 min |
-| Typical playthrough | 734 min | median ≥ 660 min, and **25th percentile ≥ 600 min (10 h)** |
-| Completionist | 900 min | median 840–960 min |
+| Critical path, whole game | 482 min | median **465**–540 min (floor raised from 450 in audit pass 2, F4) |
+| Typical playthrough | about 757 min | median ≥ 660 min, and **25th percentile ≥ 600 min (10 h)** |
+| Completionist | 900–941 min (route-dependent, 4.2) | median 840–990 min |
 | Padding (7.3) | 0 | ≤ 5% of measured minutes in any chapter |
 
 The **hard requirement** (at least 10 hours of gameplay) is checked on the typical playthrough after
@@ -705,7 +750,8 @@ playtime before we check the targets:
 5. **Excess retries:** retries after the third on the same checkpoint (this signals a tuning
    problem; the time is not counted, and the encounter is rebalanced).
 6. **Repeats:** the same text or cutscene seen a second time.
-7. **Idle time:** no input for more than 60 seconds.
+7. **Idle time:** no input for more than 60 seconds **in a gameplay mode (E, C, S, W, I) or at a
+   choice prompt**; watching a cutscene or listening to dialogue is never idle (7.1 as amended).
 
 If a chapter fails the padding check, the fix is to shorten distances, add walk-and-talk or fast
 travel, or cut, never to add filler to keep the minutes.
@@ -717,7 +763,16 @@ travel, or cut, never to add filler to keep the minutes.
 | Chapter more than 15% short | add the chapter's planned optional beat from section 3, or a beat from the reserve list (8.3) |
 | Chapter more than 15% long | cut travel first, then dialogue words, then encounter length |
 | Typical 25th percentile under 600 min | improve signposting of side content first (take-up), then add reserve content |
-| Dialogue and cutscenes above 45% in a chapter | cut words, do not add combat to dilute |
+| Dialogue and cutscenes above **45% in an act** (act-level cap), or above **65% in a chapter** (chapter ceiling) | cut words or move them into the counted optional talks (A1, B1, C4, D1); do not add combat to dilute. **Named exceptions to the chapter ceiling:** Ch 12 (the confession) and the Epilogue (audit pass 2, F1) |
+| A chapter's spoken words more than 10% over its ceiling ((D × 128) + (K × 90)) | the SagaImporter validator fails the import (unity-technical-design); move the surplus lines into an optional talk, never delete written work unread (audit pass 2, F2) |
+
+**Act-level D+K after audit pass 2:** Prologue + Act I 44.2%, Act II 40.5%, Act III 39.5%, Act IV
+(Ch 14–16) 37.6%. The Epilogue (80%) stands outside the acts and is a named exception; with it,
+the last 105 minutes are 45.8%. Chapter ceiling: every
+chapter is under 65% except Ch 12 (65%) and the Epilogue (80%), the two named exceptions. Ch 6 is 57%.
+
+**Known over-runs (accepted).** Act III Ch 11 beat B-2 (the betrayal branch) runs about +0.4 weighted
+minutes over its row; it stays inside the ±15% branch rule (act3 4.5).
 
 ---
 
@@ -725,7 +780,7 @@ travel, or cut, never to add filler to keep the minutes.
 
 `storyline.md` estimates "about 7 hours of main story" (its first line) and 3.5–5 hours of side
 quests. As written, its chapter beats come to about **420 minutes** of critical path
-in a 3D game. To reach 480 minutes and keep it real content, this plan adds the beats below.
+in a 3D game. To reach 480 minutes (482 after audit pass 2) and keep it real content, this plan adds the beats below.
 All of them are faithful to the story: they show events the storyline only mentions, or they
 turn a sentence ("the hall burns") into a played sequence.
 
@@ -746,7 +801,8 @@ turn a sentence ("the hall burns") into a played sequence.
 | Ch 12 | Hrolf's men ambush the truce on the way back | new (shows Hrolf's plan to kill Sigtrygg) | 3 |
 | Ch 14 | The Tees crossing outpost and the map-table war council | new | 6 |
 | Epilogue | Playable ending vignette instead of a slideshow only | new | 4 |
-| | **Total added to the critical path** | | **60** |
+| Ch 6, Ch 13 (audit pass 2) | Ch 6: the fyrd drill (W 1) and the walked baptism procession; Ch 13: the Peace of Whitestone played instead of watched | new (F1, F11) | 2 |
+| | **Total added to the critical path** | | **62** |
 
 Four of these (Prologue, Ch 2, Ch 4, Ch 5) are **already written in the prototype**, so they cost
 mostly level and animation work, not writing.
@@ -756,20 +812,59 @@ mostly level and animation work, not writing.
 | What | Minutes (all) | Source |
 |---|---|---|
 | 3D gameplay beats inside the 21 existing side quests (last column of 4.2) | the quests total 306 min against the storyline's 210–300 min estimate | `storyline.md` quests; the 6 Act I quests are already written in the prototype |
-| **Optional activities** A1–A5, B1–B4, C1–C4, D1–D3 (section 4.3) | **114** | new; A1 (the hub talks) is already written in the prototype (`hub_w_*`, `hub_s_*`) |
+| **Optional activities** A1–A5, B1–B4, C1–C4, D1–D3 (section 4.3) | **129** | new; A1 (the hub talks) is already written in the prototype (`hub_w_*`, `hub_s_*`); audit pass 2 added 15 minutes of talks carrying lines moved off the critical path |
+| **Scheduled companion content** (section 4.4; side-content 11) | **24** | moved from the reserve list in audit pass 2 (F4): SQ-R1 The Changed Watch (the one new side quest, Cenwulf's), Leofrun's memory, Sigtrygg's flashback |
 
-No new side quests are invented. The activities give each region repeat visits a purpose
+Apart from SQ-R1, no new side quests are invented. The activities give each region repeat visits a purpose
 (hunting, tafl, defending villages, building the fen camp, memorials) and every one feeds a story
 system.
 
 ### 8.3 Reserve list (only if playtests come in short)
 
-Faithful extensions, ready to schedule, in order of preference:
+Audit pass 2 (F4) moved three items to the schedule (section 4.4; built in M6 as planned content,
+not contingency): **Leofrun's memory** (6), **Sigtrygg's flashback** (6) and **SQ-R1 The Changed
+Watch** (12). Placements follow this list and world-and-hubs 12.3. What remains in reserve, in order
+of preference:
 
 | Reserve item | Where | Minutes | Why it fits |
 |---|---|---|---|
 | Holmgang circuit at the Jorvik Thing-field: three bouts against named Danes | Ch 4 / Act IV Jorvik visit | 10 | holmgang is a core system; raises Great Army standing |
-| Leofrun's own short playable memory of the night Haldwick fell | Act II, after SQ10 | 6 | deepens twist 2 and the sister bond |
-| Eydis's raid on a Wessex burh, played from her side (if `a2_eydis_freed`) | Act III, before SQ15 | 8 | shows her doubts about Hrolf's war |
-| Sigtrygg's tale of the night he found you, playable as a flashback after Ch 12 (only if forgiven) | Act III | 6 | the same night from the other side of the table |
-| A second Fen camp defence wave if Folk is low | Ch 11 | 5 | makes the Folk consequence bigger |
+| Eydis's raid on a Wessex burh, played from her side (if `a2_eydis_freed`) | Act III thaw hub (H4), before SQ15 | 8 | shows her doubts about Hrolf's war |
+| A second Fen camp defence wave if Folk is low | Ch 11 / thaw (H4, Sedgeholt) | 5 | makes the Folk consequence bigger |
+| **Total in reserve** | | **23** | |
+
+| Scheduled (no longer reserve) | Where | Minutes (all / typical) |
+|---|---|---|
+| Leofrun's own short playable memory of the night Haldwick fell | Act II, after SQ10 meeting 3 (H3) | 6 / 4 |
+| Sigtrygg's tale of the night he found you, playable as a flashback (forgive path only) | Act III thaw, the Hartsey hearth (H4) | 6 / 2 |
+| SQ-R1 The Changed Watch (Cenwulf) | Act II, after Ch 7 (H3) | 12 / 7 |
+
+---
+
+## 9. Final verification (fresh-eyes pass)
+
+A last independent pass re-added every beat table in the act documents and side-content.md with a
+script, instead of reading the totals written under them. Branching tables (Ch 3 routes, Ch 8 and
+Ch 10 branches, the six Ch 15 routes, SQ2, SQ3, SQ11, SQ14, SQ17, SQ18, SQ19, D1) were checked
+route by route: shared beats plus one route's beats.
+
+| Measure | Re-measured | Brief's floor | Margin | How it was measured |
+|---|---|---|---|---|
+| Critical path | **482 min (8.0 h)** | 450 | +32 (+7%) | 18 beat sheets (Prologue, Ch 1–16, Epilogue) in act1–act4; all six Ch 15 routes are 35, so the route average is exact |
+| Typical | **756–757 min (12.6 h)** | 660 | +96 (+15%) | 482 + Σ(completionist × take-up) over 21 quests and 16 activities (sections 4.2, 4.3) + 13 scheduled companion minutes; 756.1 unrounded, 757 with each row rounded half-up |
+| Completionist | **900–941 min (15.0–15.7 h)** | 840 | +60 to +101 | 482 + 306 quest + 129 activity + 24 scheduled minutes = 941; 900 for a run that cannot open SQ3, SQ15, SQ18 or the flashback |
+
+Results:
+- Every chapter beat sheet adds up to its row in section 2, by minutes and by type; the act
+  documents' own act totals (act1 165 / 242 / 293, act2 198 / 245, act3 151 / 200, act4 105 / 153 /
+  179) agree with section 5.1.
+- Every side-content heading's minutes equal the completionist column of 4.2 and 4.3.
+- No content had to be added: all three floors are met with the margins above. The reserve list
+  (8.3, 23 minutes) stays in reserve.
+- Fixed in this pass: a duplicated header row in 4.4, and the "Act I subtotal" labels in sections 2
+  and 5, which now say that the Prologue is counted on its own row (the subtotal is Ch 1–5).
+- The faction model v2 (story bible 7.5) was re-run against the current documents: all six endings
+  and both uneasy variants are reached (random play: Red Ground 3.4%, Kinslayer 1.2%, Hall 8.6%,
+  Wolf Alone 3.8%, Lord 19.8% + uneasy 20.5%, Jarl 29.9% + uneasy 12.8%; each ending is reached by
+  65–100% of runs that aim for it).
+
