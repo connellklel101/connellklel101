@@ -35,29 +35,22 @@ The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
 | `game/` | The paused browser prototype. `game/ENGINE.md` has the canonical flag, character and location ids. `game/js/content/*.js` has the Prologue and Act I scripts |
 | `design/` | The 10-hour production plan (see below) |
 
-`design/` is being written by a planning run in the cloud session.
-
-**Pushed so far:**
-- `story-bible.md`
-- `playtime-budget.md`
-- `act1-missions.md`
-- `act2-missions.md`
-- `act3-missions.md` and `act4-missions-and-endings.md` (both still being finished)
-
-**Still to come:**
+`design/` is **finished**. Start with `design/README.md`, the index and reading order. It contains:
+- `story-bible.md` and `playtime-budget.md`
+- `act1-missions.md` to `act4-missions-and-endings.md`
 - `side-content.md`
 - `world-and-hubs.md`
 - `unity-technical-design.md`
 - `cutscenes-and-dialogue-master-list.md`
 - `asset-list.md`
 - `production-roadmap.md`
-- Audits: a playtime re-count, a faction-balance simulation and a Unity tech review
-- `design/README.md` as the index
+
+**Measured playtime:** 482 min (8.0 h) on the critical path, about 757 min (12.6 h) for a typical playthrough, and 900–941 min (15–15.7 h) for completionists. A 24,000-run faction simulation reached all 6 endings.
 
 **Nothing has been built in Unity yet.**
 
 ## Next steps
-1. `git pull` once the cloud session pushes the finished design docs.
+1. `git pull`, then read `design/README.md` and `design/production-roadmap.md`.
 2. Create the Unity project with the newest Unity 6 (for example 6.7.1f1), URP 3D. The suggested location is `viking-game/unity/`. Confirm the Unity Editor terms with the user before opening it for the first time.
 3. **Milestone 1, the vertical slice:** the Prologue and Chapter 1 playable with placeholder art. It needs:
    - a third-person controller with Cinemachine
@@ -66,5 +59,5 @@ The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
    - faction state and saves
    - Timeline cutscenes
    - the prototype's Prologue and Chapter 1 dialogue, ported into Unity
-4. Then the rest of Act I, then Acts II–IV, following `design/production-roadmap.md`.
+4. Then the rest of Act I, then Acts II–IV, following the milestones in `design/production-roadmap.md`.
 5. Repo conventions: commit messages end with the Co-Authored-By and Claude-Session trailer lines. Don't open a PR unless the user asks.
