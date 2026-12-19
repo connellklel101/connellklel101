@@ -20,6 +20,7 @@ The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
   - The user asked for "triple-A in Unity 7". On 19 Dec 2026 the user chose the installed Unity 7 alpha, **7000.0.0a22** (`A:\Unity\7000.0.0a22`), over Unity 6.
   - Installed Editors: 6.6.7f1 and 7.0.0a22. The Unity CLI also lists 6.7.1f1 and 7.0.0b2, but they are not installed. Every Unity run goes through the PC's gate, `A:\HearthvaleRemake\Tools\Dev\unity_gate.py` (memory limits; keeps SteamVR from starting).
   - The Unity CLI is at `C:\Users\conne\AppData\Local\Unity\bin\unity.exe` (version 1.0.1). It is signed in, but its sign-in reads "stale". The Unity Personal license is active.
+- **Distribution:** the game ships and updates through **Box Hub**, the user's launcher (`A:\Hearthvale\Launcher`), as Dead Air does. Box Hub needs an update when the Wolf is released (tech design 1.3.1, roadmap M7-6). Every build writes `version.txt` (proposed `3.0.<build>`).
 - **Art:** placeholders first (simple shapes and free animations), chosen by the user. Every system is built so real art can be swapped in later.
 - **Playtime:** the user's hard requirement is **10+ hours**. Targets are about 8 h on the critical path, 11+ h for a typical playthrough and about 15 h for completionists. The hours must come from real content, not padding.
 - **Browser version abandoned:** the user said "don't make it a browser game". `game/` is kept only for its Prologue and Act I scene scripts, which should be ported into Unity data.

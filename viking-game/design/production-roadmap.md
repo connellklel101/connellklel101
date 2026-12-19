@@ -883,6 +883,7 @@ to go.
 | Localization readiness | pseudo-locale in CI; completeness gate (English only unless O-8 says otherwise) |
 | Look and sound ("primitive but proud") | real-time sun and moon per time slot (no lightmaps in greybox; APV Day/Night scenarios only with final art: tech 9.6), post-processing per hub state, VFX and decals, the music stem mix, ambience; no `Default-Material`, no default font anywhere |
 | Art-swap proof | swap **one** family end to end to final-tier assets (for example the hero's adult visual from a purchased or donated model) to prove tech 9.9 works with no code or scene change; remove it again if it does not fit the placeholder look |
+| Box Hub | the launcher update of tech 1.3.1 (the Wolf's library row, install folder, signed delivery and Play); the release build's `version.txt` and marker file; release builds are published through Box Hub, not a store |
 | Release checks | no `VisualDef` without a `final` in a build set to `VisualTier = Final` where finals exist (tech R13); `com.unity.pipeline` stripped (tech Q7); licence sheet complete for every free import; no Mixamo-derived files in any public repository |
 | Unity version | if not done at M2–M4: the Unity 7 move decision (10.4) |
 
@@ -893,6 +894,7 @@ to go.
 | M7-3 | Accessibility checklist | every tech 5.17 item works; a photosensitivity scan of the fire scenes passes |
 | M7-4 | Soak | 12 hours of chained route-runner play: no crash, memory flat |
 | M7-5 | Release build | `Windows Release` (IL2CPP) builds and plays the whole game; macOS if kept |
+| M7-6 | Box Hub | **Box Hub is updated** to carry the Wolf (tech 1.3.1: its library row, install, signed updates and Play, done in the Hearthvale repository once the user says so); a clean PC installs the release through Box Hub, plays it, and takes a newer build as an update |
 
 **What needs the user:** play the polished build (8–12 h, partly overlapping M8), decisions on
 difficulty feel and accessibility defaults (2–3 h), a minimum-class PC for one test (1–2 h),

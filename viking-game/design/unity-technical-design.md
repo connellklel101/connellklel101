@@ -142,6 +142,24 @@ result: the CLI reads the Editor log's build verdict and exits **6** on a failed
 Unity exited 0 (or when nothing was written to `--output`), so CI gates on the **CLI's** exit code
 (0 success, 6 failed build, 14 timeout).
 
+### 1.3.1 Distribution: Box Hub (the user's choice, 19 Dec 2026)
+
+Players get and update the game through **Box Hub**, the user's own Windows launcher
+(source: `A:\Hearthvale\Launcher`, built with `Launcher\Build-Launcher.cmd`, in the Hearthvale
+repository). Box Hub already serves more than Hearthvale: **Dead Air** (library id `2.0`,
+`LauncherModel.DeadAir.cs`, `LauncherModel.AirDownloads.cs`) is installed into
+`<Box Hub folder>\Games\DeadAir`, told apart by a marker file in its `_Data` folder, and updated through
+Box Hub's signed delivery (`CloudDelivery`). The Wolf joins Box Hub the same way, so **Box Hub needs
+an update when the Wolf is released**. That launcher work is a release task (roadmap 10.2), done in
+the Hearthvale repository, never from this one, and is not started before the user says so.
+
+| Item | Decision |
+|---|---|
+| The Wolf's side (from M0) | every build writes `version.txt` beside the exe: three whole numbers, `<major>.<minor>.<build>` (Box Hub's `GameVersion`: at most six digits each, nothing else). `<major>.<minor>` is the Wolf's library id and never changes; `<build>` rises by one each build. Proposed id **`3.0`** (Box Hub already uses `0.1`, `0.2` and `2.0`, with `2.1` mapped onto `2.0`); the user confirms it when Box Hub is updated. The release build also gets a marker file in `WolfOfTwoBloods_Data\` naming its Box Hub contract version, as Dead Air's `box-6.txt` does |
+| Box Hub's side (at release) | a library row for the Wolf (name, logo in `GameLogos`, install folder `Games\WolfOfTwoBloods`, present check on the exe, `Managed\Assembly-CSharp.dll` or IL2CPP's `GameAssembly.dll`, and the marker), downloads and updates through the same signed delivery, and Play. The Wolf is single-player and offline: none of Box Hub's hosting, joining, friends' invites, ports or crash-log rows apply |
+| What the game must not do | no accounts, Box Hub coins or shop items inside the game (Q8 stands); it runs the same when started without Box Hub (for development and the bots) |
+| macOS and Linux | Box Hub is Windows only (WPF). If the macOS or Linux builds are kept (1.3), they need another channel; decided at M7 |
+
 ### 1.4 Staying upgradable: what to avoid
 
 The project is on a Unity 7 alpha, so it will move several times (to later betas, a release candidate
