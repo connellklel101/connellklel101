@@ -8,6 +8,7 @@ using UnityEngine.TestTools;
 using Wolf.Core;
 using Wolf.Player;
 using Wolf.Session;
+using Wolf.Stealth;
 using Wolf.Story.Unity;
 using Wolf.World;
 
@@ -141,6 +142,126 @@ namespace Wolf.Tests
             yield return PlayWait.Until(() => Runner.CurrentSequence == "dlg_pro_postern", 300);
             Assert.AreEqual("dlg_pro_postern", Runner.CurrentSequence);
             Assert.AreNotEqual(GameMode.Stealth, Services.Get<GameModeService>().Current);
+        }
+
+        /// <summary>Plays the night trail up to the yard's stealth encounter.</summary>
+        static IEnumerator ToTheYard()
+        {
+            yield return Enter("dlg_pro_night");
+            yield return PlayWait.Until(() => Runner.WaitingBeat == "pro_b05_tracks", 600);
+            var interaction = GameObject.FindWithTag("Player").GetComponent<InteractionSystem>();
+            foreach (var clue in new[] { "Clue_Flour", "Clue_Bone", "Clue_Well" }) { interaction.Use(Find(clue)); yield return null; }
+            yield return PlayWait.Until(() => Director.Current != null && Director.Current.BeatId == "enc_pro_yard", 120);
+            Assert.AreEqual("enc_pro_yard", Director.Current.BeatId);
+        }
+
+        static T Named<T>(string name) where T : Component
+            => Object.FindObjectsByType<T>(FindObjectsInactive.Include).Single(c => c.name == name);
+
+        static void Put(GameObject player, Vector3 at, Vector3 facing)
+            => player.GetComponent<LocomotionMotor>().Teleport(at, Quaternion.LookRotation(facing));
+
+        [UnityTest]
+        public IEnumerator AWatchmanWhoSeesTheBoyCarriesHimBackToHisHidingSpot()
+        {
+            yield return ToTheYard();
+            var stealth = Object.FindAnyObjectByType<StealthDirector>();
+            Assert.IsTrue(stealth.Running);
+            Assert.AreEqual(2, stealth.Live.Count, "Warrior: two watchmen walk");
+            stealth.CarrySeconds = 1f;
+            var player = GameObject.FindWithTag("Player");
+            var body = player.GetComponent<TraversalController>();
+
+            // Hide crouched by the kennels a moment: that becomes the place to go back to.
+            var kennels = Named<HideSpot>("Hide_Kennels").transform.position;
+            body.SetCrouch(true);
+            Put(player, new Vector3(kennels.x, 0.05f, kennels.z), Vector3.forward);
+            yield return PlayWait.Until(() => stealth.Hidden, 60);
+            Assert.IsTrue(stealth.Hidden);
+
+            // Then stand up in his lantern light, three metres in front of him.
+            body.SetCrouch(false);
+            var w = Named<Watchman>("Watchman_Well");
+            w.Active = false; // holds still, still watching
+            Put(player, w.transform.position + w.transform.forward * 3f + Vector3.up * 0.05f, -w.transform.forward);
+            yield return PlayWait.Until(() => stealth.Catches == 1, 600);
+            Assert.AreEqual(1, stealth.Catches, "never caught; peak " + stealth.Peak);
+            yield return PlayWait.Until(() => !stealth.CarryingBack, 240);
+            Assert.Less(Vector3.Distance(Flat(player.transform.position), Flat(kennels)), 1.5f, "not back at the kennels");
+            Assert.IsFalse(body.Locked);
+            Assert.IsTrue(body.Crouched, "put back hiding");
+            Assert.AreEqual("enc_pro_yard", Director.Current.BeatId, "being seen is no fail");
+        }
+
+        [UnityTest]
+        public IEnumerator ACrouchingBoyInAHidingSpotIsNeverSeen()
+        {
+            yield return ToTheYard();
+            var stealth = Object.FindAnyObjectByType<StealthDirector>();
+            var player = GameObject.FindWithTag("Player");
+            var body = player.GetComponent<TraversalController>();
+            var spot = Named<HideSpot>("Hide_Well").transform.position;
+            var w = Named<Watchman>("Watchman_Well");
+            w.Active = false;
+            w.transform.SetPositionAndRotation(new Vector3(spot.x, 0f, spot.z - 3f), Quaternion.LookRotation(Vector3.forward));
+
+            body.SetCrouch(true);
+            Put(player, new Vector3(spot.x, 0.05f, spot.z), Vector3.forward);
+            yield return PlayWait.Frames(120);
+            Assert.IsTrue(stealth.Hidden);
+            Assert.AreEqual(0f, w.Detection, "seen while hidden");
+
+            body.SetCrouch(false); // standing up in it is no hiding
+            yield return PlayWait.Frames(60);
+            Assert.IsFalse(stealth.Hidden);
+            Assert.Greater(w.Detection, 0f, "not seen standing in the open, 3 m in front of him");
+        }
+
+        [UnityTest]
+        public IEnumerator TheRunBackSendsRaidersAndACatchRestartsAtTheLastPocket()
+        {
+            yield return Enter("dlg_pro_attack");
+            // The horn cutscene plays first, on real time (cutscenes run unscaled), so wait in seconds, not frames.
+            yield return Seconds(() => Runner.WaitingBeat == "pro_b07_escape", 90f);
+            Assert.AreEqual("pro_b07_escape", Runner.WaitingBeat, "the story is at " + Runner.CurrentSequence);
+            var run = Object.FindAnyObjectByType<HideAndRun>();
+            Assert.IsTrue(run.Running);
+            run.RestartSeconds = 1f;
+            Assert.AreEqual(2, run.RaidersOut, "raiders come through the postern behind him");
+            Assert.IsFalse(Named<Watchman>("Watchman_Well").gameObject.activeInHierarchy, "the watch is gone in the raid");
+            var player = GameObject.FindWithTag("Player");
+            Vector3 start = player.transform.position;
+
+            // Standing still at the postern, the raiders catch him; he starts again where he came in.
+            yield return PlayWait.Until(() => run.Restarts == 1, 900);
+            Assert.AreEqual(1, run.Restarts, "never caught");
+            yield return PlayWait.Frames(90);
+            Assert.Less(Vector3.Distance(Flat(player.transform.position), Flat(start)), 1.5f);
+            Assert.AreEqual(2, run.RaidersOut, "they come again");
+
+            // In a safe pocket they lose him and give up.
+            var pocket = Named<HideSpot>("Pocket_Handcart").transform.position;
+            Put(player, new Vector3(pocket.x, 0.05f, pocket.z), Vector3.right);
+            yield return PlayWait.Until(() => run.RaidersOut == 0, 600);
+            Assert.AreEqual(0, run.RaidersOut);
+            Assert.AreEqual(1, run.Restarts, "caught in a safe pocket");
+
+            // The great door ends the run, and the story goes on to the hall.
+            var door = Director.Current.Zone.transform.position;
+            Put(player, new Vector3(door.x, 0.05f, door.z), Vector3.forward);
+            yield return PlayWait.Until(() => !run.Running, 60);
+            Assert.IsFalse(run.Running);
+            Assert.IsNull(Runner.WaitingBeat);
+            yield return Seconds(() => Runner.CurrentSequence == "dlg_pro_table", 90f); // after the hall cutscene
+            Assert.AreEqual("dlg_pro_table", Runner.CurrentSequence);
+        }
+
+        static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);
+
+        static IEnumerator Seconds(System.Func<bool> done, float seconds)
+        {
+            float until = Time.realtimeSinceStartup + seconds;
+            while (!done() && Time.realtimeSinceStartup < until) yield return null;
         }
 
         [UnityTest]

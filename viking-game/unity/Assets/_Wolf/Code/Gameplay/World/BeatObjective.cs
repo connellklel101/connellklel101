@@ -26,5 +26,7 @@ namespace Wolf.World
         public int Count;
         [Tooltip("Where the HUD points; the zone when empty. A Talk or FindAll beat points at its next target instead.")]
         public Transform Marker;
+        [Tooltip("An IObjectivePlay run while this is live (StealthDirector, HideAndRun); optional.")]
+        public MonoBehaviour Play;
     }
 }

@@ -13,5 +13,19 @@
             <ui:Label name="prompt-text" class="hud-prompt__text" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:Label name="saved" text="Saved" class="hud-saved wolf-hidden" picking-mode="Ignore" />
+        <ui:VisualElement name="stealth" class="hud-stealth wolf-hidden" picking-mode="Ignore">
+            <ui:VisualElement name="eye" class="hud-eye" picking-mode="Ignore">
+                <ui:VisualElement name="pupil" class="hud-eye__pupil" picking-mode="Ignore" />
+                <ui:VisualElement name="eye-stroke" class="hud-eye__stroke wolf-hidden" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="eye-ask" text="?" class="hud-eye__ask wolf-hidden" picking-mode="Ignore" />
+            <ui:VisualElement name="meter" class="hud-meter" picking-mode="Ignore">
+                <ui:VisualElement name="meter-fill" class="hud-meter__fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="arrows" class="hud-arrows" picking-mode="Ignore" />
+        <ui:VisualElement name="fade" class="hud-fade" picking-mode="Ignore">
+            <ui:Label name="fade-text" class="hud-fade__text" picking-mode="Ignore" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

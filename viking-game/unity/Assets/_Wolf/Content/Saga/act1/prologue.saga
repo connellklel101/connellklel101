@@ -289,6 +289,8 @@ checkpoint pro_cp_attack
 cutscene cs_pro_attack_1
 // The run back through the burning yard to the great door.
 beat pro_b07_escape type=S minutes=2 systems=traversal
+// Inside the hall: the father, the high table.
+cutscene cs_pro_attack_2
 goto dlg_pro_table
 
 === dlg_pro_table

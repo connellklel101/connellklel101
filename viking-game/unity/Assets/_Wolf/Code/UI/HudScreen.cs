@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using Wolf.Core;
+using Wolf.Stealth;
 using Wolf.World;
 
 namespace Wolf.UI
@@ -21,10 +22,11 @@ namespace Wolf.UI
         public float NoteSeconds = 3.5f, SavedSeconds = 2f;
         [Tooltip("The marker hides once the player is this close to it.")] public float MarkerNear = 3f;
 
-        VisualElement _root, _objectiveBox, _marker, _prompt;
-        Label _objective, _note, _promptKey, _promptText, _saved;
-        IDisposable _noteSub, _savedSub;
-        float _noteLeft, _savedLeft;
+        VisualElement _root, _objectiveBox, _marker, _prompt, _stealth, _eye, _pupil, _stroke, _meter, _meterFill, _arrows, _fade;
+        Label _objective, _note, _promptKey, _promptText, _saved, _ask, _fadeText;
+        readonly VisualElement[] _arrow = new VisualElement[4];
+        IDisposable _noteSub, _savedSub, _fadeSub;
+        float _noteLeft, _savedLeft, _fadeAt, _fadeTo, _fadeRate;
         string _keyKeyboard = "E", _keyPad = "";
 
         void OnEnable()
@@ -38,7 +40,25 @@ namespace Wolf.UI
             _promptKey = _root.Q<Label>("prompt-key");
             _promptText = _root.Q<Label>("prompt-text");
             _saved = _root.Q<Label>("saved");
+            _stealth = _root.Q("stealth");
+            _eye = _root.Q("eye");
+            _pupil = _root.Q("pupil");
+            _stroke = _root.Q("eye-stroke");
+            _ask = _root.Q<Label>("eye-ask");
+            _meter = _root.Q("meter");
+            _meterFill = _root.Q("meter-fill");
+            _arrows = _root.Q("arrows");
+            _fade = _root.Q("fade");
+            _fadeText = _root.Q<Label>("fade-text");
+            for (int i = 0; i < _arrow.Length; i++)
+            {
+                if (_arrow[i] != null) continue;
+                _arrow[i] = new VisualElement { pickingMode = PickingMode.Ignore };
+                _arrow[i].AddToClassList("hud-arrow");
+                _arrows?.Add(_arrow[i]);
+            }
             _noteSub = Services.Events.Subscribe<ObjectiveNote>(OnNote);
+            _fadeSub = Services.Events.Subscribe<ScreenFade>(OnFade);
             _savedSub = Services.Events.Subscribe<CheckpointSaved>(OnSaved);
             var interact = Actions != null ? Actions.FindAction("Gameplay/Interact") : null;
             if (interact != null)
@@ -52,6 +72,14 @@ namespace Wolf.UI
         {
             _noteSub?.Dispose();
             _savedSub?.Dispose();
+            _fadeSub?.Dispose();
+        }
+
+        void OnFade(in ScreenFade e)
+        {
+            _fadeTo = Mathf.Clamp01(e.To);
+            _fadeRate = e.Seconds > 0f ? 1f / e.Seconds : 1000f;
+            if (e.To > 0f) Set(_fadeText, e.Text ?? "");
         }
 
         void OnNote(in ObjectiveNote e) { Set(_note, e.Text); _noteLeft = NoteSeconds; }
@@ -89,6 +117,54 @@ namespace Wolf.UI
                 && (Interaction == null || (target.Value - Interaction.transform.position).sqrMagnitude > MarkerNear * MarkerNear)
                 && Place(_marker, target.Value + Vector3.up * 0.4f, cam, true);
             Show(_marker, marker);
+
+            _fadeAt = Mathf.MoveTowards(_fadeAt, _fadeTo, _fadeRate * dt);
+            if (_fade != null) _fade.style.opacity = _fadeAt; // animated, so a runtime style
+            Stealth(playing && Services.TryGet(out StealthDirector s) && s.Running ? s : null, cam);
+        }
+
+        void Stealth(StealthDirector s, Camera cam)
+        {
+            Show(_stealth, s != null);
+            if (s == null || _eye == null)
+            {
+                foreach (var a in _arrow) Show(a, false);
+                return;
+            }
+            var level = StealthRules.Level(s.Peak);
+            _eye.EnableInClassList("hud-eye--suspicious", level == Alertness.Suspicious);
+            _eye.EnableInClassList("hud-eye--searching", level == Alertness.Searching);
+            _eye.EnableInClassList("hud-eye--alert", level == Alertness.Alert);
+            _eye.EnableInClassList("hud-eye--hidden", s.Hidden && level == Alertness.Calm);
+            Show(_pupil, level != Alertness.Calm);
+            Show(_stroke, level == Alertness.Alert);
+            Show(_ask, level == Alertness.Searching);
+            Show(_meter, s.ShowsMeter);
+            if (_meterFill != null) _meterFill.style.width = Length.Percent(s.Peak * 100f);
+
+            // A chevron on a ring round the middle of the screen toward each watchman who has noticed something.
+            int n = 0;
+            if (cam != null && s.ShowsMeter)
+            {
+                Vector3 fwd = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up);
+                var panel = _root.panel;
+                Vector2 mid = panel != null ? RuntimePanelUtils.ScreenToPanel(panel, new Vector2(Screen.width * 0.5f, Screen.height * 0.5f)) : Vector2.zero;
+                float ring = mid.y * 0.55f;
+                foreach (var w in s.Live)
+                {
+                    if (n >= _arrow.Length || w == null || w.Level == Alertness.Calm) continue;
+                    Vector3 to = Vector3.ProjectOnPlane(w.transform.position - cam.transform.position, Vector3.up);
+                    float a = Vector3.SignedAngle(fwd, to, Vector3.up);
+                    var e = _arrow[n++];
+                    e.style.left = mid.x + Mathf.Sin(a * Mathf.Deg2Rad) * ring;
+                    e.style.top = mid.y - Mathf.Cos(a * Mathf.Deg2Rad) * ring;
+                    e.style.rotate = new Rotate(a + 45f);
+                    e.style.borderTopColor = e.style.borderLeftColor = w.Level == Alertness.Alert ? new Color(0.78f, 0.25f, 0.18f)
+                        : w.Level == Alertness.Searching ? new Color(0.88f, 0.54f, 0.18f) : new Color(0.89f, 0.75f, 0.29f);
+                    Show(e, true);
+                }
+            }
+            for (int i = n; i < _arrow.Length; i++) Show(_arrow[i], false);
         }
 
         /// <summary>Puts <paramref name="e"/> over a world point; <paramref name="clamp"/>: kept on screen when the point

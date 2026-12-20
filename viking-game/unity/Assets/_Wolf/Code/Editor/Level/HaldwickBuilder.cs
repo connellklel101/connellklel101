@@ -22,7 +22,7 @@ namespace Wolf.EditorTools
     /// the palisade, and the postern to the ravine path. People are placeholder figures. The story runs from the Saga;
     /// the mission director plays its beats here. Batch: -executeMethod Wolf.EditorTools.HaldwickBuilder.BuildBatch
     /// </summary>
-    public static class HaldwickBuilder
+    public static partial class HaldwickBuilder
     {
         public const string ScenePath = "Assets/_Wolf/Scenes/Levels/act1/L_haldwick_867.unity";
         const string ChildPath = "Assets/_Wolf/Content/Player/LocomotionDef_Child.asset";
@@ -52,12 +52,7 @@ namespace Wolf.EditorTools
             var talks = HallPeople(people);
             Yard(world, kit, stone, timber, thatch);
             var watch = SandboxKit.Group("Watch", people);
-            var w1 = F.Person("Watchman_Well", watch, new Vector3(-6f, 0f, -47f), 90f, 1.8f, F.Watch);
-            F.Lantern(w1, 1.8f);
-            F.Prop(w1, PrimitiveType.Cylinder, "Spear", new Vector3(-0.42f, 1.1f, 0.1f), new Vector3(0.05f, 1.1f, 0.05f), F.Wood);
-            var w2 = F.Person("Watchman_Stables", watch, new Vector3(-17f, 0f, -38f), 180f, 1.8f, F.Watch);
-            F.Lantern(w2, 1.8f);
-            F.Prop(w2, PrimitiveType.Cylinder, "Spear", new Vector3(-0.42f, 1.1f, 0.1f), new Vector3(0.05f, 1.1f, 0.05f), F.Wood);
+            var watchmen = Watchmen(watch);
 
             // The player: child Aldric on the dais beside his father, as the feast opens.
             var start = new Vector3(1.2f, 0.25f, 16.4f);
@@ -81,6 +76,8 @@ namespace Wolf.EditorTools
             mission.LeaveOn = new[] { "dlg_pro_montage_871" };
             mission.Objectives = Objectives(mission.transform, talks).ToArray();
             mission.Spawns = Spawns(mission.transform).ToArray();
+            YardStealth(mission, watchmen);
+            Raid(world, mission, watch.gameObject);
 
             var hudGo = new GameObject("Hud", typeof(UIDocument), typeof(HudScreen));
             var doc = hudGo.GetComponent<UIDocument>();
@@ -159,7 +156,7 @@ namespace Wolf.EditorTools
             RenderSettings.fogColor = new Color(0.07f, 0.08f, 0.11f);
         }
 
-        static void Fire(string name, Transform parent, Vector3 at, float intensity, float range)
+        static GameObject Fire(string name, Transform parent, Vector3 at, float intensity, float range)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
@@ -170,6 +167,7 @@ namespace Wolf.EditorTools
             l.intensity = intensity;
             l.range = range;
             l.shadows = LightShadows.None;
+            return go;
         }
 
         // ---- the hall ----
@@ -329,7 +327,7 @@ namespace Wolf.EditorTools
             Wall("Palisade_W_N", yard, -35f, -20f, -35f, -49f, timber, 4f, 0.6f);
             Wall("Palisade_W_S", yard, -35f, -51f, -35f, -65f, timber, 4f, 0.6f);
             SandboxKit.Block(PrimitiveType.Cube, "Postern_Bar", yard, new Vector3(-35.2f, 1.1f, -51.3f), new Vector3(0.2f, 0.25f, 0.6f), F.Wood);
-            Fire("Postern_Torch", yard, new Vector3(-34.4f, 2.8f, -48.6f), 1.4f, 8f);
+            Lit(Fire("Postern_Torch", yard, new Vector3(-34.4f, 2.8f, -48.6f), 1.4f, 8f), 0.8f, 6f);
             // The ravine path beyond the postern, walled by rock, ending at the drop to the beck.
             Wall("Ravine_N", yard, -35.3f, -48.2f, -60f, -47f, stone, 6f, 1f);
             Wall("Ravine_S", yard, -35.3f, -51.8f, -60f, -53f, stone, 6f, 1f);
@@ -350,9 +348,9 @@ namespace Wolf.EditorTools
             foreach (var at in new[] { new Vector3(-30f, 0.5f, -56f), new Vector3(-29f, 0.5f, -57.4f), new Vector3(-31.2f, 0.5f, -57.8f) })
                 SandboxKit.Block(PrimitiveType.Cylinder, "Barrel", yard, at, new Vector3(0.8f, 0.5f, 0.8f), F.Wood);
             SandboxKit.Block(PrimitiveType.Cylinder, "Brazier", yard, new Vector3(0f, 0.5f, -61.5f), new Vector3(0.8f, 0.5f, 0.8f), F.Steel);
-            Fire("Brazier_Fire", yard, new Vector3(0f, 1.4f, -61.5f), 2.4f, 12f);
-            Fire("Wall_Torch_E", yard, new Vector3(34.2f, 2.8f, -40f), 1.2f, 8f);
-            Fire("Wall_Torch_N", yard, new Vector3(-14f, 2.8f, -20.8f), 1.2f, 8f);
+            Lit(Fire("Brazier_Fire", yard, new Vector3(0f, 1.4f, -61.5f), 2.4f, 12f), 0.9f, 7f);
+            Lit(Fire("Wall_Torch_E", yard, new Vector3(34.2f, 2.8f, -40f), 1.2f, 8f), 0.8f, 6f);
+            Lit(Fire("Wall_Torch_N", yard, new Vector3(-14f, 2.8f, -20.8f), 1.2f, 8f), 0.8f, 6f);
             _ = well;
         }
 

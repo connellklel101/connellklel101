@@ -22,6 +22,8 @@ namespace Wolf.EditorTools
         public static Material Merchant => SandboxKit.Mat("M_MerchantCloak", new Color(0.5f, 0.42f, 0.3f), 0.2f);
         public static Material Watch => SandboxKit.Mat("M_WatchCloak", new Color(0.12f, 0.18f, 0.32f), 0.2f);
         public static Material HoundCoat => SandboxKit.Mat("M_Hwita", new Color(0.92f, 0.9f, 0.86f), 0.25f);
+        /// <summary>Raiders in the dark: shapes, never faces (act1 3, beat 7).</summary>
+        public static Material Raider => SandboxKit.Mat("M_Raider", new Color(0.06f, 0.06f, 0.07f), 0.1f);
         public static Material Flame => SandboxKit.Mat("M_Flame", new Color(1f, 0.62f, 0.25f), 0.8f);
 
         /// <summary>A person <paramref name="height"/> metres tall at <paramref name="at"/>, facing <paramref name="yaw"/> degrees.</summary>

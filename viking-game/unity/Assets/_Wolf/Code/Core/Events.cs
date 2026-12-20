@@ -48,6 +48,20 @@ namespace Wolf.Core
     public readonly struct CheckpointReached { public readonly string Id; public CheckpointReached(string id) { Id = id; } }
     /// <summary>A checkpoint's save was written to <see cref="Slot"/> (the HUD shows it was).</summary>
     public readonly struct CheckpointSaved { public readonly string Id, Slot; public CheckpointSaved(string id, string slot) { Id = id; Slot = slot; } }
+    /// <summary>A sound something made at <see cref="At"/>, heard within <see cref="Radius"/> metres (tech 5.6).</summary>
+    public readonly struct NoiseEmitted
+    {
+        public readonly UnityEngine.Vector3 At;
+        public readonly float Radius;
+        public NoiseEmitted(UnityEngine.Vector3 at, float radius) { At = at; Radius = radius; }
+    }
+    /// <summary>Fade the screen to black (<see cref="To"/> 1) or back (0) over <see cref="Seconds"/>, with an optional line on the black.</summary>
+    public readonly struct ScreenFade
+    {
+        public readonly float To, Seconds;
+        public readonly string Text;
+        public ScreenFade(float to, float seconds, string text = null) { To = to; Seconds = seconds; Text = text; }
+    }
     /// <summary>A short note for the HUD about the live objective ("Paw-prints in the flour").</summary>
     public readonly struct ObjectiveNote { public readonly string Text; public ObjectiveNote(string text) { Text = text; } }
 

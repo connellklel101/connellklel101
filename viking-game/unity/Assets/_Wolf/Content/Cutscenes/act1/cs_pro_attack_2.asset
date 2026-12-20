@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_pro_attack_2
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_pro_attack_2
+  Sequence: dlg_pro_attack
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: You get inside. You don't know how. Somebody's legs, a gap, the great doors, smoke.
+    Backdrop: haldwick_hall_burning
+    Camera: zoomIn
+    Ambient: 
+    Sfx: door
+    Fx: embers
+    Fade: black
+  - Caption: Aldric! Here! *Here*, boy!
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Your father in shirt and mail-coat, his sword bare, his gold torc gleaming red in the firelight. The roof-beams are catching. Burning thatch drips from the rafters like rain.
+    Backdrop: haldwick_hall_burning
+    Camera: shake
+    Ambient: 
+    Sfx: fire_whoosh
+    Fx: embers
+    Fade: 
+  - Caption: Under the table. Under the high table, now. Don't come out. Don't come out for anything.
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: He shoves you down into the dark beneath the high table, among the bones and the spilled ale and the rushes, and turns to face the doors.
+    Backdrop: haldwick_hall_burning
+    Camera: zoomIn
+    Ambient: 
+    Sfx: heartbeat
+    Fx: smoke
+    Fade: black

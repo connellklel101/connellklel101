@@ -264,7 +264,13 @@
     "caption": "Cenwulf with a half-buckled helmet, holding the hall steps with four men. Iron on iron. The sound fills your teeth.",
     "fx": "sparks",
     "sfx": "sword"
-   },
+   }
+  ]
+ },
+ {
+  "id": "cs_pro_attack_2",
+  "sequence": "dlg_pro_attack",
+  "shots": [
    {
     "bg": "haldwick_hall_burning",
     "camera": "zoomIn",

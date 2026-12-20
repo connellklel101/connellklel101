@@ -30,6 +30,7 @@ namespace Wolf.World
         public string LeaveTo = SessionFlow.StoryScene;
 
         BeatObjective _current;
+        IObjectivePlay _play;
         Action _done;
         Action<string> _encounterDone;
         GameMode? _pushed;
@@ -109,6 +110,8 @@ namespace Wolf.World
             _found = 0;
             foreach (var t in o.Targets) if (t != null) { t.Live = true; t.Used = false; }
             Debug.Log("[Mission] " + o.BeatId + ": " + o.Objective);
+            _play = o.Play as IObjectivePlay;
+            _play?.Begin(o);
         }
 
         void Update()
@@ -156,6 +159,9 @@ namespace Wolf.World
         void Clear()
         {
             if (_current != null) foreach (var t in _current.Targets) if (t != null) t.Live = false;
+            var play = _play;
+            _play = null;
+            play?.End();
             _current = null;
             _done = null;
             _encounterDone = null;
@@ -188,16 +194,22 @@ namespace Wolf.World
             foreach (var s in Spawns)
                 if (s != null && s.Sequence == e.Id && (first || s.OnEnter))
                 {
-                    Vector3 from = Player != null ? Player.position : s.transform.position;
-                    if (Motor != null) Motor.Teleport(s.transform.position, s.transform.rotation);
-                    else if (Player != null) Player.SetPositionAndRotation(s.transform.position, s.transform.rotation);
-                    if (CameraTarget != null)
-                    {
-                        CameraTarget.Snap();
-                        Unity.Cinemachine.CinemachineCore.OnTargetObjectWarped(CameraTarget.transform, s.transform.position - from);
-                    }
+                    Warp(s.transform.position, s.transform.rotation);
                     break;
                 }
+        }
+
+        /// <summary>Puts the player at <paramref name="at"/> and snaps the camera after them (spawns, carry-backs, restarts).</summary>
+        public void Warp(Vector3 at, Quaternion rotation)
+        {
+            Vector3 from = Player != null ? Player.position : at;
+            if (Motor != null) Motor.Teleport(at, rotation);
+            else if (Player != null) Player.SetPositionAndRotation(at, rotation);
+            if (CameraTarget != null)
+            {
+                CameraTarget.Snap();
+                Unity.Cinemachine.CinemachineCore.OnTargetObjectWarped(CameraTarget.transform, at - from);
+            }
         }
 
         BeatObjective Find(string id)
