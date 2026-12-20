@@ -8,6 +8,13 @@
     --ember-dim: rgb(120, 66, 32);
     --norse: rgb(196, 214, 230);
     --english: rgb(236, 222, 180);
+    /* Faces (tech 5.15, OFL; FontAssetBuilder makes the assets): Alegreya for body text, runes from Noto Sans Runic. */
+    -unity-font-definition: url("Fonts/Alegreya-Regular SDF.asset");
+}
+
+/* The display face, Cinzel, for the game's name, screen titles, section heads and the saga choices. */
+.fe-name, .wolf-title, .wolf-heading, .fe-diff__name, .fe-credits__title {
+    -unity-font-definition: url("Fonts/Cinzel-Regular SDF.asset");
 }
 
 .wolf-panel {
