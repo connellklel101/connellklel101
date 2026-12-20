@@ -30,6 +30,8 @@ namespace Wolf.Session
     public static class SessionFlow
     {
         public const string TitleScene = "S_frontend", StoryScene = "S_story", FirstSequence = "dlg_pro_start", ManualPrefix = "manual_";
+        /// <summary>Where a new game is played: the Prologue's Haldwick. S_story (the story alone) when it isn't built.</summary>
+        public const string FirstLevel = "L_haldwick_867";
         public const int ManualSlots = 10; // tech 4.5: manual_1 to manual_10
         const string DifficultyKey = "difficulty";
 
@@ -40,10 +42,11 @@ namespace Wolf.Session
             var settings = Services.Get<SettingsService>();
             if (!SettingsRules.CanStartOn(difficulty, settings.Profile.ValhallaUnlocked))
                 throw new InvalidOperationException("Valhalla is locked until the saga is finished once");
-            MustLoad(StoryScene);
+            string scene = Application.CanStreamedLevelBeLoaded(FirstLevel) ? FirstLevel : StoryScene;
+            MustLoad(scene);
             Services.Get<StoryService>().Replace(new StoryState());
             SetDifficulty(difficulty);
-            Go(StoryScene, FirstSequence);
+            Go(scene, FirstSequence);
         }
 
         /// <summary>Loads a slot (a damaged one from its .bak). Throws when neither reads: the caller tells the player.</summary>
@@ -62,6 +65,10 @@ namespace Wolf.Session
         }
 
         public static void QuitToTitle() => Go(TitleScene, null);
+
+        /// <summary>The story moves to another scene and carries on there at <paramref name="sequence"/> (a level hands
+        /// over when its part of the chapter is done).</summary>
+        public static void Travel(string scene, string sequence) => Go(scene, sequence);
 
         public static void QuitGame()
         {

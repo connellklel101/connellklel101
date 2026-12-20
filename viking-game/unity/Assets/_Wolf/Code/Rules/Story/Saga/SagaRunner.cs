@@ -59,6 +59,15 @@ namespace Wolf.Story
             }
         }
 
+        /// <summary>Drops the run where it stands: a Next() in progress returns Finished without running another
+        /// statement (a listener to SequenceEntered left the scene).</summary>
+        public void Halt()
+        {
+            _stack.Clear();
+            _choice = null;
+            _encounter = null;
+        }
+
         public void Start(string sequenceId)
         {
             _stack.Clear();

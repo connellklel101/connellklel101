@@ -46,6 +46,10 @@ namespace Wolf.Core
     public readonly struct SequenceEnded { public readonly string Id; public SequenceEnded(string id) { Id = id; } }
     public readonly struct ChapterStarted { public readonly string Id; public ChapterStarted(string id) { Id = id; } }
     public readonly struct CheckpointReached { public readonly string Id; public CheckpointReached(string id) { Id = id; } }
+    /// <summary>A checkpoint's save was written to <see cref="Slot"/> (the HUD shows it was).</summary>
+    public readonly struct CheckpointSaved { public readonly string Id, Slot; public CheckpointSaved(string id, string slot) { Id = id; Slot = slot; } }
+    /// <summary>A short note for the HUD about the live objective ("Paw-prints in the flour").</summary>
+    public readonly struct ObjectiveNote { public readonly string Text; public ObjectiveNote(string text) { Text = text; } }
 
     public readonly struct EncounterStarted
     {

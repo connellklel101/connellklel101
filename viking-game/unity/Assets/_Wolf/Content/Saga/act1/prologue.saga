@@ -46,12 +46,15 @@ eadwulf(mood=neutral): Go on, then. Eat something that isn't honey. Find Cenwulf
 goto dlg_pro_hall
 
 === dlg_pro_hall
+checkpoint pro_cp_hall
 [stage: place=haldwick_hall, look=haldwick_hall_feast, fx=embers, cam=drift]
 if !pro_hall_seen:
     [stage: The feast swirls around you: harp and laughter, the smell of roast fat and wet wool, Hwita barking somewhere under the tables, the sea-wind thumping on the shutters like a drunk who wants to come in.]
     { set pro_hall_seen }
 else:
     [stage: The feast roars on. Somebody has started a song about a goat and the scop has given up trying to stop them.]
+// The level: walk up to Leofrun, Osric, the bishop or Cenwulf. A run with no level takes the choice below.
+beat pro_b02_hall type=E minutes=4 systems=interaction
 choice "Where do you go?":
     -> "Crawl under the high table to Leofrun and the dog." if !pro_saw_leofrun #ln:pro_0021
         goto dlg_pro_hall_leofrun
@@ -192,6 +195,7 @@ goto dlg_pro_tapestry
 [stage: place=haldwick_hall, look=haldwick_hall_feast, fx=smoke, cam=zoom_in]
 [music: tension]
 [amb: fire]
+beat pro_b04_tapestry type=S minutes=1 systems=traversal
 [stage: Behind the great hanging there is a narrow gap and a door to the side chamber where your father keeps his tally-sticks and his strongbox. It is dark back here, and it smells of dust and fish.]
 [stage: Hwita is under a bench, working on the trout with tremendous concentration. You crouch to grab her collar.]
 [stage: Then voices, close, on the other side of the half-open door. Low and angry. Your father, and your uncle.]
@@ -231,6 +235,7 @@ else:
 goto dlg_pro_night
 
 === dlg_pro_night
+checkpoint pro_cp_night
 [stage: place=haldwick_yard, look=haldwick_yard_night, fx=fog, cam=drift]
 [amb: night]
 [music: tension]
@@ -245,6 +250,8 @@ if pro_promised_leofrun:
 else:
     think: If Hwita's out in the yard, the bishop's men will catch her and beat her for the fish. I have to find her first. #ln:pro_0111
 [stage: You slip out of the blankets. The floor is freezing. You take your cloak and nothing else and ease the door open.]
+// Hwita's trail: flour by the bakehouse, a bone at the kennels, barking heard from the well.
+beat pro_b05_tracks type=I minutes=1 systems=investigation
 [stage: The yard is a lake of fog and moonlight. Torches gutter on the wall-walk. A few guards drowse by the brazier at the main gate; a few drunks are still singing in the stables. You must cross the yard without being seen and sent back to bed.]
 // The Night Yard
 encounter stealth enc_pro_yard mission=pro_yard armour=wool place=haldwick_yard look=haldwick_yard_night:
@@ -253,6 +260,7 @@ encounter stealth enc_pro_yard mission=pro_yard armour=wool place=haldwick_yard 
 goto dlg_pro_postern
 
 === dlg_pro_postern
+checkpoint pro_cp_postern
 [stage: place=haldwick_yard, look=haldwick_yard_night, fx=fog, cam=zoom_in]
 [amb: night]
 [music: tension]
@@ -277,10 +285,14 @@ choice "The Danes are in the yard. They have not seen you yet." timer=10:
 goto dlg_pro_attack
 
 === dlg_pro_attack
+checkpoint pro_cp_attack
 cutscene cs_pro_attack_1
+// The run back through the burning yard to the great door.
+beat pro_b07_escape type=S minutes=2 systems=traversal
 goto dlg_pro_table
 
 === dlg_pro_table
+checkpoint pro_cp_table
 [stage: place=haldwick_hall, look=haldwick_hall_burning, fx=embers, cam=shake]
 [amb: fire]
 [music: battle]

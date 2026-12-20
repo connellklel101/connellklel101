@@ -8,6 +8,7 @@ namespace Wolf.Tests
     {
         [TestCase("Assets/_Wolf/Scenes/Frontend/S_frontend.unity")]
         [TestCase("Assets/_Wolf/Scenes/Sandboxes/S_story.unity")]
+        [TestCase("Assets/_Wolf/Scenes/Levels/act1/L_haldwick_867.unity")]
         [TestCase("Assets/_Wolf/Resources/WolfShell.prefab")]
         public void EveryUiDocumentHasPanelSettings(string path)
         {

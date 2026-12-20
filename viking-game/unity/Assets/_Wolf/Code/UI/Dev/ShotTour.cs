@@ -52,7 +52,7 @@ namespace Wolf.UI
             Press(Find("new-game")); yield return Wait(0.6f);
             Press(Find("diff-warrior"));
             float until = Time.realtimeSinceStartup + 30f;
-            while (SceneManager.GetActiveScene().name != "S_story" && Time.realtimeSinceStartup < until) yield return null;
+            while (SceneManager.GetActiveScene().name == Wolf.Session.SessionFlow.TitleScene && Time.realtimeSinceStartup < until) yield return null; // the first level, or S_story without it
             yield return Wait(4f);
             yield return Shot("story");
             yield return Wait(3f);

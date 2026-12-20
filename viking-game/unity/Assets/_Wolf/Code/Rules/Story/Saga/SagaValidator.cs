@@ -4,11 +4,32 @@ namespace Wolf.Story
 {
     /// <summary>
     /// The Saga validator (tech 6.5): parse and duplicate errors, bad goto/call targets (a target in <see cref="SagaProgram.External"/> is only a warning), sequences that fall off
-    /// their end (or end on a call), timer choices without exactly one default, encounters with no results; warnings for flags read
+    /// their end (or end on a call), timer choices without exactly one default, encounters with no results, checkpoints after anything but staging; warnings for flags read
     /// but never set and flags set but never read.
     /// </summary>
     public static class SagaValidator
     {
+        /// <summary>Where a resume from <paramref name="checkpoint"/> starts: its own sequence when only staging comes
+        /// before it, the target when a goto follows it straight away (a checkpoint closing a sequence), else null
+        /// (anything else would run twice or be skipped). Only top-level checkpoints can be resumed.</summary>
+        public static string ResumeOf(SagaSequence seq, SagaStatement checkpoint)
+        {
+            if (seq == null) return null;
+            var body = seq.Body;
+            bool staging = true;
+            for (int i = 0; i < body.Count; i++)
+            {
+                if (!ReferenceEquals(body[i], checkpoint))
+                {
+                    if (!(body[i] is StageStatement)) staging = false;
+                    continue;
+                }
+                if (staging) return seq.Id;
+                return i + 1 < body.Count && body[i + 1] is JumpStatement j && j.Kind == JumpKind.Goto ? j.Target : null;
+            }
+            return null; // nested in a block
+        }
+
         public static SagaReport Validate(SagaProgram program)
         {
             var report = new SagaReport();
@@ -30,6 +51,10 @@ namespace Wolf.Story
                 {
                     switch (st)
                     {
+                        // A resume starts a sequence from its top: this one (only staging before it) or the goto's straight after it.
+                        case CommandStatement cp when cp.Word == "checkpoint" && ResumeOf(seq, cp) == null:
+                            report.Errors.Add(new SagaError(file, st.Line, "checkpoint " + cp.Id + " must come before everything in " + seq.Id + " but staging, or just before a goto"));
+                            break;
                         case JumpStatement j when j.Kind != JumpKind.Return && program.IsExternal(j.Target):
                             report.Warnings.Add(new SagaError(file, st.Line, j.Kind.ToString().ToLowerInvariant() + " to external sequence " + j.Target));
                             break;

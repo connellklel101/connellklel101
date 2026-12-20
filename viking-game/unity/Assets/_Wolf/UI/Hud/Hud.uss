@@ -1,0 +1,32 @@
+/* The in-play HUD (tech 5.15): the objective, one interaction prompt, a marker and short notes. Positions of the
+   prompt and marker are set each frame from the camera (runtime values); everything else is here. */
+.hud-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+
+.hud-objective {
+    position: absolute; left: 48px; top: 40px; max-width: 640px;
+    padding: 10px 16px 10px 14px; background-color: rgba(20, 22, 25, 0.62);
+    border-left-width: 3px; border-color: var(--ember); border-radius: 2px;
+}
+.hud-objective__text { color: var(--parchment); font-size: 26px; white-space: normal; }
+.hud-note { color: var(--ember); font-size: 22px; -unity-font-style: italic; margin-top: 4px; white-space: normal; }
+
+/* A small ember diamond over where to go; it rides the screen edge when the place is off screen. */
+.hud-marker {
+    position: absolute; width: 18px; height: 18px; margin-left: -9px; margin-top: -9px; rotate: 45deg;
+    background-color: var(--ember); border-width: 2px; border-color: var(--parchment); opacity: 0.9;
+}
+
+.hud-prompt { position: absolute; flex-direction: row; align-items: center; translate: -50% -100%; }
+.hud-prompt__key {
+    color: var(--iron); background-color: var(--parchment); font-size: 22px; -unity-font-style: bold;
+    min-width: 36px; height: 36px; padding: 0 8px; -unity-text-align: middle-center; border-radius: 4px;
+}
+.hud-prompt__text {
+    color: var(--parchment); font-size: 24px; margin-left: 10px; padding: 4px 10px;
+    background-color: rgba(20, 22, 25, 0.62); border-radius: 3px;
+}
+
+.hud-saved {
+    position: absolute; right: 48px; bottom: 40px; color: var(--parchment-dim); font-size: 22px;
+    -unity-font-style: italic;
+}

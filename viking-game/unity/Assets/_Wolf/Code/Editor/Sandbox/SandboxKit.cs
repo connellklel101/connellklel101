@@ -51,7 +51,7 @@ namespace Wolf.EditorTools
             if (Controls == null) throw new Exception("missing " + ControlsPath);
         }
 
-        static Material Mat(string name, Color colour, float smoothness)
+        public static Material Mat(string name, Color colour, float smoothness)
         {
             SandboxBuilder.EnsureFolder(MaterialDir);
             string path = MaterialDir + "/" + name + ".mat";
@@ -131,8 +131,9 @@ namespace Wolf.EditorTools
         /// and input reader, the fighter with its hurtboxes, lock point, weapon pivot (Tip and Base) and shield, the
         /// lock-on service and the combat driver. Directions are taken from <paramref name="view"/>.
         /// </summary>
-        public GameObject Player(Vector3 at, Quaternion facing, Transform view)
+        public GameObject Player(Vector3 at, Quaternion facing, Transform view, LocomotionDef def = null)
         {
+            var Locomotion = def != null ? def : this.Locomotion;
             var root = new GameObject("Player") { tag = "Player" };
             root.transform.SetPositionAndRotation(at, facing);
             var cc = root.AddComponent<CharacterController>();
@@ -155,6 +156,7 @@ namespace Wolf.EditorTools
             Block(PrimitiveType.Sphere, "Head", visual, new Vector3(0f, 1.62f, 0f), new Vector3(0.3f, 0.3f, 0.3f), Skin, false);
             Block(PrimitiveType.Cube, "Nose", visual, new Vector3(0f, 1.62f, 0.17f), new Vector3(0.08f, 0.08f, 0.14f), Accent, false);
             Block(PrimitiveType.Cube, "Belt", visual, new Vector3(0f, 0.95f, 0.3f), new Vector3(0.3f, 0.08f, 0.12f), Accent, false);
+            visual.localScale = Vector3.one * (Locomotion.Height / 1.8f); // the figure above is drawn for 1.8 m
 
             var impulse = root.AddComponent<CinemachineImpulseSource>();
             impulse.ImpulseDefinition.ImpulseChannel = 1;

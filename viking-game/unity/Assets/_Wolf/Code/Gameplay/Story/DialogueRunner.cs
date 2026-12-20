@@ -33,13 +33,14 @@ namespace Wolf.Story.Unity
         StoryService _story;
         IDialogueView _view;
         readonly List<IEncounterHost> _hosts = new List<IEncounterHost>();
+        readonly List<IBeatHost> _beatHosts = new List<IBeatHost>();
         readonly HashSet<string> _seenCutscenes = new HashSet<string>();
         readonly List<int> _shownToRunner = new List<int>();
         readonly List<ChoiceView> _shown = new List<ChoiceView>();
         InputAction _advance, _navigate, _submit, _skip;
         readonly InputAction[] _numbers = new InputAction[4];
 
-        enum Wait { None, Line, Choice, Encounter, Cutscene, Stopped }
+        enum Wait { None, Line, Choice, Encounter, Cutscene, Beat, Stopped }
         Wait _wait = Wait.Stopped;
         float _lineLeft, _choiceLeft, _choiceTime, _choiceShownAt;
         int _defaultShown = -1;
@@ -49,9 +50,40 @@ namespace Wolf.Story.Unity
         public bool Running => _wait != Wait.Stopped;
         public SagaProgram Program => _program ?? (_program = Build());
         public string CurrentSequence => _runner != null ? _runner.CurrentSequence : null;
+        /// <summary>Where the last checkpoint resumes (SagaValidator.ResumeOf): its sequence, or the goto's after it.</summary>
+        public string CheckpointSequence { get; private set; }
+        /// <summary>The beat the story waits on in the world, or null.</summary>
+        public string WaitingBeat { get; private set; }
 
         public void AddEncounterHost(IEncounterHost host) { if (!_hosts.Contains(host)) _hosts.Add(host); }
         public void RemoveEncounterHost(IEncounterHost host) => _hosts.Remove(host);
+        public void AddBeatHost(IBeatHost host) { if (!_beatHosts.Contains(host)) _beatHosts.Add(host); }
+        public void RemoveBeatHost(IBeatHost host) => _beatHosts.Remove(host);
+
+        /// <summary>Leaves the beat the story waits on for another sequence (walking up to someone in the hall picks the
+        /// talk the beat's choice would have). Only while a beat waits; false otherwise.</summary>
+        public bool Jump(string sequence)
+        {
+            if (_wait != Wait.Beat || string.IsNullOrEmpty(sequence)) return false;
+            WaitingBeat = null;
+            _wait = Wait.None;
+            _runner.Start(sequence);
+            return true;
+        }
+
+        public bool WaitingChoice => _wait == Wait.Choice;
+
+        /// <summary>Picks the <paramref name="shownIndex"/>th shown option of the choice on screen, as a click would.</summary>
+        public void Choose(int shownIndex) => OnChosen(shownIndex);
+
+        /// <summary>Stops the run where it is (the level is being left); nothing more of it plays.</summary>
+        public void Halt()
+        {
+            _runner?.Halt(); // also stops a Next() that is entering the sequence which called this
+            LeaveDialogue();
+            WaitingBeat = null;
+            _wait = Wait.Stopped;
+        }
 
         void Awake()
         {
@@ -90,8 +122,9 @@ namespace Wolf.Story.Unity
             _story = Services.Get<StoryService>();
             _runner = new SagaRunner(Program, _story.State);
             _runner.SequenceEntered += id => Services.Events.Raise(new SequenceStarted(id));
-            _runner.Start(sequence);
+            WaitingBeat = null;
             _wait = Wait.None;
+            _runner.Start(sequence);
         }
 
         void Update()
@@ -114,6 +147,7 @@ namespace Wolf.Story.Unity
         void Step()
         {
             var e = _runner.Next();
+            if (_wait == Wait.Stopped) return; // entering this step's sequence halted the run (the level was left)
             switch (e.Kind)
             {
                 case SagaEventKind.Line:
@@ -151,13 +185,15 @@ namespace Wolf.Story.Unity
                     PlayCutscene(e.Command);
                     break;
                 case SagaEventKind.Checkpoint:
+                    CheckpointSequence = SagaValidator.ResumeOf(Program.Find(e.Sequence), e.Statement) ?? e.Sequence;
                     Services.Events.Raise(new CheckpointReached(e.Command.Id));
                     break;
                 case SagaEventKind.Chapter:
                     Services.Events.Raise(new ChapterStarted(e.Command.Id));
                     break;
                 case SagaEventKind.Beat:
-                    break; // the mission director runs objectives (5.7.6); until it exists, beats pass straight through
+                    StartBeat(e.Command); // the mission director runs it in the world (5.7.6); with none, it passes through
+                    break;
                 case SagaEventKind.Hub:
                 case SagaEventKind.End:
                 case SagaEventKind.Finished:
@@ -268,6 +304,26 @@ namespace Wolf.Story.Unity
             _runner.Resolve(pick);
         }
 
+        void StartBeat(CommandStatement beat)
+        {
+            foreach (var h in _beatHosts)
+            {
+                if (!h.Handles(beat.Id)) continue;
+                LeaveDialogue();
+                _wait = Wait.Beat;
+                WaitingBeat = beat.Id;
+                string id = beat.Id;
+                h.Begin(id, beat.Args, () =>
+                {
+                    if (_wait != Wait.Beat || WaitingBeat != id) return;
+                    WaitingBeat = null;
+                    _wait = Wait.None;
+                });
+                return;
+            }
+            Debug.Log("[Saga] beat " + beat.Id + " passes through: no host plays it here");
+        }
+
         void PlayCutscene(CommandStatement cmd)
         {
             CutsceneDef def = null;
@@ -302,6 +358,7 @@ namespace Wolf.Story.Unity
         void Stop(string sequence)
         {
             LeaveDialogue();
+            WaitingBeat = null;
             _wait = Wait.Stopped;
             if (!string.IsNullOrEmpty(sequence)) Services.Events.Raise(new SequenceEnded(sequence));
         }

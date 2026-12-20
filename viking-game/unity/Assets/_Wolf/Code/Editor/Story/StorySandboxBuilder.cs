@@ -51,6 +51,19 @@ namespace Wolf.EditorTools
             ground.name = "Ground";
             ground.transform.localScale = new Vector3(4f, 1f, 4f);
 
+            StoryRig(panel, cutscenes, cam.transform);
+
+            Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AddToBuild(ScenePath);
+            Debug.Log("[Story] built " + ScenePath + " with " + cutscenes.Count + " cutscene(s)");
+        }
+
+        /// <summary>The story's machinery for a scene (S_story and every level): the dialogue screen, the cutscene
+        /// player, and the Saga runner with the Prologue and Ch 1 and checkpoint saves. <paramref name="placeholderCamera"/>
+        /// is moved by placeholder cutscene shots; null in a level, whose Cinemachine brain owns the camera.</summary>
+        public static DialogueRunner StoryRig(PanelSettings panel, List<CutsceneDef> cutscenes, Transform placeholderCamera)
+        {
             var ui = new GameObject("DialogueScreen", typeof(UIDocument), typeof(DialogueScreen));
             var doc = ui.GetComponent<UIDocument>();
             doc.panelSettings = panel;
@@ -59,9 +72,9 @@ namespace Wolf.EditorTools
             var director = new GameObject("Cutscenes", typeof(PlayableDirector), typeof(TimelineDirector));
             var timeline = director.GetComponent<TimelineDirector>();
             director.GetComponent<PlayableDirector>().playOnAwake = false;
-            timeline.PlaceholderCamera = cam.transform;
+            timeline.PlaceholderCamera = placeholderCamera;
 
-            var saga = new GameObject("Saga", typeof(DialogueRunner), typeof(DirectPlayStart));
+            var saga = new GameObject("Saga", typeof(DialogueRunner), typeof(DirectPlayStart), typeof(Wolf.Session.CheckpointService));
             var runner = saga.GetComponent<DialogueRunner>();
             runner.Scripts = new[]
             {
@@ -77,10 +90,7 @@ namespace Wolf.EditorTools
             foreach (var s in runner.Scripts) if (s == null) throw new Exception("a Saga asset is missing under " + SagaDir);
             if (runner.Actions == null) throw new Exception("WolfControls.inputactions is missing");
 
-            Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
-            EditorSceneManager.SaveScene(scene, ScenePath);
-            AddToBuild(ScenePath);
-            Debug.Log("[Story] built " + ScenePath + " with " + cutscenes.Count + " cutscene(s)");
+            return runner;
         }
 
         public static void BuildBatch()
