@@ -222,6 +222,12 @@ namespace Wolf.EditorTools
                     SandboxKit.Block(PrimitiveType.Cube, "Bench", hall, new Vector3(6.6f * side, 0.22f, z), new Vector3(0.45f, 0.44f, 6f), timber);
                 }
 
+            // Shields hung on the long walls over the benches, in Haldwick's blue and bone (props: viking-game/art/sculta).
+            foreach (float side in new[] { -1f, 1f })
+                foreach (float z in new[] { -12f, -4f, 4f, 11f })
+                    PropModels.Shield("WallShield", hall, new Vector3(7.21f * side, 2.9f, z), Quaternion.Euler(0f, -90f * side, 0f),
+                        z > 0f == side > 0f ? F.Haldwick : PropModels.Bone, z > 0f == side > 0f ? PropModels.Bone : F.Haldwick);
+
             // Behind the tapestry: the passage (the solar stair, barred, at its east end), then the kitchen passage
             // down the west side to the bakehouse and the yard.
             var back = SandboxKit.Group("BackPassages", world);

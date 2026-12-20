@@ -159,6 +159,8 @@ namespace Wolf.EditorTools
             {
                 var go = F.Person("Raider_" + (i + 1), raiders, new Vector3(-50f, 0f, -50f), 90f, 1.9f, F.Raider);
                 F.Prop(go, PrimitiveType.Cube, "Axe", new Vector3(0.45f, 1.1f, 0.25f), new Vector3(0.06f, 0.9f, 0.06f), F.Wood, new Vector3(20f, 0f, 0f));
+                // A round shield on the left arm, angled out, in black and blood red.
+                PropModels.Shield("Shield", go.transform, new Vector3(-0.5f, 1.05f, 0.22f), Quaternion.Euler(0f, -25f, 0f), F.Raider, PropModels.Blood);
                 foreach (var c in go.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c); // shapes, not walls: they never hold the boy up
                 run.Raiders[i] = go.AddComponent<Raider>();
                 go.SetActive(false);

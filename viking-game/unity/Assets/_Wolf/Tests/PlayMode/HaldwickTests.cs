@@ -83,6 +83,32 @@ namespace Wolf.Tests
 
         static Interactable Find(string name) => Object.FindObjectsByType<Interactable>(FindObjectsSortMode.None).Single(i => i.name == name);
 
+        /// <summary>The Sculta shield (viking-game/art/sculta): its model, not the stand-in disc, on the hall's walls and every raider.</summary>
+        [UnityTest]
+        public IEnumerator ShieldsHangInTheHallAndRaidersCarryThem()
+        {
+            yield return Enter("dlg_pro_hall");
+            var all = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include);
+            var wall = all.Where(t => t.name == "WallShield").ToArray();
+            var carried = all.Where(t => t.name == "Shield" && t.parent != null && t.parent.name.StartsWith("Raider_")).ToArray();
+            Assert.AreEqual(8, wall.Length, "shields on the hall's walls");
+            Assert.AreEqual(6, carried.Length, "a shield for each raider");
+            foreach (var s in wall.Concat(carried))
+            {
+                var parts = s.GetComponentsInChildren<MeshRenderer>(true);
+                Assert.GreaterOrEqual(parts.Length, 10, s.name + " is the stand-in disc, not the model");
+                Assert.IsEmpty(s.GetComponentsInChildren<Collider>(true), s.name + " must not block anyone");
+            }
+            foreach (var s in wall)
+            {
+                var b = s.GetComponentsInChildren<MeshRenderer>().Select(r => r.bounds).Aggregate((x, y) => { x.Encapsulate(y); return x; });
+                Assert.AreEqual(0.86f, b.size.y, 0.03f, "a shield is about 0.86 m across, rim to rim");
+                Assert.Less(Mathf.Abs(b.center.x), 7.25f, "it hangs inside the hall");
+                Assert.Less(Mathf.Max(Mathf.Abs(b.min.x), Mathf.Abs(b.max.x)), 7.26f, "it sits in front of the wall, not in it");
+                Assert.Less(Vector3.Dot(s.forward, new Vector3(s.position.x, 0f, 0f)), 0f, "its face turns into the hall");
+            }
+        }
+
         [UnityTest]
         public IEnumerator TheHallWaitsUntilYouWalkUpToCenwulf()
         {
