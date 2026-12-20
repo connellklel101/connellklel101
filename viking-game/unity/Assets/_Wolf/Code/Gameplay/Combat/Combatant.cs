@@ -15,7 +15,7 @@ namespace Wolf.Combat
     /// a dodge-step or a shove.
     /// </summary>
     [DefaultExecutionOrder(-40)]
-    [RequireComponent(typeof(HitDetector))]
+    [RequireComponent(typeof(HitDetector), typeof(CombatSounds))]
     public sealed class Combatant : MonoBehaviour
     {
         public Team Team = Team.Enemy;

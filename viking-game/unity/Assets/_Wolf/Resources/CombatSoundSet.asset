@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f46feefadeb83b4f82ca98785bf5ce1, type: 3}
+  m_Name: CombatSoundSet
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Combat.CombatSoundSet
+  SwingLight: {fileID: 8300000, guid: 4bd6bfe251162f040b7aeffab54c5544, type: 3}
+  SwingHeavy: {fileID: 8300000, guid: 67d4e5107f052354e805ee19e4f8a0fe, type: 3}
+  Clash: {fileID: 8300000, guid: 00045690cf546a74abfd895e61e74346, type: 3}
+  Parry: {fileID: 8300000, guid: 0fff1888a71503048ad19660cab91309, type: 3}
+  ShieldBlock: {fileID: 8300000, guid: cabbb08f6cd68d847af861d71f605ebb, type: 3}
+  FleshHit: {fileID: 8300000, guid: d380216c5a4c48c4d9e5e7ba73e528d5, type: 3}
+  ShieldBreak: {fileID: 8300000, guid: 9e76b9dcef9d84e48b33099cecd127fd, type: 3}
+  Kick: {fileID: 8300000, guid: 18ee670e9e1dd0146bc80de843a06d41, type: 3}
+  Dodge: {fileID: 8300000, guid: c0c25685ee058844a801934a89fbc6ff, type: 3}
+  BodyFall: {fileID: 8300000, guid: 873e731cf0b6c1143ad7d8b080eb1e04, type: 3}
+  PitchJitter: 0.08

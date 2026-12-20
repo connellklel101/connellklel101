@@ -1,0 +1,78 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Shared/Theme.uss" />
+    <Style src="../Shared/Controls.uss" />
+    <Style src="Frontend.uss" />
+    <ui:VisualElement name="root" class="fe-root">
+        <ui:VisualElement name="backdrop" class="fe-backdrop" picking-mode="Ignore" />
+        <ui:VisualElement name="glow" class="fe-glow" picking-mode="Ignore" />
+
+        <ui:VisualElement name="page-title" class="fe-page">
+            <ui:Label text="The Wolf of Two Bloods" class="fe-name" />
+            <ui:Label text="Born of two peoples. Sworn to neither." class="fe-subtitle" />
+            <ui:VisualElement class="fe-menu">
+                <ui:Button name="continue" text="Continue" class="wolf-button wolf-button--primary fe-item" />
+                <ui:Button name="new-game" text="New Game" class="wolf-button fe-item" />
+                <ui:Button name="load" text="Load" class="wolf-button fe-item" />
+                <ui:Button name="settings" text="Settings" class="wolf-button fe-item" />
+                <ui:Button name="credits" text="Credits" class="wolf-button fe-item" />
+                <ui:Button name="quit" text="Quit" class="wolf-button fe-item" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="page-new" class="fe-page wolf-hidden">
+            <ui:Label text="Choose your saga" class="wolf-title" />
+            <ui:VisualElement class="wolf-panel fe-sheet">
+                <ui:Button name="diff-skald" class="wolf-row fe-diff">
+                    <ui:Label text="Skald" class="fe-diff__name" />
+                    <ui:Label text="For the tale. Wide parries, one foe at a time, and no wounds that linger." class="fe-diff__text" />
+                </ui:Button>
+                <ui:Button name="diff-warrior" class="wolf-row fe-diff">
+                    <ui:Label text="Warrior" class="fe-diff__name" />
+                    <ui:Label text="The saga as it was meant. Fair fights that punish a careless blade." class="fe-diff__text" />
+                </ui:Button>
+                <ui:Button name="diff-berserker" class="wolf-row fe-diff">
+                    <ui:Label text="Berserker" class="fe-diff__name" />
+                    <ui:Label text="Foes press you together and forgive little. Wounds stay with you." class="fe-diff__text" />
+                </ui:Button>
+                <ui:Button name="diff-valhalla" class="wolf-row fe-diff">
+                    <ui:Label text="Valhalla" class="fe-diff__name" />
+                    <ui:Label name="valhalla-text" class="fe-diff__text" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:Label text="You may lower the difficulty later in Settings, but never to or from Valhalla." class="wolf-hint fe-note" />
+            <ui:VisualElement class="fe-footer">
+                <ui:Button name="new-back" text="Back" class="wolf-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="page-load" class="fe-page wolf-hidden">
+            <ui:Label text="Load" class="wolf-title" />
+            <ui:ScrollView name="slots" class="wolf-panel fe-sheet fe-slots" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden" focusable="false" />
+            <ui:Label name="no-saves" text="No saved games yet." class="wolf-hint fe-note wolf-hidden" />
+            <ui:VisualElement class="fe-footer">
+                <ui:Button name="load-back" text="Back" class="wolf-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="page-credits" class="fe-page wolf-hidden">
+            <ui:ScrollView name="credits-scroll" class="fe-credits" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden" focusable="false">
+                <ui:VisualElement class="fe-credits__pad" />
+                <ui:Label text="The Wolf of Two Bloods" class="fe-credits__title" />
+                <ui:Label text="A saga of the north, told in two tongues" class="fe-credits__line" />
+                <ui:Label text="Story, design and code" class="fe-credits__head" />
+                <ui:Label text="The Wolf of Two Bloods team" class="fe-credits__line" />
+                <ui:Label text="Music and sound effects" class="fe-credits__head" />
+                <ui:Label text="Made with ElevenLabs" class="fe-credits__line" />
+                <ui:Label text="Engine" class="fe-credits__head" />
+                <ui:Label text="Unity, the Universal Render Pipeline, Cinemachine and the Input System" class="fe-credits__line" />
+                <ui:Label text="With thanks" class="fe-credits__head" />
+                <ui:Label text="To everyone who played the early builds and told us the truth" class="fe-credits__line" />
+                <ui:Label text="Thank you for playing" class="fe-credits__title fe-credits__end" />
+                <ui:VisualElement class="fe-credits__pad" />
+            </ui:ScrollView>
+            <ui:VisualElement class="fe-footer">
+                <ui:Button name="credits-back" text="Back" class="wolf-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

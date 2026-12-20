@@ -11,6 +11,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using Wolf.Cinematics;
 using Wolf.Save;
+using Wolf.Shell;
 using Wolf.Story.Unity;
 using Wolf.UI;
 
@@ -60,7 +61,7 @@ namespace Wolf.EditorTools
             director.GetComponent<PlayableDirector>().playOnAwake = false;
             timeline.PlaceholderCamera = cam.transform;
 
-            var saga = new GameObject("Saga", typeof(DialogueRunner));
+            var saga = new GameObject("Saga", typeof(DialogueRunner), typeof(DirectPlayStart));
             var runner = saga.GetComponent<DialogueRunner>();
             runner.Scripts = new[]
             {
@@ -72,7 +73,7 @@ namespace Wolf.EditorTools
             runner.Timeline = timeline;
             runner.View = ui.GetComponent<DialogueScreen>();
             runner.Actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/_Wolf/Settings/Input/WolfControls.inputactions");
-            runner.StartSequence = "dlg_pro_start";
+            runner.StartSequence = ""; // SessionFlow names it; DirectPlayStart (dlg_pro_start) when the scene is played on its own
             foreach (var s in runner.Scripts) if (s == null) throw new Exception("a Saga asset is missing under " + SagaDir);
             if (runner.Actions == null) throw new Exception("WolfControls.inputactions is missing");
 

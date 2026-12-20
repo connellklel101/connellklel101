@@ -6,7 +6,9 @@
         "Wolf.Core",
         "Unity.InputSystem",
         "Unity.Cinemachine",
-        "Unity.Timeline"
+        "Unity.Timeline",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

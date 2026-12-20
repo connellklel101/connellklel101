@@ -86,3 +86,13 @@ namespace Wolf.Core
         public CutsceneEnded(string id, bool skipped) { Id = id; Skipped = skipped; }
     }
 }
+
+namespace Wolf.Core
+{
+    /// <summary>A settings section was applied (a <c>Wolf.Settings.GameSettings</c> section key, e.g. "graphics").</summary>
+    public readonly struct SettingsChanged
+    {
+        public readonly string Section;
+        public SettingsChanged(string section) { Section = section; }
+    }
+}

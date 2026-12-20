@@ -1,0 +1,132 @@
+{
+ "flow_id": "SrFNR4ANmh5a5j5fnGp3",
+ "source": "ElevenLabs (music v2.5, sound effects v3)",
+ "assets": [
+  {
+   "asset": "Music/mus_menu_theme",
+   "file": "Music/mus_menu_theme.mp3",
+   "generation_id": "SrPkecyFbNfgREpugwhw",
+   "bytes": 3618322
+  },
+  {
+   "asset": "UI/ui_hover",
+   "file": "UI/ui_hover.mp3",
+   "generation_id": "0jGG40qRaLlJ7gYQ53Im",
+   "bytes": 25946
+  },
+  {
+   "asset": "UI/ui_move",
+   "file": "UI/ui_move.mp3",
+   "generation_id": "6Y8vPv6Fjq9foxOWZJ34",
+   "bytes": 25946
+  },
+  {
+   "asset": "UI/ui_select",
+   "file": "UI/ui_select.mp3",
+   "generation_id": "rl0nKzOmuiRnbapdSG0P",
+   "bytes": 29289
+  },
+  {
+   "asset": "UI/ui_back",
+   "file": "UI/ui_back.mp3",
+   "generation_id": "SGjNIoi3dJDAJQqYr8h4",
+   "bytes": 27618
+  },
+  {
+   "asset": "UI/ui_confirm",
+   "file": "UI/ui_confirm.mp3",
+   "generation_id": "QSe2MRmAlxupgqrfZeAm",
+   "bytes": 37231
+  },
+  {
+   "asset": "UI/ui_tab",
+   "file": "UI/ui_tab.mp3",
+   "generation_id": "uRT2BgkFpEGRbdIYLVTQ",
+   "bytes": 27618
+  },
+  {
+   "asset": "UI/ui_slider_tick",
+   "file": "UI/ui_slider_tick.mp3",
+   "generation_id": "9GaCNCZjLHfwt38F3Bfs",
+   "bytes": 25946
+  },
+  {
+   "asset": "UI/ui_error",
+   "file": "UI/ui_error.mp3",
+   "generation_id": "pfETBWA4FWeMXP6WS3aV",
+   "bytes": 29289
+  },
+  {
+   "asset": "UI/ui_start_game",
+   "file": "UI/ui_start_game.mp3",
+   "generation_id": "lxdzPd0WWnxOii4sDykh",
+   "bytes": 82370
+  },
+  {
+   "asset": "Ambience/amb_menu_wind",
+   "file": "Ambience/amb_menu_wind.mp3",
+   "generation_id": "IyeUlGlIC7DOG1qlxUV3",
+   "bytes": 338161
+  },
+  {
+   "asset": "Combat/sfx_sword_clash",
+   "file": "Combat/sfx_sword_clash.mp3",
+   "generation_id": "VwoCFLvsevCkMOJsCf0o",
+   "bytes": 34305
+  },
+  {
+   "asset": "Combat/sfx_parry_ring",
+   "file": "Combat/sfx_parry_ring.mp3",
+   "generation_id": "gDPOq5CrYRQ60jFvMXDM",
+   "bytes": 41828
+  },
+  {
+   "asset": "Combat/sfx_shield_block",
+   "file": "Combat/sfx_shield_block.mp3",
+   "generation_id": "MvVLApEiY2XLnqWVzg8t",
+   "bytes": 30961
+  },
+  {
+   "asset": "Combat/sfx_flesh_hit",
+   "file": "Combat/sfx_flesh_hit.mp3",
+   "generation_id": "kwVNZgYZigQQv8hyyzEy",
+   "bytes": 29289
+  },
+  {
+   "asset": "Combat/sfx_swing_light",
+   "file": "Combat/sfx_swing_light.mp3",
+   "generation_id": "i5P8tPrVUkdRszfQ8VwF",
+   "bytes": 25946
+  },
+  {
+   "asset": "Combat/sfx_swing_heavy",
+   "file": "Combat/sfx_swing_heavy.mp3",
+   "generation_id": "LtYpDYbf8jSEzyR8VenS",
+   "bytes": 32215
+  },
+  {
+   "asset": "Combat/sfx_shield_break",
+   "file": "Combat/sfx_shield_break.mp3",
+   "generation_id": "CaDkHu4JDPgBydutVQGZ",
+   "bytes": 41828
+  },
+  {
+   "asset": "Combat/sfx_kick_thud",
+   "file": "Combat/sfx_kick_thud.mp3",
+   "generation_id": "JsVIXAvNc8gVajNFYOKI",
+   "bytes": 27618
+  },
+  {
+   "asset": "Combat/sfx_dodge",
+   "file": "Combat/sfx_dodge.mp3",
+   "generation_id": "43x7HUQNwOEq1fEpIPID",
+   "bytes": 30961
+  },
+  {
+   "asset": "Combat/sfx_body_fall",
+   "file": "Combat/sfx_body_fall.mp3",
+   "generation_id": "pMcNOjLOzYZx3TqFnvua",
+   "bytes": 41828
+  }
+ ]
+}

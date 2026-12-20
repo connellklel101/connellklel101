@@ -1,0 +1,12 @@
+/* The settings screen's layout; its widgets come from Controls.uss. */
+.set-root {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(8, 9, 10, 0.88); align-items: center; justify-content: center;
+}
+.set-frame { width: 1360px; height: 940px; max-width: 96%; max-height: 96%; padding: 30px 40px 24px 40px; }
+.set-tabbar { flex-direction: row; align-items: center; margin-bottom: 10px; border-bottom-width: 1px; border-color: var(--ember-dim); }
+.set-tabs { flex-direction: row; flex-grow: 1; justify-content: center; }
+.set-body { flex-grow: 1; flex-shrink: 1; margin-bottom: 10px; }
+.set-hint { padding: 8px 14px; border-top-width: 1px; border-color: var(--ember-dim); }
+.set-footer { flex-direction: row; justify-content: flex-end; margin-top: 8px; border-width: 2px; border-color: rgba(0, 0, 0, 0); padding: 4px; }
+.set-bind-heads { flex-direction: row; justify-content: flex-end; padding: 0 16px; margin-top: 6px; }

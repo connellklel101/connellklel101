@@ -3,22 +3,33 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Wolf.Cinematics;
+using Wolf.Core;
+using Wolf.Settings;
 using Wolf.Story.Unity;
 
 namespace Wolf.UI
 {
     /// <summary>
     /// The dialogue screen (tech 5.7.2, 5.7.4, 5.15): subtitles with speaker and tongue, the choice list with its
-    /// timer and locked options, cutscene captions, fades and the hold-to-skip bar. It only shows what it is told.
+    /// timer and locked options, cutscene captions, fades and the hold-to-skip bar. It only shows what it is told, as
+    /// the player's subtitle settings and hint level (tech 5.17) say.
+    /// shortcut: Subtitles off hides nothing yet: every line is text only (no voice-over), so hiding it would lose it;
+    /// hide voiced lines once DialogueLine says which are voiced.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class DialogueScreen : MonoBehaviour, IDialogueView, ICaptionView
     {
-        VisualElement _line, _choices, _options, _timer, _timerFill, _caption, _fade, _skip, _skipFill;
+        // --iron-soft's colour: the subtitle background setting sets only its opacity
+        static readonly Color LineBackground = new Color(20f / 255f, 22f / 255f, 25f / 255f);
+
+        VisualElement _root, _line, _choices, _options, _timer, _timerFill, _caption, _fade, _skip, _skipFill;
         Label _speaker, _text, _prompt, _captionText;
         readonly List<VisualElement> _rows = new List<VisualElement>();
         readonly List<bool> _locked = new List<bool>();
         int _focus = -1;
+        IDisposable _sub;
+        bool _speakerNames = true, _langTags = true;
+        HintLevel _hints = HintLevel.Subtle;
 
         public event Action<int> Chosen;
         public int Focused => _focus;
@@ -26,11 +37,39 @@ namespace Wolf.UI
         void OnEnable()
         {
             var root = GetComponent<UIDocument>().rootVisualElement;
+            _root = root.Q("root");
             _line = root.Q("line"); _choices = root.Q("choices"); _options = root.Q("options");
             _timer = root.Q("timer"); _timerFill = root.Q("timer-fill"); _caption = root.Q("caption");
             _fade = root.Q("fade"); _skip = root.Q("skip"); _skipFill = root.Q("skip-fill");
             _speaker = root.Q<Label>("speaker"); _text = root.Q<Label>("text"); _prompt = root.Q<Label>("prompt");
             _captionText = root.Q<Label>("caption-text");
+            _sub = Services.Events.Subscribe<SettingsChanged>(OnSettings);
+            ApplySettings();
+        }
+
+        void OnDisable()
+        {
+            _sub?.Dispose();
+            _sub = null;
+        }
+
+        void OnSettings(in SettingsChanged e)
+        {
+            if (e.Section == GameSettings.AccessibilityKey || e.Section == GameSettings.GameplayKey) ApplySettings();
+        }
+
+        void ApplySettings()
+        {
+            if (_line == null || !Services.TryGet(out SettingsService settings)) return;
+            var x = settings.Current.Accessibility;
+            _speakerNames = x.SpeakerNames;
+            _langTags = x.LanguageTags;
+            _hints = settings.Current.Gameplay.Hints;
+            for (int i = 0; i <= (int)SubtitleSize.Huge; i++) _root?.EnableInClassList("dlg-size-" + i, i == (int)x.SubtitleSize);
+            var bg = LineBackground;
+            bg.a = x.SubtitleBackground / 100f;
+            _line.style.backgroundColor = bg; // a player's value, so a runtime style (tech 5.15)
+            if (!_speakerNames) _speaker.style.display = DisplayStyle.None;
         }
 
         public void ShowLine(in DialogueLine line)
@@ -39,10 +78,10 @@ namespace Wolf.UI
             _line.RemoveFromClassList("lang-norse");
             _line.RemoveFromClassList("lang-english");
             _line.RemoveFromClassList("lang-latin");
-            if (!string.IsNullOrEmpty(line.Lang)) _line.AddToClassList("lang-" + line.Lang);
+            if (_langTags && !string.IsNullOrEmpty(line.Lang)) _line.AddToClassList("lang-" + line.Lang);
             _line.EnableInClassList("dlg-thought", line.Thought);
             _speaker.text = line.Speaker ?? "";
-            _speaker.style.display = string.IsNullOrEmpty(line.Speaker) ? DisplayStyle.None : DisplayStyle.Flex;
+            _speaker.style.display = !_speakerNames || string.IsNullOrEmpty(line.Speaker) ? DisplayStyle.None : DisplayStyle.Flex;
             _text.text = line.Text ?? "";
             _line.RemoveFromClassList("dlg-hidden");
         }
@@ -74,10 +113,12 @@ namespace Wolf.UI
                 text.AddToClassList("dlg-option-text");
                 row.Add(num);
                 row.Add(text);
-                if (!string.IsNullOrEmpty(o.Hint))
+                // shortcut: Subtle and Full show the same hint (Subtle dimmer) until the Saga gives choices two hint levels
+                if (_hints != HintLevel.Off && !string.IsNullOrEmpty(o.Hint))
                 {
                     var hint = new Label(o.Hint);
                     hint.AddToClassList("dlg-option-hint");
+                    hint.EnableInClassList("dlg-option-hint--subtle", _hints == HintLevel.Subtle);
                     row.Add(hint);
                 }
                 if (o.Locked && !string.IsNullOrEmpty(o.LockReason))

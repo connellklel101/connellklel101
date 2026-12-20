@@ -1,0 +1,55 @@
+/* Title screen (tech 5.15). Widgets come from Controls.uss; this file lays out the pages. No gap, z-index,
+   box-shadow or inline styles: spacing is margins, stacking is document order. */
+
+.fe-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--iron); }
+
+/* The backdrop drifts slowly: FrontendScreen flips fe-root--far every 24 s and the transitions do the rest. */
+.fe-backdrop {
+    position: absolute; left: -3%; top: -3%; right: -3%; bottom: -3%;
+    background-image: url("title_backdrop.png"); -unity-background-scale-mode: scale-and-crop;
+    transition-property: scale, translate; transition-duration: 24s, 24s; transition-timing-function: ease-in-out, ease-in-out;
+}
+.fe-root--far .fe-backdrop { scale: 1.05 1.05; translate: -1% 0.5%; }
+.fe-glow {
+    position: absolute; left: 40%; right: 0; top: 55%; bottom: 0;
+    background-color: rgba(214, 112, 46, 0.07); border-top-left-radius: 600px;
+    opacity: 0.4; transition-property: opacity; transition-duration: 6s; transition-timing-function: ease-in-out;
+}
+.fe-root--far .fe-glow { opacity: 1; }
+
+.fe-page { position: absolute; left: 10%; top: 0; bottom: 0; right: 10%; justify-content: center; }
+
+.fe-name { color: var(--parchment); font-size: 76px; -unity-font-style: bold; letter-spacing: 2px; }
+.fe-subtitle { color: var(--ember); font-size: 26px; -unity-font-style: italic; margin-top: 4px; margin-bottom: 48px; }
+
+.fe-menu { align-items: flex-start; }
+.fe-item { width: 320px; margin: 0 0 10px 0; -unity-text-align: middle-left; }
+
+.fe-sheet { width: 1000px; max-width: 100%; padding: 12px; }
+.fe-note { margin-top: 12px; width: 1000px; max-width: 100%; }
+.fe-footer { flex-direction: row; margin-top: 18px; }
+.fe-footer .wolf-button { margin: 0; }
+
+/* Difficulty rows: name over a one-line description; a locked row stays readable but grey. */
+.fe-diff { flex-direction: column; align-items: flex-start; padding: 10px 16px; }
+.fe-diff__name { color: var(--parchment); font-size: 28px; -unity-font-style: bold; }
+.fe-diff__text { color: var(--parchment-dim); font-size: 20px; white-space: normal; margin-top: 2px; }
+.fe-diff:disabled .fe-diff__name { color: rgb(110, 106, 98); }
+.fe-diff--warn .fe-diff__text { color: var(--ember); }
+
+/* Save slots. */
+.fe-slots { max-height: 620px; }
+.fe-slot { padding: 10px 16px; }
+.fe-slot__info { flex-grow: 1; flex-shrink: 1; }
+.fe-slot__name { color: var(--parchment); font-size: 26px; -unity-font-style: bold; }
+.fe-slot__detail { color: var(--parchment-dim); font-size: 20px; white-space: normal; }
+.fe-slot__damaged { color: rgb(200, 90, 60); font-size: 20px; }
+.fe-slot .wolf-button { min-width: 120px; }
+
+/* Credits roll upward on their own; the wheel scrolls them too. */
+.fe-credits { flex-grow: 1; margin-top: 60px; }
+.fe-credits__pad { height: 900px; }
+.fe-credits__title { color: var(--parchment); font-size: 44px; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 8px; }
+.fe-credits__head { color: var(--ember); font-size: 24px; -unity-text-align: middle-center; margin-top: 46px; }
+.fe-credits__line { color: var(--parchment); font-size: 26px; -unity-text-align: middle-center; white-space: normal; margin-top: 6px; }
+.fe-credits__end { margin-top: 120px; }

@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Shared/Theme.uss" />
+    <Style src="../Shared/Controls.uss" />
+    <Style src="Pause.uss" />
+    <ui:VisualElement name="root" class="pm-root wolf-hidden">
+        <ui:VisualElement name="menu" class="wolf-panel pm-panel">
+            <ui:Label text="Paused" class="wolf-title" />
+            <ui:Button name="resume" text="Resume" class="wolf-button wolf-button--primary pm-item" />
+            <ui:Button name="settings" text="Settings" class="wolf-button pm-item" />
+            <ui:Button name="reload" text="Reload checkpoint" class="wolf-button pm-item" />
+            <ui:Button name="save" text="Save" class="wolf-button pm-item" />
+            <ui:Button name="title" text="Quit to title" class="wolf-button pm-item" />
+            <ui:Button name="quit" text="Quit game" class="wolf-button pm-item" />
+            <ui:Label name="note" class="wolf-hint pm-note" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

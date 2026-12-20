@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Shared/Theme.uss" />
+    <Style src="../Shared/Controls.uss" />
+    <Style src="Fps.uss" />
+    <ui:VisualElement name="root" class="fps-root" picking-mode="Ignore">
+        <ui:Label name="fps" class="fps-label wolf-hidden" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Shared/Theme.uss" />
+    <Style src="../Shared/Controls.uss" />
+    <Style src="Settings.uss" />
+    <ui:VisualElement name="settings" class="set-root wolf-hidden">
+        <ui:VisualElement name="frame" class="set-frame wolf-panel">
+            <ui:Label text="Settings" class="wolf-title" />
+            <ui:VisualElement class="set-tabbar">
+                <ui:Label name="tab-prev" text="Q / LB" class="wolf-tab-key" />
+                <ui:VisualElement name="tabs" class="set-tabs" />
+                <ui:Label name="tab-next" text="E / RB" class="wolf-tab-key" />
+            </ui:VisualElement>
+            <ui:ScrollView name="body" class="set-body" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden" focusable="false" />
+            <ui:Label name="hint" class="wolf-hint set-hint" />
+            <ui:VisualElement name="footer" class="set-footer" />
+        </ui:VisualElement>
+        <ui:VisualElement name="dialog-layer" class="wolf-dialog-layer wolf-hidden">
+            <ui:VisualElement name="dialog" class="wolf-dialog wolf-panel">
+                <ui:Label name="dialog-title" class="wolf-title" />
+                <ui:Label name="dialog-text" class="wolf-dialog__text" />
+                <ui:ScrollView name="dialog-list" class="wolf-dialog__list" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden" focusable="false" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

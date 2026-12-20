@@ -4,7 +4,8 @@
     "references": [
         "Wolf.Rules",
         "Wolf.Core",
-        "Wolf.Gameplay"
+        "Wolf.Gameplay",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

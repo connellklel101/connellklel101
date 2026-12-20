@@ -23,6 +23,11 @@ namespace Wolf.Core
             Services.Register(new StoryService(bus));
             Services.Register(new SaveService(Application.persistentDataPath));
             Services.Register(new HitStopService());
+            var settings = new SettingsService(bus, Application.persistentDataPath);
+            Services.Register(settings);
+            var audio = new AudioVolumes();
+            audio.SetAll(settings.Current.Audio); // before the first sound, ahead of SettingsApplier
+            Services.Register(audio);
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -30,6 +35,20 @@ namespace Wolf.Core
         {
             Services.Clear(); // a fresh session each play, whatever the editor kept
             Boot();
+            SpawnShell();
+        }
+
+        /// <summary>The Resources prefab (FrontendBuilder makes it) holding what every scene shares: the settings
+        /// applier, menu sounds, pause menu, settings screen and FPS counter.</summary>
+        public const string ShellResource = "WolfShell";
+
+        static void SpawnShell()
+        {
+            var prefab = Resources.Load<GameObject>(ShellResource);
+            if (prefab == null) { Debug.LogWarning("[Boot] no Resources/" + ShellResource + ": run Wolf/Frontend/Build. No pause or settings this run."); return; }
+            var shell = Instantiate(prefab);
+            shell.name = ShellResource;
+            DontDestroyOnLoad(shell);
         }
     }
 }

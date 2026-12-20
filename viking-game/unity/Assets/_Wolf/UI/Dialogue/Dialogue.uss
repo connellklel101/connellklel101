@@ -24,6 +24,7 @@
 .dlg-option-num { color: var(--ember); font-size: 22px; width: 34px; }
 .dlg-option-text { color: var(--parchment); font-size: 24px; flex-grow: 1; flex-shrink: 1; white-space: normal; }
 .dlg-option-hint { color: var(--parchment-dim); font-size: 18px; margin-left: 10px; }
+.dlg-option-hint--subtle { opacity: 0.6; }
 .dlg-option--locked .dlg-option-text, .dlg-option--locked .dlg-option-num { color: rgb(110, 106, 98); }
 .dlg-option-reason { color: rgb(150, 110, 90); font-size: 18px; margin-left: 10px; }
 
@@ -32,3 +33,14 @@
 
 .dlg-skip { position: absolute; right: 48px; bottom: 48px; width: 120px; height: 8px; background-color: var(--ember-dim); border-radius: 4px; }
 .dlg-skip-fill { height: 100%; width: 0; background-color: var(--ember); border-radius: 4px; }
+
+/* Subtitle size (tech 5.17), a class on the root; Medium (1) is the sizes above. */
+.dlg-size-0 .dlg-speaker { font-size: 20px; }
+.dlg-size-0 .dlg-text { font-size: 24px; }
+.dlg-size-0 .dlg-caption-text { font-size: 26px; }
+.dlg-size-2 .dlg-speaker { font-size: 28px; }
+.dlg-size-2 .dlg-text { font-size: 34px; }
+.dlg-size-2 .dlg-caption-text { font-size: 36px; }
+.dlg-size-3 .dlg-speaker { font-size: 34px; }
+.dlg-size-3 .dlg-text { font-size: 42px; }
+.dlg-size-3 .dlg-caption-text { font-size: 44px; }

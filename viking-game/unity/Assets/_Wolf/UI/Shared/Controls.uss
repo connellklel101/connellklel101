@@ -1,0 +1,105 @@
+/* Shared widgets (tech 5.15): every menu screen styles its controls with these classes. Needs Theme.uss first.
+   No gap, z-index, box-shadow or inline styles. Focus is always an ember border, whether UI Toolkit's own :focus
+   or a screen's --focus class (screens that drive focus from the Menu map). */
+
+.wolf-hidden { display: none; }
+
+.wolf-title { color: var(--parchment); font-size: 40px; -unity-font-style: bold; margin-bottom: 12px; }
+.wolf-heading { color: var(--ember); font-size: 22px; -unity-font-style: bold; margin-top: 18px; margin-bottom: 6px; padding-left: 14px; }
+.wolf-note { color: var(--parchment-dim); font-size: 20px; padding-left: 14px; margin-bottom: 6px; white-space: normal; }
+.wolf-hint { color: var(--parchment-dim); font-size: 20px; white-space: normal; min-height: 30px; }
+.wolf-hint--warn { color: var(--ember); }
+
+/* ---- buttons ---- */
+.wolf-button {
+    color: var(--parchment); font-size: 22px; -unity-text-align: middle-center;
+    min-width: 150px; height: 48px; padding: 0 22px; margin: 0 6px;
+    background-color: var(--iron); border-width: 2px; border-color: var(--ember-dim); border-radius: 3px;
+}
+.wolf-button:hover { background-color: rgb(44, 40, 36); }
+.wolf-button:focus, .wolf-button--focus { border-color: var(--ember); background-color: rgb(52, 40, 30); }
+.wolf-button:active { background-color: var(--ember-dim); }
+.wolf-button--primary { background-color: var(--ember-dim); border-color: var(--ember); }
+.wolf-button--primary:hover { background-color: rgb(150, 82, 38); }
+.wolf-button--disabled, .wolf-button:disabled { color: rgb(110, 106, 98); border-color: rgb(60, 58, 54); background-color: var(--iron); }
+
+/* ---- tabs ---- */
+.wolf-tab {
+    color: var(--parchment-dim); font-size: 24px; padding: 8px 22px; margin-right: 4px;
+    border-bottom-width: 3px; border-color: rgba(0, 0, 0, 0);
+}
+.wolf-tab:hover { color: var(--parchment); }
+.wolf-tab--active { color: var(--parchment); border-color: var(--ember); -unity-font-style: bold; }
+.wolf-tab-key { color: var(--ember); font-size: 20px; padding: 10px 12px; -unity-font-style: bold; }
+
+/* ---- rows: a label, a control, a cell per binding ---- */
+.wolf-row {
+    flex-direction: row; align-items: center; min-height: 56px; padding: 4px 14px; margin-bottom: 2px;
+    border-width: 2px; border-radius: 3px; border-color: rgba(0, 0, 0, 0); background-color: rgba(0, 0, 0, 0);
+}
+.wolf-row:hover { background-color: rgba(214, 112, 46, 0.08); }
+.wolf-row:focus, .wolf-row.wolf-row--focus { border-color: var(--ember); background-color: rgba(214, 112, 46, 0.16); }
+.wolf-row--selected .wolf-row__label { color: var(--ember); }
+.wolf-row__label { color: var(--parchment); font-size: 24px; flex-grow: 1; flex-shrink: 1; white-space: normal; }
+.wolf-row__control { width: 560px; flex-direction: row; align-items: center; justify-content: flex-end; }
+
+.wolf-cell { border-width: 2px; }
+.wolf-cell--off { color: rgb(110, 106, 98); border-color: rgb(60, 58, 54); }
+.wolf-row--focus .wolf-cell--focus { border-color: var(--ember); background-color: rgb(52, 40, 30); }
+
+/* ---- toggle ---- */
+.wolf-toggle { flex-direction: row; align-items: center; margin: 0; }
+.wolf-toggle .unity-toggle__input { flex-direction: row; align-items: center; }
+.wolf-toggle .unity-toggle__checkmark {
+    width: 30px; height: 30px; background-image: none; background-color: var(--iron);
+    border-width: 2px; border-color: var(--ember-dim); border-radius: 3px;
+}
+.wolf-toggle:checked .unity-toggle__checkmark { background-color: var(--ember); border-color: var(--ember); }
+.wolf-toggle .unity-toggle__text { color: var(--parchment); font-size: 22px; margin-left: 12px; min-width: 60px; }
+.wolf-toggle:focus .unity-toggle__checkmark { border-color: var(--parchment); }
+
+/* ---- slider ---- */
+.wolf-slider-box { flex-direction: row; align-items: center; width: 100%; }
+.wolf-slider { flex-grow: 1; margin: 0 14px 0 0; }
+.wolf-slider .unity-base-slider__drag-container { height: 30px; }
+.wolf-slider .unity-base-slider__tracker {
+    height: 8px; margin-top: -4px; background-color: var(--iron); border-width: 1px; border-color: var(--ember-dim); border-radius: 4px;
+}
+.wolf-slider .unity-base-slider__dragger {
+    width: 18px; height: 26px; margin-top: -13px; background-color: var(--parchment);
+    border-width: 2px; border-color: var(--ember); border-radius: 3px;
+}
+.wolf-slider .unity-base-slider__dragger-border { display: none; }
+.wolf-slider:focus .unity-base-slider__dragger, .wolf-row--focus .wolf-slider .unity-base-slider__dragger { background-color: var(--ember); }
+.wolf-slider__value { color: var(--parchment); font-size: 22px; width: 90px; -unity-text-align: middle-right; }
+
+/* ---- dropdown: < value > on one line; Submit or a click opens the list ---- */
+.wolf-dropdown {
+    flex-direction: row; align-items: center; width: 100%; height: 46px;
+    background-color: var(--iron); border-width: 2px; border-color: var(--ember-dim); border-radius: 3px;
+}
+.wolf-dropdown:focus, .wolf-row--focus .wolf-dropdown { border-color: var(--ember); }
+.wolf-dropdown__arrow { color: var(--ember); font-size: 26px; width: 44px; height: 100%; -unity-text-align: middle-center; -unity-font-style: bold; }
+.wolf-dropdown__arrow:hover { background-color: rgba(214, 112, 46, 0.2); }
+.wolf-dropdown__value { color: var(--parchment); font-size: 22px; flex-grow: 1; -unity-text-align: middle-center; }
+
+/* ---- bindings ---- */
+.wolf-bind {
+    color: var(--parchment); font-size: 20px; -unity-text-align: middle-center; width: 220px; height: 44px; margin-left: 8px;
+    background-color: var(--iron); border-color: var(--ember-dim); border-radius: 3px;
+}
+.wolf-bind--reset { width: 90px; color: var(--parchment-dim); }
+.wolf-bind--locked { color: rgb(110, 106, 98); border-color: rgb(60, 58, 54); }
+.wolf-bind--conflict { color: var(--ember); border-color: rgb(200, 70, 50); }
+.wolf-bind-head { color: var(--parchment-dim); font-size: 18px; width: 220px; margin-left: 8px; -unity-text-align: middle-center; }
+
+/* ---- panels and dialogs ---- */
+.wolf-dialog-layer {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6); align-items: center; justify-content: center;
+}
+.wolf-dialog { width: 760px; max-height: 80%; padding: 26px 30px; }
+.wolf-dialog .wolf-title { font-size: 32px; }
+.wolf-dialog__text { color: var(--parchment); font-size: 22px; white-space: normal; margin-bottom: 14px; }
+.wolf-dialog__list { flex-shrink: 1; }
+.wolf-dialog__buttons { flex-direction: row; justify-content: center; margin-top: 10px; }

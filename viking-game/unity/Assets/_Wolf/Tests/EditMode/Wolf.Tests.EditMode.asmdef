@@ -4,6 +4,7 @@
     "references": [
         "Wolf.Rules",
         "Wolf.Core",
+        "Wolf.Gameplay",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "Wolf.AI"
