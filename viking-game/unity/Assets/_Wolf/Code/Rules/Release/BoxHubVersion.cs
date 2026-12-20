@@ -12,6 +12,8 @@ namespace Wolf.Release
         /// <summary>Proposed in tech 1.3.1; confirmed when Box Hub learns the Wolf.</summary>
         public const string LibraryId = "3.0";
         public const string FileName = "version.txt";
+        /// <summary>Box Hub's sign that a folder holds the Wolf (as Dead Air's box-6.txt): in WolfOfTwoBloods_Data.</summary>
+        public const string MarkerName = "box-wolf-1.txt";
 
         public static string Line(int build)
         {

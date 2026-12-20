@@ -37,6 +37,7 @@ namespace Wolf.EditorTools
                 {
                     string line = Wolf.Release.BoxHubVersion.Line(BuildNumber(args));
                     File.WriteAllText(Path.Combine(args[i + 1], Wolf.Release.BoxHubVersion.FileName), line + "\n");
+                    File.WriteAllText(Path.Combine(args[i + 1], "WolfOfTwoBloods_Data", Wolf.Release.BoxHubVersion.MarkerName), line + "\n");
                     UnityEngine.Debug.Log("[Build] version " + line);
                 }
                 UnityEngine.Debug.Log("[Build] " + report.summary.result + ", " + scenes.Length + " scene(s), " + report.summary.totalSize / (1024 * 1024) + " MB, " + report.summary.totalTime);
