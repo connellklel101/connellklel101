@@ -127,8 +127,7 @@ namespace Wolf.UI
         {
             _latest = SessionFlow.Latest();
             MenuKit.Show(_continue, _latest != null);
-            _continue.EnableInClassList("wolf-button--primary", _latest != null);
-            _newGame.EnableInClassList("wolf-button--primary", _latest == null);
+            MenuKit.Show(_loadButton, SessionFlow.Slots().Count > 0); // nothing to load: no dead-end page
         }
 
         // ---- new game ----

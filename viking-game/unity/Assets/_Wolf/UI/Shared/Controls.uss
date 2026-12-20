@@ -29,7 +29,7 @@
     border-bottom-width: 3px; border-color: rgba(0, 0, 0, 0);
 }
 .wolf-tab:hover { color: var(--parchment); }
-.wolf-tab--active { color: var(--parchment); border-color: var(--ember); -unity-font-style: bold; }
+.wolf-tab--active { color: var(--parchment); border-color: var(--ember); } /* not bold: a wider label would shift the row */
 .wolf-tab-key { color: var(--ember); font-size: 20px; padding: 10px 12px; -unity-font-style: bold; }
 
 /* ---- rows: a label, a control, a cell per binding ---- */
@@ -44,7 +44,6 @@
 .wolf-row__control { width: 560px; flex-direction: row; align-items: center; justify-content: flex-end; }
 
 .wolf-cell { border-width: 2px; }
-.wolf-cell--off { color: rgb(110, 106, 98); border-color: rgb(60, 58, 54); }
 .wolf-row--focus .wolf-cell--focus { border-color: var(--ember); background-color: rgb(52, 40, 30); }
 
 /* ---- toggle ---- */
@@ -55,7 +54,7 @@
     border-width: 2px; border-color: var(--ember-dim); border-radius: 3px;
 }
 .wolf-toggle:checked .unity-toggle__checkmark { background-color: var(--ember); border-color: var(--ember); }
-.wolf-toggle .unity-toggle__text { color: var(--parchment); font-size: 22px; margin-left: 12px; min-width: 60px; }
+.wolf-toggle .unity-toggle__text { color: var(--parchment); font-size: 22px; margin-left: 12px; min-width: 60px; -unity-text-align: middle-right; }
 .wolf-toggle:focus .unity-toggle__checkmark { border-color: var(--parchment); }
 
 /* ---- slider ---- */
@@ -92,14 +91,20 @@
 .wolf-bind--locked { color: rgb(110, 106, 98); border-color: rgb(60, 58, 54); }
 .wolf-bind--conflict { color: var(--ember); border-color: rgb(200, 70, 50); }
 .wolf-bind-head { color: var(--parchment-dim); font-size: 18px; width: 220px; margin-left: 8px; -unity-text-align: middle-center; }
+.wolf-bind-head.wolf-bind--reset { width: 90px; }
 
 /* ---- panels and dialogs ---- */
 .wolf-dialog-layer {
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
     background-color: rgba(0, 0, 0, 0.6); align-items: center; justify-content: center;
 }
-.wolf-dialog { width: 760px; max-height: 80%; padding: 26px 30px; }
+.wolf-dialog { width: 760px; max-height: 80%; padding: 26px 30px; background-color: var(--iron); }
 .wolf-dialog .wolf-title { font-size: 32px; }
 .wolf-dialog__text { color: var(--parchment); font-size: 22px; white-space: normal; margin-bottom: 14px; }
 .wolf-dialog__list { flex-shrink: 1; }
 .wolf-dialog__buttons { flex-direction: row; justify-content: center; margin-top: 10px; }
+
+/* ---- refused cells: last, so they beat the button, binding and primary rules above ---- */
+.wolf-cell--off, .wolf-button--primary.wolf-cell--off:hover {
+    color: rgb(110, 106, 98); border-color: rgb(60, 58, 54); background-color: var(--iron);
+}

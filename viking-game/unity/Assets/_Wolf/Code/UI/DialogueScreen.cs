@@ -69,6 +69,7 @@ namespace Wolf.UI
             var bg = LineBackground;
             bg.a = x.SubtitleBackground / 100f;
             _line.style.backgroundColor = bg; // a player's value, so a runtime style (tech 5.15)
+            if (_captionText != null) _captionText.style.backgroundColor = bg; // captions are subtitles too
             if (!_speakerNames) _speaker.style.display = DisplayStyle.None;
         }
 

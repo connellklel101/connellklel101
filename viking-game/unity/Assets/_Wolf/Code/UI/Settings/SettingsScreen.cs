@@ -105,6 +105,9 @@ namespace Wolf.UI
             if (_menu != null) { _menuWasOn = _menu.enabled; _menu.Enable(); }
             _waitRelease = true; // the press that opened the screen must not act in it too
             _screen.RemoveFromClassList("wolf-hidden");
+            // Take UI Toolkit's focus off the menu behind: its focused button would still take Enter and navigation.
+            _screen.focusable = true;
+            _screen.Focus();
             ShowTab(0);
         }
 
@@ -225,7 +228,9 @@ namespace Wolf.UI
             var row = list[_focus];
             row.Root.AddToClassList("wolf-row--focus");
             var scroll = _dialogOpen ? _dialogList : _body;
-            if (scroll.contentContainer.Contains(row.Root)) scroll.ScrollTo(row.Root);
+            // Next frame: Unity 7's ScrollTo throws on rows built this frame (no layout yet).
+            var target = row.Root;
+            scroll.schedule.Execute(() => { if (scroll.contentContainer.Contains(target)) scroll.ScrollTo(target); });
             ShowHint();
         }
 

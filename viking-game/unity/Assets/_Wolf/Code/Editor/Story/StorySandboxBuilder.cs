@@ -31,10 +31,10 @@ namespace Wolf.EditorTools
         [MenuItem("Wolf/Sandboxes/Build Story Sandbox")]
         public static void Build()
         {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            // Load after NewScene: a new scene unloads unused assets, and a reference held across it saves as null.
             var panel = PanelSettingsAsset();
             var cutscenes = ImportCutscenes();
-
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
             cam.tag = "MainCamera";
             cam.transform.SetPositionAndRotation(new Vector3(0f, 2f, -6f), Quaternion.Euler(8f, 0f, 0f));

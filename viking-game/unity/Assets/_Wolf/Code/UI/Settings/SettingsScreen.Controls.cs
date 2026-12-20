@@ -31,7 +31,9 @@ namespace Wolf.UI
                 heads.Add(Head("Gamepad", false));
                 heads.Add(Head("", true));
                 _body.Add(heads);
-                foreach (var action in map.actions) AddBindingRows(action);
+                foreach (var action in map.actions)
+                    // Pointer plumbing (Point, Click, ScrollWheel) can't be usefully rebound: not listed.
+                    if (action.type != InputActionType.PassThrough || action.name == "Navigate") AddBindingRows(action);
             }
         }
 
@@ -43,25 +45,35 @@ namespace Wolf.UI
             return l;
         }
 
-        /// <summary>Pairs the action's n-th keyboard-and-mouse binding with its n-th gamepad binding, one row each, so
-        /// every binding (composite parts too) has a cell.</summary>
+        /// <summary>A row per binding slot: whole bindings pair the n-th keyboard-and-mouse one with the n-th gamepad
+        /// one ("Move" is the stick); a composite's parts get a row each ("Move up"), with no gamepad cell.</summary>
         void AddBindingRows(InputAction action)
         {
             var kbm = new List<int>();
             var pad = new List<int>();
+            var parts = new List<int>();
+            int composites = 0;
             var bindings = action.bindings;
             for (int i = 0; i < bindings.Count; i++)
-                if (!bindings[i].isComposite) (IsPad(bindings[i]) ? pad : kbm).Add(i);
+            {
+                if (bindings[i].isComposite) composites++;
+                else if (bindings[i].isPartOfComposite) parts.Add(i);
+                else (IsPad(bindings[i]) ? pad : kbm).Add(i);
+            }
+            string name = Named(action.name);
             for (int k = 0; k < Math.Max(kbm.Count, pad.Count); k++)
-                AddBindingRow(action, k < kbm.Count ? kbm[k] : -1, k < pad.Count ? pad[k] : -1, k);
+                AddBindingRow(action, k < kbm.Count ? kbm[k] : -1, k < pad.Count ? pad[k] : -1, k == 0 ? name : name + " (" + (k + 1) + ")");
+            foreach (int i in parts)
+            {
+                // Only when two composites share the action (arrows and WASD) does the label need the composite's name.
+                string label = name + " " + bindings[i].name + (composites > 1 ? " (" + CompositeOf(action, i) + ")" : "");
+                if (IsPad(bindings[i])) AddBindingRow(action, -1, i, label);
+                else AddBindingRow(action, i, -1, label);
+            }
         }
 
-        void AddBindingRow(InputAction action, int kbm, int pad, int slot)
+        void AddBindingRow(InputAction action, int kbm, int pad, string label)
         {
-            string label = Spaced(action.name);
-            if (kbm >= 0 && action.bindings[kbm].isPartOfComposite) label += " " + action.bindings[kbm].name + " (" + CompositeOf(action, kbm) + ")";
-            else if (slot > 0) label += " (" + (slot + 1) + ")";
-
             var root = new VisualElement();
             root.AddToClassList("wolf-row");
             var name = new Label(label);
@@ -154,6 +166,9 @@ namespace Wolf.UI
 
         static string Shown(InputAction action, int index)
         {
+            string path = action.bindings[index].effectivePath ?? "";
+            if (path.EndsWith("/delta")) return "Mouse";
+            if (path.EndsWith("/scroll")) return "Mouse wheel";
             string s = action.GetBindingDisplayString(index);
             return string.IsNullOrEmpty(s) ? "-" : s;
         }
@@ -167,9 +182,21 @@ namespace Wolf.UI
         static string NamesOf(List<InputAction> actions)
         {
             var names = new string[actions.Count];
-            for (int i = 0; i < names.Length; i++) names[i] = Spaced(actions[i].name);
+            for (int i = 0; i < names.Length; i++) names[i] = Named(actions[i].name);
             return string.Join(", ", names);
         }
+
+        /// <summary>An action's name for players: a few by hand, the rest spaced ("HeavyAttack" as "Heavy attack").</summary>
+        static string Named(string action) => action switch
+        {
+            "TabPrev" => "Previous tab",
+            "TabNext" => "Next tab",
+            "LockOn" => "Lock on",
+            "SwitchTarget" => "Switch target",
+            "HeavyAttack" => "Heavy attack",
+            _ when action.StartsWith("Option") && action.Length > 6 => "Choice " + action.Substring(6),
+            _ => Spaced(action),
+        };
 
         /// <summary>"HeavyAttack" as "Heavy Attack".</summary>
         static string Spaced(string name)

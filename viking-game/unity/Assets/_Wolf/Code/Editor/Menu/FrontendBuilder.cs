@@ -31,10 +31,11 @@ namespace Wolf.EditorTools
         [MenuItem("Wolf/Frontend/Build")]
         public static void Build()
         {
+            // Load after NewScene: a new scene unloads unused assets, and a reference held across it saves as null.
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var panel = StorySandboxBuilder.PanelSettingsAsset();
             var controls = Load<InputActionAsset>(ControlsPath);
             var dialog = Load<VisualTreeAsset>(Ui + "Shared/ConfirmDialog.uxml");
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             BuildShell(panel, controls, dialog);
             Backdrop();

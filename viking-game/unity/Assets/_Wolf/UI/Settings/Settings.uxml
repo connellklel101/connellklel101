@@ -10,7 +10,7 @@
                 <ui:VisualElement name="tabs" class="set-tabs" />
                 <ui:Label name="tab-next" text="E / RB" class="wolf-tab-key" />
             </ui:VisualElement>
-            <ui:ScrollView name="body" class="set-body" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden" focusable="false" />
+            <ui:ScrollView name="body" class="set-body" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden" focusable="false" />
             <ui:Label name="hint" class="wolf-hint set-hint" />
             <ui:VisualElement name="footer" class="set-footer" />
         </ui:VisualElement>

@@ -3,6 +3,6 @@
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
     background-color: rgba(0, 0, 0, 0.55); align-items: center; justify-content: center;
 }
-.pm-panel { width: 460px; padding: 26px 30px 18px 30px; align-items: stretch; }
+.pm-panel { background-color: var(--iron); width: 460px; padding: 26px 30px 18px 30px; align-items: stretch; }
 .pm-item { margin: 0 0 10px 0; }
 .pm-note { margin-top: 4px; -unity-text-align: middle-center; }

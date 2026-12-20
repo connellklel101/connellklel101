@@ -4,13 +4,12 @@
     <Style src="Frontend.uss" />
     <ui:VisualElement name="root" class="fe-root">
         <ui:VisualElement name="backdrop" class="fe-backdrop" picking-mode="Ignore" />
-        <ui:VisualElement name="glow" class="fe-glow" picking-mode="Ignore" />
 
         <ui:VisualElement name="page-title" class="fe-page">
             <ui:Label text="The Wolf of Two Bloods" class="fe-name" />
             <ui:Label text="Born of two peoples. Sworn to neither." class="fe-subtitle" />
             <ui:VisualElement class="fe-menu">
-                <ui:Button name="continue" text="Continue" class="wolf-button wolf-button--primary fe-item" />
+                <ui:Button name="continue" text="Continue" class="wolf-button fe-item" />
                 <ui:Button name="new-game" text="New Game" class="wolf-button fe-item" />
                 <ui:Button name="load" text="Load" class="wolf-button fe-item" />
                 <ui:Button name="settings" text="Settings" class="wolf-button fe-item" />
@@ -68,7 +67,7 @@
                 <ui:Label text="With thanks" class="fe-credits__head" />
                 <ui:Label text="To everyone who played the early builds and told us the truth" class="fe-credits__line" />
                 <ui:Label text="Thank you for playing" class="fe-credits__title fe-credits__end" />
-                <ui:VisualElement class="fe-credits__pad" />
+                <ui:VisualElement class="fe-credits__tail" />
             </ui:ScrollView>
             <ui:VisualElement class="fe-footer">
                 <ui:Button name="credits-back" text="Back" class="wolf-button" />

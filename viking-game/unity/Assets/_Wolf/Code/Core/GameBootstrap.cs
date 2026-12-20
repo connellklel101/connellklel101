@@ -19,11 +19,14 @@ namespace Wolf.Core
         {
             if (Services.Has<StoryService>()) return;
             var bus = Services.Events;
+            // WOLF_DATA keeps an automated run's saves and profile.json out of the player's own folder.
+            string data = System.Environment.GetEnvironmentVariable("WOLF_DATA");
+            if (string.IsNullOrEmpty(data)) data = Application.persistentDataPath;
             Services.Register(new GameModeService(bus));
             Services.Register(new StoryService(bus));
-            Services.Register(new SaveService(Application.persistentDataPath));
+            Services.Register(new SaveService(data));
             Services.Register(new HitStopService());
-            var settings = new SettingsService(bus, Application.persistentDataPath);
+            var settings = new SettingsService(bus, data);
             Services.Register(settings);
             var audio = new AudioVolumes();
             audio.SetAll(settings.Current.Audio); // before the first sound, ahead of SettingsApplier

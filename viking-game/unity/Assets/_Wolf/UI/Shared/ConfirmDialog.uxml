@@ -4,7 +4,7 @@
     <ui:VisualElement name="dialog" class="wolf-panel wolf-dialog">
         <ui:Label name="message" class="wolf-dialog__text" />
         <ui:VisualElement class="wolf-dialog__buttons">
-            <ui:Button name="yes" class="wolf-button wolf-button--primary" />
+            <ui:Button name="yes" class="wolf-button" />
             <ui:Button name="no" class="wolf-button" />
         </ui:VisualElement>
     </ui:VisualElement>

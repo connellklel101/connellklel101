@@ -5,7 +5,7 @@
     <ui:VisualElement name="root" class="pm-root wolf-hidden">
         <ui:VisualElement name="menu" class="wolf-panel pm-panel">
             <ui:Label text="Paused" class="wolf-title" />
-            <ui:Button name="resume" text="Resume" class="wolf-button wolf-button--primary pm-item" />
+            <ui:Button name="resume" text="Resume" class="wolf-button pm-item" />
             <ui:Button name="settings" text="Settings" class="wolf-button pm-item" />
             <ui:Button name="reload" text="Reload checkpoint" class="wolf-button pm-item" />
             <ui:Button name="save" text="Save" class="wolf-button pm-item" />

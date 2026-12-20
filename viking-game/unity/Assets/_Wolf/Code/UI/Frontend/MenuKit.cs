@@ -27,7 +27,14 @@ namespace Wolf.UI
         public static void MoveSounds(VisualElement root) => root.RegisterCallback<NavigationMoveEvent>(_ => Sound(UiSound.Move));
 
         /// <summary>Focuses next frame: an element just shown has no layout yet and can't take focus.</summary>
-        public static void FocusSoon(VisualElement e) => e?.schedule.Execute(() => e.Focus());
+        public static void FocusSoon(VisualElement e)
+        {
+            if (e == null) return;
+            // Retried for up to a second: on a scene's first frames the panel isn't ready and Focus() does nothing.
+            int tries = 0;
+            e.schedule.Execute(() => { tries++; e.Focus(); })
+                .Every(50).Until(() => tries >= 20 || (tries > 0 && e.focusController?.focusedElement == e));
+        }
 
         public static void Show(VisualElement e, bool on) => e.EnableInClassList("wolf-hidden", !on);
     }

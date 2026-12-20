@@ -102,8 +102,9 @@ namespace Wolf.UI
             MenuKit.Show(_save, !valhalla); // tech 5.18: a Valhalla run has no manual saves and no reloads
             MenuKit.Show(_reload, !valhalla);
             _save.SetEnabled(canSave);
-            _reload.SetEnabled(SessionFlow.Latest("checkpoint") != null);
-            _note.text = canSave ? "" : "You can't save in the middle of a scene or a fight.";
+            bool noCheckpoint = !valhalla && SessionFlow.Latest("checkpoint") == null;
+            _reload.SetEnabled(!noCheckpoint);
+            _note.text = ((canSave ? "" : "You can't save during a scene or a fight. ") + (noCheckpoint ? "No checkpoint yet." : "")).Trim();
             MenuKit.Show(_root, true);
             MenuKit.Sound(UiSound.Select);
             MenuKit.FocusSoon(_resume);

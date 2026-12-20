@@ -28,8 +28,8 @@
 .dlg-option--locked .dlg-option-text, .dlg-option--locked .dlg-option-num { color: rgb(110, 106, 98); }
 .dlg-option-reason { color: rgb(150, 110, 90); font-size: 18px; margin-left: 10px; }
 
-.dlg-caption { position: absolute; left: 10%; right: 10%; bottom: 120px; align-items: center; }
-.dlg-caption-text { color: var(--parchment); font-size: 30px; white-space: normal; -unity-text-align: middle-center; background-color: rgba(0, 0, 0, 0.55); padding: 12px 20px; border-radius: 4px; }
+.dlg-caption { position: absolute; left: 20%; right: 20%; bottom: 120px; align-items: center; }
+.dlg-caption-text { color: var(--parchment); font-size: 30px; white-space: normal; -unity-text-align: middle-center; padding: 12px 20px; border-radius: 4px; } /* backing: DialogueScreen, from the subtitle background setting */
 
 .dlg-skip { position: absolute; right: 48px; bottom: 48px; width: 120px; height: 8px; background-color: var(--ember-dim); border-radius: 4px; }
 .dlg-skip-fill { height: 100%; width: 0; background-color: var(--ember); border-radius: 4px; }

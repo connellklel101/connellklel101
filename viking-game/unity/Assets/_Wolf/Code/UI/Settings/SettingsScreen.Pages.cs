@@ -84,7 +84,7 @@ namespace Wolf.UI
             OnOff("Vignette", "Darkens the edges of the picture.", () => Gx.Vignette, v => Gx.Vignette = v);
             Range("Brightness", "Lifts or deepens the dark parts of the picture.", -50, 50, 5, () => Gx.Brightness, v => Gx.Brightness = v,
                 v => v > 0 ? "+" + v : v.ToString());
-            Range("Field of view", "How wide the camera sees.", 50, 80, 1, () => Gx.FieldOfView, v => Gx.FieldOfView = v, v => v + " deg");
+            Range("Field of view", "How wide the camera sees.", 50, 80, 1, () => Gx.FieldOfView, v => Gx.FieldOfView = v, v => v + "\u00b0");
             OnOff("FPS counter", "Shows frames a second in a corner.", () => Gx.FpsCounter, v => Gx.FpsCounter = v);
         }
 
