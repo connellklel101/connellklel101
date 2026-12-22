@@ -128,6 +128,88 @@ namespace Wolf.Tests
         }
 
         [UnityTest]
+        public IEnumerator OnOneKneeTheSkirtLiesAlongTheLegs()
+        {
+            var pose = Person();
+            Watch(5);
+            yield return PlayWait.Frames(30);
+            var rig = pose.GetComponentInChildren<Animator>();
+            pose.gameObject.AddComponent<StagedPose>().Late = () => pose.Kneel(0);
+            yield return PlayWait.Frames(60);
+            float knee = Mathf.Max(rig.GetBoneTransform(HumanBodyBones.LeftLowerLeg).position.y, rig.GetBoneTransform(HumanBodyBones.RightLowerLeg).position.y);
+            for (int i = 0; i < Kirtle.Panels; i++)
+            {
+                var leg = rig.GetBoneTransform(i < Kirtle.Panels / 2 ? HumanBodyBones.LeftUpperLeg : HumanBodyBones.RightUpperLeg);
+                var panel = rig.GetComponentsInChildren<Transform>().First(t => t.name == "Skirt " + (Kirtle.Flaps + i));
+                Assert.Less(Quaternion.Angle(panel.rotation, leg.rotation), 8, "panel " + i + " lies on its leg, knee at " + knee);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ATunicHangsClearOfTheLegsAndComesToRest()
+        {
+            var pose = Person();
+            Watch(5);
+            yield return PlayWait.Frames(30);
+            var skirt = pose.GetComponent<Kirtle>();
+            var body = pose.GetComponentInChildren<SkinnedMeshRenderer>();
+            Assert.IsTrue(skirt && skirt.Hanging, "near the camera the skirt hangs by itself");
+            Assert.AreEqual(body.sharedMesh.bindposeCount, body.bones.Length);
+            var still = Enumerable.Range(0, Kirtle.Panels).Select(skirt.Lean).ToArray();
+            float swing = 0, late = 0;
+            for (int i = 0; i < 260; i++)
+            {
+                if (i < 110) _root.transform.position += Vector3.forward * (3.2f / 60);
+                yield return null;
+                for (int k = 0; k < Kirtle.Panels; k++)
+                {
+                    float lean = skirt.Lean(k);
+                    Assert.GreaterOrEqual(lean, skirt.Least(k) - .01f, "never inside a thigh");
+                    Assert.Less(lean, 140);
+                    if (i < 110) swing = Mathf.Max(swing, Mathf.Abs(lean - still[k]));
+                    if (i > 230) late = Mathf.Max(late, Mathf.Abs(lean - still[k]));
+                }
+            }
+            Assert.Greater(swing, 12, "the stride lifts it");
+            Assert.Less(late, 8, "and it hangs down again");
+            Object.Destroy(Camera.main.gameObject);
+            Watch(40);
+            yield return PlayWait.Frames(3);
+            Assert.IsFalse(skirt.Hanging, "far off it costs nothing");
+            Assert.AreEqual(body.sharedMesh.bindposeCount, body.bones.Length);
+        }
+
+        [UnityTest]
+        public IEnumerator EyesGoFirstAndTheHeadFollows()
+        {
+            var pose = Person();
+            var eye = Watch(3);
+            var walker = _root;
+            var other = Person();
+            _root.transform.SetParent(walker.transform.parent);
+            _root.transform.position = walker.transform.position + walker.transform.forward * 1.6f;
+            var friend = _root;
+            _root = walker;
+            pose.Listener = other;
+            yield return PlayWait.Frames(120);
+            friend.transform.position = walker.transform.position + new Vector3(1.1f, 0, 1.3f);
+            float most = 0, after = 0, jump = 0;
+            for (int i = 0; i < 150; i++)
+            {
+                yield return null;
+                var gaze = pose.Gaze;
+                Assert.LessOrEqual(Mathf.Abs(gaze.x), 12.01f, "never rolled into a corner");
+                Assert.That(gaze.y, Is.InRange(-4.01f, 6.01f));
+                if (i < 8) most = Mathf.Max(most, gaze.x);
+                if (i > 110) { after += gaze.x / 39; jump = Mathf.Max(jump, Mathf.Abs(gaze.x)); }
+            }
+            Object.Destroy(friend);
+            Assert.Greater(most, 9, "the eyes are there within an eighth of a second");
+            Assert.Less(Mathf.Abs(after), 3, "and back in the middle once the head has come round");
+            Assert.Less(jump, 7);
+        }
+
+        [UnityTest]
         public IEnumerator ABraidSwingsAndNeverGoesThroughTheBack()
         {
             var pose = Person(groom: "EydisHair");

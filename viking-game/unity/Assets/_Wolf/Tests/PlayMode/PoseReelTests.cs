@@ -25,13 +25,23 @@ namespace Wolf.Tests
         void LateUpdate() => Late?.Invoke();
     }
 
+    /// <summary>Sits or mounts someone where the game's scenes do it: after the body's own pose, before the cloth's.</summary>
+    [DefaultExecutionOrder(500)]
+    public sealed class StagedPose : MonoBehaviour
+    {
+        public Action Late;
+        void LateUpdate() => Late?.Invoke();
+    }
+
     /// <summary>
-    /// Contact sheets of every body motion: a row from the side and a row from the front quarter, eight moments each.
+    /// Contact sheets of every body motion: a row from the side, one from the front quarter and one from where the player's
+    /// camera follows, eight moments each.
     /// Set WOLF_POSE_REEL to a folder; WOLF_POSE_ONLY (comma separated) picks motions.
     /// </summary>
     public sealed class PoseReelTests
     {
-        const int Cells = 8, W = 230, H = 330;
+        const int Cells = 8;
+        static readonly int W = Environment.GetEnvironmentVariable("WOLF_POSE_LARGE") == null ? 230 : 460, H = W * 33 / 23;
         string _folder;
         Camera _camera;
         RenderTexture _rt;
@@ -63,7 +73,7 @@ namespace Wolf.Tests
         {
             var only = Environment.GetEnvironmentVariable("WOLF_POSE_ONLY");
             if (!string.IsNullOrEmpty(only) && !only.Split(',').Any(name.StartsWith)) yield break;
-            var sheet = new Texture2D(W * Cells, H * 2, TextureFormat.RGB24, false);
+            var sheet = new Texture2D(W * Cells, H * 3, TextureFormat.RGB24, false);
             int frame = 0, cell = 0;
             var hook = subject.gameObject.AddComponent<AfterPose>();
             hook.Late = () =>
@@ -71,16 +81,16 @@ namespace Wolf.Tests
                 drive?.Invoke(frame);
                 if (frame >= warm && cell < Cells && (frame - warm) % every == 0)
                 {
-                    for (int row = 0; row < 2; row++)
+                    for (int row = 0; row < 3; row++)
                     {
-                        var focus = subject.position + Vector3.up * (.93f + low);
-                        var from = Quaternion.Euler(4, subject.eulerAngles.y + (row == 0 ? 90 : 148), 0) * Vector3.back;
-                        _camera.orthographicSize = size;
+                        var focus = subject.position + Vector3.up * (.93f + low + (row == 2 ? .1f : 0));
+                        var from = Quaternion.Euler(row == 2 ? 13 : 4, subject.eulerAngles.y + (row == 0 ? 90 : row == 1 ? 148 : 12), 0) * Vector3.back;
+                        _camera.orthographicSize = row == 2 ? size * .72f : size;
                         _camera.transform.SetPositionAndRotation(focus + from * 6, Quaternion.LookRotation(-from));
                         _camera.Render();
                         var old = RenderTexture.active;
                         RenderTexture.active = _rt;
-                        sheet.ReadPixels(new Rect(0, 0, W, H), cell * W, row == 0 ? H : 0, false);
+                        sheet.ReadPixels(new Rect(0, 0, W, H), cell * W, (2 - row) * H, false);
                         RenderTexture.active = old;
                     }
                     cell++;
@@ -103,6 +113,89 @@ namespace Wolf.Tests
         {
             float phrase = Mathf.Repeat(t, 3.1f);
             return phrase > 2.3f ? 0 : Mathf.Clamp01(.45f + .5f * Mathf.Sin(t * 23f) * Mathf.Sin(t * 5.3f));
+        }
+
+        /// <summary>Close-ups of the main faces while someone walks past them: ahead, from the quarter, and the eyes. Set WOLF_FACE_REEL to a folder.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Faces()
+        {
+            _folder = Environment.GetEnvironmentVariable("WOLF_FACE_REEL");
+            if (string.IsNullOrEmpty(_folder)) Assert.Ignore("Set WOLF_FACE_REEL to a folder.");
+            Directory.CreateDirectory(_folder);
+            Services.TryGet(out _was);
+            yield return SceneManager.LoadSceneAsync("S_traversal", LoadSceneMode.Additive);
+            float clock = Time.captureDeltaTime;
+            Time.captureDeltaTime = 1f / 60;
+            _modes = new GameModeService(new EventBus());
+            Services.Register(_modes);
+            const int size = 512;
+            _rt = new RenderTexture(size, size, 24) { antiAliasing = 4 };
+            _camera = new GameObject("Face camera").AddComponent<Camera>();
+            _camera.nearClipPlane = .05f;
+            _camera.targetTexture = _rt;
+            _camera.enabled = false;
+            var made = new List<GameObject>();
+            try
+            {
+                var player = Object.FindAnyObjectByType<UlfrPose>();
+                player.GetComponentInParent<PlayerCombat>().enabled = false;
+                player.GetComponentInParent<LocomotionMotor>().Teleport(new Vector3(0, 0, -4), Quaternion.Euler(0, 150, 0));
+                var passer = Civilian("Fyrdman", new Vector3(0, 0, -20), 0);
+                made.Add(passer.transform.parent.gameObject);
+                foreach (string name in new[] { "Ulfr", "Eydis", "Bjarki", "Grim", "Waldric" })
+                {
+                    var who = name == "Ulfr" ? player : Civilian(name, new Vector3(0, 0, -4), 150);
+                    if (who != player)
+                    {
+                        player.GetComponentInParent<LocomotionMotor>().Teleport(new Vector3(-9, 0, 9), Quaternion.identity);
+                        made.Add(who.transform.parent.gameObject);
+                    }
+                    who.Listener = passer;
+                    var head = who.GetComponent<Animator>().GetBoneTransform(HumanBodyBones.Head);
+                    var sheet = new Texture2D(size * 6, size * 3, TextureFormat.RGB24, false);
+                    int frame = 0, cell = 0;
+                    var hook = who.gameObject.AddComponent<AfterPose>();
+                    hook.Late = () =>
+                    {
+                        // Two steps to one side, a stand, and across to the other.
+                        float along = frame < 70 ? 0 : Mathf.Clamp01((frame - 70) / 20f) * 1.1f - Mathf.Clamp01((frame - 130) / 26f) * 2.2f;
+                        passer.transform.parent.position = who.transform.position + who.transform.forward * 1.9f + who.transform.right * along;
+                        if (frame >= 62 && (frame - 62) % 20 == 0 && cell < 6)
+                        {
+                            for (int row = 0; row < 3; row++)
+                            {
+                                var focus = head.position + who.transform.up * (row == 2 ? .075f : .09f) + who.transform.forward * .06f;
+                                var from = Quaternion.Euler(row == 1 ? 14 : 2, who.transform.eulerAngles.y + (row == 1 ? 142 : 180), 0) * Vector3.back;
+                                _camera.fieldOfView = row == 2 ? 9 : 24;
+                                _camera.transform.SetPositionAndRotation(focus + from * .85f, Quaternion.LookRotation(-from));
+                                _camera.Render();
+                                var old = RenderTexture.active;
+                                RenderTexture.active = _rt;
+                                sheet.ReadPixels(new Rect(0, 0, size, size), cell * size, (2 - row) * size, false);
+                                RenderTexture.active = old;
+                            }
+                            cell++;
+                        }
+                        frame++;
+                    };
+                    while (cell < 6) yield return null;
+                    sheet.Apply();
+                    File.WriteAllBytes(Path.Combine(_folder, name + ".png"), sheet.EncodeToPNG());
+                    Object.Destroy(hook);
+                    Object.Destroy(sheet);
+                    if (who != player) who.transform.parent.gameObject.SetActive(false);
+                }
+            }
+            finally
+            {
+                Time.captureDeltaTime = clock;
+                Services.Unregister(_modes);
+                if (_was != null) Services.Register(_was);
+                foreach (var g in made) if (g) Object.Destroy(g);
+                Object.Destroy(_camera.gameObject);
+                _rt.Release();
+                SceneManager.UnloadSceneAsync("S_traversal");
+            }
         }
 
         [UnityTest, Timeout(900000)]
@@ -298,11 +391,21 @@ namespace Wolf.Tests
                 yield return Strip("45_folk_walk", man.transform, 70, 7, f => walker.position += walker.forward * (1.25f / 60));
                 walker.SetPositionAndRotation(new Vector3(6.5f, 0, -7.6f), Quaternion.identity);
                 yield return Strip("46_folk_turn", man.transform, 30, 6, f => { if (f >= 30 && f < 66) walker.Rotate(0, 90f / 36, 0); });
-                yield return Strip("47_sit", man.transform, 10, 20, f => man.Sit(.3f, man.transform.TransformPoint(-.2f, .72f, .42f), man.transform.TransformPoint(.2f, .72f, .42f)));
+                var staged = man.gameObject.AddComponent<StagedPose>();
+                staged.Late = () => man.Sit(.3f, man.transform.TransformPoint(-.2f, .72f, .42f), man.transform.TransformPoint(.2f, .72f, .42f));
+                yield return Strip("47_sit", man.transform, 10, 20);
+                var horse = new GameObject("Reel horse").transform;
+                horse.SetParent(walker, false);
+                horse.localPosition = new Vector3(0, -.8f, 0);
+                walker.position += Vector3.up * .8f;
+                staged.Late = () => man.Ride(horse, 0);
+                yield return Strip("49_ride", man.transform, 10, 9, f => walker.position += walker.forward * (4f / 60) + Vector3.up * (.012f * Mathf.Sin(f * .25f)));
+                walker.position -= Vector3.up * .8f;
+                Object.Destroy(staged);
                 yield return Strip("48_reach", man.transform, 10, 12, f => man.CatchWrist(man.transform.TransformPoint(.2f, 1.15f, .55f)));
 
                 // What one body costs.
-                foreach (var actor in new[] { pose, speaker })
+                foreach (var actor in new MonoBehaviour[] { pose, speaker, pose.GetComponent<Kirtle>() })
                 {
                     var tick = (Action)Delegate.CreateDelegate(typeof(Action), actor, "LateUpdate");
                     for (int i = 0; i < 300; i++) tick(); // warm: the first touch of a collider makes its wrapper
@@ -315,7 +418,7 @@ namespace Wolf.Tests
                         best = Math.Min(best, (System.Diagnostics.Stopwatch.GetTimestamp() - from) * 1e6 / System.Diagnostics.Stopwatch.Frequency / 100);
                     }
                     long bytes = GC.GetAllocatedBytesForCurrentThread() - before;
-                    _log.Add($"{actor.name}: {best:F2} us a pose, {bytes} B in 4000 poses");
+                    _log.Add($"{actor.name} {actor.GetType().Name}: {best:F2} us a pose, {bytes} B in 4000 poses");
                 }
                 File.WriteAllLines(Path.Combine(_folder, "reel.txt"), _log);
             }

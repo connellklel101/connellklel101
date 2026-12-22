@@ -51,7 +51,7 @@ namespace Wolf.Player
         MeshRenderer _eyes;
         MaterialPropertyBlock _lid;
         System.Random _blinks;
-        float _untilBlink, _irisRow;
+        float _untilBlink, _irisRow, _blinkTime = .24f;
         int _lidFrame = -1;
 
         internal UlfrPose Listener;
@@ -60,16 +60,49 @@ namespace Wolf.Player
         void Blink(float dt, bool dead)
         {
             _untilBlink -= dt;
-            if (_untilBlink < -.24f) _untilBlink = 2.4f + 3.2f * (float)_blinks.NextDouble();
+            if (_untilBlink < -_blinkTime)
+            {
+                // Mostly every few seconds, sometimes long apart, and now and then two together.
+                _untilBlink = Chance < .13f ? .09f : 1.5f + 6.5f * Chance * Mathf.Sqrt(Chance);
+                _blinkTime = .2f + .08f * Chance;
+            }
             // Eight columns per iris. The upper lid drops faster than it rises.
             float t = -_untilBlink;
-            int frame = dead ? 7 : t <= 0 ? 0 : Mathf.RoundToInt(7 * Mathf.Clamp01(Mathf.Min(t / .075f, (.24f - t) / .13f)));
-            if (_blinkShape>=0) _face.SetBlendShapeWeight(_blinkShape,100f*frame/7f);
+            int frame = dead ? 7 : t <= 0 ? 0 : Mathf.RoundToInt(7 * Mathf.Clamp01(Mathf.Min(t / .075f, (_blinkTime - t) / (_blinkTime - .11f))));
+            if (_blinkShape>=0) _face.SetBlendShapeWeight(_blinkShape,Mathf.Min(100, 100f*frame/7f + (_ball != null ? Mathf.Max(0, _shown.y) * 2.2f : 0)));
             if (frame == _lidFrame) return;
             _lidFrame = frame;
             _lid.SetVector("_BaseMap_ST", new Vector4(.125f, .25f, frame * .125f, _irisRow));
             _eyes.SetPropertyBlock(_lid);
         }
+
+        // The eyes go first and the head comes after them; once it has, they are back in the middle.
+        const float WideLook = 12;
+        Vector2 _gaze, _shown, _dart;
+        float _nextDart;
+        MaterialPropertyBlock _ball; // of someone whose eyes are modelled with the face
+
+        void Look(Vector2 lead, bool met, float dt)
+        {
+            if ((Voices.Eye - transform.position).sqrMagnitude > 144) return;
+            _nextDart -= dt;
+            if (_nextDart <= 0)
+            {
+                // Eyes never rest quite still: over a face from eye to eye to mouth, else a hair to one side.
+                _nextDart = .25f + 1.9f * Chance * Chance;
+                _dart = new Vector2((Chance * 2 - 1) * 1.8f, met ? Chance * 2.4f - .4f : (Chance * 2 - 1) * .9f);
+            }
+            var to = Turned(lead + _dart);
+            if (Mathf.Abs(to.x - _gaze.x) > 8 && _untilBlink > .5f && Chance < .35f) _untilBlink = .02f;
+            _gaze = Vector2.MoveTowards(_gaze, to, 380 * dt);
+            if ((_gaze - _shown).sqrMagnitude < .02f) return;
+            _shown = _gaze;
+            if (_ball != null) { _ball.SetVector("_Gaze", _gaze); _face.SetPropertyBlock(_ball); }
+            else { _lid.SetVector("_Gaze", _gaze); _eyes.SetPropertyBlock(_lid); }
+        }
+
+        internal Vector2 Gaze => _shown;
+        internal static Vector2 Turned(Vector2 look) => new Vector2(Mathf.Clamp(look.x, -WideLook, WideLook), Mathf.Clamp(look.y, -4, 6));
 
         SkinnedMeshRenderer _face;
         int _speech, _blinkShape=-1, _lipShape=-1;
@@ -199,6 +232,7 @@ namespace Wolf.Player
                 body.SetBlendShapeWeight(fitted.GetBlendShapeIndex("Reserve" + first), mix);
                 body.SetBlendShapeWeight(fitted.GetBlendShapeIndex("Reserve" + second), 100 - mix);
             }
+            bool coated = false;
             foreach (var coat in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
                 if (coat == body || !coat.sharedMesh) continue;
@@ -206,11 +240,13 @@ namespace Wolf.Player
                 {
                     bool ankle = coat.name is "Dress" or "Habit";
                     if (ankle) _skirts = 1;
+                    coated = true;
                     Drape.Hang(GetComponent<Animator>(), coat, ankle);
                 }
                 int cut = coat.sharedMesh.GetBlendShapeIndex("Cut" + seed % 8);
                 if (cut >= 0) coat.SetBlendShapeWeight(cut, 70 + seed / 8 % 31);
             }
+            Kirtle.Hang(GetComponent<Animator>(), body, coated);
             var mesh = Resources.Load<Mesh>("WinterPelt");
             if (!mesh) return;
             int fit = mesh.GetBlendShapeIndex(fitted.name);
@@ -229,6 +265,7 @@ namespace Wolf.Player
             props.SetVector("_BaseMap_ST", body.sharedMaterial.GetVector("_BaseMap_ST"));
             fur.SetPropertyBlock(props);
             if (fit >= 0) fur.SetBlendShapeWeight(fit, 100);
+            if (TryGetComponent(out Kirtle kirtle)) kirtle.Fleece(fur);
             var lod = fleece.AddComponent<LODGroup>();
             lod.SetLODs(new[] { new LOD(.35f, new Renderer[] { fur }) });
             lod.RecalculateBounds();
@@ -283,6 +320,12 @@ namespace Wolf.Player
                 "Bjarki" or "Hrolf" or "Eadwulf" => .25f,
                 _ => 0f
             };
+            if (body.sharedMesh.name == "Eydis")
+            {
+                _ball = new MaterialPropertyBlock();
+                _ball.SetVector("_Eyes", new Vector4(3624 / 4096f, 3624 / 4096f, 460 / 4096f)); // as eydis.py lays them out
+                _face.SetPropertyBlock(_ball);
+            }
             Blink(0f, false);
             eyes.transform.SetParent(_head,true);
             if (!Groom && !FittedEyes && !Companion)
@@ -780,7 +823,7 @@ namespace Wolf.Player
         {
             // The scabbard rides the belt. Clear the left thigh as the knee turns out in a crouch.
             var belt=_hips.position-_hips.parent.TransformPoint(_rest);
-            _gear.Pivot.SetPositionAndRotation(transform.TransformPoint(-.265f-.05f*_crouch,.98f,.06f)+belt,
+            _gear.Pivot.SetPositionAndRotation(transform.TransformPoint(-.271f-.05f*_crouch,.98f,.06f)+belt,
                 Quaternion.LookRotation(-transform.forward*.72f-transform.up*.66f-transform.right*.11f,transform.right));
             if(_grip)_grip.localPosition=_gripRest;
             var steel=_gear.Blade.transform;

@@ -341,7 +341,7 @@ namespace Wolf.World
 
         /// <summary>One wisp of a warm breath in cold air.</summary>
         public static void Breath(V mouth, V facing, V going, float strong) =>
-            Emit(One.Puffs, mouth + R.insideUnitSphere * .008f, going + facing * R.Range(.45f, .8f) + V.down * .05f + R.insideUnitSphere * .05f, R.Range(.26f, .42f), R.Range(.8f, 1.5f), new Color(.93f, .95f, .98f, .24f * strong), R.Range(0, 360f));
+            Emit(One.Puffs, mouth + R.insideUnitSphere * .008f, going + facing * R.Range(.45f, .8f) + V.down * .05f + R.insideUnitSphere * .05f, R.Range(.20f, .40f), R.Range(.7f, 1.3f), new Color(.93f, .95f, .98f, .07f * strong), R.Range(0, 360f));
 
         /// <summary>A speck of dust hanging in a room; the light that falls on it decides whether it shows.</summary>
         internal static void Mote(V about) =>

@@ -628,6 +628,7 @@ namespace Wolf.Player
             target += new Vector2(_lookToX, _lookToY) * (wander * _still);
             _attention.x = _lookX.To(target.x, 6.5f, dt);
             _attention.y = _lookY.To(target.y, 6.5f, dt);
+            Look(TableSide != 0 ? target : target - _attention, hold > .3f, dt);
         }
 
         // ---- Company ----

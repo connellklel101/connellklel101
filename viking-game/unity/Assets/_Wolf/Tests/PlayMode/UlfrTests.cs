@@ -10,7 +10,7 @@ namespace Wolf.Tests
 {
     // A coroutine resumes between WeaponSwing.Update and UlfrPose.LateUpdate.
     // Sample both after the hands and visible blade have caught up to the combat pivot.
-    [DefaultExecutionOrder(500)]
+    [DefaultExecutionOrder(950)] // and after the skirt has settled (Kirtle, 900)
     public sealed class PoseSample : MonoBehaviour
     {
         public Matrix4x4 Blade, Shield, LocalBody;

@@ -71,6 +71,8 @@ Shader "Wolf/Person"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             TEXTURE2D(_SkinMask); SAMPLER(sampler_SkinMask);
+            #include "Eye.hlsl"
+            float4 _Eyes;   // where a modelled eye lies in the skin's picture: corner and size; nothing for painted ones
 
             // What skin shows beyond plain cloth-like shading: red light travels furthest under it, past the shadow's edge.
             half3 Under(Light light,half3 n)
@@ -84,6 +86,28 @@ Shader "Wolf/Person"
             half4 Person(InputData inputData,SurfaceData s,float2 uv)
             {
                 half skin=SAMPLE_TEXTURE2D(_SkinMask,sampler_SkinMask,uv).r;
+                half3 gleam=0;
+                float2 ball=(uv-_Eyes.xy)/max(_Eyes.z,1e-5)*2-1,ux=ddx(uv),uy=ddy(uv);
+                if(_Eyes.z>0 && all(abs(ball)<1))
+                {
+                    // Rings about the pupil, 82 degrees to the rim.
+                    EyeFrame f=FrameOf(inputData.positionWS,uv,inputData.viewDirectionWS);
+                    float2 slide=float2(_Gaze.x*f.side,-_Gaze.y)/82;
+                    float2 at=uv-slide*(1-smoothstep(.4,.95,length(ball)))*_Eyes.z*.5;
+                    s.albedo=SAMPLE_TEXTURE2D_GRAD(_BaseMap,sampler_BaseMap,at,ux,uy).rgb*_BaseColor.rgb;
+                    skin=0;
+                    float2 off=(ball-slide)*82/26.6;
+                    half3 n=normalize(inputData.normalWS+(f.along*off.x+f.up*off.y)*(.22*(1-smoothstep(.9,1.15,length(off)))));
+                    half3 up=SampleSH(half3(0,1,0));
+                    gleam=Gleam(n,inputData.viewDirectionWS,up*.8+_MainLightColor.rgb*.05,inputData.positionWS)*(1-smoothstep(.75,1.05,length(off)));
+                }
+                // The underside of a lifted skirt is stretched past its own normals. It is dark in there, and must not gleam like a rim.
+                float3 face=cross(ddx(inputData.positionWS),ddy(inputData.positionWS));
+                face*=(dot(face,inputData.viewDirectionWS)<0?-1:1)*rsqrt(max(dot(face,face),1e-20));
+                half fold=lerp(.2,1,smoothstep(-.15,.45,dot(face,inputData.geometricNormalWS)));
+                s.albedo*=fold;
+                s.occlusion*=fold;
+                inputData.normalWS=normalize(inputData.normalWS-2*inputData.viewDirectionWS*min(0,dot(inputData.normalWS,inputData.viewDirectionWS)+.12));
                 s.smoothness=lerp(s.smoothness,min(s.smoothness,.47),skin);
                 half4 colour=UniversalFragmentPBR(inputData,s);
                 half3 n=inputData.normalWS,v=inputData.viewDirectionWS;
@@ -105,7 +129,7 @@ Shader "Wolf/Person"
                 half near=1-smoothstep(4,11,distance(inputData.positionWS,_WorldSpaceCameraPos));
                 half fill=saturate(.30+.70*dot(broad,normalize(v+half3(0,.45,0))))*near*lerp(.16,.42,skin)*s.occlusion;
                 half3 extra=under*skin+nap+sky*fill*lerp(1,half3(1.05,1,.95),skin);
-                colour.rgb+=s.albedo*extra;
+                colour.rgb+=s.albedo*extra+gleam;
                 return colour;
             }
             #define UniversalFragmentPBR(a,b,c,d,e,f,g,h,i) Person(a,b,input.uv)

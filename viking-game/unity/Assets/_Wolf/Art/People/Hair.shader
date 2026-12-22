@@ -95,7 +95,6 @@ Shader "Wolf/Hair"
             {
                 s.smoothness=min(s.smoothness,.18);
                 s.metallic=0;
-                half4 colour=UniversalFragmentPBR(inputData,s);
                 half3 n=inputData.normalWS,v=inputData.viewDirectionWS;
                 float3 px=ddx(inputData.positionWS),py=ddy(inputData.positionWS);
                 float3 face=normalize(cross(px,py)+float3(0,1e-20,0));
@@ -103,6 +102,15 @@ Shader "Wolf/Hair"
                 float3 run=cross(face,px)*dv.y-cross(face,py)*dv.x;
                 run-=n*dot(run,n);
                 float size=dot(run,run);
+                // Hair does not begin on a line: over its first few millimetres it thins out, no two locks alike. Only near
+                // by, where that is more than a pixel or two.
+                float steep=sqrt(max(size,1e-18))/max(length(cross(px,py)),1e-12);   // of v, for a metre
+                float stem=(uv.y-.05)/steep;
+                float reach=min(.015,.24/steep)*(1-smoothstep(3,6,distance(inputData.positionWS,_WorldSpaceCameraPos)));
+                float odd=frac(sin(floor(uv.x*613)*78.233)*43758.5453);
+                half grown=saturate((stem-reach*.45*odd)/max(reach*.8,1e-5));
+                clip(reach<1e-4?1:grown-InterleavedGradientNoise(inputData.positionCS.xy,0)*.96);
+                half4 colour=UniversalFragmentPBR(inputData,s);
                 half3 strand=size>1e-18?run*rsqrt(size):normalize(cross(n,half3(0,0,1))+half3(0,1e-3,0));
                 // Neighbouring locks do not lie quite alike, which breaks the band up.
                 half stray=frac(sin(floor(uv.x*173)*12.9898)*43758.5453)-.5;
