@@ -37,7 +37,8 @@ namespace Wolf.EditorTools
                 if(n.Contains("mane") || n.Contains("lashes")) return ("Strand",2,.55f);
             }
             if(n.Contains("clasp") || n.Contains("iron_") || n.Contains("inlay")) return ("Iron",4,1.25f);
-            if(n.Contains("locks") || n.Contains("hair") || n.Contains("beard")) return ("Strand",2,.66f);
+            if(n.Contains("locks") || n.Contains("hair") || n.Contains("beard") || n.Contains("mane")) return ("Strand",2,.66f);
+            if(n.Contains("kolfaxicoat")) return ("Fleece",13,.6f);
             if(n.Contains("hwita") || n.Contains("coat")) return ("Fleece",6,.68f);
             if(n.Contains("leather") || n.Contains("muzzle")) return ("Leather",4,.74f);
             if(n.Contains("complexion") || n.Contains("deed") || n.Contains("feast")) return ("Parchment",4,.38f);

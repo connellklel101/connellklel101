@@ -64,9 +64,8 @@ namespace Wolf.EditorTools
 
         internal static void Saddle(Transform horse)
         {
-            SandboxKit.Mat("M_UmberMane",new Color(.16f,.108f,.081f),.29f);
-            SandboxKit.Mat("M_AmberMane",new Color(.265f,.18f,.108f),.33f);
-            Place(horse,"KolfaxiHair",Vector3.zero,"M_HorseHair","M_UmberMane","M_AmberMane");
+            string Hair(float r,float g,float b)=>FieldArt.Surface("KolfaxiMane",new Color(r,g,b),.25f,true,false).name;
+            Place(horse,"KolfaxiHair",Vector3.zero,Hair(.109f,.078f,.063f),Hair(.207f,.143f,.11f),Hair(.334f,.231f,.143f));
             Place(horse,"KolfaxiBridle",Vector3.zero,"brown_leather_C9966E_42","brown_leather_8A5C38_21",
                 "shield_iron_FCB25C_41","M_HorseHair");
             Place(horse,"KolfaxiSaddle",Vector3.zero,

@@ -72,7 +72,8 @@ namespace Wolf.World
                     a=leg+4;
                     t=Mathf.InverseLerp(.12f,-.12f,v.y-(leg<2?.437f:.56f));
                 }
-                else t=Mathf.InverseLerp(1.17f,.68f,v.y)*Mathf.Clamp01((Mathf.Abs(v.z)-.19f)*6);
+                // The belly stays whole down the middle.
+                else t=Mathf.InverseLerp(1.17f,.68f,v.y)*Mathf.Clamp01((Mathf.Abs(v.z)-.19f)*6)*Mathf.Clamp01(Mathf.Abs(v.x)*11);
                 float weight=Mathf.SmoothStep(0,1,t);
                 if(weight<.5f){ (a,b)=(b,a); weight=1-weight; }
                 weights[i]=new BoneWeight {boneIndex0=a,weight0=weight,boneIndex1=b,weight1=1-weight};

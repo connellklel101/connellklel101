@@ -98,7 +98,7 @@ namespace Wolf.Tests
         public void ScannedSurfacesUseLinearFinishMaps()
         {
             var paths=System.IO.Directory.GetFiles("Assets/_Wolf/Art/Field","*_Finish.png");
-            Assert.AreEqual(5,paths.Length);
+            Assert.AreEqual(8,paths.Length);
             foreach(var path in paths)
             {
                 string asset=path.Replace('\\','/');
@@ -108,6 +108,7 @@ namespace Wolf.Tests
                 string prefix=asset.Substring(0,asset.Length-"_Finish.png".Length);
                 var material=AssetDatabase.LoadAssetAtPath<Material>(prefix+"_FFFFFF_27.mat");
                 if(!material) material=AssetDatabase.LoadAssetAtPath<Material>(prefix+"_FFFFFF_12.mat");
+                if(prefix.Contains("Kolfaxi")) material=AssetDatabase.LoadAssetAtPath<Material>(System.IO.Directory.GetFiles("Assets/_Wolf/Art/Field",System.IO.Path.GetFileName(prefix)+"_*.mat").Single());
                 Assert.IsTrue(material && material.IsKeywordEnabled("_METALLICSPECGLOSSMAP"),asset);
                 Assert.AreSame(AssetDatabase.LoadAssetAtPath<Texture2D>(asset),material.GetTexture("_OcclusionMap"));
             }

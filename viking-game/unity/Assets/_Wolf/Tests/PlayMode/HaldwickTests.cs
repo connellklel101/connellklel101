@@ -186,6 +186,8 @@ namespace Wolf.Tests
             float start=dog.GetBlendShapeWeight(chest);
             yield return PlayWait.Frames(30);
             Assert.AreNotEqual(start,dog.GetBlendShapeWeight(chest),"Hwita should breathe during the hall beat.");
+            CloseUp("hound",dog.transform.parent,new Vector3(1.1f,.75f,1.5f),new Vector3(0,.32f,.1f));
+            CloseUp("hound_face",dog.transform.parent,new Vector3(.4f,.68f,1.25f),new Vector3(0,.58f,.5f));
             Assert.AreEqual("dlg_pro_hall", Runner.CurrentSequence);
 
             // Stand in front of Cenwulf, facing him: he is the one in focus, and using him starts his scene.
@@ -2260,6 +2262,17 @@ namespace Wolf.Tests
             finally { cam.SetPositionAndRotation(saved.position,saved.rotation); }
         }
 
+        /// <summary>A picture of a model where it stands in the game; both points are in its own space.</summary>
+        static void CloseUp(string shot,Transform subject,Vector3 eye,Vector3 look)
+        {
+            var view=Camera.main.transform;
+            var at=view.position;var turn=view.rotation;
+            view.position=subject.TransformPoint(eye);
+            view.LookAt(subject.TransformPoint(look));
+            CaptureView(shot,1200,900);
+            view.SetPositionAndRotation(at,turn);
+        }
+
         static void CaptureView(string shot,int width=960,int height=540)
         {
             var folder=System.Environment.GetEnvironmentVariable("WOLF_COURT_SHOTS");
@@ -3271,6 +3284,11 @@ namespace Wolf.Tests
             yield return PlayWait.Frames(60);
             for(int i=8;i<12;i++)
                 Assert.That(y.Horse.InverseTransformPoint(bones[i].position).y,Is.InRange(.154f,.346f));
+            CloseUp("horse_side",y.Horse,new Vector3(4.2f,1.5f,.4f),new Vector3(0,1.2f,.1f));
+            CloseUp("horse_front",y.Horse,new Vector3(2.4f,1.7f,3.2f),new Vector3(0,1.3f,.2f));
+            CloseUp("horse_face",y.Horse,new Vector3(1.1f,1.95f,2.1f),new Vector3(0,1.85f,1.15f));
+            yield return PlayWait.Frames(14);
+            CloseUp("horse_stride",y.Horse,new Vector3(4.2f,1,.2f),new Vector3(0,.9f,.1f));
             yield return PlayWait.Until(()=>Runner.WaitingChoice,1600);
             Assert.GreaterOrEqual(y.Horse.position.z,-11);
             Assert.IsTrue(Runner.WaitingChoice);

@@ -28502,8 +28502,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 82aa85e433a25c347b5ad2e734ed1b6e, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &80227706
 GameObject:
   m_ObjectHideFlags: 0
@@ -46292,8 +46296,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 96edd6c1e16aaa646b271cdda573e239, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &136107226
 GameObject:
   m_ObjectHideFlags: 0
@@ -117584,8 +117592,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: 0}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &335647644
 GameObject:
   m_ObjectHideFlags: 0
@@ -118560,8 +118572,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1228109532}
-  - {fileID: 793128044}
   - {fileID: 1501035653}
   - {fileID: 2123552238}
   - {fileID: 199409735}
@@ -121751,8 +121761,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 78b5248ef5ea17640938dec0af7ae83a, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &349632279
 GameObject:
   m_ObjectHideFlags: 0
@@ -127193,8 +127207,8 @@ MonoBehaviour:
   - {fileID: 619089273}
   HorseMesh: {fileID: 4300000, guid: ab30878a389b4fd49b9b1b3b230e9b20, type: 2}
   HorseMaterials:
-  - {fileID: 2100000, guid: 973063df8f986b4429155b9a94e47002, type: 2}
   - {fileID: 2100000, guid: f268879a3f2b62c42beb2fce7d0ce484, type: 2}
+  - {fileID: 2100000, guid: 296ac682c8dc7b440a82dffe5eac0065, type: 2}
   - {fileID: 2100000, guid: 48f727777606bf64da0cd64b57cd36c3, type: 2}
   Guests: {fileID: 1437431214}
   DuelCrowd: {fileID: 0}
@@ -130226,8 +130240,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 96edd6c1e16aaa646b271cdda573e239, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &370718785
 GameObject:
   m_ObjectHideFlags: 0
@@ -136873,8 +136891,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: a9775b7165078dd489ec21baf6f6e155, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &385724440
 GameObject:
   m_ObjectHideFlags: 0
@@ -213470,8 +213492,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 666285bae6e8c7b4cb63005956c8b51f, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &572658463
 GameObject:
   m_ObjectHideFlags: 0
@@ -216822,8 +216848,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: a9775b7165078dd489ec21baf6f6e155, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &582725849
 GameObject:
   m_ObjectHideFlags: 0
@@ -226331,8 +226361,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 82aa85e433a25c347b5ad2e734ed1b6e, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &607410436
 GameObject:
   m_ObjectHideFlags: 0
@@ -234493,8 +234527,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 7aaaaea76cd603f4f9672c2f3d1e3bf9, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &618768476
 GameObject:
   m_ObjectHideFlags: 0
@@ -235514,8 +235552,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 82aa85e433a25c347b5ad2e734ed1b6e, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &621747836
 GameObject:
   m_ObjectHideFlags: 0
@@ -245353,8 +245395,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 82aa85e433a25c347b5ad2e734ed1b6e, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &656359119
 GameObject:
   m_ObjectHideFlags: 0
@@ -250033,8 +250079,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 475807c2132fdfc43804833234db4729, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &673123150
 GameObject:
   m_ObjectHideFlags: 0
@@ -257785,8 +257835,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 569552331}
   WatchPole: {fileID: 134305378}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &684026767
 GameObject:
   m_ObjectHideFlags: 0
@@ -260644,8 +260698,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 44b6513d0f16c31428101e189232c464, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &691620825
 GameObject:
   m_ObjectHideFlags: 0
@@ -274168,8 +274226,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 96edd6c1e16aaa646b271cdda573e239, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &730349135
 GameObject:
   m_ObjectHideFlags: 0
@@ -293810,8 +293872,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 475807c2132fdfc43804833234db4729, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &773172266
 GameObject:
   m_ObjectHideFlags: 0
@@ -306904,96 +306970,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 792709313}
   m_Mesh: {fileID: 3284317394355905387, guid: bdea4a787d11a3840bad566d1da6d6f8, type: 3}
---- !u!1 &793128043
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 793128044}
-  - component: {fileID: 793128046}
-  - component: {fileID: 793128045}
-  m_Layer: 0
-  m_Name: Eye
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &793128044
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 793128043}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.164, y: 2.029, z: 1.209}
-  m_LocalScale: {x: 0.042, y: 0.042, z: 0.042}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 339401767}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &793128045
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 793128043}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 3ffae9eccc04de3458f182578800c72c, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &793128046
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 793128043}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &793311754
 GameObject:
   m_ObjectHideFlags: 0
@@ -344990,8 +344966,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 54fc4f72d0d7f7045a4581995b3177da, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &897162115
 GameObject:
   m_ObjectHideFlags: 0
@@ -373910,8 +373890,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 21b703c16e90a714f8f06e654ba8caa3, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &958631830
 GameObject:
   m_ObjectHideFlags: 0
@@ -466764,96 +466748,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1227938744}
   m_Mesh: {fileID: 1529260590574202774, guid: ce0588204a94f234b8cff9d748c8941c, type: 3}
---- !u!1 &1228109531
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1228109532}
-  - component: {fileID: 1228109534}
-  - component: {fileID: 1228109533}
-  m_Layer: 0
-  m_Name: Eye
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1228109532
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1228109531}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.164, y: 2.029, z: 1.209}
-  m_LocalScale: {x: 0.042, y: 0.042, z: 0.042}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 339401767}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &1228109533
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1228109531}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 3ffae9eccc04de3458f182578800c72c, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1228109534
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1228109531}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1228855273
 GameObject:
   m_ObjectHideFlags: 0
@@ -486428,8 +486322,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 5756c1e010c3a724c81d67628fe6a1bd, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1277998265
 GameObject:
   m_ObjectHideFlags: 0
@@ -495935,8 +495833,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 96edd6c1e16aaa646b271cdda573e239, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1308557355
 GameObject:
   m_ObjectHideFlags: 0
@@ -532014,8 +531916,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1395533478
 GameObject:
   m_ObjectHideFlags: 0
@@ -533183,8 +533089,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 8611b0021ab476141a8579759ba020b4, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1400917430
 GameObject:
   m_ObjectHideFlags: 0
@@ -589593,8 +589503,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 2d86b52f31a8a4047af96615b8684467, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1545524954
 GameObject:
   m_ObjectHideFlags: 0
@@ -606945,8 +606859,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 8611b0021ab476141a8579759ba020b4, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1602917756
 GameObject:
   m_ObjectHideFlags: 0
@@ -607283,8 +607201,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 7aaaaea76cd603f4f9672c2f3d1e3bf9, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1603735202
 GameObject:
   m_ObjectHideFlags: 0
@@ -613355,9 +613277,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 3ffae9eccc04de3458f182578800c72c, type: 2}
-  - {fileID: 2100000, guid: 85261f1ab699a1547a346d0263ce4c3c, type: 2}
-  - {fileID: 2100000, guid: 89552f733e896484e975ff6c5fe1342d, type: 2}
+  - {fileID: 2100000, guid: bf566a7d5b1aa0d4db8d68c7c8b7c47f, type: 2}
+  - {fileID: 2100000, guid: 86f4e13744b251f43afe5ce6946e7858, type: 2}
+  - {fileID: 2100000, guid: 552755b9233cf584e8571b72fd2ad42e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -643552,8 +643474,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 96edd6c1e16aaa646b271cdda573e239, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1705904200
 GameObject:
   m_ObjectHideFlags: 0
@@ -680430,8 +680356,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 96edd6c1e16aaa646b271cdda573e239, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1802254954
 GameObject:
   m_ObjectHideFlags: 0
@@ -707517,8 +707447,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 475807c2132fdfc43804833234db4729, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1887629002
 GameObject:
   m_ObjectHideFlags: 0
@@ -708058,8 +707992,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 475807c2132fdfc43804833234db4729, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1888798126
 GameObject:
   m_ObjectHideFlags: 0
@@ -711026,8 +710964,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 2e46eee70a06ee548b0cfdcd5107d3ad, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1897816468
 GameObject:
   m_ObjectHideFlags: 0
@@ -722378,8 +722320,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 36155578}
   WatchPole: {fileID: 606047215}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1918633465
 GameObject:
   m_ObjectHideFlags: 0
@@ -726819,8 +726765,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 248842614}
   WatchPole: {fileID: 1471830593}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1933089584
 GameObject:
   m_ObjectHideFlags: 0
@@ -727696,8 +727646,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 44b6513d0f16c31428101e189232c464, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1935235562
 GameObject:
   m_ObjectHideFlags: 0
@@ -743850,8 +743804,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 7aaaaea76cd603f4f9672c2f3d1e3bf9, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1978631367
 GameObject:
   m_ObjectHideFlags: 0
@@ -771418,8 +771376,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &2033792982
 GameObject:
   m_ObjectHideFlags: 0
@@ -797066,8 +797028,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 82aa85e433a25c347b5ad2e734ed1b6e, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &2111119205
 GameObject:
   m_ObjectHideFlags: 0
@@ -804189,8 +804155,12 @@ MonoBehaviour:
   RaidAxe: {fileID: 0}
   WatchLamp: {fileID: 0}
   WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 7aaaaea76cd603f4f9672c2f3d1e3bf9, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &2120568477
 GameObject:
   m_ObjectHideFlags: 0

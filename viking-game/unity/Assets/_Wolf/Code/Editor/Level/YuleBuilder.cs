@@ -128,9 +128,7 @@ namespace Wolf.EditorTools
         {
             var h = Group(name);
             h.position = start;
-            var mane=Mat("M_HorseHair",new Color(.08f,.054f,.042f),.23f);
-            foreach(int side in new[]{-1,1})
-                Block(PrimitiveType.Sphere,"Eye",h,new Vector3(.164f*side,2.029f,1.209f),Vector3.one*.042f,mane,false);
+            Mat("M_HorseHair",new Color(.08f,.054f,.042f),.23f);
             HouseFinish.Saddle(h);
             saddle = Group("Saddle",h);
             saddle.localPosition = Vector3.up*.98f;
@@ -183,7 +181,7 @@ namespace Wolf.EditorTools
 
         internal static Material[] Coat(Material[] slots) => System.Array.ConvertAll(slots,m=>m.name switch
         {
-            "Hide" => FieldArt.Surface("KolfaxiCoat",Color.white,.38f,false,false),
+            "Hide" => FieldArt.Surface("KolfaxiCoat",new Color(.8f,.64f,.5f),.38f,false,false),
             "Hooves" => FieldArt.Surface("KolfaxiHorn",Color.white,.42f,false,false),
             "Muzzle" => FieldArt.Surface("KolfaxiMuzzle",Color.white,.53f,false,false),
             _ => throw new System.InvalidOperationException("Unexpected Kolfaxi slot "+m.name)
