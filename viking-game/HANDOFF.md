@@ -49,7 +49,7 @@ The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
 
 **Measured playtime:** 482 min (8.0 h) on the critical path, about 757 min (12.6 h) for a typical playthrough, and 900–941 min (15–15.7 h) for completionists. A 24,000-run faction simulation reached all 6 endings.
 
-## State of the game (22 Dec 2026, 3.0.94)
+## State of the game (22 Dec 2026, 3.0.95)
 
 Claude built the foundation up to commit `66083fb` (20 Dec, 04:45). ChatGPT (Codex) carried on from there to 3.0.93. Claude built Chapter 12 on 22 Dec.
 
@@ -109,7 +109,7 @@ All after 3.0.94; released as 3.0.95. Paths are under `unity/Assets/_Wolf/`.
 3. Start the game in a window for half a minute and read its log.
 4. `A:\WolfBuilds\publish.ps1 -N <new> -From <live> -Notes '...' -Check`, then again without `-Check`. It makes the manifest, keeps the live version as `WolfOfTwoBloods.rollback<N>` and swaps the new one in; the running Box Hub shares it with all friends.
 
-**The later evening** (same rules: in the source, not released):
+**The later evening** (also in 3.0.95):
 - **Passes over built levels.** The scenes are no longer only what the builders make: these editor batches refit them, each safe to run again. After rebuilding a level, run them in this order (`-quit -executeMethod Wolf.EditorTools.<name>`):
   1. `MeadowBaker.Batch`: where grass and bare earth lie. `MeadowBaker.Soil` redoes only the earth materials.
   2. `TownRefit.Batch`: the king's town at Cyneburh: houses, great hall, church, walls, furniture (Blender kits in `Art/Town`, scripts in `Tools/Art/remake/town`).
@@ -168,6 +168,7 @@ All after 3.0.94; released as 3.0.95. Paths are under `unity/Assets/_Wolf/`.
 | 3.0.92 | 22 Dec | All 29 base characters remodelled in Blender |
 | 3.0.93 | 22 Dec | 346 background character shapes, woven clothing, fur coats of real strands |
 | 3.0.94 | 22 Dec | Ch 12; the horse, hound, wolves and Eydis remade in Blender; three stuck scenes fixed |
+| 3.0.95 | 22 Dec | The live sea menu; the king's town, halls and farms rebuilt; new trees, fire, puddles, snow and banners; moving cloth and fur, livelier eyes; modelled cutscene props |
 
 ## Next steps
 1. Keep committing as you go: nothing should live only on this PC again.
