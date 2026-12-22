@@ -90,6 +90,7 @@ namespace Wolf.EditorTools
                 AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch09.saga"),
                 AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch10.saga"),
                 AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch11.saga"),
+                AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch12.saga"),
             };
             runner.External = new[] { AssetDatabase.LoadAssetAtPath<TextAsset>(SagaDir + "/external.txt") };
             runner.Cutscenes = cutscenes.ToArray();

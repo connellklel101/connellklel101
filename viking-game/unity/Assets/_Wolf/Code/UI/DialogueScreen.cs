@@ -56,7 +56,9 @@ namespace Wolf.UI
             ("dlg_ch10_feast",884,1,5,"Twelfth Night"),
             ("dlg_ch10_dawn",884,1,6,"The western bank"),
             ("dlg_ch11_council",884,1,14,"Hartsey"),
-            ("dlg_ch11_scouts",884,2,1,"Candlemas Eve")
+            ("dlg_ch11_scouts",884,2,1,"Candlemas Eve"),
+            ("dlg_ch12_arrow",884,2,26,"Hartsey landing"),
+            ("dlg_ch12_thaw",884,3,12,"The ice goes out")
         };
 
         void OnSequence(in SequenceStarted e)

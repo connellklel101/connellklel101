@@ -40,9 +40,10 @@ namespace Wolf.EditorTools
                 "Oswig" => ("Wigmund","Monk","","Habit"),
                 "Alfdis" or "Tette" => ("Leofrun","Woman","","Dress"),
                 "Breguswith" or "Saethryth" or "Hunig" => ("Gytha","Woman","","Dress"),
-                "Mildgyth" => ("Gytha","Woman","","Cloak"),
+                "Mildgyth" => ("Gytha","Woman","","Dress"),
                 "Wilburh" => ("Leofrun","Woman","","Dress"),
                 "Cudda" => ("Saxon","Flax","","Tunic"),
+                "Kolbeinn" => ("Saxon","Flax","","Tunic"),
                 "Hogni" => ("Thorvald","Black","Fork","Cloak"),
                 "Beonna" => ("Godric","Brown","Stubble","Tunic"),
                 "Ceolwine" => ("Cenwulf","Silver","Silver","Cloak"),
@@ -100,7 +101,7 @@ namespace Wolf.EditorTools
             if(role is "Captive" or "Villager") coat="Tunic";
             int dye=role switch
             {
-                "Mildgyth" or "Cudda" or "Gunnar" or "Wulfhild" or "Tette" or "Bassa" or "Wilfrith" or "Eadric" or "Hereswith" or "Bersi" => 2,
+                "Mildgyth" or "Kolbeinn" or "Cudda" or "Gunnar" or "Wulfhild" or "Tette" or "Bassa" or "Wilfrith" or "Eadric" or "Hereswith" or "Bersi" => 2,
                 "Clerk" or "Miller" or "Alfdis" or "Breguswith" or "Cynewald" or "AshbyElder" or "Gytha" or "Thorvald" or "Aldric" or "Player" or "Cenwulf" => 1,
                 "Bishop_Wigmund" or "Radbod" or "Radbod_Brazier" => 2,
                 "Trader" => z switch { -2200 or 200 => 2, -1600 or -400 => 1, _ => 0 },
@@ -121,6 +122,9 @@ namespace Wolf.EditorTools
         public static void Dress(Transform root,float scale)
         {
             var (id,face,hair,beard,coat,dye)=Look(root,scale);
+            // Their thighs are cut away under the long skirt.
+            if(face is "Gytha" or "Leofrun" && coat is not ("Dress" or "Habit"))
+                throw new System.InvalidOperationException(root.name+" needs a long garment");
             AddUlfr(root);
             var pose=root.GetComponentInChildren<UlfrPose>(true);
             pose.transform.localScale*=scale;

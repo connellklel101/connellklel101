@@ -1117,6 +1117,7 @@ namespace Wolf.EditorTools
                     c.Box(k%2==0?rawhide:oak,post+new V(0,1.4f,-1.7f),.08f,1.9f,2.8f);
                 }
             }
+            Swanholm(town);
         }
     }
 }

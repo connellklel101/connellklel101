@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/connellklel101/connellklel101 · **Branch:** `claude/great-babbage-pjzwu4`
 **On the PC:** `C:\Users\conne\Documents\WolfOfTwoBloods`, on this branch.
-**Updated:** 22 Dec 2026, at version **3.0.93** (live on Box Hub).
+**Updated:** 22 Dec 2026. **3.0.93** is live on Box Hub; Chapter 12 is in the source only, not released.
 
 ## What the game is
 *The Wolf of Two Bloods* is an original, story-driven Viking action RPG set in 9th-century England. It is inspired by *The Last Kingdom* but takes no names, lines or characters from it.
@@ -51,11 +51,11 @@ The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
 
 ## State of the game (22 Dec 2026, 3.0.93)
 
-Claude built the foundation up to commit `66083fb` (20 Dec, 04:45). ChatGPT (Codex) carried on from there to 3.0.93.
+Claude built the foundation up to commit `66083fb` (20 Dec, 04:45). ChatGPT (Codex) carried on from there to 3.0.93. Claude built Chapter 12 on 22 Dec.
 
 Codex's work was committed in one go on 22 Dec, so its history between 3.0.26 and 3.0.93 is only the version log below. PNG, JPG and FBX files and the three biggest `.asset` files are in **Git LFS** (`.gitattributes`): run `git lfs install` before cloning. Any new file over 50 MB needs a line there.
 
-**Playable:** the Prologue and Chapters 1–11, in 11 levels under `Scenes/Levels/act1`.
+**Playable:** the Prologue and Chapters 1–12, in 11 levels under `Scenes/Levels/act1`.
 
 | Level | Used for |
 |---|---|
@@ -66,19 +66,20 @@ Codex's work was committed in one go on 22 Dec, so its history between 3.0.26 an
 | `L_spring_883` | Ch 3, and spring free roam |
 | `L_jorvik_883` | Ch 4 |
 | `L_ashby_883` | Ch 5 |
-| `L_cyneburh_883` | Ch 6–11 (the Fens too) |
+| `L_cyneburh_883` | Ch 6–12 (the Fens and Swanholm too) |
 
-**Not built:** Ch 12 "Sigtrygg's Truth", Ch 13 "The Whitestone Hill", Ch 14 "The Road North", Ch 15 "The Siege of Haldwick", Ch 16 "Blood Price", and the Epilogue with its endings. Ch 11 ends in free roam at Hartsey camp (`dlg_ch11_camp`). Designs: `design/act3-missions.md` sections 5–6 and `design/act4-missions-and-endings.md`.
+**Not built:** Ch 13 "The Whitestone Hill", Ch 14 "The Road North", Ch 15 "The Siege of Haldwick", Ch 16 "Blood Price", and the Epilogue with its endings. Ch 12 ends in free roam at Hartsey after the thaw (`dlg_ch12_camp`), so Ch 13 starts from there. Designs: `design/act3-missions.md` sections 5–6 and `design/act4-missions-and-endings.md`.
 
 **Where things are** (`unity/Assets/_Wolf/`)
 - Story: `Content/Saga/act1/*.saga` (the source; every chapter, despite the folder's name) and `cutscene_stubs.json`.
 - Levels are made by builders in `Code/Editor/Level` (`HaldwickBuilder`, `YuleBuilder`, `JorvikBuilder`, `AshbyBuilder`, `CourtBuilder`, and `LevelDetail.*` for scenery). Change the builder, then rebuild the scene; don't edit scenes by hand.
+- **Chapter 12, "Sigtrygg's Truth"** (`ch12.saga`; `Cyneburh.Swanholm.cs` for staging and cameras, `LevelDetail.Swanholm.cs` for the isle, `SomersetRaid.cs` for the fight): Beornoth's arrow opens the truce at the isle of Swanholm on Wide Mere (around x 800, z 400), reached by the ice or by the swan road. Sigtrygg tells the truth, and the player forgives him, rejects him, kills him or binds him. Hrolf's men then attack in two waves, with thin ice as a hazard (`Cyneburh.ThinIce`); Sigtrygg fights beside you if he was forgiven or cut free. Kin moves by +30, −10, −60 or −40 for the four choices, and by a few points for smaller answers. The choice is stored for Acts 3 and 4.
 - Chapter logic: `Code/Gameplay/World` (`Yule`, `WinterRoads`, `SpringStory`, `Cyneburh.*`) and `Code/Gameplay/Combat` (`AshbyRidge.*`, `ShieldWall`, `SwordLesson`, `Director/*`).
 - Characters: `UlfrPose` (all body motion is procedural: no animation clips), `FingerRig`, `CastModels`, `Wardrobe`, `BackgroundBake`. The user wants **Blender models only, no Tripo**.
 - Voices: `DialogueVoice`. Recordings are in `Audio/Resources/Haldwick` (Prologue only, ElevenLabs). Every later chapter is spoken by offline Windows speech (`WolfSpeech`, source in `Tools/Speech`). It drops bracketed text and fixes St, Jorvik, jarl and hm.
 - Codex's Blender scripts and `.blend` files are outside the repo: `C:\Users\conne\Documents\Codex\2026-12-20\wolf-of-two-bloods\` (`work\Cast92`, `work\Fibre93`, `work\Portrait91`, `work\Forge90`, `outputs\*.blend`). Every local build, preview and report is in its `outputs`.
 
-**Tests:** the last full editor run was 312 of 312 (3.0.92). For 3.0.93 only targeted tests were run: two failed at first (`BackgroundWardrobe`, `DetailedMapsLoadTheirArt`) and both passed on the rerun. Nobody has recorded a full manual playthrough.
+**Tests:** the last full editor run (22 Dec, with Chapter 12) passed 318 of 320; the two failures were fixed and passed on the rerun. `CourtCameraClearance` covers every court cutscene shot, `SwanholmTruce` plays all four endings of Chapter 12. For 3.0.93 only targeted tests were run: two failed at first (`BackgroundWardrobe`, `DetailedMapsLoadTheirArt`) and both passed on the rerun. Nobody has recorded a full manual playthrough.
 
 **Releasing to Box Hub:** build with `PlayerBuild.BuildBatch -buildnumber N`, then follow Codex's `work\check93.ps1`, `publish93.ps1` and `audit93.ps1` (each release has its own copy with the version, file count and bundle id filled in). They make the manifest, keep the live version as `WolfOfTwoBloods.rollback<N>` and swap the new one in; the running Box Hub then shares it with all friends. Release only when the user says so.
 
@@ -96,7 +97,7 @@ Codex's work was committed in one go on 22 Dec, so its history between 3.0.26 an
 | Time skips show nothing | Date cards added (3.0.91) |
 | Remove all narration | Done (3.0.91) |
 | Voices in Old English and Old Norse | **Partly:** short phrases, Prologue recordings only |
-| Good voices past the Prologue | **Open:** Ch 1–11 still use Windows speech |
+| Good voices past the Prologue | **Open:** Ch 1–12 still use Windows speech |
 | Cinematics look like freeze frames, or he just stands there | **Check by playing** |
 | Unnatural hands when talking; unnatural crouch | **Check by playing** |
 | Teleported outside before Hwita's trail; blocked door looks open | **Check by playing** |
@@ -125,6 +126,6 @@ Codex's work was committed in one go on 22 Dec, so its history between 3.0.26 an
 ## Next steps
 1. Keep committing as you go: nothing should live only on this PC again.
 2. Play from the start and settle the "check by playing" rows above.
-3. Record Ch 1–11 with ElevenLabs, as credits allow.
-4. Build Ch 12, then 13–16 and the Epilogue.
+3. Record Ch 1–12 with ElevenLabs, as credits allow.
+4. Build Ch 13–16 and the Epilogue.
 5. Commit messages end with the Co-Authored-By trailer. Don't open a PR unless the user asks.

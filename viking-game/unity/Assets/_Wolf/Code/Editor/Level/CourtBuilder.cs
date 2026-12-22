@@ -269,6 +269,31 @@ namespace Wolf.EditorTools
             court.FenGear=new[]{Group("Ice axe cache",court.Fens),Group("Stake wall",court.Fens),Group("Fen fishery",court.Fens)};
             court.FenTools=new Transform[12];
             court.Fens.gameObject.SetActive(false);
+            // Joins the court last: the others' looks and baked bodies go by their place in the list.
+            court.Swan=Group("Swanholm");
+            Transform Truce(string role,float x,float z,float height,float yaw=180)
+            {
+                var actor=Person(role,x,z,yaw,height);
+                actor.SetParent(court.Swan,true);
+                return actor;
+            }
+            court.Jarl=Truce("Sigtrygg",800,402.5f,1.89f);
+            // He comes to the truce without his helmet.
+            var bare=court.Jarl.GetComponentInChildren<Wolf.Player.UlfrPose>(true);
+            bare.Headgear.gameObject.SetActive(false);
+            Folk.Hair(bare.Groom,"hairSilver");
+            court.Rower=Truce("Kolbeinn",806,416,1.72f);
+            court.Ravens=new[]{Truce("Grim",796,404,1.86f),Truce("Raider_Raven",806,406,1.79f)};
+            Transform Prop(string id)=>Group(id,court.Swan);
+            court.Skiff=Prop("Ice punt");court.Toy=Prop("Carved horse");court.Whittle=Prop("Whittling knife");
+            court.GreyWolf=Prop("Grey Wolf");court.Token=Prop("Osric's ring");court.Tether=Prop("Wrist cord");
+            court.MereIce=Prop("Wide Mere ice");court.MereWater=Prop("Wide Mere thaw");
+            // The memory of 867 plays in the king's hall, with Swanholm switched on.
+            court.Pouch=Prop("Thirty pieces");court.Lantern=Prop("Postern lantern");
+            foreach(var t in new[]{court.Pouch,court.Lantern,court.MereWater,court.Tether})t.gameObject.SetActive(false);
+            // The searched and the dead must not block a camera or a boot.
+            foreach(var t in court.Ravens)foreach(var col in t.GetComponentsInChildren<Collider>())col.enabled=false;
+            court.Swan.gameObject.SetActive(false);
             court.Siege=Group("Cyneburh under siege",root);
             court.RoofFire=Group("Burning hall",root);
             court.Hrolf=Person("Hrolf",0,-142,0,1.94f);
@@ -374,9 +399,9 @@ namespace Wolf.EditorTools
                 {
                     bool trial=id is "enc_ch09_waldric" or "enc_ch09_frank";
                     bool siege=id.StartsWith("enc_ch10_");
-                    bool marsh=id.StartsWith("enc_ch11_");
-                    var spawn=Group(pins[i]=id+"Spawn"+i,marsh?court.Fens:siege?court.Siege:trial?root:court.West);
-                    spawn.position=new V((marsh?(id=="enc_ch11_hurdles"?586:id=="enc_ch11_raid"?614:600):siege?Cyneburh.RescueX(id):trial?0:220)+((i+1)/2)*(i%2==0?2:-2),.05f,z+i%2);
+                    bool marsh=id.StartsWith("enc_ch11_"),mere=id.StartsWith("enc_ch12_");
+                    var spawn=Group(pins[i]=id+"Spawn"+i,mere?court.Swan:marsh?court.Fens:siege?court.Siege:trial?root:court.West);
+                    spawn.position=new V((mere?808:marsh?(id=="enc_ch11_hurdles"?586:id=="enc_ch11_raid"?614:600):siege?Cyneburh.RescueX(id):trial?0:220)+((i+1)/2)*(i%2==0?2:-2),.05f,z+i%2);
                     spawn.rotation=Quaternion.Euler(0,180,0);
                 }
                 d.Waves=new[]{new EncounterWave{Enemies=men,SpawnPoints=pins}};
@@ -391,7 +416,13 @@ namespace Wolf.EditorTools
             frank.Armour=ArmourKind.Mail;frank.BlockChance=new[]{.28f,.48f,.64f,.76f};
             fury.ApproachSpeed=4.8f;fury.BreatherMin=.55f;fury.BreatherMax=1.55f;fury.HasShield=false;fury.Aggression=.83f;
             EditorUtility.SetDirty(frank);EditorUtility.SetDirty(fury);
-            raid.Bands=new[]{
+            var grim=AssetDatabase.LoadAssetAtPath<EnemyArchetype>("Assets/_Wolf/Content/Enemies/arch_grim.asset");
+            var truce=Band("enc_ch12_truce_ambush",415,guard,raven,raven,raven);
+            var second=Band("enc_ch12_truce_second",419,grim,huskarl,raven);
+            truce.Waves=new[]{truce.Waves[0],second.Waves[0]};
+            truce.WaveDelay=1.6f;
+            EditorUtility.SetDirty(truce);
+            raid.Bands=new[]{truce,
                 Band("enc_ch11_ice",716,raven,guard,raven,guard),
                 Band("enc_ch11_stores",724,guard,raven,huskarl,guard,raven),
                 Band("enc_ch11_hurdles",344,raven,huskarl,guard,raven),
@@ -460,6 +491,14 @@ namespace Wolf.EditorTools
             Goal("ch11_flag","Inspect the war council’s preparations.",628,306);
             foreach(var id in new[]{"punt","landing","lode_punt","skates","traps","eels","mere","wain","channel","torches"})
                 Goal("ch11_"+id,"Follow Mildgyth.",play:court);
+            foreach(var id in new[]{"ch12_mere","ch12_swans"})Goal(id,"Cross Wide Mere.",play:court);
+            Goal("ch12_arrow","Meet Beornoth at the north landing.",613,314);
+            Goal("ch12_grim","Search Grim’s body.",796.6f,403);
+            Goal("ch12_purse","Search the raven’s purse.",806,405);
+            Goal("ch12_monk","Find Wynstan by the peat fire.",612,291);
+            Goal("ch12_king","Speak to Eadric at the council fire.",618,303);
+            Goal("ch12_water","Look out from the north landing.",613,312);
+            Goal("ch12_roam","Explore Hartsey • Interact to open the tablet.",play:court);
             Goal("ch11_roam","Explore Hartsey • Interact to open the tablet.",play:court);
             Goal("ch10_note","Read the folded note by the scriptorium lamp.",-17,-10);
             Goal("ch10_note_reply","Bring your answer to the herb garden.",-21,-23);
@@ -526,6 +565,7 @@ namespace Wolf.EditorTools
                 Person(names[0],p.x-1,p.z+1.75f,125);
                 Person(names[1],p.x+1,p.z+1.75f,235);
             }
+            court.Swan.SetParent(root,false);
             HaldwickBuilder.Hud(kit,panel,m,null);
             LevelDetail.Finish("Court");
             // Surfaces only tiles primitives. The sculpted channels use the same current.

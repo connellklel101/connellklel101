@@ -61,7 +61,8 @@ namespace Wolf.Session
             ("ch06_roam","Cyneburh • Summer",CourtLevel,"dlg_ch06_roam"),
             ("ch07_roam","Cyneburh • Autumn",CourtLevel,"dlg_ch07_roam"),
             ("ch10_bank","The riverbank",CourtLevel,"dlg_ch10_bank"),
-            ("ch11_roam","Hartsey",CourtLevel,"dlg_ch11_camp")
+            ("ch11_roam","Hartsey • Winter",CourtLevel,"dlg_ch11_camp"),
+            ("ch12_roam","Hartsey • Thaw",CourtLevel,"dlg_ch12_camp")
         };
 
         public static bool Visiting=>Services.TryGet(out StoryService story) && story.State.ReturnTo!=null;

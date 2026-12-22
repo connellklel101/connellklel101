@@ -19,7 +19,7 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: Northumbria. The year of our Lord, eight hundred and sixty-seven.
-    Speaker:
+    Speaker: 
     MinimumSeconds: 0
     Backdrop: title
     Camera: drift
@@ -28,7 +28,7 @@ MonoBehaviour:
     Fx: fog
     Fade: in
   - Caption: Two summers ago, the Danes came over the whale-road. Last winter, they took Jorvik.
-    Speaker:
+    Speaker: 
     MinimumSeconds: 0
     Backdrop: title
     Camera: panRight
@@ -36,8 +36,8 @@ MonoBehaviour:
     Sfx: 
     Fx: fog
     Fade: 
-  - Caption: They row by night. By the time you hear the horn, they’re already ashore.
-    Speaker:
+  - Caption: "They row by night. By the time you hear the horn, they\u2019re already ashore."
+    Speaker: 
     MinimumSeconds: 0
     Backdrop: longship_sea_night
     Camera: panLeft
@@ -46,7 +46,7 @@ MonoBehaviour:
     Fx: fog
     Fade: 
   - Caption: But Haldwick stands on a fist of black rock. No army has ever taken it.
-    Speaker:
+    Speaker: 
     MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: zoomIn
@@ -55,7 +55,7 @@ MonoBehaviour:
     Fx: fog
     Fade: black
   - Caption: One small gate faces the sea. Every night, Cenwulf puts both hands to the oak bar.
-    Speaker:
+    Speaker: 
     MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: panLeft
@@ -63,8 +63,8 @@ MonoBehaviour:
     Sfx: 
     Fx: fog
     Fade: 
-  - Caption: Twenty winters he’s done it. Tonight, too. The bar held.
-    Speaker:
+  - Caption: "Twenty winters he\u2019s done it. Tonight, too. The bar held."
+    Speaker: 
     MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: drift
@@ -72,8 +72,8 @@ MonoBehaviour:
     Sfx: 
     Fx: 
     Fade: 
-  - Caption: Inside, the first full moon of winter brings every household to Eadwulf’s fire.
-    Speaker:
+  - Caption: "Inside, the first full moon of winter brings every household to Eadwulf\u2019s fire."
+    Speaker: 
     MinimumSeconds: 0
     Backdrop: haldwick_hall_feast
     Camera: zoomIn
@@ -90,8 +90,8 @@ MonoBehaviour:
     Sfx: 
     Fx: 
     Fade: 
-  - Caption: That’s Osric, his younger brother. He knows the name of every man in this hall.
-    Speaker:
+  - Caption: "That\u2019s Osric, his younger brother. He knows the name of every man in this hall."
+    Speaker: 
     MinimumSeconds: 0
     Backdrop: 
     Camera: drift
@@ -100,7 +100,7 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Beneath the table, little Leofrun is sharing her supper with the dog.
-    Speaker:
+    Speaker: 
     MinimumSeconds: 0
     Backdrop: 
     Camera: drift
@@ -108,8 +108,8 @@ MonoBehaviour:
     Sfx: 
     Fx: 
     Fade: 
-  - Caption: And this is Aldric. Eight winters old. Tonight, he’ll learn his first lesson with a sword.
-    Speaker:
+  - Caption: "And this is Aldric. Eight winters old. Tonight, he\u2019ll learn his first lesson with a sword."
+    Speaker: 
     MinimumSeconds: 0
     Backdrop: 
     Camera: drift

@@ -188,6 +188,7 @@ namespace Wolf.Tests
         [TestCase("ch05","L_ashby_883",11)]
         [TestCase("ch06","L_cyneburh_883",14)]
         [TestCase("ch07","L_cyneburh_883",14)]
+        [TestCase("ch12","L_cyneburh_883",10)]
         [TestCase("ch11","L_cyneburh_883",33)]
         [TestCase("ch10","L_cyneburh_883",35)]
         [TestCase("ch09","L_cyneburh_883",24)]
@@ -196,6 +197,60 @@ namespace Wolf.Tests
         {
             CheckObjectives(File.ReadAllText("Assets/_Wolf/Scenes/Levels/act1/"+level+".unity"),
                 File.ReadAllText("Assets/_Wolf/Content/Saga/act1/"+chapter+".saga"),minimum);
+        }
+
+        // The four answers to Sigtrygg, with the binding cut or left, and what each must leave behind.
+        [TestCase(0,0,"a3_sigtrygg_forgiven",35,0,true)]
+        [TestCase(1,0,"a3_sigtrygg_rejected",0,0,true)]
+        [TestCase(2,0,"a3_sigtrygg_killed",-60,-10,false)]
+        [TestCase(2,1,"a3_sigtrygg_killed",-55,-10,false)]
+        [TestCase(3,0,"a3_sigtrygg_unbound",-35,5,true)]
+        [TestCase(3,1,"a3_sigtrygg_captive",-35,10,true)]
+        public void TruceOutcomes(int answer,int second,string outcome,int kin,int crown,bool horse)
+        {
+            var state=new StoryState();
+            foreach(var key in new[]{"a2_baptized_false","a2_lied_to_wynstan","a2_knows_gate_leak","pro_told_sigtrygg_gate","name_said","ch4_fought_grim"})
+                state.Flags[key]=Value.True;
+            var file=SagaParser.Parse(File.ReadAllText("Assets/_Wolf/Content/Saga/act1/ch12.saga"),"ch12.saga");
+            Assert.IsEmpty(file.Errors,string.Join("\n",file.Errors));
+            var runner=new SagaRunner(new SagaProgram(new[]{file}),state);
+            runner.Start("dlg_ch12_arrow");
+            bool fought=false,sheathed=false;
+            for(int i=0;i<320;i++)
+            {
+                var e=runner.Next();
+                Assert.AreNotEqual(SagaEventKind.Error,e.Kind,e.Message);
+                if(e.Sequence=="dlg_ch12_camp")
+                {
+                    foreach(var key in new[]{outcome,"a3_knows_sigtrygg_truth","a3_sigtrygg_knows_leofrun","a3_grim_dead","ch12_complete"})
+                        Assert.IsTrue(state.Flag(key).Truthy,key);
+                    int answers=0;
+                    foreach(var key in new[]{"a3_sigtrygg_forgiven","a3_sigtrygg_rejected","a3_sigtrygg_killed","a3_sigtrygg_captive"})
+                        if(state.Flag(key).Truthy)answers++;
+                    Assert.AreEqual(1,answers);
+                    Assert.AreEqual(kin,state.Faction(Faction.Kin));
+                    Assert.AreEqual(crown,state.Faction(Faction.Crown));
+                    Assert.AreEqual(horse,state.Has("carved_horse"));
+                    Assert.IsTrue(state.Has("raven_arm_ring")&&state.Has("osric_penny"));
+                    Assert.IsTrue(fought);
+                    return;
+                }
+                if(e.Kind==SagaEventKind.Encounter){fought|=e.Sequence=="dlg_ch12_ambush";runner.Resolve("win");}
+                if(e.Kind!=SagaEventKind.Choice)continue;
+                int pick=0;
+                if(e.Sequence=="dlg_ch12_choice")
+                {
+                    // Drawing the blade can still be taken back once.
+                    if(e.Options.Count==2){pick=sheathed?0:1;sheathed=true;}
+                    else pick=answer;
+                }
+                else if(e.Sequence=="dlg_ch12_truth")pick=e.Options.Count==5?1:0; // "I knelt and lied": 5 kin
+                else if(e.Sequence is "dlg_ch12_kill" or "dlg_ch12_ambush")pick=second;
+                else while(!e.Options[pick].Visible||e.Options[pick].Locked)pick++;
+                Assert.IsTrue(e.Options[pick].Visible&&!e.Options[pick].Locked);
+                runner.Choose(pick);
+            }
+            Assert.Fail("The ice never went out");
         }
 
         [TestCase(65,false,false,"a3_fen_scouts","tosti")]

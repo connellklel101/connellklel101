@@ -2084,7 +2084,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6b4062f2143fa164199e3405251b3355, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3371275291346728783}
+      addedObject: {fileID: 8400951970653385535}
   m_SourcePrefab: {fileID: 100100000, guid: 6b4062f2143fa164199e3405251b3355, type: 3}
 --- !u!4 &3791189608220378114 stripped
 Transform:
@@ -2096,7 +2096,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6b4062f2143fa164199e3405251b3355, type: 3}
   m_PrefabInstance: {fileID: 3681617523995681769}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3371275291346728783
+--- !u!114 &8400951970653385535
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2120,3 +2120,4 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 2d86b52f31a8a4047af96615b8684467, type: 3}
   InRanks: 0
+  CastSlot: 

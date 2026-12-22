@@ -5784,5 +5784,347 @@
     "who": ""
    }
   ]
+ },
+ {
+  "id": "cs_ch12_swanholm",
+  "sequence": "dlg_ch12_truth",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 6500,
+    "caption": "Swanholm. One thread of smoke.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6500,
+    "caption": "He came without his helmet.",
+    "who": "sigtrygg"
+   },
+   {
+    "camera": "static",
+    "duration": 6500,
+    "caption": "A boy minds the boat.",
+    "who": "kolbeinn"
+   },
+   {
+    "camera": "static",
+    "duration": 6500,
+    "caption": "Truce means you walk where they can see you.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch12_ring",
+  "sequence": "dlg_ch12_truth",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The boar’s head, on the log between them.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The knife stops.",
+    "who": "sigtrygg"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "He looks at it for a long time.",
+    "who": "sigtrygg"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The fire settles.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch12_the_hall",
+  "sequence": "dlg_ch12_truth",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 6200,
+    "caption": "Haldwick, 867. Three swings of a lantern.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6200,
+    "caption": "Thirty pieces.",
+    "who": "hrolf"
+   },
+   {
+    "camera": "static",
+    "duration": 6200,
+    "caption": "Hrolf goes up the hall.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6200,
+    "caption": "Not crying. Just looking.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6200,
+    "caption": "A girl, crying, above the boards.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6200,
+    "caption": "Hrolf turns.",
+    "who": "hrolf"
+   },
+   {
+    "camera": "static",
+    "duration": 6200,
+    "caption": "Out, under the cloak.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch12_silence",
+  "sequence": "dlg_ch12_truth",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5000,
+    "caption": "The fire.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5000,
+    "caption": "His hands, still.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5000,
+    "caption": "Wynstan, far out on the ice.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5000,
+    "caption": "Snow on the horse.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch12_forgive",
+  "sequence": "dlg_ch12_forgive",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "Forearm to forearm.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "A horn his ships know.",
+    "who": "sigtrygg"
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "He walks to the boat.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "Kolbeinn wipes his nose.",
+    "who": "kolbeinn"
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "A hand raised. He does not turn.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch12_reject",
+  "sequence": "dlg_ch12_reject",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5800,
+    "caption": "He nods.",
+    "who": "sigtrygg"
+   },
+   {
+    "camera": "static",
+    "duration": 5800,
+    "caption": "The horse stays on the log.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5800,
+    "caption": "Kolbeinn looks back.",
+    "who": "kolbeinn"
+   },
+   {
+    "camera": "static",
+    "duration": 5800,
+    "caption": "The boat slides out into the snow.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5800,
+    "caption": "The fire, and no one across it.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch12_kill",
+  "sequence": "dlg_ch12_kill",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5600,
+    "caption": "The blade clears the sheath.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5600,
+    "caption": "He does not reach for his own.",
+    "who": "sigtrygg"
+   },
+   {
+    "camera": "static",
+    "duration": 5600,
+    "caption": "The snow keeps falling.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5600,
+    "caption": "“No! No!”",
+    "who": "kolbeinn"
+   },
+   {
+    "camera": "static",
+    "duration": 8000,
+    "caption": "[silence]",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5600,
+    "caption": "Wynstan, on his knees.",
+    "who": "wynstan"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch12_bind",
+  "sequence": "dlg_ch12_bind",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5800,
+    "caption": "He holds out his wrists.",
+    "who": "sigtrygg"
+   },
+   {
+    "camera": "static",
+    "duration": 5800,
+    "caption": "The cord goes round twice.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5800,
+    "caption": "“I’ll tell Eydis.”",
+    "who": "kolbeinn"
+   },
+   {
+    "camera": "static",
+    "duration": 5800,
+    "caption": "The boat leaves without him.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5800,
+    "caption": "He sits down to wait.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch12_return",
+  "sequence": "dlg_ch12_return",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "South, over the black ice.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "Behind them, Swanholm.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "Hartsey has heard.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "No one asks.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch12_thaw",
+  "sequence": "dlg_ch12_thaw",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "Wide Mere, open.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "The dead alder stands in water.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "Hartsey counts its boats.",
+    "who": ""
+   }
+  ]
  }
 ]

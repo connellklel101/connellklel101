@@ -23,7 +23,7 @@ namespace Wolf.World
 
         void SetFen()
         {
-            bool active=scene.StartsWith("dlg_ch11_");
+            bool active=scene.StartsWith("dlg_ch11_")||scene is "dlg_ch12_arrow" or "dlg_ch12_return" or "dlg_ch12_thaw" or "dlg_ch12_camp";
             Fens.gameObject.SetActive(active);
             if(!active)return;
             Household.gameObject.SetActive(true);
@@ -146,6 +146,7 @@ namespace Wolf.World
         {
             if(!travel.Input.Live)return;
             float dt=Time.deltaTime;
+            if(fenGoal.BeatId.StartsWith("ch12_")){SwanTick(dt);return;}
             if(poling||skating)
             {
                 var motion=travel.Input.Move;

@@ -350,6 +350,8 @@ choice "Hartsey • Candlemas Eve":
             beornoth(lang=english): Double stakes on the north bank. Even a good horse will turn aside. #ln:ch11_0110
         else:
             mildgyth(lang=english): Eel racks above the water. Dry beds below the wind. You’re learning. #ln:ch11_0111
+    -> "Wait for Sigtrygg’s answer." if !ch12_complete #ln:ch12_0000
+        goto dlg_ch12_arrow
     -> "Keep exploring Hartsey." #ln:ch11_0112
         goto dlg_ch11_camp
 goto dlg_ch11_camp

@@ -1,0 +1,251 @@
+=== dlg_ch12_arrow
+checkpoint swan_arrow
+chapter ch12 "Sigtrygg’s Truth" place=fens year=884
+{ quest truth active "Sigtrygg’s Truth • Read the answer at the north landing." }
+beat ch12_arrow type=E minutes=1 systems=traversal
+beornoth(lang=english): Came out of the reeds an hour before light. Missed my sentry by a hand’s width. On purpose, I’d say. Danes don’t miss that badly. #ln:ch12_0001
+player(lang=english): “Swanholm. Noon. Alone.” He carved three of these horses for me when I was small. The third one never got its legs. #ln:ch12_0002
+if a3_truce_messenger == "tosti":
+    tosti(lang=norse): He looked at me a long time. Then he asked if you still bite. #ln:ch12_0003
+elif a3_truce_messenger == "forager":
+    hogni(lang=norse, name="Spared forager"): He gave me bread. Then he said if I came back across his ice again he’d drown me. He seemed to mean both. #ln:ch12_0004
+elif a3_truce_messenger == "hogni":
+    hogni(lang=norse): I gave him your words. He gave me this arrow and told me I was free to go. I’m not going. Your eels are better than Hrolf’s. #ln:ch12_0005
+else:
+    wilburh(lang=english): Big grey Dane. Didn’t say a word. Wrote on the arrow like it was nothing. Can’t trust a man who writes. #ln:ch12_0006
+wynstan(lang=english): “Alone,” it says. #ln:ch12_0007
+player(lang=english): You’re not anyone. You’re the monk. #ln:ch12_0008
+wynstan(lang=english): I’ll try to take that kindly. #ln:ch12_0009
+goto dlg_ch12_crossing
+
+=== dlg_ch12_crossing
+checkpoint swan_crossing
+{ quest truth active "Sigtrygg’s Truth • Cross Wide Mere to the dead alder on Swanholm." }
+encounter minigame ch12_mere:
+    win:
+        { xp +10 }
+wynstan(lang=english): What will you do if he says yes? If he knew? #ln:ch12_0010
+player(lang=english): I don’t know. That’s why I’m going. #ln:ch12_0011
+wynstan(lang=english): My novice-master used to say the hard thing isn’t forgiving your enemy. It’s forgiving your friend. I’m fine. The ice moved. #ln:ch12_0012
+player(lang=english): And did your novice-master manage it? #ln:ch12_0013
+wynstan(lang=english): He died owing the cellarer four pence and never spoke to him again. So no. #ln:ch12_0014
+encounter minigame ch12_swans:
+    win:
+        { xp +10 }
+wynstan(lang=english): I’ll stay out here. Near enough to see. Far enough not to hear. I’ll try not to hear. #ln:ch12_0015
+goto dlg_ch12_truth
+
+=== dlg_ch12_truth
+checkpoint swan_fire
+{ quest truth active "Sigtrygg’s Truth • Ask the one question." }
+cutscene cs_ch12_swanholm
+sigtrygg(lang=english): You’re thinner. The Saxons don’t feed you. #ln:ch12_0016
+player(lang=english): They feed me fine. It’s the sleeping I’m bad at. #ln:ch12_0017
+sigtrygg(lang=english): You always were. Nightmares, every night, for two whole years. Eydis used to sing to you. #ln:ch12_0018
+sigtrygg(lang=english): You bit me, the night I found you. Here. Still got the mark. Eydis says I show it to everyone. I do. #ln:ch12_0019
+sigtrygg(lang=english): The third horse. You lost the other two in the river the spring you were nine, and cried, and said you hadn’t. Thought I’d finish this one. Seemed a day for finishing things. #ln:ch12_0020
+if a2_hammer_on_altar:
+    sigtrygg(lang=english): You used to wear my father’s hammer there. Ah. #ln:ch12_0021
+elif thor_hammer_given:
+    sigtrygg(lang=english): You still wear my father’s hammer. #ln:ch12_0022
+sigtrygg(lang=norse): Tell me true, since it’s a day for it. Did their water take? #ln:ch12_0023
+choice "Did their water take?":
+    -> "It took. I’m theirs now. And still yours." { church +3 } if a2_baptized_true #ln:ch12_0024
+        sigtrygg(lang=english): Good. A man should mean what he kneels to. #ln:ch12_0025
+    -> "No. I knelt and lied. The water didn’t care." { kin +5 } if a2_baptized_false #ln:ch12_0026
+        sigtrygg(lang=english): Lying with water on your face. I taught you that. #ln:ch12_0027
+        if a2_lied_to_wynstan:
+            { set a3_baptism_confessed }
+            sigtrygg(lang=english): Your monk has stopped walking. #ln:ch12_0028
+    -> "It took." if a2_baptized_false #ln:ch12_0029
+        sigtrygg(lang=english): You never could lie to me. Never mind. #ln:ch12_0030
+    -> "I wouldn’t kneel. They let me live anyway." { kin +5 } if a2_baptism_refused #ln:ch12_0031
+        sigtrygg(lang=english): Stubborn. Your mother’s blood. Not mine. #ln:ch12_0032
+    -> "That’s between me and whatever’s listening." default #ln:ch12_0033
+        sigtrygg(lang=english): Fair. #ln:ch12_0034
+sigtrygg(lang=english): Hrolf’s going to kill me after the next battle, you know. I’ve grown soft, he says. Too old. Too many Saxon-lovers in my house. #ln:ch12_0035
+player(lang=english): Then fight with us. #ln:ch12_0036
+sigtrygg(lang=english): Maybe. You didn’t call a truce to talk about Hrolf. #ln:ch12_0037
+player(lang=english): Osric paid Hrolf to kill my father. I know it. I can prove it. What I don’t know is how much you knew. #ln:ch12_0038
+cutscene cs_ch12_ring
+sigtrygg(lang=english): I knew. #ln:ch12_0039
+sigtrygg(lang=english): A Saxon lord wanted his brother dead and the hall left open. Hrolf brought it to me. Good silver for one night’s work, and a gate left open for us. I said yes. I’d done worse for less. #ln:ch12_0040
+sigtrygg(lang=english): I took my share. Thirty pieces. Your priest would like that number. #ln:ch12_0041
+if a2_knows_gate_leak:
+    sigtrygg(lang=english): Osric’s man stood on the postern with a lantern. Three swings, and the bar came up. I was the fourth man through. #ln:ch12_0042
+if pro_told_sigtrygg_gate:
+    sigtrygg(lang=english): You told me, that winter. A boy with a burned arm, telling me somebody opened the gate. I told you children dream. I’ve been telling myself that for sixteen years. #ln:ch12_0043
+cutscene cs_ch12_the_hall
+sigtrygg(lang=english): And then I walked into that hall and a boy looked up at me from under a table. Not crying. Just looking. And I couldn’t. Odin forgive me, I’d killed a hundred men, and I could not let Hrolf touch that boy. #ln:ch12_0044
+sigtrygg(lang=english): There was a girl crying upstairs. Small. I heard her through the boards. I didn’t go up. I took you and went out into the yard, and every winter since I’ve wondered whether Hrolf went up those stairs. #ln:ch12_0045
+choice "The girl upstairs.":
+    -> "She lived. Osric kept her. Her name is Leofrun." { set a3_sigtrygg_knows_leofrun } #ln:ch12_0046
+        sigtrygg(lang=english): Then one thing that night went right. And it wasn’t me. #ln:ch12_0047
+    -> "Say nothing." #ln:ch12_0048
+        sigtrygg(lang=english): You know something. You always look at me as if you know something. #ln:ch12_0049
+sigtrygg(lang=english): I have loved you as my own son every day for sixteen years. I’m not saying that so you’ll forgive me. That love doesn’t wash off the blood. Nothing does. #ln:ch12_0050
+sigtrygg(lang=english): I’m saying it because it’s true, and you deserve one true thing from me before the end. #ln:ch12_0051
+if ch5_sigtrygg_almost:
+    sigtrygg(lang=english): At Ashby I swore on my father’s hammer I’d tell you, after. This is after. #ln:ch12_0052
+if name_said:
+    sigtrygg(lang=english): You told me your name that night. Aldric. I never once used it. I thought if I didn’t, it would go away. It didn’t, did it? #ln:ch12_0053
+elif stayed_silent:
+    sigtrygg(lang=english): You wouldn’t tell me your name. Not for a whole year. So I called you Ulfr, because you looked at me like a wolf cub through a fence. #ln:ch12_0054
+elif spat_at_sigtrygg:
+    sigtrygg(lang=english): You spat in my beard. Do you remember? The first honest thing anyone in Haldwick did that night. #ln:ch12_0055
+{ set a3_knows_sigtrygg_truth }
+cutscene cs_ch12_silence
+goto dlg_ch12_choice
+
+=== dlg_ch12_choice
+choice "What does he deserve?" key:
+    -> "You took me out of the fire. I can’t forget that, either. I forgive you." #ln:ch12_0056
+        goto dlg_ch12_forgive
+    -> "I won’t kill you. But you’re nothing to me now." #ln:ch12_0057
+        goto dlg_ch12_reject
+    -> "Draw your blade." #ln:ch12_0058
+        choice "He sees it coming. He does not reach for his own sword." key:
+            -> "Strike." #ln:ch12_0059
+                goto dlg_ch12_kill
+            -> "Let the blade fall back." #ln:ch12_0060
+                goto dlg_ch12_choice
+    -> "Bind him. Take him to Eadric." #ln:ch12_0061
+        goto dlg_ch12_bind
+goto dlg_ch12_choice
+
+=== dlg_ch12_forgive
+{ set a3_sigtrygg_forgiven; kin +30; bond.sigtrygg +1; trust.wynstan +1; give sigtrygg_horn; give carved_horse }
+sigtrygg(lang=english): Then when the horns blow at Whitestone, watch Hrolf’s left flank. My ships will be the ones turning around. #ln:ch12_0062
+sigtrygg(lang=english): Ulfr. Aldric. Whatever your name is, my son. #ln:ch12_0063
+sigtrygg(lang=english): Blow this one. My ships know its voice. And take him too. He’s got his legs now. #ln:ch12_0064
+cutscene cs_ch12_forgive
+goto dlg_ch12_ambush
+
+=== dlg_ch12_reject
+{ set a3_sigtrygg_rejected; kin -10 }
+sigtrygg(lang=english): That’s fair. That’s more than fair. I’ll stay out of the fight. That’s all I have left to give you. #ln:ch12_0065
+cutscene cs_ch12_reject
+choice "The horse stands on the log.":
+    -> "Take the horse." { give carved_horse } #ln:ch12_0066
+        player(lang=english): You kept your word about one thing. #ln:ch12_0067
+    -> "Leave it in the snow." { set a3_horse_left } #ln:ch12_0068
+        player(lang=english): No. #ln:ch12_0069
+goto dlg_ch12_ambush
+
+=== dlg_ch12_kill
+{ set a3_sigtrygg_killed; kin -60; crown -10; army +10; folk -20; trust.wynstan -2; set a3_kolbeinn_saw }
+sigtrygg(lang=english): Good. Quick, now. You were always quick. #ln:ch12_0070
+cutscene cs_ch12_kill
+choice "The Grey Wolf hangs from his belt.":
+    -> "Take his axe." { set a3_grey_wolf_taken; army +5; kin -5; give grey_wolf_axe } #ln:ch12_0071
+        player(lang=english): It should not lie in the snow. #ln:ch12_0072
+    -> "Lay it on his chest." #ln:ch12_0073
+        player(lang=english): Take it with you, old man. #ln:ch12_0074
+goto dlg_ch12_ambush
+
+=== dlg_ch12_bind
+{ set a3_sigtrygg_captive; crown +10; kin -40; give carved_horse }
+sigtrygg(lang=english): A Saxon king’s justice. Well. I always wondered what it looked like. #ln:ch12_0075
+sigtrygg(lang=english): Hold this. My hands are about to be busy. #ln:ch12_0076
+cutscene cs_ch12_bind
+goto dlg_ch12_ambush
+
+=== dlg_ch12_ambush
+checkpoint swan_ambush
+{ quest truth active "Sigtrygg’s Truth • Hrolf has broken the truce. Survive." }
+wynstan(lang=english): Skaters. Lots of skaters. That’s not a truce, is it. #ln:ch12_0077
+if a3_sigtrygg_killed:
+    grim(lang=norse): You saved us half the work. Pity he wants you as well. #ln:ch12_0078
+elif a3_sigtrygg_captive:
+    grim(lang=norse): The old man first. Then the boy. #ln:ch12_0079
+else:
+    grim(lang=norse): Two for one! Hrolf said you’d both come. #ln:ch12_0080
+if ch4_fought_grim:
+    grim(lang=norse): Remember me? I remember you. My nose does too. #ln:ch12_0081
+if a3_sigtrygg_captive:
+    choice "A raven makes straight for the bound man." timer=6:
+        -> "Cut him free." { set a3_sigtrygg_unbound } #ln:ch12_0082
+            if crown < 40:
+                { crown -5 }
+            sigtrygg(lang=norse): About time. Give me that spear. #ln:ch12_0083
+        -> "Leave him bound." default #ln:ch12_0084
+            wynstan(lang=english): Down, you great ox. Behind the tree. #ln:ch12_0085
+if a3_sigtrygg_forgiven || a3_sigtrygg_unbound:
+    sigtrygg(lang=norse): Grim! Hrolf’s dog! Did he give you silver for this, or just bones? #ln:ch12_0086
+encounter combat enc_ch12_truce_ambush:
+    win:
+        { xp +60; set a3_grim_dead }
+if a3_sigtrygg_rejected:
+    { kin +5 }
+    sigtrygg(lang=norse): I said I’d stay out of the fight. I meant Hrolf’s fight. #ln:ch12_0087
+grim(lang=norse): Hrolf’ll pay... my widow... he swore... #ln:ch12_0088
+if !a3_sigtrygg_killed && (!a3_sigtrygg_captive || a3_sigtrygg_unbound):
+    sigtrygg(lang=norse): You stepped back once, at Ashby. You should have kept stepping. #ln:ch12_0089
+goto dlg_ch12_search
+
+=== dlg_ch12_search
+checkpoint swan_search
+{ quest truth active "Sigtrygg’s Truth • Search the dead." }
+beat ch12_grim type=E minutes=1 systems=traversal
+{ give raven_arm_ring }
+player(lang=english): Hrolf’s oath-ring. A raven, wings spread. He gives one to every man who swears to him. Any Dane in the Army would know it. #ln:ch12_0090
+beat ch12_purse type=E minutes=1 systems=traversal
+{ give osric_penny }
+player(lang=english): Three new pennies. Sharp-edged. Osric’s striking. Uncle paid for this, too. #ln:ch12_0091
+wynstan(lang=english): They came to kill a man under a truce I blessed. Keep the ring. Somebody ought to see it. #ln:ch12_0092
+goto dlg_ch12_return
+
+=== dlg_ch12_return
+checkpoint swan_return
+if a3_sigtrygg_captive:
+    eadric(lang=english): So you’re the one who raised him. #ln:ch12_0093
+    sigtrygg(lang=english): Someone had to. #ln:ch12_0094
+elif a3_sigtrygg_killed:
+    beornoth(lang=english): Helmets off. All of you. #ln:ch12_0095
+elif a3_sigtrygg_forgiven:
+    wynstan(lang=english): You can stop looking back. He’s waving. #ln:ch12_0096
+else:
+    wynstan(lang=english): He came back for you. I thought you should hear someone say it. #ln:ch12_0097
+cutscene cs_ch12_return
+goto dlg_ch12_thaw
+
+=== dlg_ch12_thaw
+checkpoint thaw
+cutscene cs_ch12_thaw
+{ set ch12_complete; xp +100; quest truth done "Sigtrygg knew. Hrolf broke the truce with Osric’s silver, and the ice has gone out." }
+goto dlg_ch12_camp
+
+=== dlg_ch12_camp
+checkpoint thaw_camp
+beat ch12_roam type=E minutes=1 systems=traversal
+choice "Hartsey • The ice goes out":
+    -> "Sit with Wynstan at the peat fire." #ln:ch12_0098
+        beat ch12_monk type=E minutes=1 systems=traversal
+        if a3_sigtrygg_killed:
+            wynstan(lang=english): I have the words for burying a man. I don’t have any for the one who is still standing. Sit down anyway. #ln:ch12_0099
+        elif a3_baptism_confessed:
+            wynstan(lang=english): Water carries over ice. So does a voice. You might have told me first. That is all I’ll say tonight. #ln:ch12_0100
+        elif a3_sigtrygg_forgiven:
+            wynstan(lang=english): I would have liked to tell my novice-master that I saw it done once. #ln:ch12_0101
+        else:
+            wynstan(lang=english): You asked him one question and he answered it. Most men never get that far. #ln:ch12_0102
+    -> "Speak to Eadric about the spring." #ln:ch12_0103
+        beat ch12_king type=E minutes=1 systems=traversal
+        if a3_sigtrygg_captive:
+            eadric(lang=english): He eats like a bear and thanks the cook. I had hoped to hate him. #ln:ch12_0104
+        elif a3_sigtrygg_forgiven:
+            eadric(lang=english): Twenty ships that might turn, and a horn to turn them. I’ve planned on less. #ln:ch12_0105
+        elif a3_sigtrygg_killed:
+            eadric(lang=english): I wanted a jarl I could talk to. You brought me twenty ships that want your head. #ln:ch12_0106
+        else:
+            eadric(lang=english): Twenty ships that will do nothing. After this winter, I’ll take nothing. #ln:ch12_0107
+        eadric(lang=english): Seven men swore at one table. When the roads dry, we find out who meant it. Whitestone Hill. #ln:ch12_0108
+    -> "Look out over the open water." #ln:ch12_0109
+        beat ch12_water type=E minutes=1 systems=traversal
+        if a3_sigtrygg_killed:
+            beornoth(lang=english): The boy came back for the body at dusk. Nobody loosed an arrow. I’d have broken the bow. #ln:ch12_0110
+        else:
+            beornoth(lang=english): Black water, end to end. Whatever comes for us now comes by boat. #ln:ch12_0111
+    -> "Keep exploring Hartsey." #ln:ch12_0112
+        goto dlg_ch12_camp
+goto dlg_ch12_camp

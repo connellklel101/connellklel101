@@ -21,7 +21,7 @@ namespace Wolf.World
         Transform companion;
         UlfrPose rider;
         string[] controls;
-        bool InBattle=>m.Current && (m.Current.BeatId.StartsWith("enc_ch11_") || m.Current.BeatId.StartsWith("enc_ch10_") || m.Current.BeatId.StartsWith("enc_ch08_") || m.Current.BeatId.StartsWith("enc_ch09_")) && m.Current.BeatId!="enc_ch08_lane";
+        bool InBattle=>m.Current && (m.Current.BeatId.StartsWith("enc_ch12_") || m.Current.BeatId.StartsWith("enc_ch11_") || m.Current.BeatId.StartsWith("enc_ch10_") || m.Current.BeatId.StartsWith("enc_ch08_") || m.Current.BeatId.StartsWith("enc_ch09_")) && m.Current.BeatId!="enc_ch08_lane";
         void WarpWest(float x,float z,float yaw=0)
         {
             m.Warp(new V(x,.055f,z),Quaternion.Euler(0,yaw,0));

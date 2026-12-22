@@ -1313,6 +1313,105 @@ namespace Wolf.Tests
         }
 
         [UnityTest]
+        public IEnumerator SwanholmTruce([Values(0,1,2,3)] int answer)
+        {
+            var state=Services.Get<StoryService>().State;
+            state.Flags["ch11_complete"]=Wolf.Story.Value.True;
+            state.Flags["a3_truce_messenger"]=Wolf.Story.Value.Of("tosti");
+            yield return Enter("dlg_ch12_arrow",SessionFlow.CourtLevel);
+            var m=Director;
+            var c=m.GetComponent<Cyneburh>();
+            var raid=m.GetComponent<SomersetRaid>();
+            var input=m.Player.GetComponent<PlayerInputReader>();
+            float JarlHead()=>c.Jarl.GetComponentInChildren<Animator>().GetBoneTransform(HumanBodyBones.Head).position.y;
+            int crossings=0,waves=0,talk=0;
+            bool truth=false,sank=false,answered=false;
+            for(int i=0;i<1500;i++)
+            {
+                var o=m.Current;
+                if(Runner.CurrentSequence=="dlg_ch12_truth"&&!truth&&!Runner.Timeline.Playing&&talk++>40)
+                {
+                    truth=true;
+                    Assert.Less(JarlHead(),1.42f,"Sigtrygg sits by the fire");
+                    CaptureView("truth");
+                }
+                if(Runner.Timeline.Playing)Runner.Timeline.Advance(9);
+                else if(Runner.WaitingChoice)
+                {
+                    bool major=Runner.CurrentSequence=="dlg_ch12_choice"&&!answered;
+                    answered|=major;
+                    Runner.Choose(major?answer:0); // the killing blow asks again: 0 is "Strike."
+                }
+                else if(o)
+                {
+                    if(o.BeatId=="ch12_roam")break;
+                    if(o.Zone)
+                    {
+                        yield return PlayWait.Frames(12);
+                        CaptureView(o.BeatId+answer);
+                        m.Warp(o.transform.position-Vector3.up*.96f,Quaternion.identity);
+                    }
+                    else if(o.Play==raid)
+                    {
+                        Assert.IsTrue(raid.Fight.IsRunning);
+                        yield return PlayWait.Frames(8);
+                        CaptureView("ambush"+answer);
+                        Assert.AreEqual(answer==0||answer==3,c.Jarl.gameObject.activeSelf&&JarlHead()>1.3f,"Sigtrygg stands to fight");
+                        for(int wave=0;wave<2;wave++)
+                        {
+                            Assert.AreEqual(wave,raid.Fight.Wave);
+                            waves++;
+                            var first=raid.Fight.Enemies.First(e=>e&&!e.Self.IsDead);
+                            if(wave==0)
+                            {
+                                first.GetComponent<LocomotionMotor>().Teleport(Cyneburh.ThinIce[0]+Vector3.up*.05f,Quaternion.identity);
+                                first.Self.Stagger(1);
+                                yield return PlayWait.Until(()=>first.Self.IsDead,60);
+                                sank=first.Self.IsDead&&first.transform.position.y< -1;
+                            }
+                            foreach(var enemy in raid.Fight.Enemies)
+                                if(enemy)enemy.Self.TakeHit(new AttackSnapshot{Weapon=WeaponKind.Sword,DamageScale=50,Unblockable=true},raid.Fight.Player);
+                            int now=wave;
+                            yield return PlayWait.Until(()=>!raid.Fight.IsRunning||raid.Fight.Wave>now,600);
+                            yield return PlayWait.Frames(4);
+                            if(wave==0)
+                            {
+                                Assert.AreEqual(answer!=2,c.Jarl.gameObject.activeSelf&&c.Jarl.position.y<.1f,"Sigtrygg returns");
+                                CaptureView("grim"+answer);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        float end=o.BeatId=="ch12_mere"?190:374,start=m.Player.position.z;
+                        input.MoveOverride=Vector2.up;
+                        yield return PlayWait.Frames(50);
+                        Assert.Greater(m.Player.position.z-start,.3f,o.BeatId);
+                        CaptureView(o.BeatId);
+                        if(o.BeatId=="ch12_mere")
+                        {
+                            input.MoveOverride=Vector2.zero;
+                            m.Warp(new Vector3(772,.04f,112),Quaternion.identity);
+                            yield return PlayWait.Until(()=>m.Player.position.x>781,240);
+                            Assert.Greater(m.Player.position.x,781,"The reeds hide thin ice");
+                            input.MoveOverride=Vector2.up;
+                        }
+                        m.Warp(new Vector3(800,.04f,end-.3f),Quaternion.identity);
+                        yield return PlayWait.Until(()=>m.Current!=o,90);
+                        input.MoveOverride=null;
+                        crossings++;
+                    }
+                }
+                yield return null;
+            }
+            Assert.AreEqual("ch12_roam",Runner.WaitingBeat,Runner.CurrentSequence+" "+m.Current?.BeatId);
+            CaptureView("thaw"+answer);
+            Assert.AreEqual(2,crossings);Assert.AreEqual(2,waves);Assert.IsTrue(truth);Assert.IsTrue(sank,"The ice broke");
+            Assert.IsTrue(state.Flag(new[]{"a3_sigtrygg_forgiven","a3_sigtrygg_rejected","a3_sigtrygg_killed","a3_sigtrygg_unbound"}[answer]).Truthy);
+            Assert.IsTrue(state.Flag("ch12_complete").Truthy);
+        }
+
+        [UnityTest]
         public IEnumerator FenCrossing()
         {
             var pad=InputSystem.AddDevice<Gamepad>();
@@ -1762,7 +1861,8 @@ namespace Wolf.Tests
             CheckArea("dlg_ch11_scouts",586,310,new RectInt(558,305,34,44));
             CheckArea("dlg_ch11_foragers",607,699,new RectInt(570,693,63,63));
             CheckArea("dlg_ch11_mere",600,1102,new RectInt(570,1095,63,73));
-            Assert.AreEqual(m.Objectives.Count(o=>o.Zone && o.BeatId.StartsWith("ch11_")),tested);
+            CheckArea("dlg_ch12_search",799,406,new RectInt(790,390,24,24));
+            Assert.AreEqual(m.Objectives.Count(o=>o.Zone && (o.BeatId.StartsWith("ch11_") || o.BeatId.StartsWith("ch12_"))),tested);
             Assert.AreEqual(c.FenTools.Length,tools);
         }
 
@@ -2206,7 +2306,7 @@ namespace Wolf.Tests
                 mesh.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh.sharedMesh;
             }
             int count=0;
-            foreach(var def in Runner.Cutscenes.Where(x=>x.Id.StartsWith("cs_ch06_") || x.Id.StartsWith("cs_ch07_") || x.Id.StartsWith("cs_ch11_") || x.Id.StartsWith("cs_ch10_") || x.Id.StartsWith("cs_ch09_") || x.Id.StartsWith("cs_ch08_") || x.Id.StartsWith("cs_sq_")))
+            foreach(var def in Runner.Cutscenes.Where(x=>x.Id.StartsWith("cs_ch06_") || x.Id.StartsWith("cs_ch07_") || x.Id.StartsWith("cs_ch12_") || x.Id.StartsWith("cs_ch11_") || x.Id.StartsWith("cs_ch10_") || x.Id.StartsWith("cs_ch09_") || x.Id.StartsWith("cs_ch08_") || x.Id.StartsWith("cs_sq_")))
             {
                 Services.Events.Raise(new SequenceStarted(def.Sequence));
                 film.Play(def,null,false,()=>{});
@@ -2231,7 +2331,7 @@ namespace Wolf.Tests
                     }
                 }
             }
-            Assert.AreEqual(209,count);
+            Assert.AreEqual(256,count);
             Assert.IsEmpty(issues,string.Join(", ",issues));
         }
 

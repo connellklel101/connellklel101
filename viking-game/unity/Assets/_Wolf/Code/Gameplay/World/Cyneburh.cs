@@ -144,12 +144,14 @@ namespace Wolf.World
             SetProof();
             SetTwelfth();
             SetFen();
+            SetSwanholm();
             first=false;
         }
 
         public void Begin(BeatObjective objective)
         {
-            if(objective.BeatId is "ch10_bank" or "ch11_roam"){roaming=true;return;}
+            if(objective.BeatId is "ch10_bank" or "ch11_roam" or "ch12_roam"){roaming=true;return;}
+            if(objective.BeatId.StartsWith("ch12_")){BeginSwan(objective);return;}
             if(objective.BeatId.StartsWith("ch11_")){BeginFen(objective);return;}
             if(objective.BeatId.StartsWith("ch10_")){BeginRescue(objective);return;}
             if(objective.BeatId.StartsWith("ch09_")||objective.BeatId.StartsWith("sq_")||objective.BeatId.StartsWith("ch08_")){StartErrand(objective);return;}
@@ -229,6 +231,7 @@ namespace Wolf.World
             travel.Locked=FenLocked || drill || dialogue || film.Playing || riding || board!=null || errand && errand.BeatId is "sq_horn" or "sq_wrestle";
             if(Punt.gameObject.activeInHierarchy)PolePose();
             else if(skating)body.Skate(stroke,glide*.1f);
+            if(Swan.gameObject.activeSelf)SwanPose(film.Playing,film.Playing?film.CutsceneId:null);
             if(riding)MountedPose();
             else if(errand && errand.BeatId=="sq_horn")
             {
@@ -306,7 +309,7 @@ namespace Wolf.World
             last=speaker;
             Transform actor=speaker switch
             {
-                "eadric"=>King,"aethelhard"=>Bishop,"wynstan"=>Monk,"beornoth"=>Captain,"saebald"=>Cast[3],
+                "eadric"=>King,"sigtrygg"=>Jarl,"kolbeinn"=>Rower,"aethelhard"=>Bishop,"wynstan"=>Monk,"beornoth"=>Captain,"saebald"=>Cast[3],
                 "child"=>Cast[5],"cuthwine"=>Cast[4],"cenwulf"=>Cast[6],"tosti"=>Cast[7],"bersi"=>Cast[8],
                 "hereswith"=>Cast[9],"cenwulf_old"=>Cast[6],"waldric"=>Waldric,"eydis"=>Sister,"ealhstan"=>Priest,_=>m.Player
             };
@@ -342,6 +345,7 @@ namespace Wolf.World
 
         void Shot(string id,int i,float t)
         {
+            if(id.StartsWith("cs_ch12_")){SwanShot(id,i,t);return;}
             if(id.StartsWith("cs_ch11_")){FenShot(id,i,t);return;}
             if(id.StartsWith("cs_ch10_")){TwelfthShot(id,i,t);return;}
             if(id.StartsWith("cs_ch09_")){ProofShot(id,i,t);return;}

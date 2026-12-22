@@ -259,7 +259,7 @@ namespace Wolf.Story.Unity
             bool changesStory=false;
             foreach(var option in c.Options)
                 if(option.Effects!=null || option.Body.Exists(step=>step is EffectsStatement)){changesStory=true;break;}
-            bool turningPoint=c.Key || changesStory || e.Sequence is "dlg_ch10_fires" or "dlg_ch11_informer" or "dlg_ch11_council" or "dlg_ch11_boats" or "dlg_ch10_bank";
+            bool turningPoint=c.Key || changesStory || e.Sequence is "dlg_ch10_fires" or "dlg_ch11_informer" or "dlg_ch11_council" or "dlg_ch11_boats" or "dlg_ch10_bank" or "dlg_ch12_truth";
             _view?.ShowChoices((turningPoint?"Permanent decision  •  ":"")+Fill(c.Prompt), _shown, turningPoint, timed);
             _wait = Wait.Choice;
             if (_view == null) OnChosen(FirstChoosable()); // no screen (a headless run): take the first allowed option

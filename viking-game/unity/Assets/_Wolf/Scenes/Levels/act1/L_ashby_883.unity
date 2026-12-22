@@ -1654,6 +1654,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &11055762
 GameObject:
   m_ObjectHideFlags: 0
@@ -4711,6 +4712,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &18905405
 Animator:
   serializedVersion: 7
@@ -16269,6 +16271,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 5756c1e010c3a724c81d67628fe6a1bd, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &74486837
 GameObject:
   m_ObjectHideFlags: 0
@@ -20146,6 +20149,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: 0}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &103408834
 GameObject:
   m_ObjectHideFlags: 0
@@ -23169,6 +23173,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &125728032
 Animator:
   serializedVersion: 7
@@ -24567,6 +24572,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &132417487
 GameObject:
   m_ObjectHideFlags: 0
@@ -24627,6 +24633,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &132417490
 Animator:
   serializedVersion: 7
@@ -32565,6 +32572,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &181293207
 GameObject:
   m_ObjectHideFlags: 0
@@ -54764,6 +54772,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b92b90f660489840a744b5913867064, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &284318472
 GameObject:
   m_ObjectHideFlags: 0
@@ -56381,6 +56390,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &294762870
 GameObject:
   m_ObjectHideFlags: 0
@@ -66688,6 +66698,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &341723645
 GameObject:
   m_ObjectHideFlags: 0
@@ -67356,6 +67367,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &345086192
 Animator:
   serializedVersion: 7
@@ -72933,6 +72945,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &381583345
 Animator:
   serializedVersion: 7
@@ -73628,6 +73641,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: 0}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &387377930
 GameObject:
   m_ObjectHideFlags: 0
@@ -75539,6 +75553,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 54fc4f72d0d7f7045a4581995b3177da, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &395949018
 GameObject:
   m_ObjectHideFlags: 0
@@ -87384,6 +87399,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &439792774
 Animator:
   serializedVersion: 7
@@ -92849,6 +92865,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &464576969
 Animator:
   serializedVersion: 7
@@ -94184,6 +94201,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: eb4cbe887e0170748807543ba780e4f3, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!95 &471618293
 Animator:
   serializedVersion: 7
@@ -95907,6 +95925,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &478643164
 GameObject:
   m_ObjectHideFlags: 0
@@ -99384,6 +99403,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 2d86b52f31a8a4047af96615b8684467, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &503450714
 GameObject:
   m_ObjectHideFlags: 0
@@ -100788,6 +100808,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &512030710
 GameObject:
   m_ObjectHideFlags: 0
@@ -104235,6 +104256,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &518716340
 Animator:
   serializedVersion: 7
@@ -158851,6 +158873,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &753479673
 GameObject:
   m_ObjectHideFlags: 0
@@ -160848,6 +160871,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &769177303
 Animator:
   serializedVersion: 7
@@ -187999,6 +188023,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &903557268
 Animator:
   serializedVersion: 7
@@ -198371,6 +198396,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6f0825e2c4aedf441865675d560c9306, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &950684048
 GameObject:
   m_ObjectHideFlags: 0
@@ -213890,6 +213916,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1001778264
 GameObject:
   m_ObjectHideFlags: 0
@@ -224953,6 +224980,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1041848248
 Animator:
   serializedVersion: 7
@@ -237288,6 +237316,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1117304562
 Animator:
   serializedVersion: 7
@@ -240057,6 +240086,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1133598370
 Animator:
   serializedVersion: 7
@@ -246495,6 +246525,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1144306720
 Animator:
   serializedVersion: 7
@@ -254341,6 +254372,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1161365015
 Animator:
   serializedVersion: 7
@@ -269334,6 +269366,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1202877085
 Animator:
   serializedVersion: 7
@@ -283893,6 +283926,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1233737244
 Animator:
   serializedVersion: 7
@@ -293072,6 +293106,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1271667850
 GameObject:
   m_ObjectHideFlags: 0
@@ -293558,6 +293593,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1274359258
 GameObject:
   m_ObjectHideFlags: 0
@@ -295160,6 +295196,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1283220065
 Animator:
   serializedVersion: 7
@@ -306486,6 +306523,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: ae2fde28d08f72645b8a79f04f06507f, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1305017337
 GameObject:
   m_ObjectHideFlags: 0
@@ -317243,6 +317281,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 5756c1e010c3a724c81d67628fe6a1bd, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!95 &1352975635
 Animator:
   serializedVersion: 7
@@ -335336,6 +335375,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1430875618
 Animator:
   serializedVersion: 7
@@ -337922,6 +337962,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1446338988
 GameObject:
   m_ObjectHideFlags: 0
@@ -337982,6 +338023,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1446338991
 Animator:
   serializedVersion: 7
@@ -343254,6 +343296,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1470394975
 Animator:
   serializedVersion: 7
@@ -348410,6 +348453,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 2d86b52f31a8a4047af96615b8684467, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1485666186
 GameObject:
   m_ObjectHideFlags: 0
@@ -349343,6 +349387,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1490814519
 Animator:
   serializedVersion: 7
@@ -352452,6 +352497,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1508160708
 GameObject:
   m_ObjectHideFlags: 0
@@ -354251,6 +354297,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1522292468
 GameObject:
   m_ObjectHideFlags: 0
@@ -356260,6 +356307,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1536908242
 Animator:
   serializedVersion: 7
@@ -357098,6 +357146,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: b409e57b92c3010478e8b205345a39a0, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1544436542
 GameObject:
   m_ObjectHideFlags: 0
@@ -357781,6 +357830,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1547541722
 GameObject:
   m_ObjectHideFlags: 0
@@ -358867,6 +358917,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: a9775b7165078dd489ec21baf6f6e155, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1550467381
 GameObject:
   m_ObjectHideFlags: 0
@@ -360908,6 +360959,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 5756c1e010c3a724c81d67628fe6a1bd, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1567489742
 GameObject:
   m_ObjectHideFlags: 0
@@ -361645,6 +361697,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1001 &1569649709
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -361762,6 +361815,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1569791357
 GameObject:
   m_ObjectHideFlags: 0
@@ -388359,6 +388413,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 78b5248ef5ea17640938dec0af7ae83a, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1689873858
 GameObject:
   m_ObjectHideFlags: 0
@@ -401364,6 +401419,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1731409503
 Animator:
   serializedVersion: 7
@@ -404756,6 +404812,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1753553984
 GameObject:
   m_ObjectHideFlags: 0
@@ -408176,6 +408233,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1766380438
 GameObject:
   m_ObjectHideFlags: 0
@@ -408880,6 +408938,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1768618912
 GameObject:
   m_ObjectHideFlags: 0
@@ -413852,6 +413911,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1783906457
 GameObject:
   m_ObjectHideFlags: 0
@@ -426594,6 +426654,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1842208640
 GameObject:
   m_ObjectHideFlags: 0
@@ -435081,6 +435142,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 2e46eee70a06ee548b0cfdcd5107d3ad, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1881012413
 GameObject:
   m_ObjectHideFlags: 0
@@ -435309,6 +435371,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1881659329
 GameObject:
   m_ObjectHideFlags: 0
@@ -446944,6 +447007,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &1946330558
 Animator:
   serializedVersion: 7
@@ -447138,6 +447202,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 2e46eee70a06ee548b0cfdcd5107d3ad, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!95 &1947622327
 Animator:
   serializedVersion: 7
@@ -448351,6 +448416,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1955690208
 GameObject:
   m_ObjectHideFlags: 0
@@ -457279,6 +457345,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &2004333567
 GameObject:
   m_ObjectHideFlags: 0
@@ -457339,6 +457406,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &2004333570
 Animator:
   serializedVersion: 7
@@ -458480,6 +458548,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 8611b0021ab476141a8579759ba020b4, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &2011587664
 GameObject:
   m_ObjectHideFlags: 0
@@ -461371,6 +461440,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &2015929140
 Animator:
   serializedVersion: 7
@@ -464310,6 +464380,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &2030587057
 GameObject:
   m_ObjectHideFlags: 0
@@ -473773,6 +473844,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &2080968192
 Animator:
   serializedVersion: 7
@@ -474658,6 +474730,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!95 &2087384259
 Animator:
   serializedVersion: 7
@@ -481291,6 +481364,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: eb4cbe887e0170748807543ba780e4f3, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &2103002439
 GameObject:
   m_ObjectHideFlags: 0

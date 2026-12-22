@@ -47,7 +47,7 @@ namespace Wolf.UI
                 yield return ("Wounded",new Vector3(395,0,102));
                 yield return ("Jetty",new Vector3(399,0,112));
             }
-            if(beat=="ch11_roam")
+            if(beat is "ch11_roam" or "ch12_roam")
             {
                 yield return ("Council",new Vector3(618,0,303));
                 yield return ("Peat fire",new Vector3(612,0,291));
