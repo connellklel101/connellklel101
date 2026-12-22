@@ -212,7 +212,7 @@ namespace Wolf.Cinematics
             water.SetPropertyBlock(wash);
         }
 
-        static Vector3 Stroke(Transform oar,Wolf.Player.UlfrPose rower,int i,float t,float surface)
+        internal static Vector3 Stroke(Transform oar,Wolf.Player.UlfrPose rower,int i,float t,float surface)
         {
             float phase=t*2.35f+.061f*(i/2);
             int side=i%2==0?-1:1;

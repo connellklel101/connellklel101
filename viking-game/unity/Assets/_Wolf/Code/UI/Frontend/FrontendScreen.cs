@@ -10,6 +10,8 @@ using Wolf.Settings;
 
 namespace Wolf.UI
 {
+    using Shot = Wolf.Cinematics.TitleVoyage.Shot;
+
     /// <summary>
     /// The title screen (tech 5.15): Continue, New Game (difficulty, 5.18), Load, Settings, Credits, Quit. Pages are
     /// shown one at a time; Cancel goes back one page. A start fades the title music out before the scene changes.
@@ -19,10 +21,10 @@ namespace Wolf.UI
     {
         public InputActionAsset Controls;
         public VisualTreeAsset ConfirmDialogTree;
+        public Wolf.Cinematics.TitleVoyage Voyage;
         [Tooltip("Seconds the start sound and the music's fade get before the scene loads.")] public float LeaveSeconds = 1.4f;
         public float CreditsSpeed = 45f;
 
-        const long DriftMs = 24000;
         const string CantLoad = "That save could not be loaded.", CantStart = "The saga could not be started.";
 
         VisualElement _root, _title, _new, _load, _credits, _page;
@@ -66,7 +68,6 @@ namespace Wolf.UI
                 _cancel = menu.FindAction("Cancel", true);
                 menu.Enable();
             }
-            _root.schedule.Execute(() => { if (!MenuKit.ReducedMotion) _root.ToggleInClassList("fe-root--far"); }).StartingIn(100).Every(DriftMs);
             RefreshTitle();
             Show(_title, _latest != null ? _continue : _newGame);
         }
@@ -82,9 +83,9 @@ namespace Wolf.UI
                 mesh.SetNextVertex(new Vertex { position = new Vector3(x,0,Vertex.nearZ), tint = colour });
                 mesh.SetNextVertex(new Vertex { position = new Vector3(x,area.height,Vertex.nearZ), tint = colour });
             }
-            Column(0,238);
-            Column(area.width*.28f,190);
-            Column(area.width*.70f,0);
+            Column(0,190);
+            Column(area.width*.28f,128);
+            Column(area.width*.56f,0);
             for(ushort i=0;i<=2;i+=2)
             {
                 mesh.SetNextIndex(i);mesh.SetNextIndex((ushort)(i+2));mesh.SetNextIndex((ushort)(i+1));
@@ -142,11 +143,14 @@ namespace Wolf.UI
         {
             foreach (var p in new[] { _title, _new, _load, _credits }) MenuKit.Show(p, p == page);
             _page = page;
+            Film(page == _new ? Shot.NewGame : page == _load ? Shot.Load : page == _credits ? Shot.Credits : Shot.Title);
             _root.EnableInClassList("fe-inner",page != _title);
             _root.EnableInClassList("wolf-still", MenuKit.ReducedMotion);
             MenuKit.Enter(page, page == _title ? page.Q(className:"fe-menu") : null);
             MenuKit.FocusSoon(focus);
         }
+
+        void Film(Shot shot) { if (Voyage != null) Voyage.Show(shot); }
 
         void RefreshTitle()
         {
@@ -313,6 +317,7 @@ namespace Wolf.UI
             if (!Services.TryGet(out ISettingsScreen screen)) { Fail("Settings are not available here.", null); return; }
             _inSettings = true;
             MenuKit.Show(_title, false);
+            Film(Shot.Settings);
             screen.Open(() =>
             {
                 _inSettings = false;

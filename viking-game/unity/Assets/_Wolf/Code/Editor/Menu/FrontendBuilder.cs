@@ -38,10 +38,11 @@ namespace Wolf.EditorTools
             var dialog = Load<VisualTreeAsset>(Ui + "Shared/ConfirmDialog.uxml");
 
             BuildShell(panel, controls, dialog);
-            Backdrop();
+            var voyage = TitleSea.Build(scene);
             var title = Document(null, "FrontendScreen", panel, "Frontend/Frontend.uxml", 0, typeof(FrontendScreen)).GetComponent<FrontendScreen>();
             title.Controls = controls;
             title.ConfirmDialogTree = dialog;
+            title.Voyage = voyage;
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -117,88 +118,6 @@ namespace Wolf.EditorTools
             var asset = AssetDatabase.LoadAssetAtPath<T>(path);
             if (asset == null) throw new Exception("missing " + path);
             return asset;
-        }
-
-        // ---- the moody backdrop behind the title (the title's own picture covers it while it loads) ----
-
-        static void Backdrop()
-        {
-            var fog = new Color(0.07f, 0.08f, 0.1f);
-            RenderSettings.fog = true;
-            RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogDensity = 0.045f;
-            RenderSettings.fogColor = fog;
-            RenderSettings.skybox = null;
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.1f, 0.11f, 0.14f);
-
-            var cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
-            cam.tag = "MainCamera";
-            cam.transform.SetPositionAndRotation(new Vector3(0f, 1.7f, -8f), Quaternion.Euler(4f, 0f, 0f));
-            var c = cam.GetComponent<Camera>();
-            c.clearFlags = CameraClearFlags.SolidColor;
-            c.backgroundColor = fog;
-
-            var moon = new GameObject("Moon", typeof(Light), typeof(SlowTurn));
-            var light = moon.GetComponent<Light>();
-            light.type = LightType.Directional;
-            light.color = new Color(0.62f, 0.7f, 0.86f);
-            light.intensity = 0.55f;
-            light.shadows = LightShadows.Soft;
-            moon.transform.rotation = Quaternion.Euler(16f, -55f, 0f);
-
-            var stone = Mat("M_FrontendStone", new Color(0.17f, 0.17f, 0.18f));
-            var wood = Mat("M_FrontendWood", new Color(0.12f, 0.08f, 0.05f));
-            var set = new GameObject("Backdrop").transform;
-            Prim(PrimitiveType.Plane, "Ground", set, new Vector3(0f, 0f, 12f), Vector3.zero, new Vector3(10f, 1f, 10f), Mat("M_FrontendGround", new Color(0.06f, 0.07f, 0.06f)));
-
-            // A broken ring of standing stones, open toward the camera.
-            for (int i = 0; i < 7; i++)
-            {
-                float a = Mathf.Deg2Rad * (-150f + i * 50f);
-                float h = 2.4f + 0.9f * Mathf.Abs(Mathf.Sin(i * 2.1f));
-                var at = new Vector3(Mathf.Sin(a) * 5f, h * 0.5f - 0.15f, 8f + Mathf.Cos(a) * 5f);
-                Prim(PrimitiveType.Cube, "Stone" + i, set, at, new Vector3(0f, -a * Mathf.Rad2Deg, (i % 3 - 1) * 4f), new Vector3(0.9f, h, 0.5f), stone);
-            }
-
-            // A longship drawn up on the far shore: hull, raised prow and stern, mast and sail.
-            var ship = new GameObject("Longship").transform;
-            ship.SetParent(set, false);
-            ship.SetPositionAndRotation(new Vector3(9f, 0.4f, 20f), Quaternion.Euler(0f, -20f, 0f));
-            Prim(PrimitiveType.Capsule, "Hull", ship, Vector3.zero, new Vector3(0f, 0f, 90f), new Vector3(1.4f, 5f, 1.8f), wood);
-            Prim(PrimitiveType.Cube, "Prow", ship, new Vector3(5.2f, 1.2f, 0f), new Vector3(0f, 0f, -30f), new Vector3(0.25f, 2.4f, 0.25f), wood);
-            Prim(PrimitiveType.Cube, "Stern", ship, new Vector3(-5.2f, 1.2f, 0f), new Vector3(0f, 0f, 30f), new Vector3(0.25f, 2.4f, 0.25f), wood);
-            Prim(PrimitiveType.Cylinder, "Mast", ship, new Vector3(0f, 3.2f, 0f), Vector3.zero, new Vector3(0.15f, 3f, 0.15f), wood);
-            Prim(PrimitiveType.Cube, "Sail", ship, new Vector3(0.2f, 3.6f, 0f), new Vector3(0f, 90f, 0f), new Vector3(3.2f, 2.4f, 0.05f), stone);
-        }
-
-        static void Prim(PrimitiveType type, string name, Transform parent, Vector3 at, Vector3 euler, Vector3 scale, Material m)
-        {
-            var go = GameObject.CreatePrimitive(type);
-            go.name = name;
-            go.transform.SetParent(parent, false);
-            go.transform.localPosition = at;
-            go.transform.localRotation = Quaternion.Euler(euler);
-            go.transform.localScale = scale;
-            go.GetComponent<Renderer>().sharedMaterial = m;
-            UnityEngine.Object.DestroyImmediate(go.GetComponent<Collider>()); // scenery only: nothing walks here
-        }
-
-        static Material Mat(string name, Color color)
-        {
-            string path = Art + name + ".mat";
-            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (m == null)
-            {
-                var shader = Shader.Find("Universal Render Pipeline/Lit");
-                if (shader == null) throw new Exception("URP's Lit shader is missing");
-                m = new Material(shader);
-                Directory.CreateDirectory(Art);
-                AssetDatabase.CreateAsset(m, path);
-            }
-            m.color = color; // URP Lit's _BaseColor is its main colour
-            EditorUtility.SetDirty(m);
-            return m;
         }
 
         /// <summary>S_frontend first, S_story next, every other listed scene after them in its old order.</summary>

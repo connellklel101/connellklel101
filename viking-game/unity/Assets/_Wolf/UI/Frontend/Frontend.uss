@@ -1,14 +1,7 @@
 /* Title screen (tech 5.15). Widgets come from Controls.uss; this file lays out the pages. */
 
-.fe-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--iron); }
+.fe-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 
-/* The backdrop drifts slowly: FrontendScreen flips fe-root--far every 24 s and the transitions do the rest. */
-.fe-backdrop {
-    position: absolute; left: -3%; top: -3%; right: -3%; bottom: -3%;
-    background-image: url("SeaWolfTitle.png"); -unity-background-scale-mode: scale-and-crop;
-    transition-property: scale, translate; transition-duration: 24s, 24s; transition-timing-function: ease-in-out, ease-in-out;
-}
-.fe-root--far .fe-backdrop { scale: 1.035 1.035; translate: -1.2% 0.5%; }
 .fe-shade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(6,13,21,0.07); transition-property: background-color; transition-duration: 240ms; }
 .fe-inner .fe-shade { background-color: rgba(6,13,21,0.65); }
 

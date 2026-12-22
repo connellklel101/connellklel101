@@ -3,7 +3,6 @@
     <Style src="../Shared/Controls.uss" />
     <Style src="Frontend.uss" />
     <ui:VisualElement name="root" class="fe-root">
-        <ui:VisualElement name="backdrop" class="fe-backdrop" picking-mode="Ignore" />
 
         <ui:VisualElement name="shade" class="fe-shade" picking-mode="Ignore" />
         <ui:VisualElement name="page-title" class="fe-page">
