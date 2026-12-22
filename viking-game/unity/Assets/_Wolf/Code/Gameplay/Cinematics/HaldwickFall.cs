@@ -492,7 +492,7 @@ namespace Wolf.Cinematics
             Hrolf.localPosition=new Vector3(.45f,0,Mathf.Lerp(5.6f,13.88f,_advance));
             float wind=duel && shot==2?Mathf.SmoothStep(0,1,timeline.ShotElapsed/.87f):struck?1:0;
             bool catchAxe=spared && shot<2;
-            bool raise=catchAxe || duel && shot==int.MaxValue && Runner.LastLineId=="pro_0120";
+            bool raise=catchAxe || duel && shot==int.MaxValue && Runner.LastLineId=="pro_0119";
             float hit=raise?0:_strike;
             var wrist=Vector3.Lerp(new Vector3(.39f,.91f,.27f),new Vector3(.31f,1.71f,.27f),wind);
             wrist=Vector3.Lerp(wrist,new Vector3(.23f,1.26f,.61f),hit);

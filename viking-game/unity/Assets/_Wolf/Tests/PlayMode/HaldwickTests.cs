@@ -531,7 +531,13 @@ namespace Wolf.Tests
             Time.captureDeltaTime = 0f;
             var stage = Object.FindAnyObjectByType<Wolf.Cinematics.HaldwickFall>();
             Assert.IsNotNull(stage);
-            yield return Seconds(() => Runner.WaitingChoice, 85f);
+            bool raised=false;
+            yield return Seconds(() =>
+            {
+                raised |= Runner.LastLineId=="pro_0119" && stage.Axe.position.y>1.5f;
+                return Runner.WaitingChoice;
+            }, 85f);
+            Assert.IsTrue(raised,"Hrolf should lift the axe before Sigtrygg stops it.");
             Assert.IsTrue(Runner.WaitingChoice, Runner.CurrentSequence + " " + Runner.Timeline.CutsceneId);
             Assert.IsTrue(stage.Jarl.gameObject.activeInHierarchy);
             Assert.IsFalse(stage.Feast.activeSelf);
@@ -2450,7 +2456,7 @@ namespace Wolf.Tests
                 access.ReduceFlicker=true;
                 yield return PlayWait.Frames(1);
                 CaptureView("restrained");
-                yield return PlayWait.Frames(14);
+                yield return Seconds(()=>stop.Impact<=0,1);
                 Assert.AreEqual(0,stop.Impact,.001f);
             }
             finally {access.ReduceFlicker=reduce;access.ImpactFrames=impact;stop.Cancel();}
@@ -3488,8 +3494,8 @@ namespace Wolf.Tests
             Assert.IsFalse(u.enabled || e.enabled);
 
             Runner.AutoAdvance=true;
-            yield return PlayWait.Until(()=>Runner.LastLineId=="ch02_0437",900);
-            Assert.AreEqual("ch02_0437",Runner.LastLineId);
+            yield return PlayWait.Until(()=>Runner.LastLineId=="ch02_0436",900);
+            Assert.AreEqual("ch02_0436",Runner.LastLineId);
             Runner.AutoAdvance=false;
             var ulfr=u.GetComponent<Animator>();
             var eydis=e.GetComponent<Animator>();

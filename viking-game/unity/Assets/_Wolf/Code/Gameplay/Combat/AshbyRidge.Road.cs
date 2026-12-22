@@ -52,6 +52,8 @@ namespace Wolf.Combat
             if(_scout)
             {
                 _scout.enabled=true;
+                // Freed, hanged or cut down: whatever was chosen, he is gone by supper.
+                Scout.transform.Find("Scout").gameObject.SetActive(false);
                 _scout=null;
             }
             if(_jarl)
@@ -71,7 +73,7 @@ namespace Wolf.Combat
             var lens=Wall.View;
             string line=runner.LastLineId;
             bool leaving=line is "ch05_0072" or "ch05_0074" or "ch05_0075" or "ch05_0076" or "ch05_0077" or "ch05_0085" or "ch05_0086" or "ch05_0087";
-            if(line is "ch05_0080" or "ch05_0082" or "ch05_0083" or "ch05_0088" or "ch05_0089" or "ch05_0090")
+            if(line=="ch05_0088")
                 Scout.transform.Find("Scout").gameObject.SetActive(false);
             _scout.enabled=leaving;
             if(!leaving && _scout.gameObject.activeInHierarchy)_scout.Kneel(2*Mathf.Sin(Time.time*2),-34);
@@ -126,7 +128,7 @@ namespace Wolf.Combat
                     lens.position=new V(-4.48f,1.56f,-68.36f);
                     target=new V(-3,1.49f,-67);
                 }
-                else if(runner.LastSpeaker=="old_woman_ashby" || runner.LastLineId=="ch05_0028")
+                else if(runner.LastSpeaker=="old_woman_ashby")
                 {
                     lens.position=new V(-4.76f,1.29f,-68.63f);
                     target=new V(-5.48f,1.17f,-67);

@@ -68,7 +68,7 @@ namespace Wolf.Cinematics
             bool choice = Runner.WaitingChoice;
             bool sailing = Runner.Timeline.Playing && Runner.Timeline.CutsceneId == "cs_pro_ships_1";
             bool working = line == null || line == "pro_0224" || line == "pro_0235" || line == "pro_0244";
-            _turn = Mathf.MoveTowards(_turn, working || line == "pro_0245" ? 0 : 1, dt * 1.7f);
+            _turn = Mathf.MoveTowards(_turn, working ? 0 : 1, dt * 1.7f);
             var u = Ulfr.transform;
             _scrub=Mathf.MoveTowards(_scrub,working?1:0,dt*4);
             float scrub = _scrub*Mathf.Sin(_time*6);
@@ -83,7 +83,7 @@ namespace Wolf.Cinematics
             Jarl.gameObject.SetActive(line != null);
             if (line != null)
             {
-                bool away = line == "pro_0229" || line == "pro_0244" || line == "pro_0245";
+                bool away = line == "pro_0229" || line == "pro_0244";
                 var choices = Services.Get<StoryService>().State.ChoicesLog;
                 bool touch = choices.Count > 0 && choices[choices.Count-1].LineId == "pro_0240" &&
                     (line == "pro_0236" || line == "pro_0241");
@@ -114,7 +114,7 @@ namespace Wolf.Cinematics
                 else if (shot == 2) Frame(new Vector3(-4,1.5f,3), new Vector3(0,1,0));
                 else Frame(new Vector3(-.1f,1.47f,1.55f), new Vector3(-.54f,1.22f,0));
             }
-            else if (line == null || line == "pro_0245")
+            else if (line == null)
                 Frame(new Vector3(-1.35f,1.32f,1.94f), new Vector3(-.54f,1,0));
             else if (!choice && (line == "pro_0226" || line == "pro_0236" || line == "pro_0241"))
                 Frame(new Vector3(-.78f,1.43f,1.29f), new Vector3(.54f,1.09f,0));

@@ -161,7 +161,7 @@ namespace Wolf.Cinematics
                 Refugees.position=new Vector3(-3,0,22-Mathf.Min(49,_time*3.15f));
             if(_scene=="dlg_ch02_night")
             {
-                bool closing=Mission.Runner.LastLineId is "ch02_0437" or "ch02_0438" or "ch02_0439" or "ch02_0440";
+                bool closing=Mission.Runner.LastLineId is "ch02_0429" or "ch02_0433" or "ch02_0436";
                 _rest=Mathf.MoveTowards(_rest,closing?1:0,Time.deltaTime*.68f);
                 float still=Mathf.SmoothStep(0,1,_rest);
                 Rest(_ulfr,1,_time,still);

@@ -136,6 +136,20 @@ namespace Wolf.Tests
         }
 
         [Test]
+        public void NoSceneWaitsForSilentThoughts()
+        {
+            var thoughts=new System.Collections.Generic.HashSet<string>();
+            foreach(var file in Directory.GetFiles("Assets/_Wolf/Content/Saga","*.saga",SearchOption.AllDirectories))
+                foreach(Match m in Regex.Matches(
+                    File.ReadAllText(file),@"(?m)^\s*think:.*#ln:(\w+)"))thoughts.Add(m.Groups[1].Value);
+            Assert.IsNotEmpty(thoughts);
+            foreach(var file in Directory.GetFiles("Assets/_Wolf/Code/Gameplay","*.cs",SearchOption.AllDirectories))
+                foreach(Match m in Regex.Matches(
+                    File.ReadAllText(file),"\"(\\w+_\\d{4})\""))
+                    Assert.IsFalse(thoughts.Contains(m.Groups[1].Value),file+" waits for "+m.Groups[1].Value+", which is never shown");
+        }
+
+        [Test]
         public void TheActOneScriptsAreValid()
         {
             const string dir = "Assets/_Wolf/Content/Saga/act1/";
