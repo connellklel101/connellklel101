@@ -434,7 +434,7 @@ namespace Wolf.Combat
             }
             Health = Mathf.Max(0, Health - r.Damage);
             bool killed = Health <= 0;
-            if (r.Damage > 0 && !Practice) Blood(a.Zone,attacker,killed);
+            Show(r, a.Zone, d.HasShield, attacker, killed);
             if (!killed && r.DefenderStaggered) Stagger(swing != null ? swing.Stagger : 0.6f);
 
             Hit?.Invoke(attacker, r);
@@ -469,48 +469,27 @@ namespace Wolf.Combat
             Impact(0.3f, shove.Impulse, attacker);
         }
 
-        ParticleSystem _blood;
-        void Blood(HitZone zone, Combatant by, bool lethal)
+        /// <summary>What a blow throws off where it lands: sparks from steel, splinters from a shield, blood from a wound.</summary>
+        void Show(in HitResult r, HitZone zone, bool shield, Combatant by, bool lethal)
         {
-            if (!_blood)
+            if (r.Outcome == HitOutcome.Dodged) return;
+            var away = by ? Flat(by.transform.position - transform.position) : transform.forward;
+            var at = LockPoint.position + away * .25f + Vector3.up * (zone == HitZone.Head ? .31f : zone == HitZone.Legs ? -.74f : -.14f);
+            if (r.Outcome == HitOutcome.Hit)
             {
-                var go = new GameObject("Blood impact");
-                go.transform.SetParent(transform,false);
-                _blood = go.AddComponent<ParticleSystem>();
-                _blood.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
-                var main = _blood.main;
-                main.loop = false;
-                main.playOnAwake = false;
-                main.maxParticles = 64;
-                main.simulationSpace = ParticleSystemSimulationSpace.World;
-                main.gravityModifier = 1;
-                main.startSize = new ParticleSystem.MinMaxCurve(.018f,.065f);
-                main.startLifetime = new ParticleSystem.MinMaxCurve(.16f,.36f);
-                var emission = _blood.emission;
-                emission.enabled = false;
-                var shape = _blood.shape;
-                shape.enabled = false;
-                var size = _blood.sizeOverLifetime;
-                size.enabled = true;
-                size.size = new ParticleSystem.MinMaxCurve(1,AnimationCurve.Linear(0,1,1,.08f));
-                var renderer = go.GetComponent<ParticleSystemRenderer>();
-                renderer.sharedMaterial = Resources.Load<Material>("HitDroplet");
-                renderer.renderMode = ParticleSystemRenderMode.Stretch;
-                renderer.velocityScale = .022f;
-                renderer.lengthScale = 1.25f;
+                if (r.Damage <= 0 || Practice) return;
+                World.Fx.Bleed(at, away, lethal);
+                if (Armour >= ArmourKind.Mail) World.Fx.Clash(at, away, .3f);
+                return;
             }
-            var normal = by ? Flat(by.transform.position-transform.position) : transform.forward;
-            var at = LockPoint.position + normal*.25f + Vector3.up*(zone==HitZone.Head?.31f:zone==HitZone.Legs?-.74f:-.14f);
-            var side = Vector3.Cross(Vector3.up,normal);
-            for(int i=0;i<(lethal?26:11);i++)
-            {
-                float a = i*2.4f;
-                _blood.Emit(new ParticleSystem.EmitParams {
-                    position = at,
-                    velocity = (normal*(.67f+.4f*Mathf.Cos(a)) + side*Mathf.Sin(a) + Vector3.up*(.48f+.6f*Mathf.Sin(3*a)))*(lethal?2.15f:1.35f),
-                    startColor = new Color(.52f+.2f*Mathf.Sin(a),.018f,.024f,.96f)
-                },1);
-            }
+            at = LockPoint.position + away * .5f;
+            bool parried = r.Outcome == HitOutcome.Parried;
+            var board = shield && !parried ? GetComponentInChildren<WeaponSwing>() : null;
+            if (board && board.Shield) at = board.Shield.position + away * .07f;
+            else if (by && by._detector.Tip && by._detector.Base) at = Vector3.Lerp(at, by._detector.Nearest(at), .6f);
+            if (Practice) { World.Fx.Splinter(at, away, .4f); return; }
+            if (shield && !parried) World.Fx.Splinter(at, away, r.ShieldShattered ? 3 : 1);
+            World.Fx.Clash(at, away, parried ? 1 : shield ? .25f : .6f);
         }
 
         public void Stagger(float seconds)

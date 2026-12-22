@@ -48,6 +48,56 @@ namespace Wolf.EditorTools
             Debug.Log($"[Camp] {n} rocks in the stream");
         }
 
+        /// <summary>Poles for the watch-willow's steps, which hung in the air, and hessian over the white grain sacks.</summary>
+        [MenuItem("Wolf/Art/Refit the willow and the sacks")]
+        public static void Willow()
+        {
+            var scene = EditorSceneManager.OpenScene(EditorBuildSettings.scenes.First(s => s.path.Contains("L_cyneburh_883")).path);
+            var tree = Object.FindObjectsByType<LODGroup>(FindObjectsInactive.Include).Select(l => l.transform)
+                .OrderBy(t => (t.position - new V(612, t.position.y, 1109)).sqrMagnitude).First();
+            Debug.Log($"[Camp] willow {tree.name} at {tree.position}");
+            var poles = Under(tree, "Ladder poles");
+            poles.SetPositionAndRotation(new V(612, 0, 1108), Quaternion.identity);
+            poles.localScale = V.one / tree.lossyScale.x;
+            var bark = FieldArt.Surface("knotted_pine_bark", new Color(.47f, .38f, .31f), .25f);
+            foreach (int side in new[] { -1, 1 })
+            {
+                var pole = GameObject.CreatePrimitive(PrimitiveType.Cylinder).transform;
+                Object.DestroyImmediate(pole.GetComponent<Collider>());
+                pole.name = "Pole";
+                pole.SetParent(poles, false);
+                pole.localPosition = new V(side * .6f, 2.85f, 0);
+                pole.localRotation = Quaternion.Euler(0, side * 40, side * 1.2f);
+                pole.localScale = new V(.17f, 3.05f, .17f);
+                pole.GetComponent<MeshRenderer>().sharedMaterial = bark;
+            }
+            if (GameObject.Find("Hessian sacks") is { } old) Object.DestroyImmediate(old);
+            var cloth = FieldArt.Surface("poly_wool_herringbone", new Color(1, .84f, .60f), .12f);
+            var cord = FieldArt.Surface("knotted_pine_bark", new Color(.47f, .38f, .31f), .25f);
+            var sacks = new Carving();
+            for (int j = 0; j < 8; j++)
+            {
+                var foot = new V(227 + j % 3 * .63f, 0, 1098 + j / 3 * .68f);
+                int n = j;
+                sacks.Surface(cloth, 28, 22, (a, t) =>
+                {
+                    // Full at the foot, slumped to one side, gathered at the cord, the mouth flared above it.
+                    float y = t < .8f ? .93f * t / .8f : .93f + .14f * (t - .8f) / .2f;
+                    float r = t < .8f ? Mathf.Lerp(.39f, .14f, Mathf.Pow(Mathf.Clamp01((t - .45f) / .35f), 1.9f)) : Mathf.Lerp(.14f, .25f, (t - .8f) / .2f);
+                    r *= Mathf.Lerp(.86f, 1, Mathf.Min(1, t * 9));
+                    float fold = Mathf.Clamp01((t - .5f) / .3f);
+                    r *= 1 + (.012f + .07f * fold) * Mathf.Sin(a * 9 + n * 2) + .035f * Mathf.Sin(a * 3 + n + y * 5);
+                    return foot + new V(Mathf.Cos(a) * r + .015f * Mathf.Sin(n * 2.4f) * t, y, Mathf.Sin(a) * r * .94f + .015f * Mathf.Cos(n * 1.7f) * t);
+                });
+                var neck = foot + new V(.012f * Mathf.Sin(n * 2.4f), .91f, .012f * Mathf.Cos(n * 1.7f));
+                for (int k = 0; k < 3; k++) sacks.Tube(cord, neck + V.up * (k * .016f), neck + V.up * (k * .016f + .014f), .158f, .158f, 12);
+            }
+            sacks.Save("Hessian sacks");
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            AssetDatabase.SaveAssets();
+        }
+
         static Transform Under(Transform parent, string name)
         {
             if (parent.Find(name) is { } old) Object.DestroyImmediate(old.gameObject);

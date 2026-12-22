@@ -165,7 +165,7 @@ namespace Wolf.World
                 else
                 {
                     Cenwulf.rotation=Quaternion.RotateTowards(Cenwulf.rotation,Quaternion.LookRotation(delta),dt*330);
-                    Cenwulf.position=V.MoveTowards(Cenwulf.position,next,dt*(_trail.Count>8?4.6f:3.2f));
+                    Cenwulf.position=V.MoveTowards(Cenwulf.position,next,dt*Wolf.Player.UlfrPose.CatchUp(V.Distance(Cenwulf.position,Feet)-.6f,4.6f));
                 }
             }
             float gap=V.Distance(Cenwulf.position,Feet);

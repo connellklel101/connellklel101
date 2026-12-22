@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: TownStoneSnow
+  m_Shader: {fileID: 4800000, guid: 0054d8082abc8bf46b07eb8009d12913, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: b6c92a6dce646c745b05fe806c7c7383, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 8b7e39465b8e61f48af25c03159fa8fa, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Finish:
+        m_Texture: {fileID: 2800000, guid: 0d43286682e8a1740a6c5a47b61c9d62, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlowMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Over:
+        m_Texture: {fileID: 2800000, guid: 1193ebc86a1d0aa409927113f520c7af, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OverBump:
+        m_Texture: {fileID: 2800000, guid: 5d02af394ae4c9a4c9244a8010053c94, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BumpScale: 1.1
+    - _Cull: 2
+    - _Cutoff: 0
+    - _Frost: 0.85
+    - _Glow: 0
+    - _Metallic: 0
+    - _OverSize: 1
+    - _Roofed: 0
+    - _Shine: 1
+    - _Weave: 0
+    m_Colors:
+    - _BaseColor: {r: 0.8, g: 0.78, b: 0.74, a: 1}
+    - _Bounce: {r: 0.052, g: 0.033, b: 0.021, a: 1}
+    - _Size: {r: 2.6, g: 2.6, b: 0, a: 0}
+    - _Stain: {r: 0.028, g: 0.021, b: 0.016, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -18,7 +18,7 @@ using Object = UnityEngine.Object;
 namespace Wolf.Tests
 {
     /// <summary>Runs a callback once every pose of the frame has been written.</summary>
-    [DefaultExecutionOrder(600)]
+    [DefaultExecutionOrder(1000)]
     public sealed class AfterPose : MonoBehaviour
     {
         public Action Late;
@@ -240,6 +240,31 @@ namespace Wolf.Tests
                 yield return PlayWait.Frames(60);
                 yield return Strip("34_floored", foeBody, 0, 11, f => { if (f == 2) other.Machine.Enter(ActionState.KnockedDown, 1.1f); }, -.2f, 1.35f);
                 yield return PlayWait.Frames(30);
+                span = other.Light.Windup + other.Light.Active + other.Light.Recovery;
+                yield return Strip("35_foe_light", foeBody, 0, Mathf.CeilToInt(span * 60 / 7), f => { if (f == 0) other.RequestLight(); });
+                yield return PlayWait.Frames(40);
+                span = other.Heavy.Windup + other.Heavy.Active + other.Heavy.Recovery;
+                yield return Strip("36_foe_heavy", foeBody, 0, Mathf.CeilToInt(span * 60 / 7), f => { if (f == 0) other.RequestHeavy(); });
+                yield return PlayWait.Frames(40);
+                // The player's guard takes a blow, from the front.
+                fighter.BlockDown();
+                yield return PlayWait.Frames(60);
+                yield return Strip("25b_block_struck", body, 0, 4, f => { if (f == 2) fighter.TakeHit(Blow(1), other); });
+                fighter.BlockUp();
+                foreach (var (where, called) in new[] { (new Vector3(0, 0, -2.6f), "33b_death_behind"), (new Vector3(2.8f, 0, -4), "33c_death_side"), (new Vector3(1.2f, 0, -5.6f), "33d_death_front") })
+                {
+                    var victim = Object.Instantiate(Prefab("Raider_Fireguard"), new Vector3(1.2f, 0, -4), Quaternion.Euler(0, 180, 0));
+                    made.Add(victim);
+                    foe.SetActive(false);
+                    foreach (var b in victim.GetComponents<MonoBehaviour>()) if (b.GetType().Name == "EnemyBrain") b.enabled = false;
+                    Place(where);
+                    yield return PlayWait.Frames(30);
+                    var dying = victim.GetComponent<Combatant>();
+                    yield return Strip(called, victim.transform, 0, 14, f => { if (f == 2) dying.TakeHit(Blow(60), fighter); }, -.5f, 1.8f);
+                    Object.Destroy(victim);
+                }
+                foe.SetActive(true);
+                Place(new Vector3(0, 0, -4));
                 foreach (var b in foe.GetComponents<MonoBehaviour>()) if (b.GetType().Name == "EnemyBrain") b.enabled = true;
                 yield return Strip("33_death", foe.transform, 0, 16, f =>
                 {

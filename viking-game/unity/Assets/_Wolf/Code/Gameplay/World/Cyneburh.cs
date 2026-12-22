@@ -33,6 +33,7 @@ namespace Wolf.World
         BeatObjective market;
         bool first=true;
         string scene;
+        readonly System.Collections.Generic.List<Transform> Landing=new();
         Transform King=>Cast[0];
         Transform Bishop=>Cast[1];
         Transform Monk=>Cast[2];
@@ -49,6 +50,11 @@ namespace Wolf.World
             travel=m.Player.GetComponent<TraversalController>();
             body=m.Player.GetComponentInChildren<UlfrPose>();
             horseSkin=Yule.BindHorse(Draught,Legs,Horse.GetComponent<MeshFilter>().sharedMesh,Horse.GetComponent<MeshRenderer>().sharedMaterials);
+            foreach(var pose in Object.FindObjectsByType<UlfrPose>(FindObjectsInactive.Include))
+            {
+                var man=pose.transform.parent;
+                if(man && man.name=="Fyrdman" && man.position.x is >21 and <27 && man.position.z is >-42 and <-36)Landing.Add(man);
+            }
             sub=Services.Events.Subscribe<SequenceStarted>(Stage);
         }
 
@@ -138,6 +144,12 @@ namespace Wolf.World
             }
             if(first && scene is "dlg_ch06_rumours" or "dlg_ch06_listen" or "dlg_ch06_tablet" or "dlg_ch06_roam" or "dlg_ch06_visits" or "dlg_ch06_relic" or "dlg_ch06_hostages" or "dlg_ch06_memories" or "dlg_ch06_rest")
                 At(-10,-26,160);
+            // Eight of the fyrd wait at the landing: on the bank, not in the river, and not on Leofrun's birthday.
+            foreach(var man in Landing)
+            {
+                if(man.position.z<-39)man.position+=V.forward*5;
+                man.gameObject.SetActive(scene!="dlg_sq_birthday");
+            }
             StageWelcome();
             SetWest();
             SetProof();
@@ -244,18 +256,8 @@ namespace Wolf.World
                 body.LockArms(grip-V.right*.24f,grip+V.right*.24f);
                 Captain.GetComponentInChildren<UlfrPose>().LockArms(grip+V.right*.24f,grip-V.right*.24f);
             }
-            if(scene=="dlg_ch09_door" && escortWitness && m.Current && V.Distance(m.Player.position,escortWitness.position)>1.75f)
-            {
-                var step=m.Player.position-escortWitness.position;step.y=0;
-                escortWitness.rotation=Quaternion.LookRotation(step);
-                escortWitness.position+=step.normalized*Time.deltaTime*5.4f;
-            }
-            if(scene=="dlg_sq_escort"&&m.Current&&V.Distance(Priest.position,m.Player.position)>2)
-            {
-                var delta=m.Player.position-Priest.position;delta.y=0;
-                Priest.rotation=Quaternion.LookRotation(delta);
-                Priest.position+=delta.normalized*Time.deltaTime*4.9f;
-            }
+            if(scene=="dlg_ch09_door" && escortWitness && m.Current)KeepUp(escortWitness,1.75f,5.4f);
+            if(scene=="dlg_sq_escort"&&m.Current)KeepUp(Priest,2,4.9f);
             if(drill) return;
             if(Memory.activeSelf && !film.Playing) Memory.SetActive(false);
             float z=m.Player.position.z;
@@ -319,6 +321,16 @@ namespace Wolf.World
             }
             speaking=actor;
             Portrait(actor);
+        }
+
+        /// <summary>Follows at the player's own pace, quicker only when left behind.</summary>
+        void KeepUp(Transform who,float near,float most)
+        {
+            var gap=m.Player.position-who.position;gap.y=0;
+            float speed=UlfrPose.CatchUp(gap.magnitude-near,most);
+            if(speed<=0)return;
+            who.rotation=Quaternion.RotateTowards(who.rotation,Quaternion.LookRotation(gap),Time.deltaTime*300);
+            who.position+=gap.normalized*Mathf.Min(speed*Time.deltaTime,gap.magnitude-near);
         }
 
         void Frame(V eye,V target)

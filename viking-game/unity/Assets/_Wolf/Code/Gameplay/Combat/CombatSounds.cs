@@ -14,6 +14,7 @@ namespace Wolf.Combat
         Combatant _self;
         AudioSource _source;
         ActionState _last;
+        float _landsIn;
 
         void Awake()
         {
@@ -42,6 +43,8 @@ namespace Wolf.Combat
         void LateUpdate()
         {
             var now = _self.State;
+            if (_landsIn > 0 && (_landsIn -= Time.deltaTime) <= 0) World.Fx.Kick(transform.position - transform.forward * .4f, Vector3.zero, 2.6f);
+            if (now != _last) Show(now);
             if (now == _last || Set == null) { _last = now; return; }
             if (now == ActionState.Active && _self.CurrentAttack != null)
             {
@@ -51,6 +54,14 @@ namespace Wolf.Combat
             else if (now == ActionState.Dodging) Play(Set.Dodge);
             else if (now == ActionState.Dead) Play(Set.BodyFall);
             _last = now;
+        }
+
+        void Show(ActionState now)
+        {
+            var a = _self.CurrentAttack;
+            if (now == ActionState.Active && a != null && !a.Shove && (a.Heavy || _self.CurrentIsRiposte)) BladeTrail.Follow(_self);
+            else if (now == ActionState.Dodging) World.Fx.Kick(transform.position, Vector3.zero, 1.3f);
+            else if (now == ActionState.Dead || now == ActionState.KnockedDown) _landsIn = .5f;
         }
 
         void OnHit(Combatant attacker, HitResult r)

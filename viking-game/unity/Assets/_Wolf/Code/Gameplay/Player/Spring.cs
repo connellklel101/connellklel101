@@ -48,10 +48,19 @@ namespace Wolf.Player
     {
         public static UlfrPose Now, Before;
         public static float At = -99;
+        /// <summary>Everyone about, so those standing face to face can find each other.</summary>
+        public static readonly System.Collections.Generic.List<UlfrPose> Folk = new();
+        static readonly System.Collections.Generic.List<Light> _fires = new();
+        static float _firesAt = -99;
         static int _frame = -1;
         static Vector3 _eye;
 
         /// <summary>The camera's place, looked up once a frame for every body.</summary>
+        public static bool Watched { get; private set; }
+
+        /// <summary>Nothing is ever drawn by itself in a batch run, so there everyone counts as seen.</summary>
+        public static bool Unseen(Renderer body) => !body.isVisible && !Application.isBatchMode;
+
         public static Vector3 Eye
         {
             get
@@ -59,9 +68,21 @@ namespace Wolf.Player
                 if (_frame == Time.frameCount) return _eye;
                 _frame = Time.frameCount;
                 var view = Camera.main;
+                Watched = view;
                 if (view) _eye = view.transform.position;
                 return _eye;
             }
+        }
+
+        /// <summary>The hearths and torches lit about here, looked up every few seconds.</summary>
+        public static System.Collections.Generic.List<Light> Fires()
+        {
+            if (Mathf.Abs(Time.time - _firesAt) < 6) return _fires;
+            _firesAt = Time.time;
+            _fires.Clear();
+            foreach (var fire in Object.FindObjectsByType<Wolf.World.Firelight>(FindObjectsInactive.Exclude))
+                if (fire.Fires != null) _fires.AddRange(fire.Fires);
+            return _fires;
         }
 
         public static void Heard(UlfrPose speaker)

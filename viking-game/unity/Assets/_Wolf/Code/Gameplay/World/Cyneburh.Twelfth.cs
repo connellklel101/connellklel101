@@ -113,7 +113,10 @@ namespace Wolf.World
         {
             Vessel.position=new V(x,.49f,119);
             Osric.position=Vessel.position+new V(2,.08f,0);
-            if(!Has("a2_saved_leofrun"))Leofrun.position=Vessel.position+new V(-1,.08f,0);
+            Osric.GetComponentInChildren<UlfrPose>().Carry();
+            if(Has("a2_saved_leofrun"))return;
+            Leofrun.position=Vessel.position+new V(-1,.08f,0);
+            Leofrun.GetComponentInChildren<UlfrPose>().Carry();
         }
 
         void BeginRescue(BeatObjective o)
@@ -185,7 +188,13 @@ namespace Wolf.World
                 else if(i==2)Frame(new V(-5+t,6,4),new V(0,5.75f,13));
                 else if(i==3)
                 {
-                    foreach(var guard in Watchmen)guard.GetComponentInChildren<UlfrPose>().FallForward(Mathf.Clamp01(t*3),Mathf.SmoothStep(0,1,t));
+                    // To their knees, then over on their faces, one a moment after the other.
+                    for(int j=0;j<Watchmen.Length;j++)
+                    {
+                        float over=Mathf.Clamp01(t*3.4f-.9f-.35f*j);over*=over;
+                        Watchmen[j].rotation=Quaternion.Euler(84*over,j==0?232:128,0);
+                        Watchmen[j].GetComponentInChildren<UlfrPose>().FallForward(Mathf.Clamp01(t*3.4f-.25f*j),over);
+                    }
                     Portrait(Osric,2.36f);
                 }
                 else if(i==4)
@@ -213,7 +222,7 @@ namespace Wolf.World
                 else if(i==4)
                 {
                     if(V.Distance(m.Player.position,new V(373,0,103))>.26f)WarpWest(373,103);
-                    King.position=new V(370,.6f*(1-t),109-7*t);
+                    King.position=new V(370,.6f*(1-t),107-5*t);
                     Captain.position=King.position+V.left*1.06f;
                     Captain.rotation=Quaternion.Euler(0,180,0);
                     Frame(King.position+new V(-2,2.15f,-4),King.position+V.up*1.2f);
@@ -239,6 +248,7 @@ namespace Wolf.World
                     {
                         Vessel.position=new V(401+14*(i==4?t:1),.49f,119);
                         Osric.position=Vessel.position+new V(2,.08f,0);
+                        Osric.GetComponentInChildren<UlfrPose>().Carry();
                         Leofrun.position=new V(400,.32f,113.5f);
                     }
                     if(i==5)Frame(new V(401.56f,1.93f,112.38f),Leofrun.position+V.up*1.51f);

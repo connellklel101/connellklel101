@@ -28,7 +28,7 @@ namespace Wolf.Player
         Vector3 _velocity;
 
         Spring _pace, _slowX, _slowZ, _bank, _hipTurn, _level, _landing, _weight, _lookX, _lookY, _reel, _down, _rest01, _breathRate;
-        Spring _shockX, _shockZ, _strikeTurn, _strikeHips, _lungeSpring, _nodSpring, _ready;
+        Spring _give, _shockX, _shockZ, _strikeTurn, _strikeHips, _lungeSpring, _nodSpring, _ready;
         float _breathPhase, _nextShift, _side = 1, _lead = 1, _nextLook, _lookToX, _lookToY, _fallSpeed, _still;
         Vector3 _push = Vector3.back;
 
@@ -208,7 +208,8 @@ namespace Wolf.Player
 
         void Feet(Vector3 step, float speed, float dt, float low)
         {
-            float pace = speed / _unit, run = Mathf.Clamp01((pace - 1.7f) / 1.8f), back = Mathf.Max(0, -_direction.z);
+            // A long skirt is walked in small quick steps, and jogged in long before it is run in.
+            float free = speed / _unit, pace = free * (1 - .34f * _skirts), run = Mathf.Clamp01((pace - 1.7f) / 1.8f), back = Mathf.Max(0, -_direction.z);
             float across = Mathf.Abs(_direction.x);
             // The pelvis turns toward the way he is going, so sidesteps are half strides.
             float bearing = Mathf.Atan2(_direction.x, _direction.z) * Mathf.Rad2Deg;
@@ -220,6 +221,8 @@ namespace Wolf.Player
             float length = .55f + .58f * pace - .05f * Mathf.Pow(Mathf.Max(0, pace - 3), 2);
             length = Mathf.Lerp(length, .46f + .52f * pace, low) * (1 - .4f * across - .16f * back); // legs open less sideways than they swing
             float duty = Mathf.Lerp(Lerp3(.62f, .37f, .27f, pace), .66f, low), air = 1 - duty;
+            // Neither leg reaches further than it is long.
+            length = Mathf.Min(length, 1.12f * _leftLeg.Length / _unit / duty);
             float ahead = duty * length * Mathf.Lerp(.5f, .4f, run), turn = _hipTurn.X;
             var along = _direction;
             along.y = 0;
@@ -251,7 +254,7 @@ namespace Wolf.Player
                     land = along * ahead + Quaternion.Euler(0, turn, 0) * new Vector3(side * width, 0, 0);
                     landYaw = turn - side * 6;
                     bool swing = c < air;
-                    if (!f.Swing && swing) Raise(ref f, c / air, land + along * (_velocity.magnitude * (air - c) * length / Mathf.Max(.3f, pace) / _unit));
+                    if (!f.Swing && swing) Raise(ref f, c / air, land + along * (_velocity.magnitude * (air - c) * length / Mathf.Max(.3f, free) / _unit));
                     else if (f.Swing && !swing) { Plant(ref f, land, landYaw); Trod(); }
                     if (f.Swing) f.U = c / air;
                     height = Mathf.Lerp(Lerp3(.05f, .15f, .27f, pace), .075f, low);
@@ -322,6 +325,9 @@ namespace Wolf.Player
             }
         }
 
+        /// <summary>How fast a follower goes with this much ground to make up: it eases in and out, never on and off.</summary>
+        internal static float CatchUp(float behind, float most) => Mathf.Clamp(1.9f * behind, 0, most);
+
         void Trod()
         {
             if (!Companion && _motor && _motor.Grounded && _move && !_move.Locked && !_move.CombatLocked) Footfall();
@@ -357,12 +363,13 @@ namespace Wolf.Player
             if (side > 0 && _kick > 0) at = Vector3.Lerp(at, new Vector3(.19f, .49f, .29f), _kick) + new Vector3(0, .22f, .48f) * _extend;
             if (_air01 > 0) at = Vector3.Lerp(at, new Vector3(side * .13f, .15f, side * .1f), _air01);
             if (fall > 0) at = Vector3.Lerp(at, side > 0 ? new Vector3(.17f, .1f, .47f) : new Vector3(-.15f, .13f, .24f), fall);
-            if (_limp > 0) at = Vector3.Lerp(at, new Vector3(side * .2f, side > 0 ? .19f : .13f, side > 0 ? .05f : -.03f), _limp);
+            if (_limp > 0) at = Vector3.Lerp(at, _prone ? new Vector3(side * .16f, .12f, -.05f - .45f * _kneel)
+                : new Vector3(side * .2f, side > 0 ? .19f : .13f, side > 0 ? .05f : -.03f), _prone ? _limp : _over);
             var slope = _upright3 && f.Normal.y > .5f ? Quaternion.FromToRotation(Vector3.up, f.Normal) : Quaternion.identity;
             var facing = _planeTurn * turn;
             leg.Reach(World(at), _planeTurn * (Quaternion.Euler(0, f.LocalYaw * .55f + side * 9, 0) * new Vector3(0, fall, 1 - .6f * fall)), true);
             leg.TurnFoot(Quaternion.Slerp(Quaternion.identity, slope, 1 - Mathf.Clamp01(f.Lift * 8)) * facing *
-                Quaternion.Euler(pitch * (1 - _kick) + 26 * _air01 + 24 * _limp - (side > 0 ? 58 : 12) * fall, 0, 0));
+                Quaternion.Euler(pitch * (1 - _kick) + 26 * _air01 + (_prone ? 66 * _limp : 24 * _over) - (side > 0 ? 58 : 12) * fall, 0, 0));
             if (_toes[i])
             {
                 _toes[i].localRotation = _toeRest[i];
@@ -420,7 +427,27 @@ namespace Wolf.Player
             float rest = _rest01.To(_still > .9f && _restNext == _restKind && _quiet > 1.2f && _restKind > 0 ? 1 : 0, 3.4f, _dt);
             if (rest < .03f) _restKind = _restNext;
             rest *= open;
-            if (_restKind == 3) { right = ArmPose.Lerp(right, FoldRight, rest); left = ArmPose.Lerp(left, FoldLeft, rest); }
+            if (_restKind >= 4)
+            {
+                // Hands to the fire, turned over now and then; hands behind the back; a hand to the beard.
+                float turned = 18 * Mathf.Sin(Time.time * .8f + 6 * _seed);
+                if (_restKind == 4)
+                {
+                    right = ArmPose.Lerp(right, new ArmPose(33 + .2f * turned, 9, 57, 9, -62 + turned, .12f), rest);
+                    left = ArmPose.Lerp(left, new ArmPose(30 - .2f * turned, 10, 60, 11, -58 - turned, .14f), rest);
+                }
+                else if (_restKind == 5)
+                {
+                    right = ArmPose.Lerp(right, new ArmPose(-29, 17, 44, 58, -24, .45f), rest);
+                    left = ArmPose.Lerp(left, new ArmPose(-26, 17, 46, 56, -24, .45f), rest);
+                }
+                else
+                {
+                    right = ArmPose.Lerp(right, new ArmPose(33, 9, 124 + .12f * turned, 27, 20, .5f), rest);
+                    left = ArmPose.Lerp(left, new ArmPose(9, 11, 84, 58, -12, .42f), rest);
+                }
+            }
+            else if (_restKind == 3) { right = ArmPose.Lerp(right, FoldRight, rest); left = ArmPose.Lerp(left, FoldLeft, rest); }
             else if (_restKind == 2) right = ArmPose.Lerp(right, Says[5], rest);
             else if (_restKind == 1 && !hilt) left = ArmPose.Lerp(left, Says[5], rest);
             if (_sayRightWeight.X > .002f) right = ArmPose.Lerp(right, _sayRight, _sayRightWeight.X * open);
@@ -438,6 +465,23 @@ namespace Wolf.Player
         float _dt;
         int _restKind, _restNext;
         static readonly ArmPose FoldRight = new ArmPose(9, 13, 52, 60, -16, .42f), FoldLeft = new ArmPose(15, 14, 56, 58, -10, .4f);
+
+        /// <summary>No knee, heel, hip or head goes into the ground he lies on.</summary>
+        void Bear()
+        {
+            if (_dead > 1.6f) return;
+            float need = 0;
+            void Under(Vector3 joint, float flesh)
+            {
+                var off = joint - _owner.position;
+                need = Mathf.Max(need, flesh * _unit + _grade * Mathf.Max(0, Vector3.Dot(off, _lying)) - off.y);
+            }
+            Under(_leftLeg.Knee, .065f); Under(_rightLeg.Knee, .065f);
+            Under(_leftLeg.Wrist, .065f); Under(_rightLeg.Wrist, .065f);
+            Under(_sword.Root, .09f); Under(_shield.Root, .09f);
+            Under(_hips.position, .12f); Under(_head.position, .07f);
+            _rise += need;
+        }
 
         /// <summary>A dead man's weapon falls beside his open hand.</summary>
         void DropBlade()
@@ -470,13 +514,22 @@ namespace Wolf.Player
                 5 + 12 * jog + 7 * fast + 6 * Mathf.Max(0, own) * jog,
                 -8 * jog,
                 .4f + .24f * jog);
+            if (side < 0 && _ready.X > 0)
+            {
+                // A free hand is held up in a fight, and thrown out against the swing.
+                arm.Flex += 34 * _ready.X;
+                arm.Swing += (9 - .8f * _strikeTurn.X) * _ready.X;
+                arm.Abduct += (5 + .5f * Mathf.Abs(_strikeTurn.X)) * _ready.X;
+            }
             if (low > 0) arm = ArmPose.Lerp(arm, new ArmPose(-6 + own * 9 + (side > 0 ? 5 : -3), 21, 82 + late * 7 + (side > 0 ? -8 : 6), 21, -28, .3f), low);
             if (_air01 > 0) arm = ArmPose.Lerp(arm, new ArmPose(12, 40, 52, 8, -20, .25f), _air01);
             float reel = Mathf.Clamp01(_reel.X);
             if (reel > 0) arm = ArmPose.Lerp(arm, new ArmPose(-_push.z * 30 + 6, 42 + side * 9, 58, 6, 5, .36f), reel);
             float fall = Mathf.Clamp01(_down.X);
             if (fall > 0) arm = ArmPose.Lerp(arm, new ArmPose(-22, 38, 30, -4, -40, .15f), fall);
-            if (_limp > 0) arm = ArmPose.Lerp(arm, side > 0 ? new ArmPose(-9, 62, 34, 6, 55, .33f) : new ArmPose(4, 36, 58, 42, 20, .36f), _limp);
+            if (_limp > 0) arm = ArmPose.Lerp(arm, _prone
+                ? side > 0 ? new ArmPose(12, 74, 52, -6, -30, .35f) : new ArmPose(5, 33, 38, 8, -40, .4f)
+                : side > 0 ? new ArmPose(-9, 62, 34, 6, 55, .33f) : new ArmPose(4, 36, 58, 42, 20, .36f), _limp);
             return arm;
         }
 
@@ -501,7 +554,7 @@ namespace Wolf.Player
         void Converse(float dt)
         {
             _voiced += dt;
-            bool talking = _voiceEnergy > .07f;
+            bool talking = _voiceEnergy > .07f || _murmur;
             _quiet = talking ? 0 : _quiet + dt;
             _sayTime += dt;
             _nextSay -= dt;
@@ -509,8 +562,8 @@ namespace Wolf.Player
             if (talking && _nextSay <= 0)
             {
                 // One phrase, one gesture; some phrases go without.
-                _nextSay = .5f;
-                if (Chance < .85f)
+                _nextSay = _murmur ? 1.4f : .5f;
+                if (Chance < (_murmur ? .5f : .85f))
                 {
                     int kind = (int)(Chance * 4.99f);
                     _say = kind == _saidLast ? (kind + 1) % 5 : kind;
@@ -541,7 +594,7 @@ namespace Wolf.Player
         /// <summary>Turns toward whoever is speaking, or whom he is speaking to: a little chest, then neck and head.</summary>
         void Attend(float dt, bool calm)
         {
-            UlfrPose other = Listener && Listener.isActiveAndEnabled ? Listener : null;
+            UlfrPose other = Listener && Listener.isActiveAndEnabled ? Listener : _friend && _friend.isActiveAndEnabled ? _friend : null;
             float range = 3.5f;
             if (calm && _upright3 && TableSide == 0)
             {
@@ -571,15 +624,92 @@ namespace Wolf.Player
                 _lookToX = ahead ? 0 : (Chance * 2 - 1) * 26;
                 _lookToY = ahead ? 0 : (Chance * 2 - 1) * 6;
             }
-            float wander = calm && Listener == null ? 1 - hold : .16f;
+            float wander = calm && Listener == null ? 1 - (_friend ? .6f : 1) * hold : .16f;
             target += new Vector2(_lookToX, _lookToY) * (wander * _still);
             _attention.x = _lookX.To(target.x, 6.5f, dt);
             _attention.y = _lookY.To(target.y, 6.5f, dt);
         }
 
+        // ---- Company ----
+
+        UlfrPose _friend;
+        bool _byFire, _murmur;
+        float _nextMeet, _owed;
+        int _held = -9, _turn;
+
+        /// <summary>
+        /// People who stand face to face pass the time in low talk, a few phrases each; those by a fire warm their hands.
+        /// </summary>
+        void Company(float dt)
+        {
+            _nextMeet -= dt;
+            if (_nextMeet <= 0)
+            {
+                _nextMeet = 2.5f + Chance;
+                Meet();
+            }
+            bool mine = false;
+            if (_friend && _still > .8f && Time.time - Voices.At > 2.5f)
+            {
+                // One clock for the two of them, so they take turns and leave silences.
+                float turn = Mathf.Repeat(Time.time + 23 * Mathf.Min(_seed, _friend._seed), 17);
+                bool first = _seed < _friend._seed || _seed == _friend._seed && GetEntityId().GetHashCode() < _friend.GetEntityId().GetHashCode();
+                mine = first ? turn < 5.5f : turn > 7.5f && turn < 12;
+                if (!mine && (first ? turn > 11.6f && turn < 12 : turn > 5.1f && turn < 5.5f) && _nod > 4) _nod = 0;
+            }
+            if (mine != _murmur && !mine && _speech >= 0 && _voiceEnergy <= 0) _face.SetBlendShapeWeight(_speech, 0);
+            _murmur = mine;
+            if (mine && _speech >= 0 && _voiceEnergy <= 0)
+            {
+                float say = Mathf.Max(0, Mathf.Sin(Time.time * 9.3f + 7 * _seed) * Mathf.Sin(Time.time * 2.3f + 5 * _seed));
+                _face.SetBlendShapeWeight(_speech, 24 * say);
+            }
+        }
+
+        void Meet()
+        {
+            _friend = null;
+            bool warm = _byFire;
+            _byFire = false;
+            if (!_near || !Companion || _gear || TableSide != 0 || RankSpear) return;
+            foreach (var fire in Voices.Fires())
+            {
+                if (!fire || !fire.isActiveAndEnabled) continue;
+                var to = Local(fire.transform.position);
+                if (to.z > .5f && to.z < 2.8f && Mathf.Abs(to.x) < .6f * to.z && to.y < 1.3f) { _byFire = true; break; }
+            }
+            if (_byFire && !warm) _nextShift = Mathf.Min(_nextShift, .5f + Chance); // just come to it: the hands go out soon
+            float best = 2.3f;
+            foreach (var other in Voices.Folk)
+            {
+                if (!other || other == this || other._gear || other._still < .5f || !other._upright3 || other.RankSpear) continue;
+                var to = Local(other.transform.position);
+                var from = other.Local(transform.position);
+                float gap = new Vector2(to.x, to.z).magnitude;
+                if (gap >= best || gap < .5f || to.z < .7f * gap || from.z < .7f * gap || Mathf.Abs(to.y) > .5f) continue;
+                best = gap;
+                _friend = other;
+            }
+        }
+
+        /// <summary>
+        /// Someone a long way off or out of sight is posed every second or fourth frame. Fighters and the player never are,
+        /// nor anyone a scene is posing on top of this.
+        /// </summary>
+        bool Spared()
+        {
+            if (!Companion || _gear || _body || !_placed || Time.frameCount - _held <= 4) return false;
+            float far = (Voices.Eye - transform.position).sqrMagnitude;
+            int every = Voices.Unseen(_face) || far > 3600 ? 4 : far > 1000 ? 2 : 1;
+            return Voices.Watched && every > 1 && (Time.frameCount + _turn) % every != 0;
+        }
+
         // ---- Falling ----
 
-        float _dead, _limp;
+        float _dead, _limp, _buckle, _sat, _fold, _kneel, _over;
+        float _rise, _grade;
+        Vector3 _risen, _lying;
+        bool _prone, _struck;
         Quaternion _alive, _fallen, _local;
         bool _wasDead;
 
@@ -591,12 +721,15 @@ namespace Wolf.Player
                 if (_wasDead)
                 {
                     transform.localRotation = _local;
+                    transform.position -= _risen;
+                    _risen = Vector3.zero;
                     _placed = false;
                 }
                 _local = transform.localRotation;
                 _alive = Quaternion.Inverse(_owner.rotation) * transform.rotation;
                 _wasDead = false;
-                _dead = _limp = 0;
+                _dead = _limp = _buckle = _sat = _fold = _kneel = _over = 0;
+                _prone = false;
                 return;
             }
             if (!_wasDead)
@@ -604,16 +737,43 @@ namespace Wolf.Player
                 _wasDead = true;
                 _dead = 0;
                 _fallen = Quaternion.Inverse(_owner.rotation) * transform.rotation;
-                if (Quaternion.Angle(_fallen, _alive) < 20) _fallen = _alive * Quaternion.Euler(-80, 0, 0);
+                // The blow says which way: over backwards, spun round by a cut, or to the knees and on his face.
+                float way = Chance;
+                _prone = _push.z > .35f || _push.z > -.9f && way < .3f || way < .12f;
+                if (_prone) _fallen = _alive * Quaternion.Euler(0, 34 * Chance - 17, 0) * Quaternion.Euler(81, 0, 0) * Quaternion.Euler(0, 16 * Chance - 8, 0);
+                else
+                {
+                    float spin = Mathf.Abs(_push.x) > .3f ? -_push.x * (35 + 40 * Chance) : 30 * Chance - 15;
+                    _fallen = _alive * Quaternion.Euler(0, spin, 0) * Quaternion.Euler(-80, 0, 0) * Quaternion.Euler(0, .28f * spin, 0);
+                }
+                // Lie along the slope, not through it.
+                _rise = _grade = 0;
+                var along = _owner.rotation * _fallen * Vector3.up;
+                along.y = 0;
+                float under = Ray(_owner.position + along.normalized * 1.25f * _unit, out _), here = Ray(_owner.position, out _);
+                _lying = along.normalized;
+                if (under > -9 && here > -9) _grade = (under - here) / (1.25f * _unit);
+                if (_grade != 0)
+                    _fallen = Quaternion.Inverse(_owner.rotation) * Quaternion.AngleAxis(-Mathf.Atan2(under - here, 1.25f * _unit) * Mathf.Rad2Deg, Vector3.Cross(Vector3.up, along)) * _owner.rotation * _fallen;
             }
-            if (_dead < 1.2f)
+            float down = _prone ? .4f : .16f, over = _prone ? .5f : .6f, end = down + over;
+            if (_dead < end + .5f)
             {
                 _dead += dt;
-                float t = Mathf.Clamp01((_dead - .12f) / .62f), tilt = t * t * (1.25f - .25f * t);
-                if (_dead > .74f) tilt = 1 - .035f * Mathf.Sin(Mathf.PI * Mathf.Clamp01((_dead - .74f) / .2f));
+                float t = Mathf.Clamp01((_dead - down) / over), tilt = t * t * (1.25f - .25f * t);
+                if (_dead > end) tilt = 1 - .03f * Mathf.Sin(Mathf.PI * Mathf.Clamp01((_dead - end) / .2f));
                 transform.rotation = _owner.rotation * Quaternion.Slerp(_alive, _fallen, tilt);
+                transform.position += Vector3.up * _rise - _risen;
+                _risen = Vector3.up * _rise;
+                // The knees go first; the body follows them down.
+                _over = Mathf.Clamp01(tilt);
+                _kneel = _prone ? Ease(_dead / .36f) * (1 - tilt * tilt * tilt) : 0;
+                float fold = _prone ? 0 : Mathf.Sin(Mathf.PI * Mathf.Clamp01(_dead / (end + .06f)));
+                _sat = .5f * fold;
+                _buckle = .47f * _kneel + .34f * fold;
+                _fold = 24 * _kneel + 27 * fold;
             }
-            _limp = Ease(_dead / .7f);
+            _limp = Ease(_dead / (_prone ? .36f : .7f));
         }
     }
 }

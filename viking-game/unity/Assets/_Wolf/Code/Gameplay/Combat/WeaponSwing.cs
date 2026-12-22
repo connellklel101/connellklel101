@@ -94,13 +94,22 @@ namespace Wolf.Combat
             switch (m.State)
             {
                 case ActionState.Windup:
-                case ActionState.Riposte: want = Quaternion.Slerp(Rest, high ? HighBack : LightBack, t); break;
+                case ActionState.Riposte:
+                    // Back early, then a last coil against the hips before it is let go.
+                    want = Quaternion.SlerpUnclamped(Rest, high ? HighBack : LightBack,
+                        Smooth(Mathf.Clamp01(m.Progress / .74f)) + (high ? .06f : .09f) * Bump((m.Progress - .55f) / .45f));
+                    break;
                 case ActionState.Active:
                     // Accelerate through contact, then let the point run out past the lead foot.
                     want = high ? Quaternion.Euler(Mathf.Lerp(-109,55,t),Mathf.Lerp(14,-12,t),Mathf.Lerp(-12,10,t))
                                 : Quaternion.Euler(Mathf.Lerp(-18,32,t),Mathf.Lerp(104,-67,t),Mathf.Lerp(-28,32,t));
                     break;
-                case ActionState.Recovery: want = Quaternion.Slerp(high ? HighThrough : LightThrough, Rest, t); break;
+                case ActionState.Recovery:
+                    // The edge is spent, but its weight carries the arm on before it comes home.
+                    want = Quaternion.SlerpUnclamped(high ? HighThrough : LightThrough, Rest,
+                        Smooth(Mathf.Clamp01((m.Progress - .16f) / .84f)) - (high ? 0 : .15f) * Bump(m.Progress / .5f));
+                    if (high) want *= Quaternion.Euler(9f * Bump(m.Progress / .5f), 0f, 0f);
+                    break;
                 case ActionState.Staggered:
                 case ActionState.KnockedDown: want = Reeling; break;
                 case ActionState.Dead: want = Down; break;
@@ -163,5 +172,6 @@ namespace Wolf.Combat
         }
 
         static float Smooth(float t) => t * t * (3f - 2f * t);
+        static float Bump(float t) => Mathf.Sin(Mathf.PI * Mathf.Clamp01(t));
     }
 }

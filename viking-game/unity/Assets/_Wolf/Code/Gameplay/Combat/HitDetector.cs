@@ -106,6 +106,9 @@ namespace Wolf.Combat
             return (Closest(q, centre - up, centre + up) - q).magnitude - cap.radius;
         }
 
+        /// <summary>The point of the blade nearest a place.</summary>
+        internal Vector3 Nearest(Vector3 to) => Closest(to, Base.position, Tip.position);
+
         static Vector3 Closest(Vector3 p, Vector3 a, Vector3 b)
         {
             Vector3 ab = b - a;

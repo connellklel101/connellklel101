@@ -112,6 +112,7 @@ namespace Wolf.World
         {
             Skiff.position=new V(806+out_*.21f,.09f,417+out_);
             Rower.SetPositionAndRotation(Skiff.position+new V(0,.04f,-.7f),Quaternion.Euler(0,196,0));
+            Rower.GetComponentInChildren<UlfrPose>(true).Carry();
         }
         void RestAxe()=>GreyWolf.SetPositionAndRotation(new V(799.15f,.48f,402.2f),Quaternion.Euler(-24,150,90));
 
@@ -280,7 +281,7 @@ namespace Wolf.World
                 else
                 {
                     MoveSkiff(22*t);
-                    Jarl.SetPositionAndRotation(Skiff.position+new V(0,.04f,1),Quaternion.Euler(0,8,0));
+                    Jarl.SetPositionAndRotation(Skiff.position+new V(0,.04f,1),Quaternion.Euler(0,8,0));jarl.Carry();
                     jarl.CatchWrist(Jarl.TransformPoint(.34f,2.02f,.1f));
                     Frame(Skiff.position+new V(-5.2f,1.5f,-1.4f),Jarl.position+V.up*1.35f);
                 }
@@ -294,7 +295,7 @@ namespace Wolf.World
                 else if(i==3)
                 {
                     MoveSkiff(22*t);
-                    Jarl.SetPositionAndRotation(Skiff.position+new V(0,.04f,1),Quaternion.Euler(0,8,0));
+                    Jarl.SetPositionAndRotation(Skiff.position+new V(0,.04f,1),Quaternion.Euler(0,8,0));jarl.Carry();
                     Frame(Skiff.position+new V(-5.2f,1.5f,-1.4f),Jarl.position+V.up*1.3f);
                 }
                 else {Stand(800,397.4f,0);Frame(new V(805.5f+t,2.8f,391-t*2),new V(800,1,398.6f));}
@@ -356,6 +357,7 @@ namespace Wolf.World
                     {
                         Skiff.position=new V(822,.09f,360+7*t);
                         Jarl.SetPositionAndRotation(Skiff.position+V.up*.04f,Quaternion.Euler(0,200,0));
+                        jarl.Carry();
                     }
                     if(i==0)Frame(new V(806,3.1f,z-13),new V(800,1.6f,z+2));
                     else if(killed||Has("a3_sigtrygg_captive"))Frame(new V(804.5f,1.8f,z-1.5f),Jarl.position+V.up*(killed?.4f:1.2f));

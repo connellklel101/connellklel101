@@ -488,6 +488,7 @@ namespace Wolf.World
             {
                 Fleet[1].position=new V(220+(i+t)*2.8f,.93f,1111);
                 Sister.position=Fleet[1].position+new V(-4,0,-.68f);
+                Sister.GetComponentInChildren<UlfrPose>().Carry();
                 if(i==0||i==4)Frame(Fleet[1].position+new V(-7,2.46f,-8),Fleet[1].position+V.up);
                 else if(i==1)Frame(Fleet[1].position+new V(0,1.8f,-5),Fleet[1].position+V.up);
                 else Portrait(Sister,1.83f);

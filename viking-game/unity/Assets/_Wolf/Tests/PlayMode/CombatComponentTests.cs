@@ -20,6 +20,7 @@ namespace Wolf.Tests
         public void SetUp()
         {
             Time.captureDeltaTime = PlayWait.Frame;
+            Object.DestroyImmediate(World.Fx.One.gameObject);
             _attacker = Fighter("Attacker", Vector3.zero, Vector3.forward, Team.Player, 11);
             _defender = Fighter("Defender", new Vector3(0f, 0f, 1.3f), Vector3.back, Team.Enemy, 12);
             _got = null;
@@ -31,6 +32,8 @@ namespace Wolf.Tests
         {
             Object.Destroy(_attacker.gameObject);
             Object.Destroy(_defender.gameObject);
+            // A parry stops the world for 80 ms of real time: longer than the next test's frames take.
+            if (Wolf.Core.Services.TryGet(out Wolf.Core.HitStopService stop)) stop.Cancel();
             Time.captureDeltaTime = 0f;
         }
 
@@ -79,7 +82,7 @@ namespace Wolf.Tests
             yield return null;
             var hit = _attacker.TakeHit(new AttackSnapshot{Weapon=WeaponKind.Sword,Zone=HitZone.Body},_defender);
             Assert.AreEqual(HitOutcome.Blocked,hit.Outcome);
-            Assert.IsNull(_attacker.transform.Find("Blood impact"));
+            Assert.AreEqual(0,World.Fx.One.Blood.particleCount);
             Assert.IsTrue(_attacker.TryCounter());
             Assert.IsFalse(_attacker.TryCounter());
             Assert.AreEqual(ActionState.Staggered,_defender.State);
@@ -95,7 +98,7 @@ namespace Wolf.Tests
             Assert.That(_attacker.Stamina.Current,Is.LessThan(_attacker.Stamina.Max));
             var hit = _attacker.TakeHit(new AttackSnapshot{Weapon=WeaponKind.Sword,Unblockable=true},_defender);
             Assert.AreEqual(HitOutcome.Dodged,hit.Outcome);
-            Assert.IsNull(_attacker.transform.Find("Blood impact"));
+            Assert.AreEqual(0,World.Fx.One.Blood.particleCount);
         }
 
         [UnityTest]
@@ -108,7 +111,7 @@ namespace Wolf.Tests
             Assert.IsTrue(_got.HasValue, "the swing never reached the defender's hurtboxes");
             Assert.AreEqual(HitOutcome.Hit, _got.Value.Outcome);
             Assert.Greater(_got.Value.Damage, 0);
-            Assert.Greater(_defender.GetComponentInChildren<ParticleSystem>().particleCount,0);
+            Assert.Greater(World.Fx.One.Blood.particleCount,0);
             Assert.AreEqual(CombatTables.MaxHealth - _got.Value.Damage, _defender.Health);
         }
 

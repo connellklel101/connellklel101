@@ -6,7 +6,7 @@ namespace Wolf.EditorTools
 {
     internal sealed partial class LevelDetail
     {
-        static ParticleSystem Drift(string name,V p,V size,Color a,Color b,float rate,float life,float radius,float scale,float speed,float wind,Transform parent=null)
+        internal static ParticleSystem Drift(string name,V p,V size,Color a,Color b,float rate,float life,float radius,float scale,float speed,float wind,Transform parent=null)
         {
             string path=Surfaces.Dir+"/Drift.mat";
             var mat=AssetDatabase.LoadAssetAtPath<Material>(path);

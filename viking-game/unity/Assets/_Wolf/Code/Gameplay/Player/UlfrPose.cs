@@ -8,6 +8,10 @@ namespace Wolf.Player
     public sealed partial class UlfrPose : MonoBehaviour
     {
         public bool Companion;
+        float _skirts; // 1 in an ankle-length garment
+        int _carriedAt = -9;
+        /// <summary>Stood on something that moves: asked for every frame it is carried.</summary>
+        internal void Carry() => _carriedAt = Time.frameCount;
         internal bool OnRoad;
         public Transform HeldKnife { get; set; }
         public float ThrowTime { get; set; }
@@ -77,25 +81,43 @@ namespace Wolf.Player
         void OnEnable()
         {
             _body = GetComponentInParent<Combatant>();
-            if (_body) _body.Hit += React;
+            Voices.Folk.Add(this);
+            _turn = GetEntityId().GetHashCode() & 3;
+            if (_body) { _body.Hit += React; _body.Dealt += Jar; }
         }
 
         void OnDisable()
         {
-            if (_body) _body.Hit -= React;
+            if (_body) { _body.Hit -= React; _body.Dealt -= Jar; }
             _shockX = _shockZ = default;
+            Voices.Folk.Remove(this);
         }
 
         void React(Combatant attacker, HitResult hit)
         {
             if (hit.Outcome==HitOutcome.Dodged || !attacker) return;
             // The blow's own direction goes through the chest and out at the hips.
-            var push = transform.InverseTransformDirection(transform.position-attacker.transform.position);
+            var blow = (transform.position-attacker.transform.position).normalized;
+            // A cut crosses from the right and turns him; a heavy one comes down and folds him.
+            bool heavy = attacker.CurrentAttack != null && attacker.CurrentAttack.Heavy;
+            if (!heavy) blow -= attacker.transform.right*.6f;
+            var push = transform.InverseTransformDirection(blow);
             push.y = 0;
             _push = push.sqrMagnitude>.0001f ? push.normalized : Vector3.back;
             float strength = hit.DefenderStaggered ? 1 : hit.Damage>0 ? .8f : .3f;
+            if (hit.Damage <= 0 || _body.Guarding) _give.V += heavy ? 21 : 12; // the guard gives under it
+            if (heavy) _landing.V += hit.Damage>0 ? 1.7f : 1.1f;
             _shockX.V += 400*strength*_push.x;
             _shockZ.V += 400*strength*_push.z;
+        }
+
+        /// <summary>A blow stopped on a shield or a blade comes back up the arm that struck it.</summary>
+        void Jar(Combatant struck, HitResult hit)
+        {
+            if (hit.Outcome is not (HitOutcome.Blocked or HitOutcome.Parried or HitOutcome.Hooked)) return;
+            float back = hit.Outcome == HitOutcome.Parried ? 230 : 130;
+            _shockZ.V -= back;
+            _shockX.V += .6f*back;
         }
         int _footfall;
         internal float Toast;
@@ -180,6 +202,12 @@ namespace Wolf.Player
             foreach (var coat in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
                 if (coat == body || !coat.sharedMesh) continue;
+                if (coat.name is "Tunic" or "Noble" or "Cloak" or "Dress" or "Habit")
+                {
+                    bool ankle = coat.name is "Dress" or "Habit";
+                    if (ankle) _skirts = 1;
+                    Drape.Hang(GetComponent<Animator>(), coat, ankle);
+                }
                 int cut = coat.sharedMesh.GetBlendShapeIndex("Cut" + seed % 8);
                 if (cut >= 0) coat.SetBlendShapeWeight(cut, 70 + seed / 8 % 31);
             }
@@ -262,7 +290,13 @@ namespace Wolf.Player
             if (Groom)
             {
                 Groom.SetParent(_head,true);
-                foreach (var locks in Groom.GetComponentsInChildren<MeshRenderer>(true)) AddStrands(locks);
+                foreach (var locks in Groom.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    AddStrands(locks);
+                    var fine = locks.transform.Find("Fine strands");
+                    Braid.Loosen(locks, locks.name, transform, _head, a.GetBoneTransform(B.Spine));
+                    if (fine) Braid.Loosen(fine.GetComponent<MeshRenderer>(), locks.name + "_strands", transform, _head, a.GetBoneTransform(B.Spine));
+                }
             }
             if(transform.parent && transform.parent.name=="AshbyChild")_head.localScale*=1.24f;
             if(Brooches) Brooches.SetParent(a.GetBoneTransform(B.Chest) ?? a.GetBoneTransform(B.Spine),true);
@@ -287,7 +321,10 @@ namespace Wolf.Player
 
         void LateUpdate()
         {
-            float dt = _dt = Time.deltaTime;
+            _owed += Time.deltaTime;
+            if (Spared()) return;
+            float dt = _dt = _owed;
+            _owed = 0;
             var fighter = _gear && _gear.enabled ? _gear.Owner : null;
             bool dead = _body && _body.IsDead;
             Collapse(dead, dt);
@@ -313,13 +350,14 @@ namespace Wolf.Player
             if (_move && dt>0) speed=_move.Locked && step.magnitude<.12f ? step.magnitude/dt : Mathf.Min(speed,step.magnitude/dt);
             if (Companion && _upright3) speed = dt > 0 ? step.magnitude/dt : 0; // the bob of a deck is not a stride
             float moved = step.magnitude;
-            bool jumped = moved > .9f || !_placed;
+            // Nobody runs at nine metres a second: a script put them there.
+            bool jumped = moved > .9f || !_placed || Time.frameCount - _carriedAt <= 1 || Companion && speed > 9*_unit;
             if (jumped || !_upright3) { step = Vector3.zero; speed = 0; }
             _stride = Mathf.MoveTowards(_stride, Mathf.Clamp01(speed / 4), dt * 6);
             bool running = _move ? _move.Gait == Gait.Sprint : speed>4.6f;
             if (dt > 0) _sprint = Mathf.SmoothDamp(_sprint, running ? Mathf.InverseLerp(2,5,speed) : 0, ref _sprintVelocity, .082f, Mathf.Infinity, dt);
             _pace.To(speed,13,dt);
-            float pace = _pace.X/_unit;
+            float pace = _pace.X/_unit*(1-.34f*_skirts);
             _velocity = dt > 0 ? step/dt : Vector3.zero;
 
             float heading = Heading();
@@ -377,6 +415,13 @@ namespace Wolf.Player
                     sink=wind ? .035f*t : .06f*load+(attack.Heavy ? .035f*load : 0);
                 }
             }
+            // The lead boot takes the weight of the stroke.
+            bool struck = fighter && fighter.State==ActionState.Active && fighter.CurrentAttack != null;
+            if (struck && !_struck) _landing.V += fighter.CurrentAttack.Heavy ? 1.1f : .5f;
+            _struck = struck;
+            float give=_give.To(0,17,dt,.5f);
+            sink+=.055f*Mathf.Max(0,give);
+            lean-=6*give;
             // The torso overshoots and settles; the boots and the hit sockets do not.
             _stepTo = stepTo;
             _lunge = _lungeSpring.To(advance,19,dt,.68f);
@@ -424,7 +469,8 @@ namespace Wolf.Player
                 _side = -_side;
                 if (Chance < .4f) _lead = -_side;
                 float hands = Chance;
-                _restNext = hands < .34f ? 0 : _gear ? 1 : hands < .56f ? _side > 0 ? 1 : 2 : hands < .72f ? 2 : 3;
+                _restNext = hands < (_byFire ? .1f : .26f) ? 0 : _gear ? 1 : _byFire && hands < .85f ? 4 : hands < .42f ? _side > 0 ? 1 : 2
+                    : hands < .56f ? 2 : hands < .72f ? 3 : hands < .88f || _skirts > 0 ? 5 : 6;
             }
             float hipSide = _weight.To(_side,2.6f,dt)*_still;
             _breathRate.To(1.75f+1.5f*jog+1.7f*fast+(armed ? .5f : 0),.7f,dt);
@@ -463,12 +509,12 @@ namespace Wolf.Player
             float pitchHips=4*jog+5*fast+13*low+5*sink/.09f;
             float landing=_landing.To(0,12.5f,dt,.72f);
             float drop=settled+.009f*_still+(.033f*(1-jog)+.056f*jog+.05f*fast)*go-(.016f+.017f*jog)*bob+(TableSide != 0 ? 0 : .325f*low)
-                +.05f*recoil+.041f*_brace+.03f*_ready.X+sink+.09f*_evade+.06f*reel+landing+.72f*fall-.2f*rising+.3f*_limp*(1-Mathf.Clamp01((_dead-.25f)/.5f))-.004f*breath;
+                +.05f*recoil+.041f*_brace+.03f*_ready.X+sink+.09f*_evade+.06f*reel+landing+.72f*fall-.2f*rising+_buckle-.004f*breath;
             if (_upright3) drop -= (_planeAt.y-floor)/_unit;
             if (_motor && _upright3 && !airborne) drop -= Mathf.Clamp(_level.To(_planeAt.y,17,dt)-_planeAt.y,-.26f,.26f)/_unit;
             _hips.localPosition=_rest;
             _hips.position+=_planeTurn*(new Vector3(.03f*over*(1-.45f*jog)+.05f*hipSide-.075f*_kick-.004f*shockX+.05f*reel*_push.x,-drop,
-                .085f*_lunge-.1f*low+.004f*shockZ+.06f*reel*_push.z-.3f*fall+.7f*rising+.015f*surge)*_unit);
+                .085f*_lunge-.1f*low+.004f*shockZ+.06f*reel*_push.z-.3f*fall+.7f*rising+.015f*surge-.5f*_sat)*_unit);
             _hips.Rotate(across,pitchHips-86*fall+160*rising,Space.World);
             _hips.Rotate(onward,rollHips-.3f*bank,Space.World);
             _hips.Rotate(upward,yawHips,Space.World);
@@ -478,7 +524,7 @@ namespace Wolf.Player
                 if (lower > 0) { _hips.position-=upward*(lower*_unit); drop+=lower; }
             }
 
-            float pitch=3*go+4*jog+29*low+breath*.9f+lean+11*fast+6*_brace+10*_evade+95*landing;
+            float pitch=3*go+4*jog+29*low+breath*.9f+lean+11*fast+6*_brace+10*_evade+95*landing+_fold;
             // Shoulders counter the hips and trail them a little.
             float turn=twist+.32f*hipLead+.35f*hipTurn-go*(4.5f+5*jog+5*fast)*Mathf.Cos(2*Mathf.PI*right-Mathf.Lerp(-.6f,.55f,jog)-.3f)+8*_brace
                 +.24f*_attention.x;
@@ -503,7 +549,7 @@ namespace Wolf.Player
             var neck=_neck ? _neck : _head;
             neck.Rotate(upward,.4f*headTurn,Space.World);
             neck.Rotate(across,.45f*headPitch,Space.World);
-            _head.Rotate(upward,(_neck ? .6f : 1)*headTurn+34*_limp,Space.World);
+            _head.Rotate(upward,(_neck ? .6f : 1)*headTurn+(_prone ? -66 : 34)*_limp,Space.World);
             _head.Rotate(across,(_neck ? .55f : 1)*headPitch-14*_limp,Space.World);
             _head.Rotate(onward,headRoll,Space.World);
             if(TableSide!=0)
@@ -518,6 +564,17 @@ namespace Wolf.Player
                 WearBlade();
 
             Vector3 down = -transform.up;
+            if(armed && Mathf.Abs(give)>.004f)
+            {
+                // The guard is driven in toward the chest and tips; the next blow finds it back in place.
+                bool board=_gear.Shield && _gear.Shield.gameObject.activeInHierarchy;
+                var guard=board ? _gear.Shield : _gear.Pivot;
+                if(guard)
+                {
+                    guard.position+=transform.TransformVector(new Vector3(.02f,-.035f,-.15f)*give);
+                    guard.Rotate(transform.right,(board ? -13 : -20)*give,Space.World);
+                }
+            }
             if(Lyre)
             {
                 float rhythm=Time.time*6f;
@@ -629,7 +686,7 @@ namespace Wolf.Player
                 }
                 else
                 {
-                    if(_upright3) Converse(dt);
+                    if(_upright3) { Company(dt); Converse(dt); }
                     float open=(1-low)*(1-go)*(1-reel)*(1-fall);
                     FreeArms(beat,low,breath,.45f*turn,open,stowed && _gear.Pivot && _gear.Pivot.gameObject.activeInHierarchy ? _gear.Pivot : null);
                     if(Toast>0)
@@ -664,8 +721,19 @@ namespace Wolf.Player
                         off=_gear.Shield.position-_gear.Shield.up*.20f;
                     _sword.Reach(hand,down+transform.right-transform.forward);
                     if(_gear.Shield && _gear.Shield.gameObject.activeInHierarchy) _shield.Reach(off,down-transform.right-transform.forward);
+                    else if(fighter && fighter.Weapon==WeaponKind.DaneAxe)
+                    {
+                        // A long axe is swung with both hands, the left below the right, whenever the haft is in front of him.
+                        var haft=_gear.Pivot.position-_gear.Pivot.forward*.2f;
+                        float near=Ease((transform.InverseTransformPoint(haft).z/_unit-.12f)/.16f)*(1-reel);
+                        if(near>.01f)
+                        {
+                            _shield.Reach(Vector3.Lerp(_shield.Wrist,haft,near),down-transform.right-transform.forward);
+                            if(near>.9f) _shield.Hold(haft,_gear.Pivot.forward,.016f);
+                        }
+                    }
                 }
-                if(dead) { DropBlade(); return; }
+                if(dead) { Bear(); DropBlade(); return; }
                 if (!OnRoad && !stowed && _gear && _gear.enabled && _gear.Pivot && _gear.Pivot.gameObject.activeInHierarchy)
                 {
                     _sword.Hold(_gear.Pivot.position,_gear.Pivot.forward,.016f);
@@ -685,7 +753,7 @@ namespace Wolf.Player
                 _axe.localPosition=Vector3.forward*(blade.localScale.z-.03f)+local;
             var ride = transform.InverseTransformVector(offset) + _sprint*new Vector3(-.042f,.084f,-.094f*beat)
                 // The shield is strapped to the arm: it sinks with the shoulders (the crouch above already lowers it).
-                + Vector3.down*(Mathf.Clamp(drop-.325f*low,-.05f,.24f)*_unit);
+                + Vector3.down*(Mathf.Clamp(drop-.325f*low,-.05f,.3f)*_unit);
             _gear.Shield.localPosition += ride - _gear.ShieldOffset; // now, not a frame late
             _gear.ShieldOffset = ride;
             float draw=Mathf.SmoothStep(0,1,-2*Vector3.Dot(_gear.Pivot.forward,transform.forward));
@@ -754,6 +822,7 @@ namespace Wolf.Player
 
         internal void ShareSupper(Vector3 muzzle, float offer)
         {
+            _held = Time.frameCount;
             _hips.position -= transform.up*(.09f+.055f*offer);
             _spine.Rotate(transform.right,24+18*offer,Space.World);
             _head.Rotate(transform.right,11-8*offer,Space.World);
@@ -767,6 +836,7 @@ namespace Wolf.Player
         internal void TestBar(Vector3 centre, float effort)
         {
             var down = -transform.up;
+            _held = Time.frameCount;
             _spine.Rotate(transform.right,9*effort,Space.World);
             _head.Rotate(transform.right,7*effort,Space.World);
             var right = centre + transform.right*.138f;
@@ -796,6 +866,7 @@ namespace Wolf.Player
             _hips.position-=transform.up*(.48f*knee*(1-pitch));
             _spine.Rotate(transform.right,25*knee*(1-pitch),Space.World);
             _head.Rotate(transform.up,-68*pitch,Space.World);
+            if(Headgear)Headgear.SetPositionAndRotation(_head.TransformPoint(_headOffset),_head.rotation*_headRotation);
             _leftLeg.Reach(transform.TransformPoint(-.16f,.12f,-.47f*knee*(1-pitch)),transform.forward-transform.right*.22f,true);
             _rightLeg.Reach(transform.TransformPoint(.13f,.13f,-.49f*knee*(1-pitch)),transform.forward+transform.right*.24f,true);
             _shield.Reach(transform.TransformPoint(-.43f,1+.32f*pitch,.15f-.091f*pitch),-transform.right-transform.up);
@@ -919,6 +990,7 @@ namespace Wolf.Player
 
             public Vector3 PalmOffset => _hand.Offset;
             public Vector3 Root => _upper.position;
+            public Vector3 Knee => _lower.position;
             public float Side => _side;
             public float Upper => _u;
             public float Fore => _v;

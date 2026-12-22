@@ -196,7 +196,7 @@ namespace Wolf.EditorTools
             }
         }
 
-        static void Take(Camera lens, string file)
+        internal static void Take(Camera lens, string file)
         {
             var rt = new RenderTexture(1280, 720, 24);
             lens.targetTexture = rt;

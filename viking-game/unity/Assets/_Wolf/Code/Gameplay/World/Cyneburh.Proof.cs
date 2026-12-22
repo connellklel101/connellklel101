@@ -144,7 +144,7 @@ namespace Wolf.World
             {
                 if(i==3)
                 {
-                    Osric.position=new V(1.7f,.03f,14+6*t);
+                    Osric.position=new V(1.7f,.03f,15.6f+4.4f*t);
                     Osric.rotation=Quaternion.Euler(0,Mathf.SmoothStep(0,-135,Mathf.InverseLerp(.7f,1,t)),0);
                 }
                 else if(i>3)Osric.SetPositionAndRotation(new V(1.7f,.03f,20),Quaternion.Euler(0,225,0));

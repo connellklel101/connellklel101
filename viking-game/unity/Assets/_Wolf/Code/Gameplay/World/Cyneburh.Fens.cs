@@ -133,11 +133,13 @@ namespace Wolf.World
             Punt.position=new V(p.x,.01f+.025f*Mathf.Sin(stroke),p.z);
             Pole.SetPositionAndRotation(p+new V(.7f,1.14f,.33f),Quaternion.Euler(29*Mathf.Sin(stroke),0,14));
             body.LockArms(Pole.TransformPoint(V.up*.34f),Pole.TransformPoint(V.down*.13f));
-            if(scene=="dlg_ch11_skates")Fowler.position=p+new V(0,0,2);
+            body.Carry();
+            if(scene=="dlg_ch11_skates"){Fowler.position=p+new V(0,0,2);Fowler.GetComponentInChildren<UlfrPose>().Carry();}
             if(scene=="dlg_ch11_punt")
             {
                 Captain.position=p+new V(.42f,0,2.02f);
                 Monk.position=p+new V(-.46f,0,2);
+                Captain.GetComponentInChildren<UlfrPose>().Carry();Monk.GetComponentInChildren<UlfrPose>().Carry();
             }
         }
 
@@ -256,7 +258,7 @@ namespace Wolf.World
             else
             {
                 RaidFlames.gameObject.SetActive(i>=1);
-                if(i==0)Frame(new V(614,9,301+2*t),new V(612,1,296));
+                if(i==0)Frame(new V(605.5f+t,5.2f,289+2*t),new V(613,1,297));
                 else if(i==1)Frame(new V(614,6.8f,290+t),new V(612,1.4f,296));
                 else if(i==2)Frame(new V(614,3.6f,289+t),new V(615,1,296));
                 else if(i==3)Portrait(Captain,2-t*.21f);
