@@ -1,35 +1,39 @@
-/* Parchment, iron and ember. */
+/* Tarred oak, dark iron and worked bronze. The pictures in Art/ are made by ToolsUI/ui_art.py at twice their size at 1080p. */
 :root {
-    --parchment: rgb(232, 220, 190);
-    --parchment-dim: rgb(170, 160, 135);
-    --iron: rgb(28, 30, 33);
-    --iron-soft: rgba(16, 25, 29, 0.87);
-    --ember: rgb(242, 167, 88);
-    --ember-dim: rgb(128, 87, 52);
+    --parchment: rgb(236, 226, 204);
+    --parchment-dim: rgb(190, 178, 154);
+    --parchment-off: rgb(150, 141, 124);
+    --iron: rgb(24, 24, 26);
+    --iron-soft: rgba(15, 16, 18, .87);
+    --ember: rgb(240, 184, 104);
+    --ember-dim: rgb(146, 104, 60);
+    --blood: rgb(226, 92, 68);
     --norse: rgb(196, 214, 230);
     --english: rgb(236, 222, 180);
     /* Faces (tech 5.15, OFL; FontAssetBuilder makes the assets): Alegreya for body text, runes from Noto Sans Runic. */
     -unity-font-definition: url("Fonts/Alegreya-Regular SDF.asset");
 }
 
-/* The display face, Cinzel, for the game's name, screen titles, section heads and the saga choices. */
-.fe-name, .wolf-title, .wolf-heading, .fe-diff__name, .fe-credits__title {
+/* The display face, Cinzel: the game's name, screen titles, section heads, menu lines, tabs and names. */
+.fe-name, .wolf-title, .wolf-heading, .fe-diff__name, .fe-credits__title, .wolf-item, .wolf-tab, .wolf-cinzel {
     -unity-font-definition: url("Fonts/Cinzel-Regular SDF.asset");
 }
 
 .wolf-panel {
-    background-color: var(--iron-soft);
-    border-color: var(--ember-dim);
-    border-width: 1px;
-    border-top-color: rgb(204, 155, 96);
-    border-radius: 5px;
-    backdrop-filter: blur(9px);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.54);
+    background-image: url("Art/panel.png");
+    -unity-slice-left: 128; -unity-slice-right: 128; -unity-slice-top: 128; -unity-slice-bottom: 128;
+    -unity-slice-scale: 0.5px; -unity-slice-type: tiled;
+}
+.wolf-card {
+    background-image: url("Art/card.png");
+    -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 0.5px;
+}
+.wolf-divider {
+    height: 32px; width: 512px; flex-shrink: 0;
+    background-image: url("Art/divider.png"); -unity-background-scale-mode: scale-to-fit;
 }
 .wolf-runes {
     -unity-font-definition: url("Fonts/NotoSansRunic-Regular SDF.asset");
-    color: rgb(255, 196, 114);
-    font-size: 30px;
-    letter-spacing: 8px;
-    text-shadow: 0 0 8px rgba(255, 124, 35, .86);
+    color: var(--ember); font-size: 30px; letter-spacing: 8px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
 }

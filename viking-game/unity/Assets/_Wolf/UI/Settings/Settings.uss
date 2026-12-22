@@ -1,20 +1,18 @@
 /* The settings screen's layout; its widgets come from Controls.uss. */
 .set-root {
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
-    background-color: rgba(6, 12, 16, .62); align-items: center; justify-content: center;
+    background-color: rgba(4, 6, 9, .55); align-items: center; justify-content: center;
 }
-.set-frame { width: 1360px; height: 960px; max-width: 96%; max-height: 96%; padding: 30px 40px 24px 40px; background-color: rgba(15, 23, 27, .92); }
+.set-frame { width: 1420px; height: 980px; max-width: 96%; max-height: 95%; padding: 40px 56px 32px 56px; }
 .set-frame > * { flex-shrink: 0; } /* only the body scrolls; the bar, hint and footer keep their height */
-.set-tabbar { flex-direction: row; align-items: center; margin-bottom: 10px; border-bottom-width: 1px; border-color: var(--ember-dim); }
-.set-tabs { flex-direction: row; flex-grow: 1; justify-content: center; }
-.set-frame > .set-body { flex-grow: 1; flex-shrink: 1; margin-bottom: 10px; }
-.set-hint { padding: 8px 14px; border-top-width: 1px; border-color: var(--ember-dim); }
-.set-footer { flex-direction: row; justify-content: flex-end; margin-top: 8px; border-width: 2px; border-color: rgba(0, 0, 0, 0); padding: 4px; }
+.set-title { -unity-text-align: middle-center; margin-bottom: 0; }
+.set-tabbar { flex-direction: row; align-items: center; justify-content: center; margin-bottom: 10px; border-bottom-width: 1px; border-color: rgba(176, 132, 78, .45); }
+.set-tabs { flex-direction: row; justify-content: center; }
+.set-frame > .set-body { flex-grow: 1; flex-shrink: 1; margin-bottom: 8px; }
+.set-about { flex-direction: row; align-items: center; min-height: 72px; padding: 6px 20px; background-color: rgba(4, 4, 5, .42); border-left-width: 3px; border-color: var(--ember-dim); }
+.set-about__name { color: var(--ember); font-size: 20px; width: 260px; flex-shrink: 0; margin-right: 20px; white-space: normal; }
+.set-hint { flex-shrink: 1; flex-grow: 1; font-size: 22px; min-height: 0; }
+.set-foot { flex-direction: row; align-items: center; justify-content: space-between; margin-top: 14px; }
+.set-footer { flex-direction: row; justify-content: flex-end; }
+.set-footer .wolf-button { min-width: 140px; }
 .set-bind-heads { flex-direction: row; justify-content: flex-end; padding: 0 16px; margin-top: 6px; }
-
-/* The body's scrollbar: a thin ember bar, so long tabs show there is more below. */
-.set-body .unity-scroller--vertical { width: 10px; margin-left: 6px; }
-.set-body .unity-scroller--vertical .unity-base-slider__tracker { background-color: var(--iron); border-width: 0; border-radius: 5px; }
-.set-body .unity-scroller--vertical .unity-base-slider__dragger { background-color: var(--ember-dim); border-width: 0; border-radius: 5px; }
-.set-body .unity-scroller--vertical .unity-base-slider__dragger:hover { background-color: var(--ember); }
-.set-body .unity-scroller__low-button, .set-body .unity-scroller__high-button { display: none; }

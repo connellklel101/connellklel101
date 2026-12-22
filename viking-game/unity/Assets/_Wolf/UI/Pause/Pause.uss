@@ -1,11 +1,56 @@
-/* Pause menu (tech 5.15): a dimmed, still world behind one column of buttons. */
+/* Pause menu (tech 5.15): a dimmed, still world; the menu down the left, where the player stands on the right. */
 .pm-root {
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
-    background-color: rgba(4, 10, 14, .48); align-items: center; justify-content: center;
+    background-color: rgba(4, 6, 9, .50); align-items: center; justify-content: center;
 }
-.pm-panel { width: 496px; padding: 26px 30px 18px 30px; align-items: stretch; }
-.pm-item { margin: 0 0 10px 0; }
-.pm-note { margin-top: 4px; -unity-text-align: middle-center; }
+.pm-panel { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: row; }
+.pm-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 1100px; background-image: url("../Shared/Art/shade_side.png"); }
+.pm-band { position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background-image: url("../Shared/Art/band_v.png"); background-size: 18px 32px; background-repeat: no-repeat repeat; }
+.pm-column { width: 640px; height: 100%; padding-left: 8%; justify-content: center; align-items: flex-start; flex-shrink: 0; }
+.pm-title { font-size: 58px; margin-bottom: 0; }
+.pm-rule { margin: 12px 0 18px -10px; }
+.pm-note { margin-top: 14px; width: 500px; text-shadow: 0 1px 4px rgba(0, 0, 0, .9); }
+.pm-keys { position: absolute; left: 0; bottom: 36px; padding-left: 8%; }
 
-.pm-panel > .wolf-title, .pm-panel > .wolf-runes { -unity-text-align: middle-center; }
-.pm-book { background-color: rgba(13, 21, 24, .94); }
+.pm-summary { position: absolute; right: 7%; bottom: 96px; width: 720px; align-items: flex-end; }
+.pm-summary__small { color: var(--ember); font-size: 23px; -unity-text-align: middle-right; text-shadow: 0 1px 5px rgba(0, 0, 0, 1); }
+.pm-summary__dim { color: var(--parchment-dim); }
+.pm-summary__title { color: var(--parchment); font-size: 42px; -unity-font-style: bold; white-space: normal; -unity-text-align: middle-right; text-shadow: 0 2px 7px rgba(0, 0, 0, 1); }
+.pm-summary__text { color: var(--parchment); font-size: 25px; white-space: normal; -unity-text-align: upper-right; margin-top: 18px; text-shadow: 0 1px 5px rgba(0, 0, 0, 1); }
+
+/* ---- the journal ---- */
+.pm-book { width: 1360px; max-width: 94%; height: 900px; max-height: 88%; padding: 40px 56px 40px 56px; margin-bottom: 40px; }
+.pm-tabs { flex-direction: row; justify-content: center; align-items: center; border-bottom-width: 1px; border-color: rgba(176, 132, 78, .45); margin-bottom: 14px; flex-shrink: 0; }
+.pm-book .unity-scroll-view { flex-grow: 1; flex-basis: 0; }
+.pm-book__back { align-self: flex-start; margin: 20px 0 0 0; flex-shrink: 0; }
+.pm-line { color: var(--parchment); font-size: 24px; white-space: normal; padding-left: 14px; margin-bottom: 10px; }
+.pm-line--dim { color: var(--parchment-dim); }
+
+/* A task: a gold stud while it is open, a tick once it is done. */
+.pm-task { flex-direction: row; align-items: center; min-height: 58px; padding: 8px 18px; margin: 0 12px 8px 0; background-color: rgba(6, 6, 7, .38); border-left-width: 3px; border-color: var(--ember); }
+.pm-task--done { border-color: rgba(0, 0, 0, 0); background-color: rgba(0, 0, 0, 0); min-height: 44px; margin-bottom: 0; }
+.pm-task__mark { width: 26px; height: 26px; margin-right: 16px; flex-shrink: 0; background-image: url("../Shared/Art/marker.png"); }
+.pm-task--done .pm-task__mark { background-image: url("../Shared/Art/tick.png"); width: 22px; height: 22px; opacity: .8; }
+.pm-task__text { color: var(--parchment); font-size: 24px; white-space: normal; flex-shrink: 1; }
+.pm-task--done .pm-task__text { color: var(--parchment-dim); font-size: 22px; }
+
+.pm-said { flex-direction: row; padding: 10px 14px; margin-right: 12px; border-bottom-width: 1px; border-color: rgba(176, 132, 78, .16); }
+.pm-said__who { width: 210px; flex-shrink: 0; font-size: 19px; color: var(--ember); margin-top: 3px; }
+.pm-said__what { color: var(--parchment); font-size: 24px; white-space: normal; flex-shrink: 1; }
+
+.pm-bond { flex-direction: row; align-items: center; height: 82px; padding: 0 24px; margin: 0 12px 10px 0; }
+.pm-bond__name { width: 300px; font-size: 26px; color: var(--parchment); -unity-font-style: bold; }
+.pm-bond__kind { width: 130px; font-size: 21px; color: var(--parchment-dim); }
+.pm-bond__pips { flex-direction: row; flex-grow: 1; }
+.pm-pip { width: 32px; height: 32px; margin-right: 8px; background-image: url("../Shared/Art/marker.png"); }
+.pm-pip--off { -unity-background-image-tint-color: rgb(96, 96, 100); opacity: .5; }
+.pm-bond__count { font-size: 22px; color: var(--parchment-dim); }
+
+.pm-grid { flex-direction: row; flex-wrap: wrap; padding-left: 8px; }
+.pm-grid .wolf-button { width: 382px; margin: 0 14px 12px 0; }
+.pm-grid--wide .wolf-button { width: 584px; height: 56px; }
+
+.pm-keylist { flex-direction: row; flex-wrap: wrap; padding-left: 14px; margin-bottom: 8px; }
+.pm-keylist__row { width: 372px; height: 52px; flex-direction: row; align-items: center; }
+.pm-keylist__key { width: 130px; align-items: center; margin-right: 14px; }
+.pm-keylist__what { color: var(--parchment); font-size: 23px; }

@@ -1,14 +1,20 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="../Shared/Theme.uss" />
+    <Style src="../Shared/Controls.uss" />
     <Style src="Dialogue.uss" />
     <ui:VisualElement name="root" class="dlg-root" picking-mode="Ignore">
         <ui:VisualElement name="fade" class="dlg-fade" picking-mode="Ignore" />
         <ui:VisualElement name="date-card" class="dlg-date dlg-hidden" picking-mode="Ignore">
+            <ui:VisualElement name="date-chapter" class="dlg-date__chapter dlg-hidden" picking-mode="Ignore">
+                <ui:Label name="date-number" class="dlg-date__number" picking-mode="Ignore" />
+                <ui:Label name="date-title" class="dlg-date__title wolf-cinzel" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="wolf-divider dlg-date__rule" picking-mode="Ignore" />
             <ui:Label name="date-place" picking-mode="Ignore" />
             <ui:Label name="date-day" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="caption" class="dlg-caption dlg-hidden" picking-mode="Ignore">
-            <ui:Label name="caption-text" class="dlg-caption-text" />
+            <ui:Label name="caption-text" class="dlg-caption-text" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="bottom" class="dlg-bottom" picking-mode="Ignore">
             <ui:VisualElement name="choices" class="dlg-choices dlg-hidden">
@@ -19,12 +25,18 @@
                 <ui:VisualElement name="options" class="dlg-options" />
             </ui:VisualElement>
             <ui:VisualElement name="line" class="dlg-line dlg-hidden" picking-mode="Ignore">
-                <ui:Label name="speaker" class="dlg-speaker" />
-                <ui:Label name="text" class="dlg-text" />
+                <ui:VisualElement class="dlg-who" picking-mode="Ignore">
+                    <ui:Label name="speaker" class="dlg-speaker wolf-cinzel" picking-mode="Ignore" />
+                    <ui:Label name="tongue" class="dlg-tongue" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="text" class="dlg-text" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="skip" class="dlg-skip dlg-hidden" picking-mode="Ignore">
-            <ui:VisualElement name="skip-fill" class="dlg-skip-fill" />
+            <ui:Label text="Skip" class="dlg-skip__text" picking-mode="Ignore" />
+            <ui:VisualElement class="dlg-skip__track" picking-mode="Ignore">
+                <ui:VisualElement name="skip-fill" class="dlg-skip-fill" picking-mode="Ignore" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -126,6 +126,28 @@ namespace Wolf.EditorTools
             return go;
         }
 
+        // Ice and dyed cloth borrow the snow scan too; they stay as they are.
+        static bool LyingSnow(Material m)
+        {
+            var c=m.GetColor("_BaseColor");
+            return m.name.StartsWith("snow_0") && c.b>=c.r && c.r>.5f && int.Parse(m.name.Split('_')[^1])<65;
+        }
+
+        [MenuItem("Wolf/Art/Lay the snow")]
+        public static void Snowfall()
+        {
+            foreach(string path in Directory.GetFiles(Folder,"snow_0*.mat"))
+            {
+                var m=AssetDatabase.LoadAssetAtPath<Material>(path);
+                if(!LyingSnow(m)) continue;
+                m.shader=Shader.Find("Wolf/Snow");
+                EditorUtility.SetDirty(m);
+                Debug.Log("[Snow] "+m.name);
+            }
+            AssetDatabase.SaveAssets();
+            ShipLook.Views("sigtrygg");
+        }
+
         static Material Frost(Material source)
         {
             string id=source.name+"_Snow";
@@ -210,6 +232,7 @@ namespace Wolf.EditorTools
                 m.SetFloat("_SmoothnessTextureChannel",1);
                 m.EnableKeyword("_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A");
             }
+            if(LyingSnow(m)) m.shader=Shader.Find("Wolf/Snow");
             m.enableInstancing=true;
             EditorUtility.SetDirty(m);
             materials[id]=m;

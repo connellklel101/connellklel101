@@ -168066,6 +168066,7 @@ GameObject:
   - component: {fileID: 230456294}
   - component: {fileID: 230456293}
   - component: {fileID: 230456292}
+  - component: {fileID: 230456295}
   m_Layer: 0
   m_Name: Water meadows
   m_TagString: Untagged
@@ -168166,6 +168167,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 230456290}
   m_Mesh: {fileID: -6595300300867529677, guid: a3a05af0bd4cf9046a5e01af57348694, type: 2}
+--- !u!114 &230456295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 230456290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0809c986d2612c547b67cd9c8ff8f93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.World.Meadow
+  Ground: {fileID: 2800000, guid: 03f195730166ba846bcbb7414e29d3a4, type: 2}
+  Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
+  Area: {x: -90, y: -194.5, z: 180, w: 265}
+  Level: {x: -0.00999999, y: 0.01, z: 0.44, w: 0.02}
 --- !u!1 &230722624
 GameObject:
   m_ObjectHideFlags: 0
@@ -631232,6 +631249,7 @@ GameObject:
   - component: {fileID: 850759584}
   - component: {fileID: 850759583}
   - component: {fileID: 850759582}
+  - component: {fileID: 850759585}
   m_Layer: 0
   m_Name: Somerset ground
   m_TagString: Untagged
@@ -631332,6 +631350,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 850759580}
   m_Mesh: {fileID: -7250018435057091942, guid: a3a05af0bd4cf9046a5e01af57348694, type: 2}
+--- !u!114 &850759585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850759580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0809c986d2612c547b67cd9c8ff8f93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.World.Meadow
+  Ground: {fileID: 2800000, guid: 60c51b088c4705b42b568e57ebc0bd49, type: 2}
+  Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
+  Area: {x: 155.5, y: -158, z: 145, w: 1370}
+  Level: {x: -0.00999999, y: 0.01, z: 0.44, w: 0.02}
 --- !u!1 &851172928
 GameObject:
   m_ObjectHideFlags: 0
@@ -1022023,6 +1022057,7 @@ GameObject:
   - component: {fileID: 1415010892}
   - component: {fileID: 1415010891}
   - component: {fileID: 1415010890}
+  - component: {fileID: 1415010893}
   m_Layer: 0
   m_Name: Frozen bank
   m_TagString: Untagged
@@ -1022070,7 +1022105,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 10062d57934f606489e6dd16986a0157, type: 2}
+  - {fileID: 2100000, guid: 9e5e4285ab6fca940afc5eafea662e8e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1022123,6 +1022158,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1415010888}
   m_Mesh: {fileID: -29245460182612731, guid: a3a05af0bd4cf9046a5e01af57348694, type: 2}
+--- !u!114 &1415010893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1415010888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0809c986d2612c547b67cd9c8ff8f93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.World.Meadow
+  Ground: {fileID: 2800000, guid: cc06804d9399bc64598d9a458c3279a6, type: 2}
+  Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
+  Area: {x: 346, y: -18, z: 108, w: 162}
+  Level: {x: -0.00999999, y: 0.01, z: 1.05, w: 0}
 --- !u!1 &1415065373
 GameObject:
   m_ObjectHideFlags: 0

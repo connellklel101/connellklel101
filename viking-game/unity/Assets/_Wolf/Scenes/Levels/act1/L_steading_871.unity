@@ -6142,6 +6142,7 @@ MonoBehaviour:
   Ulfr: {fileID: 806914555}
   Sigtrygg: {fileID: 556075063}
   Gate: {fileID: 1482843059}
+  Court: 0
 --- !u!4 &36430807
 Transform:
   m_ObjectHideFlags: 0
@@ -107007,6 +107008,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 2d86b52f31a8a4047af96615b8684467, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &649695581
 GameObject:
   m_ObjectHideFlags: 0
@@ -203638,6 +203640,7 @@ GameObject:
   - component: {fileID: 1333029227}
   - component: {fileID: 1333029226}
   - component: {fileID: 1333029225}
+  - component: {fileID: 1333029228}
   m_Layer: 0
   m_Name: Fields
   m_TagString: Untagged
@@ -203738,6 +203741,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1333029223}
   m_Mesh: {fileID: -984380541956717505, guid: 6820dff1a9a2eb64d8ce660a2c41ba51, type: 2}
+--- !u!114 &1333029228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1333029223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0809c986d2612c547b67cd9c8ff8f93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.World.Meadow
+  Ground: {fileID: 2800000, guid: 9563412b197f4ab4abfa9fd66600f5be, type: 2}
+  Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
+  Area: {x: -160, y: -283, z: 320, w: 410}
+  Level: {x: 0, y: 0.01, z: 0.18, w: 0.1}
 --- !u!1 &1333085194
 GameObject:
   m_ObjectHideFlags: 0
@@ -268790,6 +268809,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 5756c1e010c3a724c81d67628fe6a1bd, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &1815289445
 GameObject:
   m_ObjectHideFlags: 0
@@ -298645,6 +298665,7 @@ MonoBehaviour:
   PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: d8757c509d94dff46a1da702ee26a5e2, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &2018202130
 GameObject:
   m_ObjectHideFlags: 0

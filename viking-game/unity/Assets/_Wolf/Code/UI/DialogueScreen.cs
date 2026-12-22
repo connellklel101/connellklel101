@@ -17,17 +17,16 @@ namespace Wolf.UI
     [RequireComponent(typeof(UIDocument))]
     public sealed class DialogueScreen : MonoBehaviour, IDialogueView, ICaptionView
     {
-        // --iron-soft's colour: the subtitle background setting sets only its opacity
-        static readonly Color LineBackground = new Color(20f / 255f, 22f / 255f, 25f / 255f);
-
         VisualElement _root, _line, _choices, _options, _timer, _timerFill, _caption, _fade, _skip, _skipFill;
-        Label _speaker, _text, _prompt, _captionText;
+        Label _speaker, _tongue, _text, _prompt, _captionText;
         readonly List<VisualElement> _rows = new List<VisualElement>();
         readonly List<bool> _locked = new List<bool>();
         int _focus = -1;
         IDisposable _sub, _dates;
         VisualElement _dateCard;
-        float _remaining;
+        float _remaining, _dateFor;
+        /// <summary>The date card holds the top of the screen: the boss bar waits for it.</summary>
+        internal static bool DateShowing { get; private set; }
         string _sequence;
 
         // Story bible section 2. Dates within a season are campaign anchors.
@@ -96,9 +95,17 @@ namespace Wolf.UI
                 string month=System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(d.month);
                 _dateCard.Q<Label>("date-place").text=d.place+elapsed;
                 _dateCard.Q<Label>("date-day").text=$"{today.DayOfWeek}, {d.day} {month} {d.year} AD";
+                int chapter=Chapters.OpenedBy(id);
+                string title=Chapters.Title(chapter);
+                _dateCard.Q("date-chapter").EnableInClassList("dlg-hidden",title.Length==0);
+                if(title.Length>0)
+                {
+                    _dateCard.Q<Label>("date-number").text=Chapters.Name(chapter);
+                    _dateCard.Q<Label>("date-title").text=title;
+                }
                 _dateCard.RemoveFromClassList("dlg-hidden");
-                _dateCard.style.opacity=1;
-                _remaining=5;
+                _dateCard.style.opacity=0;
+                _dateFor=_remaining=title.Length>0?6.5f:5;
                 return;
             }
         }
@@ -107,8 +114,9 @@ namespace Wolf.UI
         {
             if (_remaining<=0 || AudioListener.pause) return;
             _remaining-=Time.unscaledDeltaTime;
+            DateShowing=_remaining>0;
             if (_remaining<=0) _dateCard.AddToClassList("dlg-hidden");
-            else _dateCard.style.opacity=Mathf.Min(1,_remaining*2);
+            else _dateCard.style.opacity=Mathf.Clamp01(Mathf.Min(_remaining*1.4f,(_dateFor-_remaining)*2.5f));
         }
         bool _speakerNames = true, _langTags = true;
         HintLevel _hints = HintLevel.Subtle;
@@ -123,7 +131,7 @@ namespace Wolf.UI
             _line = root.Q("line"); _choices = root.Q("choices"); _options = root.Q("options");
             _timer = root.Q("timer"); _timerFill = root.Q("timer-fill"); _caption = root.Q("caption");
             _fade = root.Q("fade"); _skip = root.Q("skip"); _skipFill = root.Q("skip-fill");
-            _speaker = root.Q<Label>("speaker"); _text = root.Q<Label>("text"); _prompt = root.Q<Label>("prompt");
+            _speaker = root.Q<Label>("speaker"); _tongue = root.Q<Label>("tongue"); _text = root.Q<Label>("text"); _prompt = root.Q<Label>("prompt");
             _captionText = root.Q<Label>("caption-text");
             _dateCard=root.Q("date-card");
             _dates=Services.Events.Subscribe<SequenceStarted>(OnSequence);
@@ -135,6 +143,7 @@ namespace Wolf.UI
         {
             HideChoices();
             _dates?.Dispose();
+            DateShowing=false;
             _remaining=0;
             _sub?.Dispose();
             _sub = null;
@@ -153,11 +162,10 @@ namespace Wolf.UI
             _langTags = x.LanguageTags;
             _hints = settings.Current.Gameplay.Hints;
             for (int i = 0; i <= (int)SubtitleSize.Huge; i++) _root?.EnableInClassList("dlg-size-" + i, i == (int)x.SubtitleSize);
-            var bg = LineBackground;
-            bg.a = x.SubtitleBackground / 100f;
+            var bg = new Color(1f, 1f, 1f, x.SubtitleBackground / 100f); // the plate is already dark
             if(_captionText!=null)_captionText.style.fontSize=22+5*(int)x.SubtitleSize;
-            _line.style.backgroundColor = bg; // a player's value, so a runtime style (tech 5.15)
-            if (_captionText != null) _captionText.style.backgroundColor = bg; // captions are subtitles too
+            _line.style.unityBackgroundImageTintColor = bg; // a player's value, so a runtime style (tech 5.15)
+            if (_captionText != null) _captionText.style.unityBackgroundImageTintColor = bg; // captions are subtitles too
             if (!_speakerNames) _speaker.style.display = DisplayStyle.None;
         }
 
@@ -169,6 +177,7 @@ namespace Wolf.UI
             _line.RemoveFromClassList("lang-latin");
             if (_langTags && !string.IsNullOrEmpty(line.Lang)) _line.AddToClassList("lang-" + line.Lang);
             _line.EnableInClassList("dlg-thought", line.Thought);
+            _tongue.text = string.IsNullOrEmpty(line.Lang) ? "" : char.ToUpperInvariant(line.Lang[0]) + line.Lang.Substring(1);
             _speaker.text = line.Speaker ?? "";
             int hue=0;
             foreach(char c in _speaker.text)hue=(31*hue+c)%360;
@@ -176,7 +185,19 @@ namespace Wolf.UI
                 ? new StyleColor(Color.HSVToRGB(hue/360f,.38f,1f)) : new StyleColor(StyleKeyword.Null);
             _speaker.style.display = !_speakerNames || string.IsNullOrEmpty(line.Speaker) ? DisplayStyle.None : DisplayStyle.Flex;
             _text.text = Emphasis(line.Text ?? "");
-            _line.RemoveFromClassList("dlg-hidden");
+            Appear(_line);
+        }
+
+        /// <summary>Shows a hidden part with a short rise; one already up just stays.</summary>
+        static void Appear(VisualElement e)
+        {
+            if (!e.ClassListContains("dlg-hidden")) return;
+            if (!MenuKit.ReducedMotion)
+            {
+                e.AddToClassList("dlg-enter");
+                e.schedule.Execute(() => e.RemoveFromClassList("dlg-enter")).StartingIn(20);
+            }
+            e.RemoveFromClassList("dlg-hidden");
         }
 
         public void HideLine() => _line?.AddToClassList("dlg-hidden");
@@ -194,6 +215,7 @@ namespace Wolf.UI
             _timer.style.display = timed ? DisplayStyle.Flex : DisplayStyle.None;
             SetTimer(1f);
 
+            bool pad = Glyphs.UsingPad;
             for (int i = 0; i < options.Count; i++)
             {
                 var o = options[i];
@@ -201,12 +223,19 @@ namespace Wolf.UI
                 var row = new VisualElement();
                 row.AddToClassList("dlg-option");
                 row.EnableInClassList("dlg-option--locked", o.Locked);
-                var num = new Label((i + 1).ToString());
-                num.AddToClassList("dlg-option-num");
+                if (!pad) // the number keys pick an option; a pad only moves and confirms
+                {
+                    var num = new Label();
+                    Glyphs.Put(num, (i + 1).ToString(), false);
+                    num.AddToClassList("dlg-option-num");
+                    row.Add(num);
+                }
+                var words = new VisualElement();
+                words.AddToClassList("dlg-option-words");
                 var text = new Label(o.Text);
                 text.AddToClassList("dlg-option-text");
-                row.Add(num);
-                row.Add(text);
+                words.Add(text);
+                row.Add(words);
                 // shortcut: Subtle and Full show the same hint (Subtle dimmer) until the Saga gives choices two hint levels
                 if (_hints != HintLevel.Off && !string.IsNullOrEmpty(o.Hint))
                 {
@@ -229,13 +258,14 @@ namespace Wolf.UI
             }
             _focus = -1;
             MoveFocus(1);
-            _choices.RemoveFromClassList("dlg-hidden");
+            Appear(_choices);
             if (Services.TryGet(out GameModeService modes)) modes.ChoiceMenuOpen = true;
         }
 
         public void SetTimer(float share)
         {
             if (_timerFill != null) _timerFill.style.width = Length.Percent(Mathf.Clamp01(share) * 100f);
+            _timer?.EnableInClassList("dlg-timer--short", share < .3f);
         }
 
         public void HideChoices()
@@ -284,7 +314,7 @@ namespace Wolf.UI
         {
             if (_caption == null) return;
             _captionText.text = Emphasis(text);
-            _caption.RemoveFromClassList("dlg-hidden");
+            Appear(_caption);
         }
 
         public void HideCaption() => _caption?.AddToClassList("dlg-hidden");

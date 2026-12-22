@@ -3,16 +3,28 @@
     <Style src="../Shared/Controls.uss" />
     <Style src="Pause.uss" />
     <ui:VisualElement name="root" class="pm-root wolf-hidden">
-        <ui:VisualElement name="menu" class="wolf-panel pm-panel">
-            <ui:Label text="ᚢᛚᚠᛦ" class="wolf-runes" picking-mode="Ignore" />
-            <ui:Label text="Paused" class="wolf-title" />
-            <ui:Button name="resume" text="Resume" class="wolf-button pm-item" />
-            <ui:Button name="settings" text="Settings" class="wolf-button pm-item" />
-            <ui:Button name="reload" text="Reload checkpoint" class="wolf-button pm-item" />
-            <ui:Button name="save" text="Save" class="wolf-button pm-item" />
-            <ui:Button name="title" text="Quit to title" class="wolf-button pm-item" />
-            <ui:Button name="quit" text="Quit game" class="wolf-button pm-item" />
-            <ui:Label name="note" class="wolf-hint pm-note" />
+        <ui:VisualElement name="menu" class="pm-panel">
+            <ui:VisualElement class="pm-shade" picking-mode="Ignore" />
+            <ui:VisualElement class="pm-band" picking-mode="Ignore" />
+            <ui:VisualElement name="column" class="pm-column">
+                <ui:Label text="ᚢᛚᚠᛦ" class="wolf-runes" picking-mode="Ignore" />
+                <ui:Label text="Paused" class="wolf-title pm-title" picking-mode="Ignore" />
+                <ui:VisualElement class="wolf-divider pm-rule" picking-mode="Ignore" />
+                <ui:Button name="resume" text="Resume" class="wolf-item" />
+                <ui:Button name="settings" text="Settings" class="wolf-item" />
+                <ui:Button name="reload" text="Reload checkpoint" class="wolf-item" />
+                <ui:Button name="save" text="Save" class="wolf-item" />
+                <ui:Button name="title" text="Quit to title" class="wolf-item" />
+                <ui:Button name="quit" text="Quit game" class="wolf-item" />
+                <ui:Label name="note" class="wolf-hint pm-note" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="summary" class="pm-summary" picking-mode="Ignore">
+                <ui:Label name="where-number" class="pm-summary__small" picking-mode="Ignore" />
+                <ui:Label name="where-title" class="pm-summary__title wolf-cinzel" picking-mode="Ignore" />
+                <ui:Label name="where-played" class="pm-summary__small pm-summary__dim" picking-mode="Ignore" />
+                <ui:Label name="where-objective" class="pm-summary__text" picking-mode="Ignore" />
+            </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="keys" class="wolf-keys pm-keys" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -30,7 +29,7 @@ namespace Wolf.UI
         VisualElement _root, _title, _new, _load, _credits, _page;
         Button _continue, _newGame, _loadButton, _settings, _creditsButton, _quit, _valhalla;
         ScrollView _slots, _creditsScroll;
-        Label _noSaves;
+        Label _noSaves, _latestText;
         ConfirmDialog _confirm;
         InputAction _cancel;
         SlotInfo _latest;
@@ -42,7 +41,7 @@ namespace Wolf.UI
             _root = GetComponent<UIDocument>().rootVisualElement.Q("root");
             _root.Q("shade").generateVisualContent += DrawShade;
             _title = _root.Q("page-title"); _new = _root.Q("page-new"); _load = _root.Q("page-load"); _credits = _root.Q("page-credits");
-            _slots = _root.Q<ScrollView>("slots"); _creditsScroll = _root.Q<ScrollView>("credits-scroll"); _noSaves = _root.Q<Label>("no-saves");
+            _slots = _root.Q<ScrollView>("slots"); _creditsScroll = _root.Q<ScrollView>("credits-scroll"); _noSaves = _root.Q<Label>("no-saves"); _latestText = _root.Q<Label>("latest");
             _continue = _root.Q<Button>("continue"); _newGame = _root.Q<Button>("new-game"); _loadButton = _root.Q<Button>("load");
             _settings = _root.Q<Button>("settings"); _creditsButton = _root.Q<Button>("credits"); _quit = _root.Q<Button>("quit");
             _confirm = new ConfirmDialog(_root, ConfirmDialogTree);
@@ -68,6 +67,7 @@ namespace Wolf.UI
                 _cancel = menu.FindAction("Cancel", true);
                 menu.Enable();
             }
+            Glyphs.Legend(_root.Q("keys"), Controls, ("Menu/Submit", "Select"), ("Menu/Cancel", "Back"));
             RefreshTitle();
             Show(_title, _latest != null ? _continue : _newGame);
         }
@@ -83,8 +83,8 @@ namespace Wolf.UI
                 mesh.SetNextVertex(new Vertex { position = new Vector3(x,0,Vertex.nearZ), tint = colour });
                 mesh.SetNextVertex(new Vertex { position = new Vector3(x,area.height,Vertex.nearZ), tint = colour });
             }
-            Column(0,190);
-            Column(area.width*.28f,128);
+            Column(0,232);
+            Column(area.width*.28f,196);
             Column(area.width*.56f,0);
             for(ushort i=0;i<=2;i+=2)
             {
@@ -118,6 +118,21 @@ namespace Wolf.UI
                 var offset = _creditsScroll.scrollOffset;
                 offset.y += CreditsSpeed * Time.unscaledDeltaTime;
                 _creditsScroll.scrollOffset = offset; // clamped by the ScrollView at the end
+                FadeCredits();
+            }
+        }
+
+        /// <summary>Each line comes up out of the dark at the foot of the roll and goes back into it at the top.</summary>
+        void FadeCredits()
+        {
+            float from = _creditsScroll.worldBound.yMin, height = _creditsScroll.worldBound.height;
+            if (!(height > 0f)) return;
+            var lines = _creditsScroll.contentContainer;
+            for (int i = 0; i < lines.childCount; i++)
+            {
+                var line = lines[i];
+                float at = (line.worldBound.center.y - from) / height;
+                line.style.opacity = Mathf.Clamp01(Mathf.Min(at - .02f, .98f - at) * 7f); // moves every frame, so a runtime style
             }
         }
 
@@ -143,10 +158,10 @@ namespace Wolf.UI
         {
             foreach (var p in new[] { _title, _new, _load, _credits }) MenuKit.Show(p, p == page);
             _page = page;
-            Film(page == _new ? Shot.NewGame : page == _load ? Shot.Load : page == _credits ? Shot.Credits : Shot.Title);
             _root.EnableInClassList("fe-inner",page != _title);
             _root.EnableInClassList("wolf-still", MenuKit.ReducedMotion);
-            MenuKit.Enter(page, page == _title ? page.Q(className:"fe-menu") : null);
+            MenuKit.Enter(page, page == _title ? page.Q(className: "fe-menu") : page == _new ? page.Q("sagas") : page == _load ? _slots.contentContainer : null);
+            Film(page == _new ? Shot.NewGame : page == _load ? Shot.Load : page == _credits ? Shot.Credits : Shot.Title);
             MenuKit.FocusSoon(focus);
         }
 
@@ -156,6 +171,7 @@ namespace Wolf.UI
         {
             _latest = SessionFlow.Latest();
             MenuKit.Show(_continue, _latest != null);
+            if (_latest != null) _latestText.text = Joined("  •  ", Chapters.Full(_latest.Chapter), Chapters.Place(_latest.LastHub), Chapters.Played(_latest.Seconds));
             MenuKit.Show(_loadButton, SessionFlow.Slots().Count > 0); // nothing to load: no dead-end page
         }
 
@@ -207,30 +223,41 @@ namespace Wolf.UI
         VisualElement SlotRow(SlotInfo s)
         {
             var row = new VisualElement();
-            row.AddToClassList("wolf-row");
+            row.AddToClassList("wolf-card");
             row.AddToClassList("fe-slot");
-            if(!string.IsNullOrEmpty(s.Preview) && s.Preview.Length<150000)
+            row.RegisterCallback<FocusInEvent>(_ => row.AddToClassList("fe-slot--focus"));
+            row.RegisterCallback<FocusOutEvent>(_ => row.RemoveFromClassList("fe-slot--focus"));
+            var frame = new VisualElement();
+            frame.AddToClassList("fe-slot__image");
+            row.Add(frame);
+            if (!AddPreview(frame, s.Preview))
             {
-                var texture=new Texture2D(2,2);
-                try
-                {
-                    if(texture.LoadImage(Convert.FromBase64String(s.Preview),true))
-                    {
-                        var image=new Image{image=texture,scaleMode=ScaleMode.ScaleToFit};
-                        image.style.width=115;image.style.height=66;image.style.marginRight=12;
-                        image.RegisterCallback<DetachFromPanelEvent>(_=>Destroy(texture));
-                        row.Add(image);
-                    }
-                    else Destroy(texture);
-                }
-                catch(FormatException){Destroy(texture);}
+                var blank = new VisualElement();
+                blank.AddToClassList("fe-slot__blank");
+                frame.Add(blank);
             }
+
+            int chapter = Chapters.Number(s.Chapter);
+            string title = Chapters.Title(chapter), place = Chapters.Place(s.LastHub);
             var info = new VisualElement();
             info.AddToClassList("fe-slot__info");
-            info.Add(Text(SlotName(s.Slot), "fe-slot__name"));
-            info.Add(Text(Details(s), "fe-slot__detail"));
+            info.Add(Text(Chapters.Slot(s.Slot), "fe-slot__kind"));
+            var name = Text(title.Length > 0 ? title : chapter >= 0 ? Chapters.Name(chapter) : Chapters.Slot(s.Slot), "fe-slot__name");
+            name.AddToClassList("wolf-cinzel");
+            info.Add(name);
+            info.Add(Text(Joined("  •  ", title.Length > 0 ? Chapters.Name(chapter) : "", place, Word(s.Difficulty)), "fe-slot__detail"));
             if (s.Damaged) info.Add(Text(s.Readable ? "Damaged: it will load from its backup." : "Damaged beyond repair.", "fe-slot__damaged"));
             row.Add(info);
+
+            var when = new VisualElement();
+            when.AddToClassList("fe-slot__when");
+            when.Add(Text(Chapters.Played(s.Seconds), "fe-slot__time"));
+            if (s.SavedLocal.HasValue)
+            {
+                when.Add(Text(s.SavedLocal.Value.ToString("d MMMM yyyy"), "fe-slot__detail"));
+                when.Add(Text(s.SavedLocal.Value.ToString("t"), "fe-slot__detail"));
+            }
+            row.Add(when);
 
             var load = new Button { text = "Load" };
             load.AddToClassList("wolf-button");
@@ -241,7 +268,7 @@ namespace Wolf.UI
 
             var delete = new Button { text = "Delete" };
             delete.AddToClassList("wolf-button");
-            MenuKit.Wire(delete, () => _confirm.Ask("Delete " + SlotName(s.Slot) + "? This cannot be undone.", "Delete", "Keep", () => Delete(s.Slot)));
+            MenuKit.Wire(delete, () => _confirm.Ask("Delete " + Chapters.Slot(s.Slot) + "? This cannot be undone.", "Delete", "Keep", () => Delete(s.Slot)));
             row.Add(delete);
             return row;
         }
@@ -258,23 +285,30 @@ namespace Wolf.UI
             MenuKit.FocusSoon(FirstButton(_slots) ?? _root.Q<Button>("load-back"));
         }
 
-        static string SlotName(string slot)
+        /// <summary>The picture kept in the save, cut to fill its frame; false when there is none that can be read.</summary>
+        static bool AddPreview(VisualElement frame, string base64)
         {
-            string s = slot.Replace('_', ' ');
-            return s.Length > 0 ? char.ToUpperInvariant(s[0]) + s.Substring(1) : s;
+            if (string.IsNullOrEmpty(base64) || base64.Length >= 150000) return false;
+            var texture = new Texture2D(2, 2);
+            try
+            {
+                if (texture.LoadImage(Convert.FromBase64String(base64), true))
+                {
+                    var image = new Image { image = texture, scaleMode = ScaleMode.ScaleAndCrop };
+                    image.style.width = image.style.height = Length.Percent(100);
+                    image.RegisterCallback<DetachFromPanelEvent>(_ => Destroy(texture));
+                    frame.Add(image);
+                    return true;
+                }
+            }
+            catch (FormatException) { }
+            Destroy(texture);
+            return false;
         }
 
-        // shortcut: chapter and hub are shown as their ids; use their title keys once the string table exists.
-        static string Details(SlotInfo s)
-        {
-            var parts = new List<string>();
-            if (!string.IsNullOrEmpty(s.Chapter)) parts.Add(s.Chapter=="pro"?"Prologue":s.Chapter.Replace("ch","Chapter "));
-            if(s.Seconds>0)parts.Add($"{s.Seconds/3600}h {s.Seconds/60%60:00}m");
-            if (!string.IsNullOrEmpty(s.LastHub)) parts.Add(s.LastHub);
-            if (!string.IsNullOrEmpty(s.Difficulty)) parts.Add(SlotName(s.Difficulty));
-            if (s.SavedLocal.HasValue) parts.Add(s.SavedLocal.Value.ToString("g"));
-            return string.Join("  |  ", parts);
-        }
+        static string Word(string id) => string.IsNullOrEmpty(id) ? "" : char.ToUpperInvariant(id[0]) + id.Substring(1);
+
+        static string Joined(string between, params string[] parts) => string.Join(between, Array.FindAll(parts, p => !string.IsNullOrEmpty(p)));
 
         static Label Text(string text, string cls)
         {
@@ -317,9 +351,11 @@ namespace Wolf.UI
             if (!Services.TryGet(out ISettingsScreen screen)) { Fail("Settings are not available here.", null); return; }
             _inSettings = true;
             MenuKit.Show(_title, false);
+            MenuKit.Show(_root.Q("keys"), false);
             Film(Shot.Settings);
             screen.Open(() =>
             {
+                MenuKit.Show(_root.Q("keys"), true);
                 _inSettings = false;
                 Show(_title, _settings);
             });

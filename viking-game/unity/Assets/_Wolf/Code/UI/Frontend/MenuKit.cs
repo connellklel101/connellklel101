@@ -16,11 +16,17 @@ namespace Wolf.UI
         }
 
         /// <summary>A press (click or Submit) plays <paramref name="sound"/> (null: the press makes its own) then runs
-        /// <paramref name="press"/>; a pointer over it plays Hover.</summary>
+        /// <paramref name="press"/>; a pointer over it takes the focus, so
+        /// only ever one thing is lit, and plays Hover.</summary>
         public static void Wire(Button b, Action press, UiSound? sound = UiSound.Select)
         {
             b.clicked += () => { if (sound.HasValue) Sound(sound.Value); press(); };
-            b.RegisterCallback<PointerEnterEvent>(_ => { if (b.enabledInHierarchy) Sound(UiSound.Hover); });
+            b.RegisterCallback<PointerEnterEvent>(_ => 
+            {
+                if (!b.enabledInHierarchy || b.focusController?.focusedElement == b) return;
+                b.Focus();
+                Sound(UiSound.Hover);
+            });
         }
 
         /// <summary>Plays Move whenever a navigation move reaches <paramref name="root"/> (only player moves, never a focus set in code).</summary>

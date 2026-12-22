@@ -159,7 +159,7 @@ namespace Wolf.EditorTools
                 sky=new Material(Shader.Find("Wolf/Northern Sky"));
                 AssetDatabase.CreateAsset(sky,Surfaces.Dir+"/Sky.mat");
             }
-            sky.SetTexture("_Clouds",AssetDatabase.LoadAssetAtPath<Texture2D>(Surfaces.Dir+"/Meadow.png"));
+            sky.SetTexture("_Clouds",AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Wolf/Art/Title/SeaClouds.png"));
             EditorUtility.SetDirty(sky);
             RenderSettings.skybox=sky;
             Camera.main.clearFlags=CameraClearFlags.Skybox;

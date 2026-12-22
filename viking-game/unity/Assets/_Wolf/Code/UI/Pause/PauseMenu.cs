@@ -23,11 +23,11 @@ namespace Wolf.UI
         public InputActionAsset Controls;
         public VisualTreeAsset ConfirmDialogTree;
 
-        VisualElement _root, _menu;
+        VisualElement _root, _menu, _column;
         Button _resume, _settings, _reload, _save, _quit;
         Label _note;
         ConfirmDialog _confirm;
-        InputAction _menuPause, _cancel, _playPause;
+        InputAction _menuPause, _cancel, _playPause, _tabPrev, _tabNext;
         readonly List<Behaviour> _held = new List<Behaviour>();
         float _timeBefore = 1f;
         bool _inSettings;
@@ -40,6 +40,7 @@ namespace Wolf.UI
             var doc = GetComponent<UIDocument>().rootVisualElement;
             _root = doc.Q("root");
             _menu = _root.Q("menu");
+            _column = _root.Q("column");
             _note = _root.Q<Label>("note");
             _resume = _root.Q<Button>("resume"); _settings = _root.Q<Button>("settings"); _reload = _root.Q<Button>("reload");
             _save = _root.Q<Button>("save"); _quit = _root.Q<Button>("quit");
@@ -48,6 +49,7 @@ namespace Wolf.UI
 
             SetupBook();
             _book.SendToBack();
+            Glyphs.Legend(_root.Q("keys"), Controls, ("Menu/Submit", "Select"), ("Menu/Cancel", "Back"));
             MenuKit.Wire(_resume, Close, UiSound.Back);
             MenuKit.Wire(_settings, OpenSettings);
             MenuKit.Wire(_reload, () => _confirm.Ask("Go back to the last checkpoint? Anything since then is lost.", "Reload", "Stay", Reload));
@@ -61,6 +63,8 @@ namespace Wolf.UI
                 var menu = Controls.FindActionMap("Menu", true);
                 _menuPause = menu.FindAction("Pause", true);
                 _cancel = menu.FindAction("Cancel", true);
+                _tabPrev = menu.FindAction("TabPrev", true);
+                _tabNext = menu.FindAction("TabNext", true);
                 _playPause = Controls.FindActionMap("Gameplay", true).FindAction("Pause", true);
                 menu.Enable(); // menus only read it; the Gameplay map is switched by the mode (PlayerInputReader)
             }
@@ -97,6 +101,11 @@ namespace Wolf.UI
             if(!IsOpen && CanOpen() && Shortcut())return;
             if (IsOpen)
             {
+                if (_reading && !_confirm.IsOpen)
+                {
+                    if (_tabPrev.WasPressedThisFrame()) { TurnPage(-1); return; }
+                    if (_tabNext.WasPressedThisFrame()) { TurnPage(1); return; }
+                }
                 if (!(_cancel.WasPressedThisFrame() || _menuPause.WasPressedThisFrame())) return;
                 if (_confirm.IsOpen) _confirm.Cancel();
                 else if(_reading)BackToPause();
@@ -127,10 +136,22 @@ namespace Wolf.UI
             bool noCheckpoint = !valhalla && SessionFlow.Latest("checkpoint") == null;
             _reload.SetEnabled(!noCheckpoint);
             _note.text = SessionFlow.Visiting?"Visiting • Return via the journal":SessionFlow.Replaying?"Replay • Saves are protected":((canSave ? "" : "You can't save during a scene or a fight. ") + (noCheckpoint ? "No checkpoint yet." : "")).Trim();
+            Summary();
             MenuKit.Show(_root, true);
-            MenuKit.Enter(_menu, _menu);
+            MenuKit.Enter(_menu, _column);
             MenuKit.Sound(UiSound.Select);
             MenuKit.FocusSoon(_resume);
+        }
+
+        /// <summary>Where the player stands in the saga: the chapter, the time played and what to do next.</summary>
+        void Summary()
+        {
+            int chapter = Chapters.Number(CheckpointService.ChapterOf(FindAnyObjectByType<Wolf.Story.Unity.DialogueRunner>()?.CurrentSequence ?? ""));
+            var beat = FindAnyObjectByType<Wolf.World.MissionDirector>()?.Current;
+            _root.Q<Label>("where-number").text = chapter < 0 ? "" : Chapters.Name(chapter);
+            _root.Q<Label>("where-title").text = Chapters.Title(chapter);
+            _root.Q<Label>("where-played").text = Services.TryGet(out StoryService story) ? Chapters.Played((int)story.State.SecondsPlayed) : "";
+            _root.Q<Label>("where-objective").text = beat ? Glyphs.Plain(beat.Objective, Controls, Glyphs.UsingPad) : "";
         }
 
         public void Close()
@@ -163,14 +184,16 @@ namespace Wolf.UI
         void OpenSettings()
         {
             if (!Services.TryGet(out ISettingsScreen screen)) { Fail("Settings are not available here.", null); return; }
+            MenuKit.Show(_root.Q("keys"), false);
             _inSettings = true;
             MenuKit.Show(_menu, false);
             screen.Open(() =>
             {
+                MenuKit.Show(_root.Q("keys"), true);
                 _inSettings = false;
                 _settingsClosedFrame = Time.frameCount;
                 MenuKit.Show(_menu, true);
-                MenuKit.Enter(_menu, _menu);
+                MenuKit.Enter(_menu, _column);
                 MenuKit.FocusSoon(_settings);
             });
         }

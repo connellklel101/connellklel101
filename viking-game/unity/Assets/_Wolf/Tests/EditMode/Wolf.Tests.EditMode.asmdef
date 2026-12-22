@@ -7,7 +7,9 @@
         "Wolf.Gameplay",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "Wolf.AI"
+        "Wolf.AI",
+        "Wolf.UI",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [
         "Editor"

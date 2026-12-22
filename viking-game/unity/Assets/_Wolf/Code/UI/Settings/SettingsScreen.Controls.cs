@@ -82,7 +82,8 @@ namespace Wolf.UI
             var cells = new List<VisualElement>();
             for (int c = 0; c < 3; c++)
             {
-                var cell = new Label(c == 2 ? "Reset" : "");
+                var cell = c == 2 ? new Label("Reset") : new VisualElement();
+                if (c < 2) cell.Add(new Label());
                 cell.AddToClassList("wolf-bind");
                 if (c == 2) cell.AddToClassList("wolf-bind--reset");
                 cells.Add(cell);
@@ -97,6 +98,7 @@ namespace Wolf.UI
             {
                 () => StartRebind(action, kbm, label), () => StartRebind(action, pad, label), () => ResetBinding(action, kbm, pad),
             }, Usable);
+            row.Name = label;
 
             var cellsRefresh = row.Refresh;
             row.Refresh = () =>
@@ -105,9 +107,11 @@ namespace Wolf.UI
                 row.Warn = false;
                 for (int c = 0; c < 2; c++)
                 {
-                    var cell = (Label)cells[c];
+                    var cell = cells[c];
                     int i = index[c];
-                    cell.text = i < 0 ? "" : Shown(action, i);
+                    cell.EnableInClassList("wolf-bind--none", i < 0);
+                    MenuKit.Show(cell[0], i >= 0);
+                    if (i >= 0) Glyphs.Put((Label)cell[0], Shown(action, i), c == 1);
                     // Only a player's own change is checked: the authored maps share keys on purpose (Look and
                     // SwitchTarget on the right stick, Cancel and Pause on Escape).
                     var clash = i >= 0 && Overridden(action, i) ? Rebinds.Conflicts(action, i) : null;

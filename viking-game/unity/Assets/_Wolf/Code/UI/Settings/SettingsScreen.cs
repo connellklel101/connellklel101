@@ -32,7 +32,7 @@ namespace Wolf.UI
         SettingsApplier _applier;
         VisualElement _screen, _tabs, _footer, _dialogLayer;
         ScrollView _body, _dialogList;
-        Label _hint, _dialogTitle, _dialogText;
+        Label _hint, _hintName, _dialogTitle, _dialogText;
         readonly List<Label> _tabLabels = new List<Label>();
         readonly List<SettingRow> _rows = new List<SettingRow>(), _dialogRows = new List<SettingRow>();
         SettingRow _footerRow;
@@ -53,7 +53,7 @@ namespace Wolf.UI
             var root = GetComponent<UIDocument>().rootVisualElement;
             _screen = root.Q("settings"); _tabs = root.Q("tabs"); _footer = root.Q("footer"); _dialogLayer = root.Q("dialog-layer");
             _body = root.Q<ScrollView>("body"); _dialogList = root.Q<ScrollView>("dialog-list");
-            _hint = root.Q<Label>("hint"); _dialogTitle = root.Q<Label>("dialog-title"); _dialogText = root.Q<Label>("dialog-text");
+            _hint = root.Q<Label>("hint"); _hintName = root.Q<Label>("hint-name"); _dialogTitle = root.Q<Label>("dialog-title"); _dialogText = root.Q<Label>("dialog-text");
             if (_screen == null) { Debug.LogWarning("[Settings] the UIDocument has no Settings.uxml"); return; }
 
             _tabs.Clear();
@@ -70,6 +70,17 @@ namespace Wolf.UI
             root.Q("tab-prev").RegisterCallback<ClickEvent>(_ => SwitchTab(_tab - 1));
             root.Q("tab-next").RegisterCallback<ClickEvent>(_ => SwitchTab(_tab + 1));
             BuildFooter();
+            Glyphs.Legend(root.Q("keys"), Controls, ("Menu/Submit", "Select"), ("Menu/Cancel", "Back"));
+            var prev = root.Q<Label>("tab-prev");
+            var next = root.Q<Label>("tab-next");
+            void Keys()
+            {
+                if (!IsOpen || _tabPrev == null || _tabNext == null) return;
+                bool pad = Glyphs.UsingPad;
+                Glyphs.Put(prev, Glyphs.Of(_tabPrev, pad), pad);
+                Glyphs.Put(next, Glyphs.Of(_tabNext, pad), pad);
+            }
+            _tabs.schedule.Execute(Keys).Every(150);
 
             _menu = Controls != null ? Controls.FindActionMap("Menu") : null;
             if (_menu != null)
@@ -249,6 +260,8 @@ namespace Wolf.UI
         {
             var row = Focused;
             _hint.text = row?.Hint ?? "";
+            _hintName.text = row?.Name ?? "";
+            MenuKit.Show(_hintName, _hintName.text.Length > 0);
             _hint.EnableInClassList("wolf-hint--warn", row != null && row.Warn);
         }
 
@@ -488,6 +501,7 @@ namespace Wolf.UI
             _dialogText.EnableInClassList("wolf-hidden", string.IsNullOrEmpty(text));
             _dialogCancel = cancel;
             _dialogLayer.RemoveFromClassList("wolf-hidden");
+            MenuKit.Enter(_dialogLayer.Q("dialog"));
         }
 
         void HideDialog()

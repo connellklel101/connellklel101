@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/connellklel101/connellklel101 · **Branch:** `claude/great-babbage-pjzwu4`
 **On the PC:** `C:\Users\conne\Documents\WolfOfTwoBloods`, on this branch.
-**Updated:** 22 Dec 2026. **3.0.93** is live on Box Hub. Chapter 12, the remade models and the scene fixes below are in the source only, not released.
+**Updated:** 22 Dec 2026. **3.0.94** is live on Box Hub (Chapter 12, the remade horse, hound, wolves and Eydis). Everything under "The evening of 22 Dec" is in the source only, not released.
 
 ## What the game is
 *The Wolf of Two Bloods* is an original, story-driven Viking action RPG set in 9th-century England. It is inspired by *The Last Kingdom* but takes no names, lines or characters from it.
@@ -49,7 +49,7 @@ The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
 
 **Measured playtime:** 482 min (8.0 h) on the critical path, about 757 min (12.6 h) for a typical playthrough, and 900–941 min (15–15.7 h) for completionists. A 24,000-run faction simulation reached all 6 endings.
 
-## State of the game (22 Dec 2026, 3.0.93)
+## State of the game (22 Dec 2026, 3.0.94)
 
 Claude built the foundation up to commit `66083fb` (20 Dec, 04:45). ChatGPT (Codex) carried on from there to 3.0.93. Claude built Chapter 12 on 22 Dec.
 
@@ -88,9 +88,26 @@ Codex's work was committed in one go on 22 Dec, so its history between 3.0.26 an
   - Rebuilding `YuleBuilder` or `AshbyBuilder` moves scattered trees and changes the order of some people, and `BackgroundWardrobe` then fails. Rebuild them only with a plan to bake those people again; `CourtBuilder` is safe.
 - Codex's Blender scripts and `.blend` files are outside the repo: `C:\Users\conne\Documents\Codex\2026-12-20\wolf-of-two-bloods\` (`work\Cast92`, `work\Fibre93`, `work\Portrait91`, `work\Forge90`, `outputs\*.blend`). Every local build, preview and report is in its `outputs`.
 
-**Tests:** the last full editor run (22 Dec, with the new models) passed 321 of 321. The last full play run (22 Dec, with the new models) passed 108 of 108. `NoSceneWaitsForSilentThoughts` finds scenes that wait for narration lines that no longer play; three did (Hrolf's axe, Eydis's lean on the beach, the Ashby scout) and are fixed. The new models' frame-rate cost has not been measured. `CourtCameraClearance` covers every court cutscene shot, `SwanholmTruce` plays all four endings of Chapter 12. For 3.0.93 only targeted tests were run: two failed at first (`BackgroundWardrobe`, `DetailedMapsLoadTheirArt`) and both passed on the rerun. Nobody has recorded a full manual playthrough.
+### The evening of 22 Dec: menu, ship, sky, grass, snow, UI, motion
+All after 3.0.94 and not released. Paths are under `unity/Assets/_Wolf/`.
+- **Main menu:** a live scene, the Sea-Wolf under sail with Ulfr aboard (`Scenes/Frontend/S_frontend`, built by `Code/Editor/Menu/FrontendBuilder` and `TitleSea.cs`; run by `Code/Gameplay/Cinematics/TitleVoyage.cs`). `OpenSea.cs` works out nine deep-water waves the same way as the shader (`Art/Title`), `ShipFloat.cs` floats the hull on them (buoyancy, slam, roll), and a wave that breaks on the hull throws spray and plays a crash. The camera takes its own shots of the voyage. The sea sounds are synthesised, because ElevenLabs' sound generator kept failing on its side.
+- **The longship:** remade in Blender (`Tools/Art/remake/ship_*.py`), in every level. `Wolf.EditorTools.ShipRefit.Batch` puts it into scenes that are already built.
+- **Never change the order of objects in a built scene.** A person's face is chosen from the scene path and the sibling numbers of their parents (`UlfrPose.SceneSlot`). Add components to existing objects, or add new roots at the end.
+- **Sky:** `Art/Steading/NorthSky.hlsl` and `NorthernSky.shader`: lit clouds, sun disc where the real light is, stars, moon. Rivers (`Current.shader`) reflect the same sky.
+- **Grass:** `Art/Steading/Meadow.shader` makes every blade on the graphics card, in three rings of falling density; `Code/Gameplay/World/Meadow.cs` picks the tiles; people push it aside. Where it grows is baked by `Wolf.EditorTools.MeadowBaker.Batch` (menu "Wolf/Art/Sow every meadow") into `Art/Steading/Meadows`: run it again after a level's ground changes. The View distance setting thins it.
+- **Snow:** `Art/Field/SnowLie.hlsl` (drifts, crust, crystals), used by `Snow.shader` and by the edge of the thawing road (`Thaw.shader`). `FieldArt.Snowfall` puts it on the snow materials.
+- **UI:** every screen restyled in UI Toolkit (`UI/Shared/Art` has the frames, knotwork and icons; `UI/Theme/Controls.uss` the controls).
+- **Body motion:** `UlfrPose.Motion.cs` and `Spring.cs`: planted feet, stride by speed, weight shifts, gestures that follow speech, falls. `PoseReelTests` photographs every motion when `WOLF_POSE_REEL` names a folder.
+- **Pictures without playing:** `ShipLook.cs` (menu methods `Sky`, `Meadows`, `Views`), and any test run with `WOLF_COURT_SHOTS` set to a folder.
+- **Working copies:** helpers work in `A:\WolfCopies\w1`, `w2` and `w3` (whole Unity projects, refreshed from here with robocopy); player builds are in `A:\WolfBuilds`.
 
-**Releasing to Box Hub:** build with `PlayerBuild.BuildBatch -buildnumber N`, then follow Codex's `work\check93.ps1`, `publish93.ps1` and `audit93.ps1` (each release has its own copy with the version, file count and bundle id filled in). They make the manifest, keep the live version as `WolfOfTwoBloods.rollback<N>` and swap the new one in; the running Box Hub then shares it with all friends. Release only when the user says so.
+**Tests:** 22 Dec, evening, with everything above merged: 324 of 324 in the editor; 123 of 126 in play, one skipped on purpose (the pose reel) and two that failed only because my new menu test left the menu open (fixed, and both pass). `NoSceneWaitsForSilentThoughts` finds scenes that wait for narration lines that no longer play; three did (Hrolf's axe, Eydis's lean on the beach, the Ashby scout) and are fixed. The new models' frame-rate cost has not been measured. `CourtCameraClearance` covers every court cutscene shot, `SwanholmTruce` plays all four endings of Chapter 12. For 3.0.93 only targeted tests were run: two failed at first (`BackgroundWardrobe`, `DetailedMapsLoadTheirArt`) and both passed on the rerun. Nobody has recorded a full manual playthrough.
+
+**Releasing to Box Hub** (only when the user says so):
+1. Build: `PlayerBuild.BuildBatch -buildout A:\WolfBuilds\Wolf-N -buildnumber N` through the gate. Never ship a `-wolfdev` build.
+2. Move the `..._BackUpThisFolder_ButDontShipItWithYourGame` folder out, copy `ArtCredits.txt` and `Field-guide.txt` in from the live folder (`%LOCALAPPDATA%\HearthvaleLauncher\Games\WolfOfTwoBloods`) and set the version in the guide's first line.
+3. Start the game in a window for half a minute and read its log.
+4. `A:\WolfBuilds\publish.ps1 -N <new> -From <live> -Notes '...' -Check`, then again without `-Check`. It makes the manifest, keeps the live version as `WolfOfTwoBloods.rollback<N>` and swaps the new one in; the running Box Hub shares it with all friends.
 
 ### What the user reported on 21 Dec (against 3.0.88)
 "In code" means the fix was found in the source or Codex's tests; it has not been confirmed by playing.
@@ -131,10 +148,11 @@ Codex's work was committed in one go on 22 Dec, so its history between 3.0.26 an
 | 3.0.91 | 22 Dec | Hair strands, faces that blink and speak, date cards, narration removed, menus redone |
 | 3.0.92 | 22 Dec | All 29 base characters remodelled in Blender |
 | 3.0.93 | 22 Dec | 346 background character shapes, woven clothing, fur coats of real strands |
+| 3.0.94 | 22 Dec | Ch 12; the horse, hound, wolves and Eydis remade in Blender; three stuck scenes fixed |
 
 ## Next steps
 1. Keep committing as you go: nothing should live only on this PC again.
 2. Play from the start and settle the "check by playing" rows above.
-3. Record Ch 1–12 with ElevenLabs, as credits allow.
+3. Record Ch 1–12 with ElevenLabs. That is about 2,480 lines and 206,000 characters; on 22 Dec the plan had 5,668 characters left of 131,000 a month (it refills on 17 Jan 2027).
 4. Build Ch 13–16 and the Epilogue.
 5. Commit messages end with the Co-Authored-By trailer. Don't open a PR unless the user asks.

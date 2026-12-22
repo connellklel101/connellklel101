@@ -153,6 +153,7 @@ namespace Wolf.Settings.Unity
             QualitySettings.globalTextureMipmapLimit = (int)g.Textures; // Full 0, Half 1, Quarter 2
             QualitySettings.anisotropicFiltering = g.Anisotropic ? AnisotropicFiltering.ForceEnable : AnisotropicFiltering.Disable;
             QualitySettings.lodBias = LodBias(g.ViewDistance);
+            World.Meadow.Density = Grass(g.ViewDistance);
             ApplyPipeline(g);
             ApplyVolume(g);
             ApplyCameras();
@@ -318,6 +319,7 @@ namespace Wolf.Settings.Unity
         }
 
         static float LodBias(ViewDistance v) => v switch { ViewDistance.Low => 0.7f, ViewDistance.Medium => 1f, ViewDistance.High => 1.5f, _ => 2f };
+        public static float Grass(ViewDistance v) => v switch { ViewDistance.Low => .35f, ViewDistance.Medium => .65f, _ => 1f };
         static float FarClip(ViewDistance v) => v switch { ViewDistance.Low => 300f, ViewDistance.Medium => 600f, ViewDistance.High => 1000f, _ => 1500f };
 
         void ApplyCameras()

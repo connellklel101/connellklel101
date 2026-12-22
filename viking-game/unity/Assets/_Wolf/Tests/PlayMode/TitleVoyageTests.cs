@@ -47,6 +47,17 @@ namespace Wolf.Tests
             }
         }
 
+        // The title's shell keeps the controls; the next test needs them back.
+        [UnityTearDown]
+        public IEnumerator LeaveTheTitle()
+        {
+            var title = SceneManager.GetSceneByName(SessionFlow.TitleScene);
+            if (!title.isLoaded) yield break;
+            SceneManager.SetActiveScene(SceneManager.CreateScene("AfterTheTitle"));
+            yield return SceneManager.UnloadSceneAsync(title);
+            Core.Services.Get<Core.GameModeService>().Reset(Core.GameMode.Explore);
+        }
+
         [UnityTest, Timeout(120000)]
         public IEnumerator TheShipRidesALiveSea()
         {

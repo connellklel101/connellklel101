@@ -53,11 +53,14 @@ Shader "Wolf/Frost"
                 float3 normal=normalize(i.n);
                 float3 n=normalize(normal*tn.z+i.t.xyz*tn.x+cross(normal,i.t.xyz)*i.t.w*tn.y);
                 float3 snow=SAMPLE_TEXTURE2D(_Snow,sampler_Snow,i.pos.xz*.58+i.pos.y*.21).rgb;
-                float layer=smoothstep(.24,.72,normal.y*.72+n.y*.28+(snow.r-.6)*.6);
+                float layer=smoothstep(.16,.56,normal.y*.72+n.y*.28+(snow.r-.6)*.7);
                 float ice=SAMPLE_TEXTURE2D(_Snow,sampler_Snow,i.pos.zx*3.1+i.pos.y*.75).g;
                 snow*=.88+.19*ice;
                 layer=saturate(layer+(ice-.6)*layer*(1-layer));
-                float3 albedo=lerp(base.rgb,snow*float3(.89,.94,1),layer);
+                // Winter stone and needle are greyer than summer's, and the snow on them is the snow they stand in.
+                base.rgb=lerp(base.rgb,dot(base.rgb,float3(.3,.55,.15))*float3(.94,.98,1),.45);
+                float3 lying=lerp(float3(.44,.52,.64),float3(.735,.755,.775),saturate(snow.g*1.15));
+                float3 albedo=lerp(base.rgb,lying,layer);
                 n*=IS_FRONT_VFACE(front,1,-1);
                 Light sun=GetMainLight(TransformWorldToShadowCoord(i.pos));
                 float3 lit=SampleSH(n)+sun.color*sun.shadowAttenuation*saturate(dot(n,sun.direction)*.82+.18);

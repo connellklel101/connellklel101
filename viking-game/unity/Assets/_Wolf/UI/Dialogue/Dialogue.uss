@@ -2,49 +2,84 @@
 .dlg-hidden { display: none; }
 .dlg-fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgb(0, 0, 0); opacity: 0; transition-property: opacity; transition-duration: 0.6s; }
 
-.dlg-bottom { position: absolute; left: 0; right: 0; bottom: 56px; align-items: center; }
+.dlg-bottom { position: absolute; left: 0; right: 0; bottom: 64px; align-items: center; }
 
-.dlg-line { width: 1100px; max-width: 90%; padding: 14px 22px; background-color: var(--iron-soft); border-radius: 4px; margin-top: 12px; }
-.dlg-speaker { color: var(--ember); font-size: 24px; -unity-font-style: bold; margin-bottom: 4px; }
-.dlg-text { color: var(--parchment); font-size: 28px; white-space: normal; }
-/* Two Tongues (5.7.4): Norse in a square, rune-bordered frame; English in a rounded one; Latin in italics. */
-.lang-norse { border-left-width: 6px; border-right-width: 6px; border-color: var(--norse); border-radius: 0; }
-.lang-norse .dlg-text { color: var(--norse); }
-.lang-english { border-left-width: 6px; border-right-width: 6px; border-color: var(--english); border-radius: 18px; }
+/* Comes in once, when speech or a choice begins; a new line in the same talk just replaces the last. */
+.dlg-line, .dlg-choices, .dlg-caption { transition-property: opacity, translate; transition-duration: 200ms, 240ms; transition-timing-function: ease-out-cubic; }
+.dlg-enter { opacity: 0; translate: 0 12px; transition-duration: 0s; }
+
+/* The backing's strength is the player's subtitle setting (DialogueScreen); the shadow keeps the words readable at none. */
+.dlg-line {
+    width: 1440px; max-width: 94%; padding: 22px 150px 26px 150px; margin-top: 14px; align-items: center;
+    background-image: url("../Shared/Art/plate_mid.png"); -unity-slice-left: 200; -unity-slice-right: 200; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 0.9px;
+}
+.dlg-who { flex-direction: row; align-items: center; margin-bottom: 4px; }
+.dlg-speaker { color: var(--ember); font-size: 24px; -unity-font-style: bold; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
+.dlg-tongue { font-size: 18px; margin: 0 0 1px 14px; padding: 0 9px 1px 9px; border-width: 1px; border-radius: 2px; text-shadow: 0 1px 3px rgba(0, 0, 0, 1); display: none; }
+.dlg-text { color: rgb(246, 239, 222); font-size: 30px; white-space: normal; -unity-text-align: upper-center; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
+/* Two Tongues (5.7.4): the tongue is named beside the speaker, and each has its own ink; Latin is in italics. */
+.lang-norse .dlg-tongue { display: flex; color: var(--norse); border-color: rgba(196, 214, 230, .6); }
+.lang-norse .dlg-text { color: rgb(214, 228, 240); }
+.lang-english .dlg-tongue { display: flex; color: var(--english); border-color: rgba(236, 222, 180, .6); border-radius: 12px; }
+.lang-latin .dlg-tongue { display: flex; color: var(--parchment-dim); border-color: rgba(190, 178, 154, .6); }
 .lang-latin .dlg-text { -unity-font-style: italic; }
-.dlg-thought .dlg-text { -unity-font-style: italic; color: var(--parchment-dim); }
+.dlg-thought .dlg-text { -unity-font-style: italic; color: rgb(210, 200, 178); }
 
-.dlg-choices { width: 900px; max-width: 86%; padding: 16px 20px; background-color: var(--iron-soft); border-color: var(--ember-dim); border-width: 2px; border-radius: 4px; }
-.dlg-key { border-color: var(--ember); }
-.dlg-prompt { color: var(--parchment-dim); font-size: 22px; margin-bottom: 8px; white-space: normal; }
-.dlg-timer { height: 6px; background-color: var(--ember-dim); margin-bottom: 10px; border-radius: 3px; }
-.dlg-timer-fill { height: 100%; width: 100%; background-color: var(--ember); border-radius: 3px; }
-.dlg-option { flex-direction: row; align-items: center; padding: 8px 12px; margin-top: 4px; border-radius: 3px; border-width: 2px; border-color: rgba(0, 0, 0, 0); background-color: rgba(0, 0, 0, 0); }
-.dlg-option:hover, .dlg-option--focus { background-color: rgba(214, 112, 46, 0.18); border-color: var(--ember); }
-.dlg-option-num { color: var(--ember); font-size: 22px; width: 34px; }
-.dlg-option-text { color: var(--parchment); font-size: 24px; flex-grow: 1; flex-shrink: 1; white-space: normal; }
-.dlg-option-hint { color: var(--parchment-dim); font-size: 18px; margin-left: 10px; }
-.dlg-option-hint--subtle { opacity: 0.6; }
-.dlg-option--locked .dlg-option-text, .dlg-option--locked .dlg-option-num { color: rgb(110, 106, 98); }
-.dlg-option-reason { color: rgb(150, 110, 90); font-size: 18px; margin-left: 10px; }
+/* ---- choices ---- */
+.dlg-choices {
+    width: 980px; max-width: 88%; padding: 22px 26px 22px 26px;
+    background-image: url("../Shared/Art/card.png");
+    -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 0.5px;
+}
+.dlg-key { background-image: url("../Shared/Art/card_focus.png"); }
+.dlg-prompt { color: var(--ember); font-size: 23px; margin-bottom: 12px; white-space: normal; -unity-text-align: middle-center; }
+.dlg-timer { height: 6px; background-color: rgba(0, 0, 0, .65); margin: 0 8px 12px 8px; align-items: center; } /* runs in from both ends */
+.dlg-timer-fill { height: 100%; width: 100%; background-color: var(--ember); }
+.dlg-timer--short .dlg-timer-fill { background-color: var(--blood); }
+.dlg-option {
+    flex-direction: row; align-items: center; min-height: 54px; padding: 7px 18px 7px 14px; margin-top: 4px;
+    background-image: url("../Shared/Art/row_focus.png"); -unity-background-image-tint-color: rgba(255, 255, 255, 0);
+    -unity-slice-left: 12; -unity-slice-right: 4; -unity-slice-top: 6; -unity-slice-bottom: 6; -unity-slice-scale: 0.5px;
+    transition-property: -unity-background-image-tint-color; transition-duration: 110ms;
+}
+.dlg-option--focus { -unity-background-image-tint-color: white; }
+.dlg-option-num { margin-right: 18px; }
+.dlg-option-words { flex-grow: 1; flex-shrink: 1; }
+.dlg-option-text { color: var(--parchment); font-size: 25px; white-space: normal; }
+.dlg-option--focus .dlg-option-text { color: rgb(255, 238, 200); }
+.dlg-option-hint { color: rgb(236, 190, 120); font-size: 20px; -unity-font-style: italic; margin-left: 18px; flex-shrink: 0; max-width: 300px; white-space: normal; -unity-text-align: middle-right; }
+.dlg-option-hint--subtle { color: var(--parchment-dim); }
+.dlg-option--locked .dlg-option-text { color: var(--parchment-off); }
+.dlg-option--locked .dlg-option-num { opacity: .45; }
+.dlg-option-reason { color: rgb(222, 138, 112); font-size: 20px; margin-left: 18px; flex-shrink: 0; max-width: 300px; white-space: normal; -unity-text-align: middle-right; }
 
-.dlg-caption { position: absolute; left: 20%; right: 20%; bottom: 120px; align-items: center; }
-.dlg-caption-text { color: var(--parchment); font-size: 30px; white-space: normal; -unity-text-align: middle-center; padding: 12px 20px; border-radius: 4px; } /* backing: DialogueScreen, from the subtitle background setting */
+.dlg-caption { position: absolute; left: 12%; right: 12%; bottom: 100px; align-items: center; }
+.dlg-caption-text {
+    color: rgb(246, 239, 222); font-size: 30px; white-space: normal; -unity-text-align: middle-center; padding: 14px 130px;
+    background-image: url("../Shared/Art/plate_mid.png"); -unity-slice-left: 200; -unity-slice-right: 200; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 0.5px; text-shadow: 0 1px 4px rgba(0, 0, 0, 1);
+}
 
-.dlg-skip { position: absolute; right: 48px; bottom: 48px; width: 120px; height: 8px; background-color: var(--ember-dim); border-radius: 4px; }
-.dlg-skip-fill { height: 100%; width: 0; background-color: var(--ember); border-radius: 4px; }
+.dlg-skip { position: absolute; right: 48px; bottom: 40px; width: 160px; align-items: center; }
+.dlg-skip__text { color: var(--parchment); font-size: 21px; margin-bottom: 4px; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
+.dlg-skip__track { width: 100%; height: 8px; background-color: rgba(8, 8, 9, .8); border-width: 1px; border-color: rgba(176, 132, 78, .8); }
+.dlg-skip-fill { height: 100%; width: 0; background-color: var(--ember); }
 
 /* Subtitle size (tech 5.17), a class on the root; Medium (1) is the sizes above. */
 .dlg-size-0 .dlg-speaker { font-size: 20px; }
-.dlg-size-0 .dlg-text { font-size: 24px; }
-.dlg-size-0 .dlg-caption-text { font-size: 26px; }
+.dlg-size-0 .dlg-text { font-size: 25px; }
 .dlg-size-2 .dlg-speaker { font-size: 28px; }
-.dlg-size-2 .dlg-text { font-size: 34px; }
-.dlg-size-2 .dlg-caption-text { font-size: 36px; }
+.dlg-size-2 .dlg-text { font-size: 36px; }
 .dlg-size-3 .dlg-speaker { font-size: 34px; }
-.dlg-size-3 .dlg-text { font-size: 42px; }
-.dlg-size-3 .dlg-caption-text { font-size: 44px; }
+.dlg-size-3 .dlg-text { font-size: 44px; }
 
-.dlg-date { position: absolute; top: 12%; align-self: center; align-items: center; padding: 10px 32px 13px; background-color: rgba(14,18,21,.84); border-bottom-width: 2px; border-bottom-color: var(--ember); }
-#date-place { color: var(--ember); font-size: 20px; }
-#date-day { color: var(--parchment); font-size: 30px; -unity-font-style: bold; }
+/* ---- the date, and a chapter's name over the first date in it ---- */
+.dlg-date {
+    position: absolute; top: 10%; align-self: center; align-items: center; min-width: 900px; padding: 30px 190px 38px 190px;
+    background-image: url("../Shared/Art/plate_mid.png"); -unity-slice-left: 200; -unity-slice-right: 200; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 1.4px; -unity-background-image-tint-color: rgba(255, 255, 255, .82);
+}
+.dlg-date__chapter { align-items: center; }
+.dlg-date__number { color: var(--ember); font-size: 25px; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
+.dlg-date__title { color: var(--parchment); font-size: 58px; -unity-font-style: bold; -unity-text-align: middle-center; text-shadow: 0 3px 9px rgba(0, 0, 0, 1); }
+.dlg-date__rule { margin: 2px 0 6px 0; }
+#date-place { color: var(--ember); font-size: 23px; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
+#date-day { color: var(--parchment); font-size: 31px; -unity-font-style: bold; text-shadow: 0 1px 5px rgba(0, 0, 0, 1); }

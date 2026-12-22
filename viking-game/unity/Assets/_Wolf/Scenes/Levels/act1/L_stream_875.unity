@@ -14127,8 +14127,15 @@ MonoBehaviour:
   Headgear: {fileID: 1355648297}
   Groom: {fileID: 0}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: 0}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &183374603
 GameObject:
   m_ObjectHideFlags: 0
@@ -17216,8 +17223,15 @@ MonoBehaviour:
   Headgear: {fileID: 1324360587}
   Groom: {fileID: 781889717}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &238950299
 GameObject:
   m_ObjectHideFlags: 0
@@ -18672,8 +18686,15 @@ MonoBehaviour:
   Headgear: {fileID: 1766450910}
   Groom: {fileID: 623581306}
   Brooches: {fileID: 648999845}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 5756c1e010c3a724c81d67628fe6a1bd, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &255862142
 GameObject:
   m_ObjectHideFlags: 0
@@ -23904,8 +23925,15 @@ MonoBehaviour:
   Headgear: {fileID: 1836944722}
   Groom: {fileID: 1535528142}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &339899893
 GameObject:
   m_ObjectHideFlags: 0
@@ -24998,8 +25026,15 @@ MonoBehaviour:
   Headgear: {fileID: 1550435457}
   Groom: {fileID: 918262158}
   Brooches: {fileID: 2037241783}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6f0825e2c4aedf441865675d560c9306, type: 3}
   InRanks: 0
+  CastSlot: 
 --- !u!1 &355811354
 GameObject:
   m_ObjectHideFlags: 0
@@ -27191,8 +27226,15 @@ MonoBehaviour:
   Headgear: {fileID: 841429833}
   Groom: {fileID: 804300112}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &398357010
 GameObject:
   m_ObjectHideFlags: 0
@@ -30956,6 +30998,7 @@ GameObject:
   - component: {fileID: 467554512}
   - component: {fileID: 467554514}
   - component: {fileID: 467554513}
+  - component: {fileID: 467554515}
   m_Layer: 0
   m_Name: Bank
   m_TagString: Untagged
@@ -31035,6 +31078,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 467554511}
   m_Mesh: {fileID: -5602283503123353513, guid: 36207d6268f27ca4d9cc27f3222f22a7, type: 2}
+--- !u!114 &467554515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 467554511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0809c986d2612c547b67cd9c8ff8f93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.World.Meadow
+  Ground: {fileID: 2800000, guid: 852294b187f29434ba8118a653310430, type: 2}
+  Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
+  Area: {x: -90, y: -70, z: 180, w: 62}
+  Level: {x: 0.6, y: 0.00999999, z: 0.18, w: 0.1}
 --- !u!1 &469399757
 GameObject:
   m_ObjectHideFlags: 0
@@ -42184,8 +42243,15 @@ MonoBehaviour:
   Headgear: {fileID: 490552671}
   Groom: {fileID: 1544290298}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &624614676
 GameObject:
   m_ObjectHideFlags: 0
@@ -47292,6 +47358,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Combat.ShieldWall
   Mission: {fileID: 698017050}
   Ridge: {fileID: 0}
+  Drill: 0
   Input: {fileID: 270237864}
   Danes: {fileID: 463989039}
   Fyrd: {fileID: 1475691984}
@@ -50164,8 +50231,15 @@ MonoBehaviour:
   Headgear: {fileID: 1400407601}
   Groom: {fileID: 197759475}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &749787156
 GameObject:
   m_ObjectHideFlags: 0
@@ -63517,8 +63591,15 @@ MonoBehaviour:
   Headgear: {fileID: 286925190}
   Groom: {fileID: 1752295235}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 4c5222b9af5d6b94faa3526dade13e28, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &975894648
 GameObject:
   m_ObjectHideFlags: 0
@@ -72588,8 +72669,15 @@ MonoBehaviour:
   Headgear: {fileID: 1278860769}
   Groom: {fileID: 1192455360}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1113792422
 GameObject:
   m_ObjectHideFlags: 0
@@ -93183,6 +93271,7 @@ GameObject:
   - component: {fileID: 1439895555}
   - component: {fileID: 1439895557}
   - component: {fileID: 1439895556}
+  - component: {fileID: 1439895558}
   m_Layer: 0
   m_Name: Bank
   m_TagString: Untagged
@@ -93262,6 +93351,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1439895554}
   m_Mesh: {fileID: -5602283503123353513, guid: 36207d6268f27ca4d9cc27f3222f22a7, type: 2}
+--- !u!114 &1439895558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1439895554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0809c986d2612c547b67cd9c8ff8f93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.World.Meadow
+  Ground: {fileID: 2800000, guid: d35c67fae7db987488b252a95518ae8a, type: 2}
+  Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
+  Area: {x: -90, y: 8, z: 180, w: 62}
+  Level: {x: 0.6, y: 7.8438764, z: 0.18, w: 0.1}
 --- !u!1 &1440173513
 GameObject:
   m_ObjectHideFlags: 0
@@ -100676,8 +100781,15 @@ MonoBehaviour:
   Headgear: {fileID: 249759505}
   Groom: {fileID: 1601446959}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1545563551
 GameObject:
   m_ObjectHideFlags: 0
@@ -104409,8 +104521,15 @@ MonoBehaviour:
   Headgear: {fileID: 1087223216}
   Groom: {fileID: 1419026554}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1599371502
 GameObject:
   m_ObjectHideFlags: 0
@@ -104813,8 +104932,15 @@ MonoBehaviour:
   Headgear: {fileID: 1208069787}
   Groom: {fileID: 146686790}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6a8924806df0968439f31f6659d3e004, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1600741573
 GameObject:
   m_ObjectHideFlags: 0
@@ -118516,8 +118642,15 @@ MonoBehaviour:
   Headgear: {fileID: 2071737758}
   Groom: {fileID: 608936585}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1815775423
 GameObject:
   m_ObjectHideFlags: 0
@@ -120410,8 +120543,15 @@ MonoBehaviour:
   Headgear: {fileID: 1719298274}
   Groom: {fileID: 1415179085}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 6b97850eb7dff80459d47ac4cc994cb8, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1850962358
 GameObject:
   m_ObjectHideFlags: 0
@@ -125548,8 +125688,15 @@ MonoBehaviour:
   Headgear: {fileID: 1540332604}
   Groom: {fileID: 580975320}
   Brooches: {fileID: 0}
+  RaidAxe: {fileID: 0}
+  WatchLamp: {fileID: 0}
+  WatchPole: {fileID: 0}
+  Lyre: {fileID: 0}
+  Trainer: {fileID: 0}
+  PupilSword: {fileID: 0}
   FittedEyes: {fileID: -2432090755550338912, guid: 63d0a2682f4239d40b0433a22d943c26, type: 3}
   InRanks: 1
+  CastSlot: 
 --- !u!1 &1935182553
 GameObject:
   m_ObjectHideFlags: 0

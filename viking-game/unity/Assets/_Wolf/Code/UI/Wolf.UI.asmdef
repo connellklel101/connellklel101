@@ -5,6 +5,7 @@
         "Wolf.Rules",
         "Wolf.Core",
         "Wolf.Gameplay",
+        "Wolf.AI",
         "Unity.InputSystem"
     ],
     "includePlatforms": [],

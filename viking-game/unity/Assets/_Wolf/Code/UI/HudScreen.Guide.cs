@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+using Wolf.AI;
 using Wolf.Core;
 using Wolf.Combat;
 using Wolf.Settings;
@@ -24,8 +25,18 @@ namespace Wolf.UI
         readonly int[] parent=new int[N*N],queue=new int[N*N];
         Texture2D terrain;
         readonly Color32[] cells=new Color32[N*N];
-        readonly Color gold=new(.98f,.76f,.38f),teal=new(.5f,.94f,.86f);
-        GUIStyle guideText;
+        const float Degree=2.7f,Reach=N*Step/1.12f; // panel pixels a degree of turn; metres across the little map
+        static readonly string[] Directions={"N","NE","E","SE","S","SW","W","NW"};
+        // shortcut: names for the duels Act 1 has; give EnemyArchetype a Title when Act 2 adds more.
+        static readonly Dictionary<string,string> Bosses=new(){{"bjarki","Bjarki"},{"grim","Grim"},{"eydis","Eydis"},{"frank","The Frank"},{"waldric","Waldric"}};
+        VisualElement _compass,_goal,_map,_ground,_terrain,_dots,_player,_hurt,_lock,_foe,_foeHealth,_foeGhost,_foeGuard,_boss,_bossHealth,_bossGhost,_bossGuard,_highlights;
+        Label _place,_bossName;
+        readonly VisualElement[] _bars=new VisualElement[2],_marks=new VisualElement[24];
+        readonly List<VisualElement> _dotPool=new(),_studs=new();
+        int _used;
+        float _shownYaw=float.NaN;
+        Combatant _shownFoe,_bossFoe;
+        EnemyBrain _foeBrain,_bossBrain;
         public static IEnumerable<(string title,Vector3 point)> Places(string beat)
         {
             if(beat=="ch04_roam")
@@ -63,7 +74,7 @@ namespace Wolf.UI
         }
         void UpdateGuide(bool playing,Camera cam,Interactable focus,Vector3? target)
         {
-            if(!Services.TryGet(out SettingsService settings))return;
+            if(!Services.TryGet(out SettingsService settings) || !Services.TryGet(out GameModeService modesNow))return;
             opts=settings.Current.Gameplay;
             guideLive=playing && cam && Director && Director.Player;
             if(listening!=_fighter)
@@ -74,13 +85,16 @@ namespace Wolf.UI
                 if(listening)listening.Hit+=OnBlow;
             }
             bool active=!playing || focus || _noteLeft>0 || _savedLeft>0 || Time.time<struckUntil ||
-                Services.Get<GameModeService>().Current!=GameMode.Explore ||
+                modesNow.Current!=GameMode.Explore ||
                 (_travel && _travel.SprintShare<.99f) || (_fighter && _fighter.Health<CombatTables.MaxHealth) ||
                 (_objectiveTrack!=null && Director && Director.Current && Director.Current.Progress>0);
             if(active || !opts.FadeHud)brightUntil=Time.time+4;
             float alpha=Mathf.Lerp(.3f,1,Mathf.Clamp01(brightUntil-Time.time+1));
             if(_objectiveBox!=null)_objectiveBox.style.opacity=alpha;
             if(_vitals!=null)_vitals.style.opacity=alpha*opts.HudOpacity*.01f;
+            _compass.style.opacity=alpha;
+            Guide(modesNow,cam);
+            _map.style.opacity=alpha*opts.MapOpacity*.01f;
             if(!guideLive)return;
             var at=Director.Player.position;
             if(pin.HasValue && ((pin.Value-at).sqrMagnitude<5 || !Director.Current || !Wolf.Session.SessionFlow.IsHub(Director.Current.BeatId)))pin=null;
@@ -99,9 +113,9 @@ namespace Wolf.UI
         void Survey(Vector3 at)
         {
             centre=at;
-            if(!terrain)terrain=new Texture2D(N,N,TextureFormat.RGBA32,false){filterMode=FilterMode.Point};
+            if(!terrain){terrain=new Texture2D(N,N,TextureFormat.RGBA32,false){filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};_terrain.style.backgroundImage=terrain;}
             System.Array.Fill(parent,-1);
-            System.Array.Fill(cells,new Color32(22,26,28,255));
+            System.Array.Fill(cells,new Color32(38,33,27,255));
             int tail=1,best=Middle;
             float closest=float.PositiveInfinity;
             queue[0]=Middle;parent[Middle]=Middle;
@@ -109,7 +123,7 @@ namespace Wolf.UI
             {
                 int i=queue[head];
                 var p=Point(i);
-                cells[i]=new Color32(55,71,68,255);
+                cells[i]=new Color32(132,114,84,255);
                 if(destination.HasValue)
                 {
                     float d=(destination.Value-p).sqrMagnitude;
@@ -135,121 +149,228 @@ namespace Wolf.UI
             terrain.SetPixels32(cells);terrain.Apply(false);
         }
         void OnDestroy(){if(terrain)Destroy(terrain);}
-        void OnGUI()
+
+        void SetupGuide()
         {
-            if(Event.current.type!=EventType.Repaint || opts==null || !Services.TryGet(out GameModeService modes))return;
-            var old=GUI.color;
-            var matrix=GUI.matrix;
-            float scale=Mathf.Clamp(Screen.height/1080f,.65f,2.5f);
-            float w=Screen.width/scale,h=Screen.height/scale;
-            GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
-            try
+            _compass=_root.Q("compass");_goal=_root.Q("compass-goal");_place=_root.Q<Label>("compass-place");
+            _map=_root.Q("map");_ground=_root.Q("map-ground");_terrain=_root.Q("map-terrain");_dots=_root.Q("map-dots");_player=_root.Q("map-player");
+            _hurt=_root.Q("hurt");_lock=_root.Q("lock");_highlights=_root.Q("highlights");
+            _foe=_root.Q("foe");_foeHealth=_root.Q("foe-health");_foeGhost=_root.Q("foe-ghost");_foeGuard=_root.Q("foe-guard");
+            _boss=_root.Q("boss");_bossHealth=_root.Q("boss-health");_bossGhost=_root.Q("boss-ghost");_bossGuard=_root.Q("boss-guard");_bossName=_root.Q<Label>("boss-name");
+            _bars[0]=_root.Q("bar-top");_bars[1]=_root.Q("bar-bottom");
+            var strip=_root.Q("compass-strip");
+            // the HUD may be switched off and on again over the same tree
+            foreach(var old in _marks)old?.RemoveFromHierarchy();
+            _dots.Clear();_highlights.Clear();
+            for(int i=0;i<_marks.Length;i++)
             {
-                if(modes.Current==GameMode.Cutscene)
+                // a letter every 45 degrees, a tick at each 15 between
+                VisualElement mark=i%3==0?new Label(Directions[i/3]):new VisualElement();
+                mark.pickingMode=PickingMode.Ignore;
+                mark.AddToClassList(i%3==0?"hud-compass__letter":"hud-compass__tick");
+                if(i%6==0)mark.AddToClassList("hud-compass__letter--main");
+                strip.Insert(0,mark);
+                _marks[i]=mark;
+            }
+            _dotPool.Clear();_studs.Clear();
+            _shownYaw=float.NaN;
+            if(terrain)_terrain.style.backgroundImage=terrain;
+        }
+
+        static void Move(VisualElement e,float x,float y)=>e.style.translate=new Translate(x,y);
+
+        /// <summary>The next spare element of a pool, wearing just this class.</summary>
+        static VisualElement Spare(List<VisualElement> pool,VisualElement parent,ref int used,string kind,string style)
+        {
+            if(used==pool.Count)
+            {
+                var made=new VisualElement{pickingMode=PickingMode.Ignore};
+                made.AddToClassList(kind);
+                parent.Add(made);
+                pool.Add(made);
+            }
+            var e=pool[used++];
+            if(!ReferenceEquals(e.userData,style))
+            {
+                if(e.userData is string old)e.RemoveFromClassList(old);
+                if(style!=null)e.AddToClassList(style);
+                e.userData=style;
+            }
+            Show(e,true);
+            return e;
+        }
+        void Dot(Vector3 from,Vector3 at,float pix,float edge,string style)
+        {
+            var p=Vector2.ClampMagnitude(new Vector2(at.x-from.x,from.z-at.z)*pix,edge);
+            Move(Spare(_dotPool,_dots,ref _used,"hud-dot",style),p.x,p.y);
+        }
+
+        void Guide(GameModeService modes,Camera cam)
+        {
+            bool film=modes.Current==GameMode.Cutscene && opts.Letterbox;
+            foreach(var bar in _bars)bar.EnableInClassList("hud-letterbox--on",film);
+            bool on=guideLive && modes.Current!=GameMode.Menu;
+            Vector3 at=on?Director.Player.position:default;
+            float yaw=on?cam.transform.eulerAngles.y:0;
+            float Angle(Vector3 point)=>Mathf.DeltaAngle(yaw,Mathf.Atan2(point.x-at.x,point.z-at.z)*Mathf.Rad2Deg);
+
+            bool compass=on && opts.ShowCompass;
+            Show(_compass,compass);
+            if(compass)
+            {
+                if(!(Mathf.Abs(_shownYaw-yaw)<.03f))
                 {
-                    if(opts.Letterbox){Box(0,0,w,52,Color.black);Box(0,h-52,w,52,Color.black);}
-                    return;
-                }
-                if(!guideLive || modes.Current==GameMode.Menu || !Director || !Director.Player || !Camera.main)return;
-                var cam=Camera.main;
-                Vector3 player=Director.Player.position;
-                float yaw=cam.transform.eulerAngles.y;
-                guideText??=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=18,fontStyle=FontStyle.Bold};
-                if(opts.ShowCompass)
-                {
-                    Box(w/2-184,20,368,34,new Color(.04f,.06f,.07f,.69f));
-                    for(int j=0;j<8;j++)
+                    _shownYaw=yaw;
+                    for(int i=0;i<_marks.Length;i++)
                     {
-                        float d=Mathf.DeltaAngle(yaw,45*j);
-                        if(Mathf.Abs(d)<78)Text(w/2+d*2,37,directions[j],Color.white);
+                        float d=Mathf.DeltaAngle(yaw,15*i);
+                        Move(_marks[i],Mathf.Clamp(d,-105,105)*Degree,0); // past the ends: clipped by the strip
+                        _marks[i].style.opacity=Mathf.Clamp01((90-Mathf.Abs(d))/30);
                     }
-                    if(destination.HasValue)Box(w/2+Mathf.Clamp(Angle(destination.Value),-87,87)*2-4,46,8,8,gold);
-                    Box(w/2-1,18,2,8,gold);
-                    if(Director.Current)
+                }
+                Show(_goal,destination.HasValue);
+                if(destination.HasValue)Move(_goal,Mathf.Clamp(Angle(destination.Value),-86,86)*Degree,0);
+                string name=null;
+                if(Director.Current)
+                {
+                    float closest=70;
+                    foreach(var place in PlacesHere())
                     {
-                        float closest=70;
-                        string name=null;
-                        foreach(var place in Places(Director.Current.BeatId))
+                        float angle=Mathf.Abs(Angle(place.point));
+                        if(angle>=closest || (place.point-at).sqrMagnitude>85*85)continue;
+                        closest=angle;name=place.title;
+                    }
+                }
+                Show(_place,name!=null);
+                if(name!=null)Set(_place,name);
+            }
+
+            bool map=on && opts.Minimap && terrain;
+            Show(_map,map);
+            if(map)Map(modes,at,yaw);
+            Marks(on,cam,at);
+            Foe(on,cam);
+
+            float struck=struckUntil-Time.time;
+            bool hurt=on && opts.DamageDirection && struck>0;
+            Show(_hurt,hurt);
+            if(hurt)
+            {
+                float a=Angle(source)*Mathf.Deg2Rad;
+                var mid=_root.layout.size*.5f;
+                float out_=mid.y*.42f;
+                Move(_hurt,mid.x+Mathf.Sin(a)*out_,mid.y-Mathf.Cos(a)*out_);
+                _hurt.style.rotate=new Rotate(a*Mathf.Rad2Deg);
+                _hurt.style.opacity=Mathf.Clamp01(struck*1.6f);
+            }
+        }
+
+        // The beat's places, worked out once for each beat.
+        readonly List<(string title,Vector3 point)> _here=new();
+        string _hereBeat;
+        List<(string title,Vector3 point)> PlacesHere()
+        {
+            string beat=Director.Current?Director.Current.BeatId:"";
+            if(beat!=_hereBeat){_hereBeat=beat;_here.Clear();_here.AddRange(Places(beat));}
+            return _here;
+        }
+
+        void Map(GameModeService modes,Vector3 at,float yaw)
+        {
+            float size=opts.MapSize,pix=size/Reach,edge=size*.46f;
+            if(_ground.style.width.value.value!=size)
+            {
+                _ground.style.width=_ground.style.height=size;
+                _map.style.width=_map.style.height=size/.845f; // the ring's inner edge, ui_art.py
+            }
+            Move(_terrain,(centre.x-at.x)*pix,(at.z-centre.z)*pix);
+            // north is up, as on the compass rose; the texture's rows run south to north
+            _terrain.style.scale=new Scale(new Vector2(1.12f,1.12f));
+            _player.style.rotate=new Rotate(yaw);
+            _used=0;
+            if(destination.HasValue)
+            {
+                foreach(var step in route)Dot(at,step,pix,edge,"hud-dot--path");
+                Dot(at,destination.Value,pix,edge,"hud-dot--goal");
+            }
+            foreach(var place in PlacesHere())
+                if((place.point-at).sqrMagnitude<500)Dot(at,place.point,pix,edge,"hud-dot--place");
+            foreach(var it in objects)if(it)Dot(at,it.transform.position,pix,edge,"hud-dot--thing");
+            if(modes.Current==GameMode.Combat && Services.TryGet(out CombatRoster roster))
+                foreach(var enemy in roster.All)
+                    if(enemy && enemy.Team==Team.Enemy && !enemy.IsDead && (enemy.transform.position-at).sqrMagnitude<490)
+                        Dot(at,enemy.transform.position,pix,edge,"hud-dot--foe");
+            for(int i=_used;i<_dotPool.Count;i++)Show(_dotPool[i],false);
+        }
+
+        /// <summary>A stud over each usable thing near by that the player can see.</summary>
+        void Marks(bool on,Camera cam,Vector3 at)
+        {
+            int used=0;
+            if(on && opts.Highlights)
+                foreach(var it in objects)
+                {
+                    if(!it || !Interaction || it==Interaction.Focus || (it.PromptPoint-at).sqrMagnitude>81)continue;
+                    if(Physics.Linecast(cam.transform.position,it.PromptPoint,out var hit,~0,QueryTriggerInteraction.Ignore) &&
+                        !hit.transform.IsChildOf(it.transform) && !hit.transform.IsChildOf(Director.Player))continue;
+                    if(OnScreen(cam,it.PromptPoint,out var p))Move(Spare(_studs,_highlights,ref used,"hud-highlight",null),p.x,p.y);
+                }
+            for(int i=used;i<_studs.Count;i++)Show(_studs[i],false);
+        }
+
+        bool OnScreen(Camera cam,Vector3 world,out Vector2 p)
+        {
+            var v=cam.WorldToViewportPoint(world);
+            p=new Vector2(v.x*_root.layout.width,(1-v.y)*_root.layout.height);
+            return v.z>0 && v.x is >0 and <1 && v.y is >0 and <1;
+        }
+
+        /// <summary>The foe in front: a bar over its head, or across the top for a named one, and the ring when locked on.</summary>
+        void Foe(bool on,Camera cam)
+        {
+            var target=on && targeting?targeting.Target:null;
+            if(target && target.IsDead)target=null;
+            bool locked=target && target==targeting.Hard && target.LockPoint && OnScreen(cam,target.LockPoint.position,out var at) && Placed(_lock,at);
+            Show(_lock,locked);
+
+            // A named foe keeps its bar through the whole fight, faced or not.
+            Combatant boss=null;
+            if(on && _fighter && Services.TryGet(out CombatRoster roster) && Services.Get<GameModeService>().Current==GameMode.Combat)
+            {
+                if(_bossFoe && !_bossFoe.IsDead && _bossFoe.isActiveAndEnabled && _fighter.IsHostileTo(_bossFoe))boss=_bossFoe;
+                else if(Time.time>=_bossAt)
+                {
+                    _bossAt=Time.time+.5f;
+                    foreach(var c in roster.All)
+                        if(c && !c.IsDead && _fighter.IsHostileTo(c) && c.TryGetComponent(out EnemyBrain brain) && brain.Archetype && Bosses.TryGetValue(brain.Archetype.Id,out string title))
                         {
-                            float angle=Mathf.Abs(Angle(place.point));
-                            if(angle>=closest || Vector3.Distance(place.point,player)>85)continue;
-                            closest=angle;name=place.title;
+                            boss=_bossFoe=c;_bossBrain=brain;
+                            Set(_bossName,title);
+                            break;
                         }
-                        if(name!=null){GUI.color=teal;GUI.Label(new Rect(w/2-125,55,250,24),name,guideText);}
-                    }
-                }
-                float Angle(Vector3 point)=>Mathf.DeltaAngle(yaw,Mathf.Atan2(point.x-player.x,point.z-player.z)*Mathf.Rad2Deg);
-                if(opts.Minimap && terrain)
-                {
-                    float size=opts.MapSize;
-                    var mid=new Vector2(w-size*.5f-30,112+size*.5f);
-                    float pix=size/(N*Step);
-                    Vector2 Local(Vector3 p)=>mid+Vector2.ClampMagnitude(new Vector2(p.x-player.x,player.z-p.z)*pix,size*.47f);
-                    float opacity=opts.MapOpacity*.01f;
-                    Box(mid.x-size/2-2,mid.y-size/2-2,size+4,size+4,new Color(.11f,.12f,.11f,opacity*.25f));
-                    GUI.color=new Color(1,1,1,opacity);
-                    GUI.DrawTexture(new Rect(mid.x-size/2,mid.y-size/2,size,size),terrain);
-                    Text(mid.x,mid.y-size/2-14,"N",gold);
-                    if(destination.HasValue)
-                    {
-                        Vector2 prev=mid;
-                        for(int i=route.Count-1;i>=0;i--){var next=Local(route[i]);Line(prev,next,gold,2);prev=next;}
-                        Dot(Local(destination.Value),gold,10);
-                    }
-                    if(Director.Current)
-                        foreach(var place in Places(Director.Current.BeatId))
-                            if((place.point-player).sqrMagnitude<500)Dot(Local(place.point),Color.white,5);
-                    foreach(var it in objects)if(it)Dot(Local(it.transform.position),teal,6);
-                    if(Services.TryGet(out CombatRoster roster))
-                        foreach(var enemy in roster.All)
-                            if(enemy && enemy.Team==Team.Enemy && !enemy.IsDead && (enemy.transform.position-player).sqrMagnitude<490 && modes.Current==GameMode.Combat)
-                                Dot(Local(enemy.transform.position),Color.red,7);
-                    float a=yaw*Mathf.Deg2Rad;
-                    Line(mid,mid+new Vector2(Mathf.Sin(a),-Mathf.Cos(a))*15,Color.white,3);
-                    Dot(mid,Color.white,8);
-                }
-                if(opts.Highlights)
-                    foreach(var it in objects)
-                    {
-                        if(!it || !Interaction || it==Interaction.Focus || (it.PromptPoint-player).sqrMagnitude>81)continue;
-                        if(Physics.Linecast(cam.transform.position,it.PromptPoint,out var hit,~0,QueryTriggerInteraction.Ignore) &&
-                            !hit.transform.IsChildOf(it.transform) && !hit.transform.IsChildOf(Director.Player))continue;
-                        var q=cam.WorldToScreenPoint(it.PromptPoint);
-                        if(q.z>0)Text(q.x/scale,h-q.y/scale,"+",teal);
-                    }
-                if(targeting && targeting.Hard && targeting.Hard.LockPoint)
-                {
-                    var q=cam.WorldToScreenPoint(targeting.Hard.LockPoint.position);
-                    if(q.z>0)Text(q.x/scale,h-q.y/scale,"[  ]",gold);
-                }
-                if(opts.DamageDirection && struckUntil>Time.time)
-                {
-                    float a=Angle(source)*Mathf.Deg2Rad;
-                    Vector2 end=new Vector2(w/2,h/2)+new Vector2(Mathf.Sin(a),-Mathf.Cos(a))*145;
-                    var edge=new Vector2(Mathf.Cos(a),Mathf.Sin(a))*20;
-                    var basePoint=end-new Vector2(Mathf.Sin(a),-Mathf.Cos(a))*14;
-                    Color blood=new(1,.17f,.1f,Mathf.Clamp01((struckUntil-Time.time)*2));
-                    Line(basePoint+edge,end,blood,6);Line(basePoint-edge,end,blood,6);
                 }
             }
-            finally{GUI.color=old;GUI.matrix=matrix;}
+            Show(_boss,boss && !DialogueScreen.DateShowing);
+            if(boss)Bars(boss,_bossBrain,_bossHealth,_bossGhost,_bossGuard);
+
+            bool bar=target && target!=boss && target.LockPoint && OnScreen(cam,target.LockPoint.position+Vector3.up*.75f,out var head) && Placed(_foe,head);
+            Show(_foe,bar);
+            if(!bar)return;
+            if(target!=_shownFoe)
+            {
+                _shownFoe=target;
+                target.TryGetComponent(out _foeBrain);
+            }
+            Bars(target,_foeBrain,_foeHealth,_foeGhost,_foeGuard);
         }
-        readonly string[] directions={"N","NE","E","SE","S","SW","W","NW"};
-        void Text(float x,float y,string s,Color c)
+        float _bossAt;
+        static bool Placed(VisualElement e,Vector2 at){Move(e,at.x,at.y);return true;}
+        static void Bars(Combatant who,EnemyBrain brain,VisualElement health,VisualElement ghost,VisualElement guard)
         {
-            GUI.color=Color.black;GUI.Label(new Rect(x-27,y-13,56,30),s,guideText);
-            GUI.color=c;GUI.Label(new Rect(x-28,y-15,56,30),s,guideText);
-        }
-        static void Dot(Vector2 p,Color c,float r)=>Box(p.x-r/2,p.y-r/2,r,r,c);
-        static void Box(float x,float y,float w,float h,Color c)
-        {
-            GUI.color=c;GUI.DrawTexture(new Rect(x,y,w,h),Texture2D.whiteTexture);
-        }
-        static void Line(Vector2 a,Vector2 b,Color c,float width)
-        {
-            var m=GUI.matrix;
-            GUIUtility.RotateAroundPivot(Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg,a);
-            Box(a.x,a.y-width*.5f,(b-a).magnitude,width,c);GUI.matrix=m;
+            float most=brain && brain.Archetype?brain.Archetype.Health:CombatTables.MaxHealth;
+            Fill(health,who.Health,most);
+            Fill(ghost,who.Health,most);
+            Fill(guard,who.ShieldUp?who.ShieldIntegrity:who.Stamina.Share,who.ShieldUp?who.ShieldMax:1);
         }
     }
 }

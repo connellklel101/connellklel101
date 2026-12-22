@@ -1,132 +1,182 @@
 /* Shared widgets (tech 5.15): every menu screen styles its controls with these classes. Needs Theme.uss first.
-   Focus is always an ember border, whether UI Toolkit's own :focus
+   Focus is always embossed gold, whether UI Toolkit's own :focus
    or a screen's --focus class (screens that drive focus from the Menu map). */
 
 .wolf-hidden { display: none; }
 
-.wolf-title { color: var(--parchment); font-size: 40px; -unity-font-style: bold; margin-bottom: 12px; }
-.wolf-heading { color: var(--ember); font-size: 22px; -unity-font-style: bold; margin-top: 18px; margin-bottom: 6px; padding-left: 14px; }
+.wolf-title { color: var(--parchment); font-size: 40px; -unity-font-style: bold; margin-bottom: 8px; text-shadow: 0 2px 5px rgba(0, 0, 0, .8); }
+.wolf-heading { color: var(--ember); font-size: 22px; -unity-font-style: bold; margin-top: 20px; margin-bottom: 6px; padding-left: 14px; }
 .wolf-note { color: var(--parchment-dim); font-size: 20px; padding-left: 14px; margin-bottom: 6px; white-space: normal; }
-.wolf-hint { color: var(--parchment-dim); font-size: 20px; white-space: normal; min-height: 30px; }
-.wolf-hint--warn { color: var(--ember); }
+.wolf-hint { color: var(--parchment-dim); font-size: 21px; white-space: normal; min-height: 30px; }
+.wolf-hint--warn { color: var(--blood); }
+
+/* ---- a line of a menu that lies straight on the scene: no box, a gold stroke when chosen ---- */
+.wolf-item {
+    color: var(--parchment); font-size: 29px; -unity-text-align: middle-left; height: 56px; width: 520px;
+    margin: 0 0 4px -28px; padding: 0 0 0 64px; border-width: 0; background-color: rgba(0, 0, 0, 0);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, .95);
+    background-image: url("Art/menu_focus.png"); -unity-background-image-tint-color: rgba(255, 255, 255, 0);
+    transition-property: color, translate, -unity-background-image-tint-color, opacity; transition-duration: 140ms, 160ms, 140ms, 200ms;
+    transition-timing-function: ease-out;
+}
+.wolf-item:hover { color: rgb(255, 240, 208); }
+.wolf-item:focus { color: rgb(255, 222, 160); -unity-background-image-tint-color: white; translate: 10px 0; }
+.wolf-item:active { translate: 16px 0; color: white; }
+.wolf-item:disabled { color: var(--parchment-off); opacity: 1; }
 
 /* ---- buttons ---- */
 .wolf-button {
     color: var(--parchment); font-size: 22px; -unity-text-align: middle-center;
-    min-width: 150px; height: 48px; padding: 0 22px; margin: 0 6px;
-    background-color: rgba(36, 46, 50, .77); border-width: 1px; border-color: rgba(201, 171, 126, .32); border-radius: 3px;
-    border-left-width: 3px; border-left-color: rgb(138, 104, 68);
-    box-shadow: 0 3px 6px rgba(0, 0, 0, .32);
+    min-width: 150px; height: 50px; padding: 0 24px; margin: 0 6px;
+    background-color: rgba(0, 0, 0, 0); border-width: 0;
+    background-image: url("Art/button.png");
+    -unity-slice-left: 32; -unity-slice-right: 32; -unity-slice-top: 32; -unity-slice-bottom: 32; -unity-slice-scale: 0.5px;
 }
-.wolf-button:hover { background-color: rgb(44, 40, 36); }
-.wolf-button:focus, .wolf-button--focus { border-color: var(--ember); background-color: rgb(73, 50, 33); color: rgb(255, 235, 192); }
-.wolf-button:active { background-color: var(--ember-dim); }
-.wolf-button--primary { background-color: var(--ember-dim); border-color: var(--ember); }
-.wolf-button--primary:hover { background-color: rgb(150, 82, 38); }
-.wolf-button--disabled, .wolf-button:disabled { color: rgb(110, 106, 98); border-color: rgb(60, 58, 54); background-color: var(--iron); }
+.wolf-button:hover { color: rgb(255, 240, 208); }
+.wolf-button--primary { background-image: url("Art/button_primary.png"); }
+.wolf-button:focus, .wolf-button--focus { background-image: url("Art/button_focus.png"); color: rgb(255, 238, 200); }
+.wolf-button:active { -unity-background-image-tint-color: rgb(200, 190, 176); }
+.wolf-button--disabled, .wolf-button:disabled { color: var(--parchment-off); background-image: url("Art/button.png"); -unity-background-image-tint-color: rgba(200, 200, 200, .55); opacity: 1; }
 
 /* ---- tabs ---- */
 .wolf-tab {
-    color: var(--parchment-dim); font-size: 24px; padding: 8px 22px; margin-right: 4px;
-    border-bottom-width: 3px; border-color: rgba(0, 0, 0, 0);
+    color: var(--parchment-dim); font-size: 21px; padding: 10px 22px 20px 22px; margin: 0 2px; border-width: 0; background-color: rgba(0, 0, 0, 0);
+    background-image: url("Art/tab_mark.png"); background-size: 128px 16px; background-position-x: center; background-position-y: bottom; background-repeat: no-repeat no-repeat;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0); -unity-text-align: middle-center;
 }
 .wolf-tab:hover { color: var(--parchment); }
-.wolf-tab--active { color: var(--parchment); border-color: var(--ember); } /* not bold: a wider label would shift the row */
-.wolf-tab-key { color: var(--ember); font-size: 20px; padding: 10px 12px; -unity-font-style: bold; }
+.wolf-tab--active { color: rgb(255, 222, 160); -unity-background-image-tint-color: white; } /* not bold: a wider label would shift the row */
+.wolf-tab:focus { color: rgb(255, 244, 222); }
+
+/* ---- key caps and pad buttons (Glyphs.Put) ---- */
+.wolf-key {
+    color: rgb(34, 28, 20); font-size: 19px; -unity-font-style: bold; -unity-text-align: middle-center; white-space: nowrap;
+    min-width: 36px; height: 36px; padding: 0 9px 3px 9px; margin: 0; flex-shrink: 0;
+    background-image: url("Art/key.png"); -unity-slice-left: 24; -unity-slice-right: 24; -unity-slice-top: 24; -unity-slice-bottom: 24; -unity-slice-scale: 0.5px;
+}
+.wolf-key--round, .wolf-key--stick, .wolf-key--mouse_l, .wolf-key--mouse_r, .wolf-key--mouse_m, .wolf-key--dpad_u, .wolf-key--dpad_d, .wolf-key--dpad_l, .wolf-key--dpad_r {
+    -unity-slice-left: 0; -unity-slice-right: 0; -unity-slice-top: 0; -unity-slice-bottom: 0; width: 36px; padding: 0;
+}
+.wolf-key--round { background-image: url("Art/key_round.png"); }
+.wolf-key--stick { background-image: url("Art/stick.png"); font-size: 16px; }
+.wolf-key--mouse_l { background-image: url("Art/mouse_l.png"); }
+.wolf-key--mouse_r { background-image: url("Art/mouse_r.png"); }
+.wolf-key--mouse_m { background-image: url("Art/mouse_m.png"); }
+.wolf-key--dpad_u { background-image: url("Art/dpad_u.png"); }
+.wolf-key--dpad_d { background-image: url("Art/dpad_d.png"); }
+.wolf-key--dpad_l { background-image: url("Art/dpad_l.png"); }
+.wolf-key--dpad_r { background-image: url("Art/dpad_r.png"); }
+.wolf-tab-key { margin: 0 8px 10px 8px; }
+
+/* What the keys do, along the foot of a menu. */
+.wolf-keys { flex-direction: row; align-items: center; }
+.wolf-keys__label { color: var(--parchment-dim); font-size: 20px; margin: 0 28px 0 8px; text-shadow: 0 1px 4px rgba(0, 0, 0, .9); }
 
 /* ---- rows: a label, a control, a cell per binding ---- */
 .wolf-row {
-    flex-direction: row; align-items: center; min-height: 56px; padding: 4px 14px; margin-bottom: 2px;
-    border-width: 2px; border-radius: 3px; border-color: rgba(0, 0, 0, 0); background-color: rgba(0, 0, 0, 0);
+    flex-direction: row; align-items: center; min-height: 56px; padding: 4px 16px 4px 20px; margin-bottom: 2px; border-width: 0;
+    background-color: rgba(0, 0, 0, 0); background-image: url("Art/row_focus.png"); -unity-background-image-tint-color: rgba(255, 255, 255, 0);
+    -unity-slice-left: 12; -unity-slice-right: 4; -unity-slice-top: 6; -unity-slice-bottom: 6; -unity-slice-scale: 0.5px;
 }
-.wolf-row:hover { background-color: rgba(214, 112, 46, 0.08); }
-.wolf-row:focus, .wolf-row.wolf-row--focus { border-color: var(--ember); background-color: rgba(214, 112, 46, 0.16); }
+.wolf-row:hover { background-color: rgba(214, 150, 74, .07); }
+.wolf-row:focus, .wolf-row.wolf-row--focus { -unity-background-image-tint-color: white; }
+.wolf-row--focus > .wolf-row__label { color: rgb(255, 226, 168); }
 .wolf-row--selected .wolf-row__label { color: var(--ember); }
 .wolf-row__label { color: var(--parchment); font-size: 24px; flex-grow: 1; flex-shrink: 1; white-space: normal; }
-.wolf-row__control { width: 560px; flex-direction: row; align-items: center; justify-content: flex-end; }
+.wolf-row__control { width: 520px; flex-direction: row; align-items: center; justify-content: flex-end; }
 
-.wolf-cell { border-width: 2px; }
-.wolf-row--focus .wolf-cell--focus { border-color: var(--ember); background-color: rgb(52, 40, 30); }
+.wolf-row--focus .wolf-button.wolf-cell--focus { background-image: url("Art/button_focus.png"); color: rgb(255, 238, 200); }
 
-/* ---- toggle ---- */
+/* ---- toggle: a stud that slides across a track ---- */
 .wolf-toggle { flex-direction: row; align-items: center; margin: 0; }
-.wolf-toggle .unity-toggle__input { flex-direction: row; align-items: center; }
+.wolf-toggle .unity-toggle__input { flex-direction: row-reverse; align-items: center; }
 .wolf-toggle .unity-toggle__checkmark {
-    width: 30px; height: 30px; background-image: none; background-color: var(--iron);
-    border-width: 2px; border-color: var(--ember-dim); border-radius: 3px;
+    width: 66px; height: 28px; background-color: rgb(12, 12, 13); border-width: 1px; border-color: rgb(112, 100, 80); border-radius: 14px;
+    background-image: url("Art/marker.png"); background-size: 30px 30px; background-position-x: left -1px; background-position-y: center; background-repeat: no-repeat no-repeat;
+    -unity-background-image-tint-color: rgb(140, 140, 140);
 }
-.wolf-toggle:checked .unity-toggle__checkmark { background-color: var(--ember); border-color: var(--ember); }
-.wolf-toggle .unity-toggle__text { color: var(--parchment); font-size: 22px; margin-left: 12px; min-width: 60px; -unity-text-align: middle-right; }
-.wolf-toggle:focus .unity-toggle__checkmark { border-color: var(--parchment); }
+.wolf-toggle:checked .unity-toggle__checkmark {
+    background-color: rgb(94, 60, 28); border-color: var(--ember); background-position-x: right -1px; -unity-background-image-tint-color: white;
+}
+.wolf-toggle .unity-toggle__text { color: var(--parchment); font-size: 22px; margin-right: 14px; min-width: 50px; -unity-text-align: middle-right; }
 
-/* ---- slider ---- */
+/* ---- slider: a bronze bar filled up to a stud ---- */
 .wolf-slider-box { flex-direction: row; align-items: center; width: 100%; }
 .wolf-slider { flex-grow: 1; margin: 0 14px 0 0; }
-.wolf-slider .unity-base-slider__drag-container { height: 30px; }
+.wolf-slider .unity-base-slider__drag-container { height: 34px; }
 .wolf-slider .unity-base-slider__tracker {
-    height: 8px; margin-top: -4px; background-color: var(--iron); border-width: 1px; border-color: var(--ember-dim); border-radius: 4px;
+    height: 10px; margin-top: -5px; background-color: rgb(12, 12, 13); border-width: 1px; border-color: rgb(112, 100, 80); border-radius: 5px;
+}
+.wolf-slider .unity-base-slider__fill {
+    height: 6px; margin-top: 0; background-color: rgb(186, 130, 62); border-radius: 3px;
 }
 .wolf-slider .unity-base-slider__dragger {
-    width: 18px; height: 26px; margin-top: -13px; background-color: var(--parchment);
-    border-width: 2px; border-color: var(--ember); border-radius: 3px;
+    width: 34px; height: 34px; margin-top: -17px; background-color: rgba(0, 0, 0, 0); border-width: 0;
+    background-image: url("Art/marker.png"); -unity-background-image-tint-color: rgb(214, 206, 192);
 }
 .wolf-slider .unity-base-slider__dragger-border { display: none; }
-.wolf-slider:focus .unity-base-slider__dragger, .wolf-row--focus .wolf-slider .unity-base-slider__dragger { background-color: var(--ember); }
+.wolf-row--focus .wolf-slider .unity-base-slider__dragger { -unity-background-image-tint-color: white; scale: 1.12 1.12; }
 .wolf-slider__value { color: var(--parchment); font-size: 22px; width: 90px; -unity-text-align: middle-right; }
 
-/* ---- dropdown: < value > on one line; Submit or a click opens the list ---- */
+/* ---- dropdown: chevron, value, chevron; Submit or a click opens the list ---- */
 .wolf-dropdown {
-    flex-direction: row; align-items: center; width: 100%; height: 46px;
-    background-color: var(--iron); border-width: 2px; border-color: var(--ember-dim); border-radius: 3px;
+    flex-direction: row; align-items: center; width: 100%; height: 44px;
+    background-color: rgba(8, 8, 9, .72); border-width: 1px; border-color: rgb(92, 80, 62); border-radius: 2px;
 }
-.wolf-dropdown:focus, .wolf-row--focus .wolf-dropdown { border-color: var(--ember); }
-.wolf-dropdown__arrow { color: var(--ember); font-size: 26px; width: 44px; height: 100%; -unity-text-align: middle-center; -unity-font-style: bold; }
-.wolf-dropdown__arrow:hover { background-color: rgba(214, 112, 46, 0.2); }
+.wolf-row--focus .wolf-dropdown { border-color: var(--ember); }
+.wolf-dropdown__arrow { width: 44px; height: 100%; background-image: url("Art/chevron.png"); background-size: 24px 24px; background-position-x: center; background-position-y: center; background-repeat: no-repeat no-repeat; opacity: .75; }
+.wolf-dropdown__arrow--next { scale: -1 1; }
+.wolf-dropdown__arrow:hover, .wolf-row--focus .wolf-dropdown__arrow { opacity: 1; }
 .wolf-dropdown__value { color: var(--parchment); font-size: 22px; flex-grow: 1; -unity-text-align: middle-center; }
 
 /* ---- bindings ---- */
 .wolf-bind {
-    color: var(--parchment); font-size: 20px; -unity-text-align: middle-center; width: 220px; height: 44px; margin-left: 8px;
-    background-color: var(--iron); border-color: var(--ember-dim); border-radius: 3px;
+    color: var(--parchment); font-size: 19px; -unity-text-align: middle-center; width: 220px; height: 46px; margin-left: 8px;
+    background-color: rgba(8, 8, 9, .5); border-width: 1px; border-color: rgb(74, 66, 54); border-radius: 2px; align-items: center; justify-content: center;
 }
+.wolf-row--focus .wolf-bind.wolf-cell--focus { border-color: var(--ember); background-color: rgba(120, 78, 34, .55); }
 .wolf-bind--reset { width: 90px; color: var(--parchment-dim); }
-.wolf-bind--locked { color: rgb(110, 106, 98); border-color: rgb(60, 58, 54); }
-.wolf-bind--conflict { color: var(--ember); border-color: rgb(200, 70, 50); }
-.wolf-bind-head { color: var(--parchment-dim); font-size: 18px; width: 220px; margin-left: 8px; -unity-text-align: middle-center; }
+.wolf-bind--none { border-color: rgba(0, 0, 0, 0); background-color: rgba(0, 0, 0, 0); }
+.wolf-bind--conflict { border-color: var(--blood); background-color: rgba(120, 30, 18, .5); }
+.wolf-bind-head { color: var(--parchment-dim); font-size: 19px; width: 220px; margin-left: 8px; -unity-text-align: middle-center; }
 .wolf-bind-head.wolf-bind--reset { width: 90px; }
 
 /* ---- panels and dialogs ---- */
 .wolf-dialog-layer {
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
-    background-color: rgba(0, 0, 0, 0.6); align-items: center; justify-content: center;
+    background-color: rgba(4, 5, 7, .66); align-items: center; justify-content: center;
 }
-.wolf-dialog { width: 760px; max-height: 80%; padding: 26px 30px; background-color: var(--iron); }
-.wolf-dialog .wolf-title { font-size: 32px; }
-.wolf-dialog__text { color: var(--parchment); font-size: 22px; white-space: normal; margin-bottom: 14px; }
+.wolf-dialog { width: 800px; max-width: 92%; max-height: 80%; padding: 46px 58px 42px 58px; }
+.wolf-dialog .wolf-title { font-size: 30px; -unity-text-align: middle-center; }
+.wolf-dialog__text { color: var(--parchment); font-size: 25px; white-space: normal; margin-bottom: 26px; -unity-text-align: middle-center; }
 .wolf-dialog__list { flex-shrink: 1; }
-.wolf-dialog__buttons { flex-direction: row; justify-content: center; margin-top: 10px; }
+.wolf-dialog__buttons { flex-direction: row; justify-content: center; margin-top: 6px; }
 
 /* ---- refused cells: last, so they beat the button, binding and primary rules above ---- */
-.wolf-cell--off, .wolf-button--primary.wolf-cell--off:hover {
-    color: rgb(110, 106, 98); border-color: rgb(60, 58, 54); background-color: var(--iron);
-}
+.wolf-bind.wolf-cell--off .wolf-key { opacity: .7; }
+.wolf-cell--off { color: var(--parchment-off); }
+.wolf-button.wolf-cell--off, .wolf-button--primary.wolf-cell--off { background-image: url("Art/button.png"); -unity-background-image-tint-color: rgba(200, 200, 200, .55); }
 
-.wolf-button, .wolf-row, .wolf-tab {
-    transition-property: background-color, border-color, color;
-    transition-duration: 120ms;
-    transition-timing-function: ease-out;
+/* ---- scrollbars: a thin bronze bar, so a long page shows there is more ---- */
+.unity-scroller--vertical { width: 10px; margin-left: 8px; border-width: 0; background-color: rgba(0, 0, 0, 0); }
+.unity-scroller--vertical .unity-slider { margin: 0; width: 10px; min-width: 0; }
+.unity-scroller--vertical .unity-base-slider__input, .unity-scroller--vertical .unity-base-slider__drag-container { width: 10px; min-width: 0; margin: 0; }
+.unity-scroller--vertical .unity-base-slider__tracker { width: 10px; left: 0; margin: 0; background-color: rgba(0, 0, 0, .5); border-width: 0; border-radius: 5px; }
+.unity-scroller--vertical .unity-base-slider__dragger { background-color: var(--ember-dim); border-width: 0; border-radius: 5px; left: 1px; width: 8px; }
+.unity-scroller--vertical .unity-base-slider__dragger:hover { background-color: var(--ember); }
+.unity-scroller--vertical .unity-base-slider__dragger-border { display: none; }
+.unity-scroller__low-button, .unity-scroller__high-button { display: none; }
+
+/* ---- motion ---- */
+.wolf-tab, .wolf-row, .wolf-button {
+    transition-property: background-color, color, -unity-background-image-tint-color; transition-duration: 120ms; transition-timing-function: ease-out;
 }
-.fe-page, .pm-panel, .set-frame, .set-body, .pm-book .unity-scroll-view, .fe-item, .pm-item, .pm-panel > .unity-label {
-    transition-property: opacity, translate, scale, background-color, border-color, color;
-    transition-duration: 210ms, 240ms, 120ms, 120ms, 120ms, 120ms;
-    transition-timing-function: ease-out;
+.fe-page, .pm-panel, .set-frame, .set-body, .pm-book, .pm-book .unity-scroll-view, .wolf-dialog, .fe-diff, .fe-slot, .pm-summary {
+    transition-property: opacity, translate; transition-duration: 220ms, 260ms; transition-timing-function: ease-out-cubic;
 }
-.fe-item:hover, .pm-item:hover { translate: 4px 0; }
-.fe-item:active, .pm-item:active { scale: 0.982 0.982; }
-.wolf-enter, .pm-panel > .wolf-enter {
-    opacity: .15; translate: -14px 0;
+.wolf-enter, .wolf-item.wolf-enter {
+    opacity: 0; translate: -18px 0;
     transition-duration: 0s;
 }
-.wolf-still, .wolf-still .fe-backdrop, .wolf-still .fe-item, .wolf-still .pm-item {
-    transition-duration: 0s; translate: 0 0; scale: 1 1;
-}
+.fe-diff.wolf-enter, .wolf-dialog.wolf-enter { translate: 0 18px; }
+.wolf-still, .wolf-still .wolf-item, .wolf-still .fe-diff, .wolf-still .fe-slot { transition-duration: 0s; translate: 0 0; scale: 1 1; }

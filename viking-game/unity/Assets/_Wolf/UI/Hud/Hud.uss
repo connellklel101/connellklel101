@@ -1,73 +1,142 @@
-/* The in-play HUD (tech 5.15): the objective, one interaction prompt, a marker and short notes. Positions of the
-   prompt and marker are set each frame from the camera (runtime values); everything else is here. */
+/* The in-play HUD (tech 5.15). Places that follow the camera (prompt, marker, foe, map dots) are runtime values set by
+   HudScreen; everything else is here. Drawn light: no boxes, a dark brush of ground behind what must be read. */
 .hud-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.hud-layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 
+/* ---- what to do now, top left ---- */
 .hud-objective {
-    position: absolute; left: 48px; top: 40px; max-width: 640px;
-    padding: 10px 16px 10px 14px; background-color: rgba(20, 22, 25, 0.62);
-    border-left-width: 3px; border-color: var(--ember); border-radius: 2px;
+    position: absolute; left: 36px; top: 30px; max-width: 760px; padding: 14px 130px 18px 20px; flex-direction: row;
+    background-image: url("../Shared/Art/plate.png"); -unity-slice-left: 50; -unity-slice-right: 340; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 1px; -unity-background-image-tint-color: rgba(255, 255, 255, .8);
 }
-.hud-objective__text { color: var(--parchment); font-size: 26px; white-space: normal; }
-.hud-objective__track { width: 340px; height: 4px; margin-top: 7px; background-color: rgba(0,0,0,0.65); }
+.hud-objective__mark { width: 26px; height: 26px; margin: 5px 12px 0 0; flex-shrink: 0; background-image: url("../Shared/Art/marker.png"); }
+.hud-objective__body { flex-shrink: 1; }
+.hud-objective__text { color: var(--parchment); font-size: 26px; white-space: pre-wrap; text-shadow: 0 1px 4px rgba(0, 0, 0, .9); transition-property: color; transition-duration: 900ms; }
+.hud-objective--new .hud-objective__text { color: rgb(255, 206, 120); transition-duration: 0s; }
+.hud-objective__track { width: 360px; height: 6px; margin-top: 8px; background-color: rgba(0, 0, 0, .7); border-width: 1px; border-color: rgba(176, 132, 78, .6); }
 .hud-objective__fill { height: 100%; background-color: var(--ember); }
-.hud-note { color: var(--ember); font-size: 22px; -unity-font-style: italic; margin-top: 4px; white-space: normal; }
+.hud-note { color: var(--ember); font-size: 22px; -unity-font-style: italic; margin-top: 2px; white-space: pre-wrap; text-shadow: 0 1px 4px rgba(0, 0, 0, .9); }
 
-/* A small ember diamond over where to go; it rides the screen edge when the place is off screen. */
+/* ---- compass: letters slide past a fixed needle ---- */
+.hud-compass { position: absolute; top: 22px; left: 50%; width: 520px; height: 78px; margin-left: -260px; align-items: center; }
+.hud-compass__strip {
+    width: 520px; height: 46px; overflow: hidden;
+    background-image: url("../Shared/Art/plate_mid.png"); -unity-slice-left: 200; -unity-slice-right: 200; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 0.5px; -unity-background-image-tint-color: rgba(255, 255, 255, .74);
+}
+.hud-compass__letter { position: absolute; left: 230px; top: 8px; width: 60px; -unity-text-align: middle-center; color: var(--parchment-dim); font-size: 18px; text-shadow: 0 1px 3px rgba(0, 0, 0, 1); }
+.hud-compass__letter--main { color: var(--parchment); font-size: 23px; top: 5px; -unity-font-style: bold; }
+.hud-compass__tick { position: absolute; left: 259px; top: 18px; width: 2px; height: 8px; background-color: rgba(214, 196, 160, .6); }
+.hud-compass__goal { position: absolute; left: 249px; top: 24px; width: 22px; height: 22px; background-image: url("../Shared/Art/marker.png"); }
+.hud-compass__needle { position: absolute; top: -8px; width: 20px; height: 20px; background-image: url("../Shared/Art/needle.png"); }
+.hud-compass__place { color: var(--ember); font-size: 20px; margin-top: 2px; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
+
+/* ---- minimap: ground under a braided ring ---- */
+.hud-map { position: absolute; right: 36px; top: 36px; align-items: center; justify-content: center; }
+.hud-map__ground { position: absolute; border-radius: 50%; overflow: hidden; background-color: rgb(30, 26, 21); }
+.hud-map__terrain, .hud-map__dots { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.hud-map__ring { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-image: url("../Shared/Art/ring.png"); }
+.hud-map__north { position: absolute; top: -5px; width: 32px; height: 32px; background-image: url("../Shared/Art/north.png"); }
+.hud-map__player { position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; background-image: url("../Shared/Art/player.png"); }
+.hud-dot { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background-color: rgb(246, 206, 132); }
+.hud-dot--path { width: 4px; height: 4px; margin: -2px 0 0 -2px; opacity: .85; }
+.hud-dot--goal { width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 0; background-color: rgba(0, 0, 0, 0); background-image: url("../Shared/Art/marker.png"); }
+.hud-dot--place { background-color: rgb(240, 232, 214); border-width: 1px; border-color: rgb(30, 26, 21); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
+.hud-dot--thing { background-color: rgb(150, 206, 214); width: 8px; height: 8px; margin: -4px 0 0 -4px; }
+.hud-dot--foe { background-color: rgb(232, 74, 52); border-width: 1px; border-color: rgb(40, 10, 6); width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; }
+
+/* ---- things near by that can be used: a small stud over each ---- */
+.hud-highlight { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; background-image: url("../Shared/Art/marker.png"); opacity: .8; }
+
+/* ---- where to go: a gold stud, an arrow on the screen's edge ---- */
 .hud-marker { position: absolute; width: 0; height: 0; }
-.hud-bearing {
-    position: absolute; width: 18px; height: 18px; left: -9px; top: -9px; rotate: 45deg;
-    background-color: var(--ember); border-width: 2px; border-color: var(--parchment); opacity: 0.9;
-}
-
-.hud-bearing--edge {
-    background-color: transparent; border-width: 0; border-left-width: 5px; border-top-width: 5px;
-    border-color: rgb(249, 199, 104); opacity: 1;
-}
+.hud-bearing { position: absolute; width: 32px; height: 32px; left: -16px; top: -16px; background-image: url("../Shared/Art/marker.png"); }
+.hud-bearing--edge { width: 48px; height: 48px; left: -24px; top: -24px; background-image: url("../Shared/Art/pointer.png"); }
 .hud-metres {
-    position: absolute; top: -46px; left: -38px; width: 76px; height: 28px;
-    -unity-text-align: middle-center; background-color: var(--iron-soft); border-radius: 3px;
-    color: var(--parchment); font-size: 19px; -unity-font-style: bold;
+    position: absolute; top: -46px; left: -50px; width: 100px; height: 28px; -unity-text-align: middle-center;
+    color: var(--parchment); font-size: 20px; -unity-font-style: bold; text-shadow: 0 1px 4px rgba(0, 0, 0, 1);
 }
-.hud-metres--below { top: 18px; }
+.hud-metres--below { top: 20px; }
 
-.hud-prompt { position: absolute; flex-direction: row; align-items: center; translate: -50% -100%; }
-.hud-prompt__key {
-    color: var(--iron); background-color: var(--parchment); font-size: 22px; -unity-font-style: bold;
-    min-width: 36px; height: 36px; padding: 0 8px; -unity-text-align: middle-center; border-radius: 4px;
+/* ---- the one prompt ---- */
+.hud-prompt {
+    position: absolute; flex-direction: row; align-items: center; translate: -50% -100%; height: 56px; padding: 0 44px;
+    background-image: url("../Shared/Art/plate_mid.png"); -unity-slice-left: 200; -unity-slice-right: 200; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 0.5px; -unity-background-image-tint-color: rgba(255, 255, 255, .84);
 }
-.hud-prompt__text {
-    color: var(--parchment); font-size: 24px; margin-left: 10px; padding: 4px 10px;
-    background-color: rgba(20, 22, 25, 0.62); border-radius: 3px;
-}
+.hud-prompt__text { color: var(--parchment); font-size: 24px; margin-left: 12px; text-shadow: 0 1px 4px rgba(0, 0, 0, .9); }
+.hud-contrast .hud-prompt, .hud-contrast .hud-defence { background-image: none; background-color: rgb(0, 0, 0); border-width: 2px; border-color: rgb(255, 214, 92); }
+.hud-contrast .hud-prompt__text, .hud-contrast .hud-defence__label { color: rgb(255, 255, 255); }
 
-.hud-saved {
-    position: absolute; right: 48px; bottom: 40px; color: var(--parchment-dim); font-size: 22px;
-    -unity-font-style: italic;
-}
+/* ---- saved: the knot turns once ---- */
+.hud-saved { position: absolute; right: 40px; bottom: 36px; flex-direction: row; align-items: center; }
+.hud-saved__text { color: var(--parchment); font-size: 22px; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); margin-right: 10px; }
+.hud-saved__knot { width: 52px; height: 52px; background-image: url("../Shared/Art/emblem.png"); }
 
-/* Child stealth (tech 5.6): an eye at the top, its shape and colour both tell the watch's state (closed: calm,
-   half open: suspicious, open with a "?": searching, struck through: seen), the meter under it, and a chevron
-   round the middle of the screen toward each watchman who has noticed something. */
-.hud-stealth { position: absolute; top: 36px; left: 0; right: 0; align-items: center; }
-.hud-eye {
-    width: 64px; height: 6px; border-radius: 50%; border-width: 3px; border-color: var(--parchment-dim);
-    background-color: rgba(20, 22, 25, 0.62); align-items: center; justify-content: center; overflow: hidden;
-}
-.hud-eye__pupil { width: 16px; height: 16px; border-radius: 8px; background-color: var(--iron); }
-.hud-eye__stroke { position: absolute; width: 80px; height: 4px; rotate: -30deg; background-color: rgb(200, 64, 46); }
-.hud-eye__ask { color: rgb(224, 138, 46); font-size: 26px; -unity-font-style: bold; margin-top: 2px; }
-.hud-eye--hidden { opacity: 0.45; }
-.hud-eye--suspicious { height: 20px; border-color: rgb(227, 192, 74); }
-.hud-eye--searching { height: 32px; border-color: rgb(224, 138, 46); }
-.hud-eye--alert { height: 32px; border-color: rgb(200, 64, 46); }
-.hud-meter { width: 128px; height: 6px; margin-top: 8px; background-color: rgba(20, 22, 25, 0.62); border-radius: 3px; }
-.hud-meter__fill { height: 100%; width: 0; background-color: var(--ember); border-radius: 3px; }
+/* ---- Child stealth (tech 5.6): the eye's shape and colour both tell the watch's state (closed: calm, half open:
+   suspicious, open with a "?": searching, struck through: seen), the meter under it, and an arrow round the middle of the
+   screen toward each watchman who has noticed something. ---- */
+.hud-stealth { position: absolute; top: 92px; left: 0; right: 0; align-items: center; }
+.hud-eye { width: 92px; height: 46px; align-items: center; justify-content: center; background-image: url("../Shared/Art/eye_shut.png"); -unity-background-image-tint-color: rgb(214, 204, 182); }
+.hud-eye__stroke { position: absolute; width: 96px; height: 5px; rotate: -24deg; background-color: rgb(240, 78, 52); }
+.hud-eye__ask { position: absolute; left: 50%; margin-left: 52px; top: 4px; color: rgb(246, 160, 66); font-size: 32px; -unity-font-style: bold; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
+.hud-eye--hidden { opacity: .5; }
+.hud-eye--suspicious { background-image: url("../Shared/Art/eye_half.png"); -unity-background-image-tint-color: rgb(238, 206, 92); }
+.hud-eye--searching { background-image: url("../Shared/Art/eye_open.png"); -unity-background-image-tint-color: rgb(246, 160, 66); }
+.hud-eye--alert { background-image: url("../Shared/Art/eye_open.png"); -unity-background-image-tint-color: rgb(240, 78, 52); }
+.hud-meter { width: 156px; height: 8px; margin-top: 2px; background-color: rgba(8, 8, 9, .78); border-width: 1px; border-color: rgba(176, 132, 78, .7); }
+.hud-meter__fill { height: 100%; width: 0; background-color: var(--ember); }
+.hud-arrow { position: absolute; width: 52px; height: 52px; margin-left: -26px; margin-top: -26px; background-image: url("../Shared/Art/pointer.png"); }
 
-.hud-arrows { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.hud-arrow {
-    position: absolute; width: 22px; height: 22px; margin-left: -11px; margin-top: -11px;
-    border-top-width: 5px; border-left-width: 5px; border-color: rgb(227, 192, 74);
+/* ---- health, stamina and valour, bottom left. The pale line behind is what a blow just took. ---- */
+.hud-vitals { position: absolute; bottom: 44px; left: 44px; width: 420px; }
+.hud-bar { height: 22px; width: 100%; margin-bottom: 7px; }
+.hud-bar--stamina { width: 82%; height: 16px; }
+.hud-bar__track { position: absolute; left: 7px; right: 7px; top: 4px; bottom: 4px; background-color: rgba(10, 9, 9, .82); overflow: hidden; }
+.hud-bar__frame, .hud-boss__frame {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-image: url("../Shared/Art/bar_frame.png");
+    -unity-slice-left: 24; -unity-slice-right: 24; -unity-slice-top: 8; -unity-slice-bottom: 8; -unity-slice-scale: 0.5px;
 }
+.hud-bar__line { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background-image: url("../Shared/Art/bar_fill.png"); }
+.hud-bar__health { -unity-background-image-tint-color: rgb(214, 62, 44); }
+.hud-bar__stamina { -unity-background-image-tint-color: rgb(110, 178, 142); }
+.hud-bar__ghost { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background-color: rgb(244, 220, 176); transition-property: width; transition-duration: 550ms; transition-delay: 260ms; transition-timing-function: ease-out; }
+.hud-vitals--low .hud-bar__health { -unity-background-image-tint-color: rgb(255, 82, 54); }
+.hud-valour { width: 60%; height: 7px; background-color: rgba(10, 9, 9, .8); border-width: 1px; border-color: rgba(176, 132, 78, .7); }
+.hud-valour__line { height: 100%; width: 0; background-color: rgb(246, 196, 96); transition-property: width; transition-duration: 300ms; }
+
+/* ---- the foe you face: health over its guard (its shield, or its breath without one) ---- */
+.hud-foe { position: absolute; left: 0; top: 0; width: 150px; height: 18px; margin: -9px 0 0 -75px; }
+.hud-foe__bar { height: 8px; background-color: rgba(10, 9, 9, .82); border-width: 1px; border-color: rgba(196, 176, 140, .85); overflow: hidden; }
+.hud-foe__health { -unity-background-image-tint-color: rgb(214, 66, 46); }
+.hud-foe__guard { height: 5px; margin-top: 2px; background-color: rgba(10, 9, 9, .7); overflow: hidden; }
+.hud-foe__guard-line { -unity-background-image-tint-color: rgb(226, 214, 190); }
+.hud-lock { position: absolute; left: 0; top: 0; width: 72px; height: 72px; margin: -36px 0 0 -36px; background-image: url("../Shared/Art/lock.png"); }
+
+.hud-boss { position: absolute; left: 50%; top: 118px; width: 720px; margin-left: -360px; align-items: center; }
+.hud-boss__name { color: var(--parchment); font-size: 28px; -unity-font-style: bold; text-shadow: 0 2px 6px rgba(0, 0, 0, 1); }
+.hud-boss__bar { width: 100%; height: 22px; }
+.hud-boss__guard { width: 62%; height: 6px; margin-top: 4px; background-color: rgba(10, 9, 9, .78); overflow: hidden; }
+
+/* ---- a blow's direction: a red arc toward it ---- */
+.hud-hurt { position: absolute; left: 0; top: 0; width: 260px; height: 98px; margin: -49px 0 0 -130px; background-image: url("../Shared/Art/hit.png"); }
+
+/* ---- what to do about the blow that is coming ---- */
+.hud-defence {
+    position: absolute; left: 50%; top: 69%; translate: -50% 0; min-width: 420px; padding: 8px 60px 12px 60px; align-items: center;
+    background-image: url("../Shared/Art/plate_mid.png"); -unity-slice-left: 200; -unity-slice-right: 200; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 0.5px; -unity-background-image-tint-color: rgba(255, 255, 255, .84);
+}
+.hud-defence__row { flex-direction: row; align-items: center; height: 42px; }
+.hud-defence__label { color: rgb(196, 224, 236); font-size: 25px; -unity-font-style: bold; margin-left: 12px; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
+.hud-defence__track { width: 240px; height: 4px; margin-top: 4px; background-color: rgba(0, 0, 0, .7); align-items: center; }
+.hud-defence__time { background-color: rgb(130, 203, 224); height: 4px; }
+.hud-defence--evade .hud-defence__label { color: rgb(255, 158, 122); }
+.hud-defence--evade .hud-defence__time { background-color: rgb(255, 110, 70); }
+.hud-defence--counter .hud-defence__label { color: rgb(255, 216, 138); }
+.hud-defence--counter .hud-defence__time { background-color: rgb(252, 198, 91); }
+
+/* ---- cutscene bars ---- */
+.hud-letterbox { position: absolute; left: 0; right: 0; height: 56px; background-color: rgb(0, 0, 0); transition-property: translate; transition-duration: 420ms; transition-timing-function: ease-in-out; }
+.hud-letterbox--top { top: 0; translate: 0 -100%; }
+.hud-letterbox--bottom { bottom: 0; translate: 0 100%; }
+.hud-letterbox--on { translate: 0 0; }
 
 /* Black over everything for a carry-back or a restart, with one line. */
 .hud-fade {
@@ -75,27 +144,3 @@
     align-items: center; justify-content: center;
 }
 .hud-fade__text { color: var(--parchment); font-size: 30px; -unity-font-style: italic; max-width: 900px; white-space: normal; -unity-text-align: middle-center; }
-
-.hud-vitals {
-    position: absolute; bottom: 48px; left: 48px; width: 370px;
-    background-color: rgba(14, 18, 20, 0.78); padding: 7px 16px 9px 14px;
-    border-left-width: 3px; border-color: rgb(185, 151, 98); border-radius: 2px;
-}
-.hud-vital { flex-direction: row; align-items: center; height: 30px; }
-.hud-vital__label { font-size: 20px; width: 84px; color: var(--parchment); }
-.hud-track {
-    flex-grow: 1; height: 13px; background-color: rgb(40, 40, 39);
-    border-width: 1px; border-color: rgb(148, 133, 105); border-radius: 3px; overflow: hidden;
-}
-.hud-track__line { height: 100%; width: 100%; }
-.hud-track__health { background-color: rgb(223, 75, 57); }
-.hud-track__stamina { background-color: rgb(90, 197, 162); }
-
-.hud-defence {
-    position: absolute; left: 50%; top: 69%; translate: -50% 0;
-    background-color: rgba(15, 17, 20, .9); border-radius: 4px; min-width: 270px;
-}
-.hud-defence__label { color: var(--parchment); font-size: 25px; -unity-font-style: bold; -unity-text-align: middle-center; padding: 8px 20px; }
-.hud-defence__time { background-color: rgb(130, 203, 224); height: 5px; }
-.hud-defence--evade .hud-defence__time { background-color: rgb(255, 110, 70); }
-.hud-defence--counter .hud-defence__time { background-color: rgb(252, 198, 91); }

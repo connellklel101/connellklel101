@@ -8,7 +8,7 @@ namespace Wolf.UI
     sealed class SettingRow
     {
         public readonly VisualElement Root;
-        public string Hint;
+        public string Name = "", Hint;
         public Action<int> Step;
         public Action Press;
         public Action Refresh;

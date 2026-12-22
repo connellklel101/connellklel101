@@ -220297,6 +220297,7 @@ GameObject:
   - component: {fileID: 606303648}
   - component: {fileID: 606303647}
   - component: {fileID: 606303646}
+  - component: {fileID: 606303649}
   m_Layer: 0
   m_Name: Meadow
   m_TagString: Untagged
@@ -220397,6 +220398,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 606303644}
   m_Mesh: {fileID: 1028616235538598764, guid: b843a71dce67af543aee6d5c2dd745b2, type: 2}
+--- !u!114 &606303649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 606303644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0809c986d2612c547b67cd9c8ff8f93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.World.Meadow
+  Ground: {fileID: 2800000, guid: 0fc2684e524a12044a388131a26eceb5, type: 2}
+  Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
+  Area: {x: -105, y: -160, z: 155.5, w: 360}
+  Level: {x: 0, y: 0.01, z: 0.18, w: 0.1}
 --- !u!1 &606983119
 GameObject:
   m_ObjectHideFlags: 0
@@ -532433,6 +532450,7 @@ GameObject:
   - component: {fileID: 1437772861}
   - component: {fileID: 1437772860}
   - component: {fileID: 1437772859}
+  - component: {fileID: 1437772862}
   m_Layer: 0
   m_Name: Far bank
   m_TagString: Untagged
@@ -532533,6 +532551,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1437772857}
   m_Mesh: {fileID: -7263035792902257650, guid: b843a71dce67af543aee6d5c2dd745b2, type: 2}
+--- !u!114 &1437772862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437772857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0809c986d2612c547b67cd9c8ff8f93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.World.Meadow
+  Ground: {fileID: 2800000, guid: c4dd5db255690ad4c9bea5d389c8529e, type: 2}
+  Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
+  Area: {x: 75.5, y: -160, z: 29.5, w: 360}
+  Level: {x: 0, y: 0.01, z: 0.18, w: 0.1}
 --- !u!1 &1438830510
 GameObject:
   m_ObjectHideFlags: 0

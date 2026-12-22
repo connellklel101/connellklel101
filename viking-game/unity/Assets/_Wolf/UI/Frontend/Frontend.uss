@@ -1,47 +1,76 @@
-/* Title screen (tech 5.15). Widgets come from Controls.uss; this file lays out the pages. */
+/* Title screen (tech 5.15). The 3D scene shows through; widgets come from Controls.uss, this file lays out the pages. */
 
 .fe-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 
-.fe-shade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(6,13,21,0.07); transition-property: background-color; transition-duration: 240ms; }
-.fe-inner .fe-shade { background-color: rgba(6,13,21,0.65); }
+.fe-shade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(6, 10, 15, .04); transition-property: background-color; transition-duration: 300ms; }
+.fe-inner .fe-shade { background-color: rgba(5, 8, 12, .72); }
 
 /* Pages start at the same height, so headings and Back don't jump between them; only the title page is centred. */
-.fe-page { position: absolute; left: 10%; top: 0; bottom: 0; right: 10%; justify-content: flex-start; padding-top: 200px; }
-#page-title { left: 8%; justify-content: center; padding-top: 0; }
-#page-credits { padding-top: 0; padding-bottom: 60px; }
+.fe-page { position: absolute; left: 8%; top: 0; bottom: 0; right: 8%; justify-content: flex-start; padding-top: 128px; padding-bottom: 92px; }
+#page-title { right: auto; width: 860px; justify-content: center; padding-top: 0; padding-bottom: 30px; }
+#page-credits { padding-top: 0; padding-bottom: 110px; }
 
-.fe-name { color: var(--parchment); font-size: 82px; white-space: normal; text-shadow: 0 4px 8px rgba(0,0,0,.85); -unity-font-style: bold; letter-spacing: 2px; }
-.fe-subtitle { color: var(--ember); font-size: 26px; -unity-font-style: italic; margin-top: 4px; margin-bottom: 28px; text-shadow: 0 2px 4px rgba(0,0,0,.95); }
+.fe-name { color: rgb(243, 233, 210); font-size: 90px; white-space: normal; text-shadow: 0 4px 12px rgba(0, 0, 0, .85); -unity-font-style: bold; letter-spacing: 2px; margin-left: -4px; }
+.fe-name--second { margin-top: -30px; }
+.fe-subtitle { color: var(--ember); font-size: 27px; -unity-font-style: italic; margin-top: 2px; text-shadow: 0 1px 5px rgba(0, 0, 0, 1); }
+.fe-rule { margin: 22px 0 20px -8px; }
 
-.fe-menu { width: 390px; padding: 18px 18px 8px 18px; align-items: stretch; }
-.fe-item { height: 51px; font-size: 25px; margin: 0 0 10px 0; -unity-text-align: middle-left; }
+.fe-menu { align-items: flex-start; }
+.fe-continue { height: 84px; padding-bottom: 28px; }
+.fe-latest { position: absolute; left: 64px; bottom: 11px; color: rgb(222, 211, 188); font-size: 20px; -unity-font-style: normal; -unity-font-definition: url("../Shared/Fonts/Alegreya-Regular SDF.asset"); text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
 
-.fe-sheet { width: 1000px; max-width: 100%; padding: 12px; }
-.fe-note { margin-top: 12px; width: 1000px; max-width: 100%; font-size: 24px; }
-.fe-footer { flex-direction: row; margin-top: 18px; }
+.fe-keys { position: absolute; left: 8%; bottom: 36px; }
+
+.fe-note { font-size: 24px; }
+.fe-footer { flex-direction: row; flex-shrink: 0; margin-top: 26px; }
 .fe-footer .wolf-button { margin: 0; }
 
-/* Difficulty rows: name over a one-line description; a locked row stays readable but grey. */
-.fe-diff { flex-direction: column; align-items: flex-start; padding: 10px 16px; }
-.fe-diff__name { color: var(--parchment); font-size: 28px; -unity-font-style: bold; }
-.fe-diff__text { color: var(--parchment-dim); font-size: 24px; white-space: normal; margin-top: 2px; }
-.fe-diff:disabled .fe-diff__name { color: rgb(110, 106, 98); }
+/* Four sagas side by side: the emblem over its name and what it asks of you. A locked one stays readable. */
+.fe-sagas { flex-direction: row; height: 520px; flex-shrink: 1; margin-top: 30px; max-width: 1560px; }
+.fe-diff { flex-grow: 1; flex-basis: 0; margin: 0 24px 0 0; padding: 44px 30px 30px 30px; align-items: center; border-width: 0; background-color: rgba(0, 0, 0, 0); }
+.fe-diff:hover { -unity-background-image-tint-color: rgb(255, 244, 226); }
+.fe-diff:focus { background-image: url("../Shared/Art/card_focus.png"); }
+.fe-diff__art { width: 190px; height: 190px; margin-bottom: 34px; opacity: .86; -unity-background-scale-mode: scale-to-fit; transition-property: opacity, scale; transition-duration: 200ms; }
+.fe-diff:focus .fe-diff__art { opacity: 1; scale: 1.06 1.06; }
+.wolf-still .fe-diff:focus .fe-diff__art { scale: 1 1; }
+.fe-diff__art--skald { background-image: url("../Shared/Art/saga_skald.png"); }
+.fe-diff__art--warrior { background-image: url("../Shared/Art/saga_warrior.png"); }
+.fe-diff__art--berserker { background-image: url("../Shared/Art/saga_berserker.png"); }
+.fe-diff__art--valhalla { background-image: url("../Shared/Art/saga_valhalla.png"); }
+.fe-diff__name { color: var(--parchment); font-size: 31px; -unity-font-style: bold; }
+.fe-diff:focus .fe-diff__name { color: rgb(255, 222, 160); }
+.fe-diff__text { color: var(--parchment-dim); font-size: 23px; white-space: normal; margin-top: 10px; -unity-text-align: upper-center; }
+.fe-diff:disabled { opacity: 1; }
+.fe-diff:disabled .fe-diff__art { opacity: .3; }
+.fe-diff:disabled .fe-diff__name { color: var(--parchment-off); }
 .fe-diff--warn .fe-diff__text { color: var(--ember); }
 
-/* Save slots. */
-.fe-slots { max-height: 620px; }
-.fe-slot { padding: 10px 16px; }
+/* Save slots: the moment, the chapter, where and when. */
+.fe-slots { flex-shrink: 1; max-height: 700px; margin-top: 14px; max-width: 1420px; }
+.fe-slot { flex-direction: row; align-items: center; height: 148px; padding: 16px 24px 16px 20px; margin: 0 10px 12px 0; }
+.fe-slot--focus { background-image: url("../Shared/Art/card_focus.png"); }
+.fe-slot__image { width: 206px; height: 116px; margin-right: 26px; border-width: 1px; border-color: rgb(120, 98, 66); background-color: rgb(20, 21, 23); align-items: center; justify-content: center; flex-shrink: 0; }
+.fe-slot__blank { width: 74px; height: 74px; background-image: url("../Shared/Art/emblem.png"); opacity: .55; }
 .fe-slot__info { flex-grow: 1; flex-shrink: 1; }
-.fe-slot__name { color: var(--parchment); font-size: 26px; -unity-font-style: bold; }
-.fe-slot__detail { color: var(--parchment-dim); font-size: 20px; white-space: normal; }
-.fe-slot__damaged { color: rgb(200, 90, 60); font-size: 20px; }
-.fe-slot .wolf-button { min-width: 120px; }
+.fe-slot__kind { color: var(--ember); font-size: 19px; }
+.fe-slot__name { color: var(--parchment); font-size: 27px; -unity-font-style: bold; white-space: normal; }
+.fe-slot__detail { color: var(--parchment-dim); font-size: 21px; white-space: normal; margin-top: 2px; }
+.fe-slot__damaged { color: var(--blood); font-size: 20px; }
+.fe-slot__when { width: 260px; align-items: flex-end; margin-right: 26px; flex-shrink: 0; }
+.fe-slot__when .fe-slot__detail { -unity-text-align: middle-right; margin-top: 0; }
+.fe-slot__time { color: var(--parchment); font-size: 23px; }
+.fe-slot .wolf-button { min-width: 116px; }
 
-/* Credits roll upward on their own; the wheel scrolls them too. */
-.fe-credits { flex-grow: 1; flex-basis: 0; margin-top: 60px; } /* basis 0: it fits above the footer, never sized by its content */
-.fe-credits__pad { height: 900px; }
-.fe-credits__tail { height: 480px; } /* the roll stops with its last line mid-screen */
-.fe-credits__title { color: var(--parchment); font-size: 44px; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 8px; }
-.fe-credits__head { color: var(--ember); font-size: 24px; -unity-text-align: middle-center; margin-top: 46px; }
-.fe-credits__line { color: var(--parchment); font-size: 26px; -unity-text-align: middle-center; white-space: normal; margin-top: 6px; }
-.fe-credits__end { margin-top: 120px; }
+/* Credits roll upward on their own; the wheel scrolls them too. FrontendScreen fades each line at the edges. */
+.fe-credits {
+    background-image: url("../Shared/Art/plate_mid.png"); -unity-slice-left: 200; -unity-slice-right: 200; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 1.6px;
+    -unity-background-image-tint-color: rgba(255, 255, 255, .7);
+    flex-grow: 1; flex-basis: 0; margin-top: 60px; } /* basis 0: it fits above the footer, never sized by its content */
+.fe-credits__pad { height: 860px; }
+.fe-credits__tail { height: 440px; } /* the roll stops with its last line mid-screen */
+.fe-credits__title { color: var(--parchment); font-size: 52px; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 8px; text-shadow: 0 2px 6px rgba(0, 0, 0, .9); }
+.fe-credits__rule { align-self: center; margin: 6px 0 14px 0; }
+.fe-credits__head { color: var(--ember); font-size: 23px; -unity-text-align: middle-center; margin-top: 54px; text-shadow: 0 1px 5px rgba(0, 0, 0, 1); }
+.fe-credits__line { color: var(--parchment); font-size: 29px; -unity-text-align: middle-center; white-space: normal; margin-top: 4px; text-shadow: 0 1px 5px rgba(0, 0, 0, 1); }
+.fe-credits__end { margin-top: 130px; }
+#page-credits .fe-footer { position: absolute; left: 0; bottom: 92px; }

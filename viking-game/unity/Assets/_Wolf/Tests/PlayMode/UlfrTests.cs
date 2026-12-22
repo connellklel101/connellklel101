@@ -118,7 +118,7 @@ namespace Wolf.Tests
                                 if(Mathf.Abs(b.x)<.5f && Mathf.Abs(b.y)<.5f && Mathf.Abs(b.z)<.5f)
                                     Assert.Fail($"blade {attack.Kind} low={low} frame {i} blade coordinates {b:F3} at {sample.LocalBody.MultiplyPoint3x4(p):F3} hilt {sample.Hilt:F3}");
                                 if(Mathf.Abs(s.y)<.018f && s.x*s.x+s.z*s.z<.34f*.34f)
-                                    Assert.Fail($"shield {attack.Kind} low={low} frame {i} blade coordinates {b:F3} disc {s:F3}");
+                                    Assert.Fail($"shield {attack.Kind} low={low} frame {i} blade coordinates {b:F3} disc {s:F3} at {sample.LocalBody.MultiplyPoint3x4(p):F3}");
                             }
                             frames++;
                             if(active && fighter.CanAct) break;
@@ -134,6 +134,52 @@ namespace Wolf.Tests
                 if(sample) sample.enabled=false;
                 Time.captureDeltaTime=clock;
                 Object.Destroy(mesh);
+                SceneManager.UnloadSceneAsync("S_traversal");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ShieldElbowStaysDownWhileHeStepsBehindIt()
+        {
+            yield return SceneManager.LoadSceneAsync("S_traversal", LoadSceneMode.Additive);
+            float clock = Time.captureDeltaTime;
+            AfterPose hook = null;
+            try
+            {
+                Time.captureDeltaTime = 1f / 60;
+                var pose = Object.FindAnyObjectByType<UlfrPose>();
+                var fighter = pose.GetComponentInParent<WeaponSwing>().Owner;
+                var input = fighter.GetComponent<PlayerInputReader>();
+                var rig = pose.GetComponent<Animator>();
+                Transform shoulder = rig.GetBoneTransform(HumanBodyBones.LeftUpperArm), elbow = rig.GetBoneTransform(HumanBodyBones.LeftLowerArm);
+                float highest = -9, leap = 0;
+                Vector3? last = null;
+                hook = pose.gameObject.AddComponent<AfterPose>();
+                hook.Late = () =>
+                {
+                    var arm = pose.transform.InverseTransformVector(elbow.position - shoulder.position);
+                    highest = Mathf.Max(highest, arm.y);
+                    if (last.HasValue) leap = Mathf.Max(leap, Vector3.Distance(arm, last.Value));
+                    last = arm;
+                };
+                yield return PlayWait.Frames(30);
+                fighter.BlockDown();
+                yield return PlayWait.Frames(30);
+                Assert.IsTrue(fighter.Guarding);
+                highest = -9; // the raise itself is quick
+                leap = 0;
+                foreach (var way in new[] { new Vector2(0, .4f), new Vector2(.5f, 0), new Vector2(0, -.4f), new Vector2(-.5f, 0) })
+                {
+                    input.MoveOverride = way;
+                    yield return PlayWait.Frames(45);
+                }
+                Assert.Less(highest, -.05f, "the elbow hangs below the shoulder");
+                Assert.Less(leap, .06f, "and never snaps to the other side");
+            }
+            finally
+            {
+                if (hook) hook.Late = null;
+                Time.captureDeltaTime = clock;
                 SceneManager.UnloadSceneAsync("S_traversal");
             }
         }
@@ -186,8 +232,12 @@ namespace Wolf.Tests
                 Assert.Less(gear.Blade.transform.position.y, sword - .3f);
                 Assert.Less(gear.Shield.position.y, shield - .3f);
                 Assert.Greater(Quaternion.Angle(before, knee.localRotation), 20f);
-                Assert.That(pose.transform.InverseTransformPoint(a.GetBoneTransform(HumanBodyBones.LeftFoot).position).y,
-                    Is.EqualTo(.121f).Within(.02f));
+                // On the floor itself: the capsule rides its skin's width above it.
+                var boot = a.GetBoneTransform(HumanBodyBones.LeftFoot).position;
+                float floor = float.NegativeInfinity;
+                foreach (var hit in Physics.RaycastAll(boot + Vector3.up * .3f, Vector3.down, 1, ~0, QueryTriggerInteraction.Ignore))
+                    if (!hit.transform.IsChildOf(gear.transform)) floor = Mathf.Max(floor, hit.point.y);
+                Assert.That(boot.y - floor, Is.EqualTo(.121f).Within(.02f));
             }
             finally { SceneManager.UnloadSceneAsync("S_traversal"); }
         }

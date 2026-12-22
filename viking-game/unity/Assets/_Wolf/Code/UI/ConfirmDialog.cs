@@ -50,6 +50,7 @@ namespace Wolf.UI
                 if (child != _layer && child.enabledSelf) { child.SetEnabled(false); _disabled.Add(child); }
             _layer.RemoveFromClassList("wolf-hidden");
             _layer.BringToFront();
+            MenuKit.Enter(_layer.Q("dialog"));
             IsOpen = true;
             MenuKit.FocusSoon(no == null ? _yes : _no);
         }

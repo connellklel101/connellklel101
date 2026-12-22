@@ -74,7 +74,7 @@ namespace Wolf.UI
             Pick("Texture quality", "Lower uses less video memory.", TextureSizes, () => Gx.Textures, v => Gx.Textures = v);
             OnOff("Anisotropic filtering", "Keeps ground and walls sharp at a slant.", () => Gx.Anisotropic, v => Gx.Anisotropic = v);
             Pick("Shadow quality", "Shadow distance, sharpness and detail.", OffLevels, () => Gx.Shadows, v => Gx.Shadows = v);
-            Pick("View distance", "How far the world is drawn, and how long things keep their detail.", Levels,
+            Pick("View distance", "How far the world is drawn, how long things keep their detail, and how thick the grass grows.", Levels,
                 () => Gx.ViewDistance, v => Gx.ViewDistance = v);
             OnOff("Ambient occlusion", "Soft shadow in corners and creases.", () => Gx.AmbientOcclusion, v => Gx.AmbientOcclusion = v);
             OnOff("HDR", "A wider range of light; turn off on older graphics cards.", () => Gx.Hdr, v => Gx.Hdr = v);
@@ -341,7 +341,7 @@ namespace Wolf.UI
             box.Add(control);
             root.Add(name);
             root.Add(box);
-            return new SettingRow(root, hint);
+            return new SettingRow(root, hint) { Name = label };
         }
 
         void OnOff(string label, string hint, Func<bool> get, Action<bool> set)
@@ -367,7 +367,7 @@ namespace Wolf.UI
 
         void Range(string label, string hint, int low, int high, int step, Func<int> get, Action<int> set, Func<int, string> show)
         {
-            var slider = new SliderInt(low, high) { focusable = false };
+            var slider = new SliderInt(low, high) { focusable = false, fill = true };
             slider.AddToClassList("wolf-slider");
             var value = new Label();
             value.AddToClassList("wolf-slider__value");
@@ -406,11 +406,12 @@ namespace Wolf.UI
         {
             var box = new VisualElement();
             box.AddToClassList("wolf-dropdown");
-            var prev = new Label("<");
-            var next = new Label(">");
+            var prev = new VisualElement();
+            var next = new VisualElement();
             var value = new Label();
             prev.AddToClassList("wolf-dropdown__arrow");
             next.AddToClassList("wolf-dropdown__arrow");
+            next.AddToClassList("wolf-dropdown__arrow--next");
             value.AddToClassList("wolf-dropdown__value");
             box.Add(prev);
             box.Add(value);

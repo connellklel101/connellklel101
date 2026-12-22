@@ -27,6 +27,7 @@ Shader "Wolf/Current"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
             #include "../Title/SeaMirror.hlsl"
+            #include "NorthSky.hlsl"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
             TEXTURE2D(_Foam); SAMPLER(sampler_Foam);
@@ -136,13 +137,11 @@ Shader "Wolf/Current"
                 Light sun=GetMainLight(TransformWorldToShadowCoord(i.pos));
                 float3 ray=reflect(-v,n);
                 float fresnel=.05+.68*pow(1-saturate(dot(v,n)),5);
-                // Match Northern Sky's horizon, disc direction and twilight transition.
                 float3 mist=unity_FogColor.rgb;
-                float day=smoothstep(.025,.2,max(mist.r,mist.b));
-                float3 zenith=lerp(float3(.004,.009,.036),float3(.055,.17,.32),day);
-                float3 sky=lerp(mist,zenith,saturate(sqrt(saturate(ray.y))*1.45));
-                float disc=saturate(dot(ray,normalize(float3(.41,.37,1))));
-                sky+=lerp(float3(.65,.83,1),float3(1,.74,.39),day)*(.14*pow(disc,24)+.52*pow(disc,380));
+                float day=SkyDay();
+                ray.y=abs(ray.y);
+                float3 zenith=SkyAir(float3(0,1,0),day);
+                float3 sky=SkyAir(ray,day);
                 // Broader reflected light underneath the sharp glints, broken by the wave slope.
                 float haze=pow(saturate(dot(ray,sun.direction)),34)*sun.shadowAttenuation;
                 sky+=sun.color*haze*(.15+.26*fetch);

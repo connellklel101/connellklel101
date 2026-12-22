@@ -23,7 +23,7 @@ namespace Wolf.UI
         public float NoteSeconds = 3.5f, SavedSeconds = 2f;
         [Tooltip("The marker hides once the player is this close to it.")] public float MarkerNear = 3f;
 
-        VisualElement _root, _objectiveBox, _marker, _prompt, _stealth, _eye, _pupil, _stroke, _meter, _meterFill, _arrows, _fade;
+        VisualElement _root, _objectiveBox, _marker, _prompt, _stealth, _eye, _stroke, _meter, _meterFill, _arrows, _fade;
         VisualElement _vitals, _health, _stamina, _healthFill, _staminaFill;
         VisualElement _objectiveTrack, _objectiveFill;
         VisualElement _bearing;
@@ -36,9 +36,10 @@ namespace Wolf.UI
         Label _cue;
         string _lastCue;
         bool _cuePad;
-        Label _objective, _note, _promptKey, _promptText, _saved, _ask, _fadeText;
+        Label _objective, _note, _promptKey, _promptText, _cueKey, _ask, _fadeText;
+        VisualElement _saved, _savedKnot, _healthGhost, _valour, _valourFill;
         readonly VisualElement[] _arrow = new VisualElement[4];
-        IDisposable _noteSub, _savedSub, _fadeSub;
+        IDisposable _noteSub, _savedSub, _fadeSub, _keysSub;
         float _noteLeft, _savedLeft, _fadeAt, _fadeTo, _fadeRate;
         string _keyKeyboard = "E", _keyPad = "";
 
@@ -65,10 +66,14 @@ namespace Wolf.UI
             _prompt = _root.Q("prompt");
             _promptKey = _root.Q<Label>("prompt-key");
             _promptText = _root.Q<Label>("prompt-text");
-            _saved = _root.Q<Label>("saved");
+            _saved = _root.Q("saved");
+            _savedKnot = _root.Q("saved-knot");
+            _healthGhost = _root.Q("health-ghost");
+            _valour = _root.Q("valour");
+            _valourFill = _root.Q("valour-fill");
+            _cueKey = _root.Q<Label>("defence-key");
             _stealth = _root.Q("stealth");
             _eye = _root.Q("eye");
-            _pupil = _root.Q("pupil");
             _stroke = _root.Q("eye-stroke");
             _ask = _root.Q<Label>("eye-ask");
             _meter = _root.Q("meter");
@@ -86,12 +91,9 @@ namespace Wolf.UI
             _noteSub = Services.Events.Subscribe<ObjectiveNote>(OnNote);
             _fadeSub = Services.Events.Subscribe<ScreenFade>(OnFade);
             _savedSub = Services.Events.Subscribe<CheckpointSaved>(OnSaved);
-            var interact = Actions != null ? Actions.FindAction("Gameplay/Interact") : null;
-            if (interact != null)
-            {
-                _keyKeyboard = interact.GetBindingDisplayString(InputBinding.MaskByGroup("Keyboard&Mouse"));
-                _keyPad = interact.GetBindingDisplayString(InputBinding.MaskByGroup("Gamepad"));
-            }
+            _keysSub = Services.Events.Subscribe<SettingsChanged>((in SettingsChanged _) => ReadKeys());
+            ReadKeys();
+            SetupGuide();
         }
 
         void OnDisable()
@@ -101,6 +103,16 @@ namespace Wolf.UI
             _noteSub?.Dispose();
             _savedSub?.Dispose();
             _fadeSub?.Dispose();
+            _keysSub?.Dispose();
+        }
+
+        /// <summary>A binding changed in Settings shows at once.</summary>
+        void ReadKeys()
+        {
+            var interact = Actions != null ? Actions.FindAction("Gameplay/Interact") : null;
+            if (interact == null) return;
+            _keyKeyboard = Glyphs.Of(interact, false);
+            _keyPad = Glyphs.Of(interact, true);
         }
 
         void OnFade(in ScreenFade e)
@@ -119,6 +131,12 @@ namespace Wolf.UI
             float dt = Time.unscaledDeltaTime;
             _savedLeft -= dt;
             Show(_saved, _savedLeft > 0f); // a save is worth knowing about even in a cutscene
+            if (_savedLeft > 0f)
+            {
+                float t = 1f - _savedLeft / SavedSeconds;
+                _saved.style.opacity = Mathf.Clamp01(Mathf.Min(t * 6f, (1f - t) * 5f));
+                _savedKnot.style.rotate = new Rotate(Mathf.SmoothStep(0f, 180f, t));
+            }
 
             bool playing = Services.TryGet(out GameModeService modes) && !modes.Has(GameMode.Loading)
                 && (modes.Current == GameMode.Explore || modes.Current == GameMode.Stealth || modes.Current == GameMode.Combat || modes.Current == GameMode.ShieldWall);
@@ -138,7 +156,7 @@ namespace Wolf.UI
                     progress=run.CoverProgress;
                     text=progress<1 ? "Stay hidden until the raiders pass." : "They’ve passed. Run for the hall!";
                 }
-                Set(_objective,text);
+                Ask(text);
             }
             Show(_objective, live != null);
             Show(_objectiveTrack, progress>0);
@@ -149,15 +167,18 @@ namespace Wolf.UI
             if(watch && watch.ShowsMeter && !watch.CarryingBack)
                 hint=watch.InSight?"In view • Break the line of sight":watch.Audible?"Footsteps heard • Slow down":
                     watch.Hidden?"Hidden in cover":watch.Peak>0?"Out of sight • Wait for the search to pass":"Unseen";
-            if(_noteLeft<=0 && !string.IsNullOrEmpty(hint))Set(_note,hint);
+            if(_noteLeft<=0 && !string.IsNullOrEmpty(hint))Hint(hint);
             Show(_note, playing && (_noteLeft > 0f || !string.IsNullOrEmpty(hint)));
 
             var focus = playing && Interaction != null ? Interaction.Focus : null;
-            bool prompt = focus != null && cam != null && Place(_prompt, focus.PromptPoint, cam, false);
+            var shown = Services.TryGet(out SettingsService set) ? set.Current : null;
+            _root.EnableInClassList("hud-contrast", shown != null && shown.Accessibility.HighContrastPrompts);
+            bool prompt = focus != null && (shown?.Gameplay.ShowPrompts ?? true) && cam != null && Place(_prompt, focus.PromptPoint, cam, false);
             Show(_prompt, prompt);
             if (prompt)
             {
-                Set(_promptKey, UsingPad() && !string.IsNullOrEmpty(_keyPad) ? _keyPad : _keyKeyboard);
+                bool pad = Glyphs.UsingPad && !string.IsNullOrEmpty(_keyPad);
+                Glyphs.Put(_promptKey, pad ? _keyPad : _keyKeyboard, pad);
                 Set(_promptText, focus.Prompt);
             }
 
@@ -173,6 +194,25 @@ namespace Wolf.UI
             UpdateGuide(playing,cam,focus,target);
         }
 
+        string _hinted;
+        void Hint(string text)
+        {
+            if (_hinted != text) { _hinted = text; _hintShown = Glyphs.Plain(text, Actions, Glyphs.UsingPad); }
+            Set(_note, _hintShown);
+        }
+        string _hintShown;
+
+        /// <summary>A new objective lights up for a moment, then settles.</summary>
+        void Ask(string text)
+        {
+            if (_asked == text) return;
+            _asked = text;
+            Set(_objective, Glyphs.Plain(text, Actions, Glyphs.UsingPad));
+            _objectiveBox.AddToClassList("hud-objective--new");
+            _objectiveBox.schedule.Execute(() => _objectiveBox.RemoveFromClassList("hud-objective--new")).StartingIn(1600);
+        }
+        string _asked;
+
         void Defence(bool playing)
         {
             if (_defence == null) return;
@@ -183,7 +223,7 @@ namespace Wolf.UI
                 if (_fighter.CanCounter || _fighter.RiposteOpen)
                 {
                     action = "Attack";
-                    message = _fighter.CanCounter ? "PARRY & STRIKE" : "RIPOSTE";
+                    message = _fighter.CanCounter ? "Parry and strike" : "Riposte";
                     time = _fighter.CanCounter ? _fighter.CounterShare : _fighter.RiposteLeft / CombatTables.RiposteSeconds;
                 }
                 else if (Services.TryGet(out CombatRoster roster))
@@ -202,25 +242,27 @@ namespace Wolf.UI
                             Vector3.Angle(_tracked.forward,incoming)>CombatTables.BlockArcDegrees*.5f;
                         action = evade ? "Dodge" : "Block";
                         time = soonest / Mathf.Max(.01f,foe.Machine.Duration);
-                        if (_fighter.Stamina.Winded && _fighter.Stamina.Current<1) { message="MOVE CLEAR"; action=null; }
-                        else if (evade) message = soonest<=.25f ? "DODGE NOW" : "GET READY TO DODGE";
+                        if (_fighter.Stamina.Winded && _fighter.Stamina.Current<1) { message="Move clear"; action=null; }
+                        else if (evade) message = soonest<=.25f ? "Dodge now" : "Ready to dodge";
                         else
                         {
                             float window=CombatTables.ParryWindow(_fighter.Difficulty)*CombatTables.Weapon(_fighter.Weapon).ParryBonus;
-                            message=soonest<=window?"PARRY NOW":soonest<=.32f?"BLOCK NOW":"PREPARE TO BLOCK";
+                            message=soonest<=window?"Parry now":soonest<=.32f?"Block now":"Ready to block";
                         }
                     }
                 }
             }
             Show(_defence,message!=null);
-            bool pad=UsingPad();
+            bool pad=Glyphs.UsingPad;
             if (message!=_lastCue || pad!=_cuePad)
             {
                 _lastCue=message;
                 _cuePad=pad;
                 var binding = action!=null && Actions ? Actions.FindAction("Gameplay/"+action) : null;
-                string key = binding?.GetBindingDisplayString(InputBinding.MaskByGroup(pad?"Gamepad":"Keyboard&Mouse"));
-                Set(_cue,string.IsNullOrEmpty(key) ? message : key+"    "+message);
+                string key = Glyphs.Of(binding,pad);
+                Show(_cueKey,key.Length>0);
+                Glyphs.Put(_cueKey,key,pad);
+                Set(_cue,message ?? "");
                 _defence.EnableInClassList("hud-defence--evade",action=="Dodge");
                 _defence.EnableInClassList("hud-defence--counter",action=="Attack");
             }
@@ -245,6 +287,9 @@ namespace Wolf.UI
             Show(_stamina, stamina);
             if (!health && !stamina) return;
             _vitals.style.opacity = (options?.HudOpacity ?? 100) * .01f;
+            bool valour = playing && _fighter && _fighter.Valour > 0 && (options?.ShowValour ?? true);
+            Show(_valour, valour);
+            if (valour) Fill(_valourFill, _fighter.Valour, 100);
             if (health)
             {
                 if (_fighter) Fill(_healthFill, _fighter.Health, CombatTables.MaxHealth);
@@ -253,6 +298,8 @@ namespace Wolf.UI
                     var state = Services.Get<StoryService>().State;
                     Fill(_healthFill, state.Hp, state.MaxHp);
                 }
+                Fill(_healthGhost, _healthFill.style.width.value.value, 100);
+                _vitals.EnableInClassList("hud-vitals--low", _healthFill.style.width.value.value < 30f);
             }
             if (stamina) Fill(_staminaFill, _fighter ? _fighter.Stamina.Share : _travel.SprintShare, 1);
         }
@@ -277,7 +324,6 @@ namespace Wolf.UI
             _eye.EnableInClassList("hud-eye--searching", level == Alertness.Searching);
             _eye.EnableInClassList("hud-eye--alert", level == Alertness.Alert);
             _eye.EnableInClassList("hud-eye--hidden", s.Hidden && level == Alertness.Calm);
-            Show(_pupil, level != Alertness.Calm);
             Show(_stroke, level == Alertness.Alert);
             Show(_ask, level == Alertness.Searching);
             Show(_meter, s.ShowsMeter);
@@ -288,8 +334,7 @@ namespace Wolf.UI
             if (cam != null && s.ShowsMeter)
             {
                 Vector3 fwd = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up);
-                var panel = _root.panel;
-                Vector2 mid = panel != null ? RuntimePanelUtils.ScreenToPanel(panel, new Vector2(Screen.width * 0.5f, Screen.height * 0.5f)) : Vector2.zero;
+                Vector2 mid = _root.layout.size * .5f;
                 float ring = mid.y * 0.55f;
                 foreach (var w in s.Live)
                 {
@@ -299,9 +344,9 @@ namespace Wolf.UI
                     var e = _arrow[n++];
                     e.style.left = mid.x + Mathf.Sin(a * Mathf.Deg2Rad) * ring;
                     e.style.top = mid.y - Mathf.Cos(a * Mathf.Deg2Rad) * ring;
-                    e.style.rotate = new Rotate(a + 45f);
-                    e.style.borderTopColor = e.style.borderLeftColor = w.Level == Alertness.Alert ? new Color(0.78f, 0.25f, 0.18f)
-                        : w.Level == Alertness.Searching ? new Color(0.88f, 0.54f, 0.18f) : new Color(0.89f, 0.75f, 0.29f);
+                    e.style.rotate = new Rotate(a);
+                    e.style.unityBackgroundImageTintColor = w.Level == Alertness.Alert ? new Color(1f, .42f, .32f)
+                        : w.Level == Alertness.Searching ? new Color(1f, .74f, .42f) : new Color(1f, .95f, .7f);
                     Show(e, true);
                 }
             }
@@ -312,8 +357,8 @@ namespace Wolf.UI
         /// is off it or behind the camera, else hidden (false).</summary>
         bool Place(VisualElement e, Vector3 world, Camera cam, bool clamp)
         {
-            var panel = _root.panel;
-            if (panel == null) return false;
+            Vector2 size = _root.layout.size;
+            if (!(size.x > 0f)) return false; // not laid out yet
             Vector3 view = cam.WorldToViewportPoint(world);
             bool behind = view.z < 0f;
             if (!clamp && (behind || view.x < 0f || view.x > 1f || view.y < 0f || view.y > 1f)) return false;
@@ -330,9 +375,9 @@ namespace Wolf.UI
                     edge/=Mathf.Max(Mathf.Abs(edge.x)/.45f,Mathf.Abs(edge.y)/.40f);
                     view.x=.5f+edge.x;
                     view.y=.5f+edge.y;
-                    _bearing.style.rotate=new Rotate(45f+Mathf.Atan2(ray.x,ray.y)*Mathf.Rad2Deg);
+                    _bearing.style.rotate=new Rotate(Mathf.Atan2(ray.x,ray.y)*Mathf.Rad2Deg);
                 }
-                else _bearing.style.rotate=new Rotate(45f);
+                else _bearing.style.rotate=new Rotate(0f);
                 _bearing.EnableInClassList("hud-bearing--edge",outside);
                 // WinterRoads already gives the remaining route length, including turns.
                 bool distance=Director.Player && !(Director.Current.Play is WinterRoads);
@@ -352,12 +397,13 @@ namespace Wolf.UI
             const float margin = 0.04f;
             view.x = Mathf.Clamp(view.x, margin, 1f - margin);
             view.y = Mathf.Clamp(view.y, margin, 1f - margin);
-            Vector2 screen = new Vector2(view.x * Screen.width, (1f - view.y) * Screen.height);
-            Vector2 p = RuntimePanelUtils.ScreenToPanel(panel, screen);
+            var p = new Vector2(view.x * size.x, (1f - view.y) * size.y);
             if(clamp)
             {
                 if(p.x<_objectiveBox.worldBound.xMax+44 && p.y<_objectiveBox.worldBound.yMax+20)
                     p.y=_objectiveBox.worldBound.yMax+20;
+                if(!_map.ClassListContains("wolf-hidden") && p.x>_map.worldBound.xMin-44 && p.y<_map.worldBound.yMax+30)
+                    p.y=_map.worldBound.yMax+30;
                 if(p.x<_vitals.worldBound.xMax+44 && p.y>_vitals.worldBound.yMin-20)
                     p.y=_vitals.worldBound.yMin-20;
             }
@@ -365,9 +411,6 @@ namespace Wolf.UI
             e.style.top = p.y;
             return true;
         }
-
-        static bool UsingPad()
-            => Gamepad.current != null && (Keyboard.current == null || Gamepad.current.lastUpdateTime > Keyboard.current.lastUpdateTime);
 
         static void Set(Label l, string text)
         {

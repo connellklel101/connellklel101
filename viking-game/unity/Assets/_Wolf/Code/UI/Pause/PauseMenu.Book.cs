@@ -17,72 +17,97 @@ namespace Wolf.UI
         ScrollView _pages;
         Button _journal,_back;
         bool _reading;
-        Button Add(VisualElement parent,string label,Action choose)
+        int _page;
+        static readonly string[] Pages={"Quests","Dialogue","Bonds","Travel","Replay","Tools"};
+
+        /// <summary>A button named "journal-label"; it shows <paramref name="shown"/> when that reads better.</summary>
+        Button Add(VisualElement parent,string label,Action choose,string style="wolf-button",string shown=null)
         {
-            var b=new Button{text=label};
-            b.AddToClassList("wolf-button");
-            b.AddToClassList("pm-item");
+            var b=new Button{text=shown??label};
+            b.AddToClassList(style);
             b.name="journal-"+label;
             MenuKit.Wire(b,choose);
             parent.Add(b);
             return b;
         }
+        static T Styled<T>(VisualElement parent,T e,params string[] styles) where T:VisualElement
+        {
+            foreach(var s in styles)e.AddToClassList(s);
+            parent.Add(e);
+            return e;
+        }
+        static Label Say(VisualElement parent,string text,params string[] styles)=>Styled(parent,new Label(text){enableRichText=false},styles);
+
         void SetupBook()
         {
             if(_book!=null && _book.parent==_root)return;
-            _journal=Add(_menu,"Journal  &  travel",()=>Book(0));
-            _menu.Insert(_menu.IndexOf(_resume)+1,_journal);
-            _book=new VisualElement();
-            _book.AddToClassList("wolf-panel");
-            _book.AddToClassList("pm-book");
-            _book.style.width=Length.Percent(76);
-            _book.style.maxWidth=1240;
-            _book.style.height=Length.Percent(83);
-            _book.style.paddingTop=_book.style.paddingLeft=_book.style.paddingRight=_book.style.paddingBottom=20;
-            _root.Add(_book);
-            var tabs=new VisualElement();
-            tabs.style.flexDirection=FlexDirection.Row;
-            tabs.style.flexWrap=Wrap.Wrap;
-            _book.Add(tabs);
-            int index=0;
-            foreach(var label in new[]{"Quests","Dialogue","Bonds","Travel","Replay","Tools"})
+            _journal=Add(_column,"Journal  &  travel",()=>Book(0),"wolf-item");
+            _column.Insert(_column.IndexOf(_resume)+1,_journal);
+            _book=Styled(_root,new VisualElement(),"wolf-panel","pm-book");
+            var tabs=Styled(_book,new VisualElement(),"pm-tabs");
+            var prev=Styled(tabs,new Label(),"wolf-tab-key");
+            for(int i=0;i<Pages.Length;i++)
             {
-                int i=index++;
-                var tab=Add(tabs,label,()=>Book(i));
-                tab.style.flexGrow=1;tab.style.marginRight=5;
+                int page=i;
+                Add(tabs,Pages[i],()=>Book(page),"wolf-tab");
             }
-            _pages=new ScrollView();
-            _pages.style.flexGrow=1;
-            _pages.style.flexBasis=0;
-            _pages.focusable=true;
+            var next=Styled(tabs,new Label(),"wolf-tab-key");
+            prev.RegisterCallback<ClickEvent>(_=>TurnPage(-1));
+            next.RegisterCallback<ClickEvent>(_=>TurnPage(1));
+            void Keys()
+            {
+                if(Controls==null)return;
+                bool pad=Glyphs.UsingPad;
+                Glyphs.Put(prev,Glyphs.Of(Controls.FindAction("Menu/TabPrev"),pad),pad);
+                Glyphs.Put(next,Glyphs.Of(Controls.FindAction("Menu/TabNext"),pad),pad);
+            }
+            Keys();
+            tabs.schedule.Execute(Keys).Every(300);
+            _pages=new ScrollView{focusable=true};
             _book.Add(_pages);
             _back=Add(_book,"Back to pause",BackToPause);
+            _back.AddToClassList("pm-book__back");
             MenuKit.Show(_book,false);
+        }
+        void TurnPage(int by)
+        {
+            MenuKit.Sound(UiSound.Tab);
+            Book((_page+by+Pages.Length)%Pages.Length);
         }
         void BackToPause()
         {
             _reading=false;
             MenuKit.Show(_book,false);
             MenuKit.Show(_menu,true);
-            MenuKit.Enter(_menu, _menu);
+            MenuKit.Enter(_menu, _column);
             MenuKit.FocusSoon(_journal);
         }
         void Book(int page)
         {
             _reading=true;
+            _page=page;
             MenuKit.Show(_menu,false);
             MenuKit.Show(_book,true);
             MenuKit.Enter(_pages);
             _pages.Clear();
             _pages.style.minHeight=0;
             _pages.scrollOffset=Vector2.zero;
-            void Line(string text,bool gold=false)
+            var buttons=_book.Query<Button>().ToList();
+            for(int i=0;i<Pages.Length;i++)buttons[i].EnableInClassList("wolf-tab--active",i==page);
+            void Head(string text)=>Say(_pages,text,"wolf-heading");
+            void Line(string text)=>Say(_pages,text,"pm-line","pm-line--dim");
+            VisualElement Grid(bool wide)
             {
-                var l=new Label(text){enableRichText=false};
-                l.style.whiteSpace=WhiteSpace.Normal;
-                l.style.color=gold?new Color(.96f,.76f,.43f):new Color(.91f,.89f,.82f);
-                l.style.fontSize=gold?26:21;l.style.marginBottom=10;
-                _pages.Add(l);
+                var grid=Styled(_pages,new VisualElement(),"pm-grid");
+                grid.EnableInClassList("pm-grid--wide",wide);
+                return grid;
+            }
+            void Task(string text,bool done)
+            {
+                var row=Styled(_pages,new VisualElement(),"pm-task");
+                row.EnableInClassList("pm-task--done",done);
+                Styled(row,new VisualElement(),"pm-task__mark");
+                Say(row,text,"pm-task__text");
             }
             var story=Services.Get<StoryService>().State;
             var m=FindAnyObjectByType<MissionDirector>();
@@ -90,76 +115,108 @@ namespace Wolf.UI
             switch(page)
             {
                 case 0:
-                    Line("Current objective",true);
-                    Line(beat?beat.Objective:"No active objective");
+                    Head("Current objective");
+                    if(beat)Task(Glyphs.Plain(beat.Objective,Controls,Glyphs.UsingPad),false);
+                    else Line("No active objective");
                     foreach(var pair in story.Quests.OrderBy(p=>p.Value.Status!="active"))
-                        Line(pair.Value.Status.ToUpperInvariant()+"   "+(string.IsNullOrEmpty(pair.Value.Text)?pair.Key.Replace('_',' '):pair.Value.Text));
-                    Line("Completed objectives",true);
+                        Task(string.IsNullOrEmpty(pair.Value.Text)?pair.Key.Replace('_',' '):pair.Value.Text,pair.Value.Status!="active");
+                    Head("Completed objectives");
                     if(story.Completed.Count==0)Line("Newly completed objectives will appear here.");
-                    foreach(var text in story.Completed.AsEnumerable().Reverse())Line(text);
+                    foreach(var text in story.Completed.AsEnumerable().Reverse())Task(text,true);
                     break;
                 case 1:
-                    Line("Recent dialogue   /   newest first",true);
+                    Head("Recent dialogue, newest first");
                     if(story.Transcript.Count==0)Line("Spoken lines and your answers will appear here.");
-                    foreach(var line in story.Transcript.AsEnumerable().Reverse())Line(line);
+                    foreach(var line in story.Transcript.AsEnumerable().Reverse())
+                    {
+                        var row=Styled(_pages,new VisualElement(),"pm-said");
+                        int cut=line.IndexOf("  •  ",StringComparison.Ordinal);
+                        Say(row,cut<0?"":line.Substring(0,cut),"pm-said__who","wolf-cinzel");
+                        Say(row,cut<0?line:line.Substring(cut+5),"pm-said__what");
+                    }
                     break;
                 case 2:
-                    Line("Companions",true);
+                    Head("Companions");
                     foreach(var pair in story.Bonds)
                     {
                         string id=pair.Key.Split('.').Last();
                         int max=id=="cenwulf"?3:5;
-                        Line(char.ToUpperInvariant(id[0])+id.Substring(1)+"     "+(pair.Key.StartsWith("trust.")?"Trust":"Bond")+"    "+pair.Value+" / "+max);
+                        var row=Styled(_pages,new VisualElement(),"wolf-card","pm-bond");
+                        Say(row,char.ToUpperInvariant(id[0])+id.Substring(1),"pm-bond__name","wolf-cinzel");
+                        Say(row,pair.Key.StartsWith("trust.")?"Trust":"Bond","pm-bond__kind");
+                        var pips=Styled(row,new VisualElement(),"pm-bond__pips");
+                        for(int i=0;i<max;i++)Styled(pips,new VisualElement(),"pm-pip").EnableInClassList("pm-pip--off",i>=pair.Value);
+                        Say(row,pair.Value+" / "+max,"pm-bond__count");
                     }
                     break;
                 case 3:
                     var hud=FindAnyObjectByType<HudScreen>();
                     if(beat && hud && HudScreen.Places(beat.BeatId).Any())
                     {
-                        Line("Local waypoints",true);
+                        Head("Local waypoints");
+                        var near=Grid(false);
                         foreach(var place in HudScreen.Places(beat.BeatId))
-                            Add(_pages,place.title,()=>{hud.Track(place.point);Close();});
-                        Add(_pages,"Clear waypoint",()=>{hud.Track(null);Close();});
+                            Add(near,place.title,()=>{hud.Track(place.point);Close();});
+                        Add(near,"Clear waypoint",()=>{hud.Track(null);Close();});
                     }
-                    Line("Discovered settlements",true);
+                    Head("Discovered settlements");
                     Line("Visit another season in free roam. Story progress pauses until you return to your own settlement.");
                     bool travel=beat && SessionFlow.IsHub(beat.BeatId) && !SessionFlow.Replaying &&
                         Services.Get<GameModeService>().Depth==2;
                     if(!travel)Line("Travel is available in settlement free roam outside replay.");
+                    var hubs=Grid(true);
                     foreach(var hub in SessionFlow.Hubs)
                     {
                         if(!story.Discovered.Contains(hub.id))continue;
-                        if(beat && beat.BeatId==hub.id){Line("Here   /   "+hub.title);continue;}
-                        Add(_pages,(story.ReturnTo?.HomeHub==hub.id?"Return   /   ":"Visit   /   ")+hub.title,()=>
+                        if(beat && beat.BeatId==hub.id){Add(hubs,"Here   /   "+hub.title,()=>{},shown:"You are here: "+hub.title).SetEnabled(false);continue;}
+                        bool home=story.ReturnTo?.HomeHub==hub.id;
+                        Add(hubs,(home?"Return   /   ":"Visit   /   ")+hub.title,()=>
                         {
                             SessionFlow.Visit(hub.id);
                             Leaving();
-                        }).SetEnabled(travel);
+                        },shown:(home?"Return to ":"")+hub.title).SetEnabled(travel);
                     }
                     break;
                 case 4:
-                    Line("Chapter replay",true);
+                    Head("Chapter replay");
                     Line("Chapter starts are recorded as you reach them. Replay leaves your saves untouched. Quit to title and choose Continue to return to your last save.");
-                    for(int n=0;n<=11;n++)
+                    var chapters=Grid(true);
+                    for(int n=0;n<Chapters.Count;n++)
                     {
-                        string slot=SessionFlow.ArchivePrefix+(n==0?"pro":"ch"+n.ToString("00"));
+                        string id=n==0?"pro":"ch"+n.ToString("00"),slot=SessionFlow.ArchivePrefix+id;
                         if(!Services.Get<SaveService>().Exists(slot))continue;
-                        Add(_pages,n==0?"Prologue":"Chapter "+n,()=>_confirm.Ask("Start replay? Unsaved progress will be lost.","Replay","Stay",()=>LoadSlot(slot)));
+                        Add(chapters,Chapters.Name(n),()=>_confirm.Ask("Start replay? Unsaved progress will be lost.","Replay","Stay",()=>LoadSlot(slot)),shown:Chapters.Full(id));
                     }
                     break;
                 case 5:
-                    string Bind(string action)=>Controls.FindAction(action)?.GetBindingDisplayString()??"";
-                    Line("Controls",true);
-                    foreach(var a in new[]{"Journal","Follow","LockOn","SwitchTarget","QuickSave","QuickLoad","Photo","Map"})
-                        Line((a=="LockOn"?"Lock on":a=="SwitchTarget"?"Switch target":a)+"     "+Bind("Gameplay/"+a));
-                    Line("Hold to skip     "+Bind("Dialogue/Skip"));
+                    Head("Controls");
+                    var list=Styled(_pages,new VisualElement(),"pm-keylist");
+                    bool pad=Glyphs.UsingPad;
+                    void Key(string action,string what)
+                    {
+                        string binding=Glyphs.Of(Controls.FindAction(action),pad);
+                        if(binding.Length==0)return;
+                        var row=Styled(list,new VisualElement(),"pm-keylist__row");
+                        Glyphs.Put(Styled(Styled(row,new VisualElement(),"pm-keylist__key"),new Label()),binding,pad);
+                        Say(row,what,"pm-keylist__what");
+                    }
+                    Key("Gameplay/Journal","Journal");
+                    Key("Gameplay/Map","Map");
+                    Key("Gameplay/Follow","Follow");
+                    Key("Gameplay/LockOn","Lock on");
+                    Key("Gameplay/SwitchTarget","Switch target");
+                    Key("Gameplay/Photo","Photo mode");
+                    Key("Gameplay/QuickSave","Quicksave");
+                    Key("Gameplay/QuickLoad","Quickload");
+                    Key("Dialogue/Skip","Hold to skip");
                     Line("Follow walks beside the nearest companion. Move to take control again.");
-                    Add(_pages,"Photo mode",StartPhoto).SetEnabled(Camera.main!=null);
-                    Add(_pages,"Quicksave",()=>{BackToPause();SaveTo("quick");}).SetEnabled(AllowQuick && SessionFlow.CanSave);
-                    Add(_pages,"Quickload",AskLoad).SetEnabled(AllowQuick && Services.Get<SaveService>().Exists("quick"));
+                    var tools=Grid(false);
+                    Add(tools,"Photo mode",StartPhoto).SetEnabled(Camera.main!=null);
+                    Add(tools,"Quicksave",()=>{BackToPause();SaveTo("quick");}).SetEnabled(AllowQuick && SessionFlow.CanSave);
+                    Add(tools,"Quickload",AskLoad).SetEnabled(AllowQuick && Services.Get<SaveService>().Exists("quick"));
                     break;
             }
-            MenuKit.FocusSoon(_book.Query<Button>().ToList()[page]);
+            MenuKit.FocusSoon(buttons[page]);
         }
         bool AllowQuick=>!SessionFlow.Replaying && !SessionFlow.Visiting && SessionFlow.RunDifficulty()!=Difficulty.Valhalla;
         void AskLoad()=>_confirm.Ask("Load the quicksave? Unsaved progress will be lost.","Load","Stay",()=>LoadSlot("quick"));

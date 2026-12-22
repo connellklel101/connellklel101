@@ -4,15 +4,21 @@
     <Style src="Settings.uss" />
     <ui:VisualElement name="settings" class="set-root wolf-hidden">
         <ui:VisualElement name="frame" class="set-frame wolf-panel">
-            <ui:Label text="Settings" class="wolf-title" />
+            <ui:Label text="Settings" class="wolf-title set-title" />
             <ui:VisualElement class="set-tabbar">
-                <ui:Label name="tab-prev" text="Q / LB" class="wolf-tab-key" />
+                <ui:Label name="tab-prev" class="wolf-tab-key" />
                 <ui:VisualElement name="tabs" class="set-tabs" />
-                <ui:Label name="tab-next" text="E / RB" class="wolf-tab-key" />
+                <ui:Label name="tab-next" class="wolf-tab-key" />
             </ui:VisualElement>
             <ui:ScrollView name="body" class="set-body" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden" focusable="false" />
-            <ui:Label name="hint" class="wolf-hint set-hint" />
-            <ui:VisualElement name="footer" class="set-footer" />
+            <ui:VisualElement class="set-about">
+                <ui:Label name="hint-name" class="set-about__name wolf-cinzel" />
+                <ui:Label name="hint" class="wolf-hint set-hint" />
+            </ui:VisualElement>
+            <ui:VisualElement class="set-foot">
+                <ui:VisualElement name="keys" class="wolf-keys" picking-mode="Ignore" />
+                <ui:VisualElement name="footer" class="set-footer" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="dialog-layer" class="wolf-dialog-layer wolf-hidden">
             <ui:VisualElement name="dialog" class="wolf-dialog wolf-panel">

@@ -110299,6 +110299,7 @@ GameObject:
   - component: {fileID: 553727721}
   - component: {fileID: 553727720}
   - component: {fileID: 553727719}
+  - component: {fileID: 553727722}
   m_Layer: 0
   m_Name: Land
   m_TagString: Untagged
@@ -110399,6 +110400,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 553727717}
   m_Mesh: {fileID: 8655255376653612434, guid: 7dc939d2693343f4ebf1f1c92706ff7a, type: 2}
+--- !u!114 &553727722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553727717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0809c986d2612c547b67cd9c8ff8f93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.World.Meadow
+  Ground: {fileID: 2800000, guid: e4451c83a827ffc4b91b1b3e8276bc92, type: 2}
+  Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
+  Area: {x: -72, y: -122, z: 144, w: 180}
+  Level: {x: 0, y: 0.01, z: 0.36, w: 0.02}
 --- !u!1 &553874692
 GameObject:
   m_ObjectHideFlags: 0

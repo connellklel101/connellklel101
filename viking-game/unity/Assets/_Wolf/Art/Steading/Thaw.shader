@@ -42,7 +42,11 @@ Shader "Wolf/Thaw"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             TEXTURE2D(_Bank);
             TEXTURE2D(_BankBump);
-            void Thaw(float3 p,float2 rim,out SurfaceData s)
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #define SNOW_MAP _Bank
+            #define SNOW_BUMP _BankBump
+            #include "../Field/SnowLie.hlsl"
+            void Thaw(float3 p,float2 rim,inout half3 up,out SurfaceData s)
             {
                 #if defined(PUDDLE)
                 // Sediment shows through the shallows. Break the sky reflection
@@ -112,7 +116,15 @@ Shader "Wolf/Thaw"
                 float grain=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,p.xz*.81).r;
                 float scatter=clamp((grain-.115)*2.9+(s.albedo.r-.115)*2,-.36,.42);
                 float cover=1-smoothstep(.025,1.37,inset+wave+scatter)*smoothstep(0,.49,inset);
+                #if !defined(MEADOW) && !defined(ASHBY) && !defined(HALDWICK)
+                // Winter road: its verge is the same snow as the field beside it.
+                half open,heap; half3 lie=up,glow;
+                SnowLie(p,1,.39,lie,turf,glow,open,heap);
                 s.albedo=lerp(s.albedo,turf,cover);
+                s.emission+=glow*cover; up=normalize(lerp(up,lie,cover)); n=half3(0,0,1);
+                #else
+                s.albedo=lerp(s.albedo,turf,cover);
+                #endif
                 #if defined(HALDWICK)
                 s.normalTS=normalize(lerp(s.normalTS.yxz,n,cover));
                 s.smoothness=lerp(.81,.39,cover);
@@ -123,7 +135,7 @@ Shader "Wolf/Thaw"
                 #endif
             }
             // Keep URP's lighting, fog and shadow sampling in sync with adjacent Lit ground.
-            #define InitializeStandardLitSurfaceData(uv,data) Thaw(input.positionWS,uv,data)
+            #define InitializeStandardLitSurfaceData(uv,data) Thaw(input.positionWS,uv,input.normalWS,data)
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
             ENDHLSL
         }
