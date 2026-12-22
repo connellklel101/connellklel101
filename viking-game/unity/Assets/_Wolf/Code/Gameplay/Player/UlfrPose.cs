@@ -268,6 +268,7 @@ namespace Wolf.Player
             if(Brooches) Brooches.SetParent(a.GetBoneTransform(B.Chest) ?? a.GetBoneTransform(B.Spine),true);
             if(Headgear)
             {
+                Headgear.SetParent(_head,true); // every pose carries it, as it does the hair
                 _headOffset=_head.InverseTransformPoint(Headgear.position);
                 _headRotation=Quaternion.Inverse(_head.rotation)*Headgear.rotation;
             }

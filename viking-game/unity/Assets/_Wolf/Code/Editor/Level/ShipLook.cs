@@ -174,6 +174,26 @@ namespace Wolf.EditorTools
             }
         }
 
+        // Primitives still standing in for something.
+        public static void Prims()
+        {
+            Directory.CreateDirectory("Logs/PrimLook");
+            foreach (var (level, name) in new[] { ("stream", "Rock"), ("ashby", "River"), ("spring", "Mooring"), ("jorvik", "Mooring") })
+            {
+                var path = EditorBuildSettings.scenes.First(s => s.path.Contains(level)).path;
+                if (EditorSceneManager.GetActiveScene().path != path) EditorSceneManager.OpenScene(path);
+                var it = Object.FindObjectsByType<MeshRenderer>().Where(r => r.name.StartsWith(name) && r.enabled).OrderBy(r => r.transform.GetSiblingIndex()).ToArray();
+                Debug.Log($"[Prim] {level} {name} {it.Length} {(it.Length > 0 ? it[0].bounds.ToString() + it[0].transform.parent?.name + " " + it[0].sharedMaterial.name : "")}");
+                if (it.Length == 0) continue;
+                var lens = GameObject.Find("Look")?.GetComponent<Camera>() ?? new GameObject("Look", typeof(Camera)).GetComponent<Camera>();
+                lens.fieldOfView = 55; lens.nearClipPlane = .1f; lens.Render();
+                var b = it[it.Length / 2].bounds;
+                lens.transform.position = b.center + new Vector3(-.7f, .45f, -1).normalized * Mathf.Max(2.5f, b.extents.magnitude * 2.6f);
+                lens.transform.LookAt(b.center);
+                Take(lens, $"Logs/PrimLook/{level}_{name}.png");
+            }
+        }
+
         static void Take(Camera lens, string file)
         {
             var rt = new RenderTexture(1280, 720, 24);

@@ -323,7 +323,7 @@ namespace Wolf.World
 
         void Frame(V eye,V target)
         {
-            Focus=target;
+            Focus=target;Wolf.Settings.Unity.FocusPuller.Aim(target);
             Brain.transform.SetPositionAndRotation(eye,Quaternion.LookRotation(target-eye));
         }
 

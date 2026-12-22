@@ -67,9 +67,12 @@ namespace Wolf.Settings.Unity
             (RenderPipelineManager.currentPipeline as UniversalRenderPipeline)?.SetUpscaler(UpscalerId(S.Graphics.Upscaler));
         }
 
+        public FocusPuller Lens { get; } = new FocusPuller();
+
         void LateUpdate()
         {
             if (!_grade) return;
+            Lens.Step(_dof, S.Graphics.DepthOfField);
             var x = S.Accessibility;
             float impact = x.ImpactFrames && !x.ReduceFlicker && Time.timeScale > 0 &&
                 Services.TryGet(out HitStopService stop) ? stop.Impact : 0f;

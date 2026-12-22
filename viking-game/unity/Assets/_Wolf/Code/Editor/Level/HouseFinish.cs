@@ -10,7 +10,7 @@ namespace Wolf.EditorTools
     {
         const string Label = "Hewn timbers and reedwork";
 
-        static Transform Place(Transform yard,string id,Vector3 point,params string[] materials)
+        internal static Transform Place(Transform yard,string id,Vector3 point,params string[] materials)
         {
             var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Wolf/Art/Houses/"+id+".obj");
             var mesh=source.GetComponentInChildren<MeshFilter>().sharedMesh;

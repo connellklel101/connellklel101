@@ -668,7 +668,7 @@ namespace Wolf.EditorTools
                 FireMotion(Flame(p,1.21f,.72f,2.46f,parent));
                 var firelight=Group("Burning eaves",parent).gameObject.AddComponent<Light>();
                 firelight.transform.localPosition=p+V.up*.5f;
-                firelight.range=10;firelight.intensity=6;firelight.color=new Color(1,.31f,.068f);
+                firelight.range=10;firelight.intensity=6;firelight.color=new Color(1,.53f,.2f);
                 Drift("Thatch sparks",p+V.up*1.22f,new V(1,.8f,.2f),new Color(.12f,.074f,.05f,.67f),new Color(.12f,.1f,.08f,.04f),7,8,1.6f,4.2f,1.7f,.82f,parent);
             }
             for(int j=0;j<5;j++)Blaze(town.RoofFire,new V(-6+3*j,7.23f-Abs(2-j)*.81f,12.66f));

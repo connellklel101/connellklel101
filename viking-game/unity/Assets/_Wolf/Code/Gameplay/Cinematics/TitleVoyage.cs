@@ -78,7 +78,7 @@ namespace Wolf.Cinematics
             Shot.Load => new Pose5 { Angle = 118, Distance = 10.5f, Height = 2.5f, Lens = 38, Pan = .26f, Look = new Vector3(0, 1.5f, -.6f) },
             Shot.Settings => new Pose5 { Angle = 78, Distance = 17f, Height = 3.4f, Lens = 36, Pan = .25f, Look = new Vector3(0, 2.4f, 0) },
             Shot.Credits => new Pose5 { Angle = 152, Distance = 21f, Height = 4.6f, Lens = 40, Pan = 0f, Look = new Vector3(0, 3f, 0) },
-            _ => new Pose5 { Angle = 38, Distance = 17.1f, Height = 1.5f, Lens = 37, Pan = .30f, Look = new Vector3(0, 2.55f, 1.3f) }
+            _ => new Pose5 { Angle = 38, Distance = 19f, Height = 1.5f, Lens = 37, Pan = .325f, Look = new Vector3(0, 2.55f, 1.3f) }
         };
 
         public void Show(Shot shot)

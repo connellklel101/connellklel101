@@ -22,6 +22,28 @@ namespace Wolf.Tests
         }
 
         [Test]
+        public void SpringHasReedsByTheWaterAndSoilUnderTheTurf()
+        {
+            string path=AssetDatabase.FindAssets("L_spring t:Scene").Select(AssetDatabase.GUIDToAssetPath).First();
+            var scene=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+            bool opened=!scene.isLoaded;
+            if(opened)scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            try
+            {
+                var roots=scene.GetRootGameObjects();
+                var reeds=roots.SelectMany(r=>r.GetComponentsInChildren<Wolf.World.ReedBed>(true)).ToArray();
+                Assert.IsNotEmpty(reeds);
+                foreach(var bed in reeds)
+                {
+                    Assert.IsNotEmpty(bed.Roots,bed.name);
+                    Assert.IsTrue(bed.Stuff && bed.Plants.Length>0 && bed.Plants.All(p=>p),bed.name);
+                }
+                Assert.AreEqual(1,roots.SelectMany(r=>r.GetComponentsInChildren<Wolf.World.Meadow>(true)).Count(m=>m.Earth),"one meadow carries the soil map");
+            }
+            finally{if(opened)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}
+        }
+
+        [Test]
         public void EveryRemodelRetainsFacialControlsAndSurfaceData()
         {
             var paths=System.IO.Directory.GetFiles("Assets/_Wolf/Resources/HandBodies","*.asset");

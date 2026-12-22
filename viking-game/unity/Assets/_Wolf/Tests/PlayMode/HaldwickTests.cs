@@ -2351,6 +2351,9 @@ namespace Wolf.Tests
             var camera=Camera.main;
             var film=Runner.Timeline;
             film.enabled=false; // Advance each shot manually at fixed sample times.
+            var lens=Object.FindAnyObjectByType<Wolf.Settings.Unity.SettingsApplier>().Lens;
+            Assert.AreEqual(0,lens.Focus,"play is sharp throughout");
+            int focused=0;
             var issues=new System.Collections.Generic.HashSet<string>();
             // The carved beams and roof meshes do not have gameplay colliders.
             foreach(string name in new[]{"CourtCraft","CourtCart","CourtEast","CourtWest"})
@@ -2377,14 +2380,19 @@ namespace Wolf.Tests
                         Vector3 ray=c.Focus-eye;
                         Assert.That(ray.magnitude,Is.GreaterThan(.6f),shot);
                         if(Physics.CheckSphere(eye,.11f)) issues.Add(shot+" lens inside collider");
+                        if(def.Id=="cs_ch10_gates") foreach(var hat in c.Watchmen.Select(w=>w.GetComponentInChildren<Wolf.Player.UlfrPose>().Headgear).Where(h=>h))
+                            if(Vector3.Distance(hat.GetComponentInChildren<Renderer>().bounds.center,hat.GetComponentInParent<Animator>().GetBoneTransform(HumanBodyBones.Head).position)>.35f) issues.Add(shot+" helmet off its head");
                         if(Physics.Raycast(eye,ray,out var hit,ray.magnitude-.52f))
                             issues.Add(shot+" blocked by "+hit.transform.name);
-                        if(sample==samples/2) CaptureView(shot);
+                        if(sample==samples/2) {CaptureView(shot);if(lens.Focus>0)focused++;}
                         film.Advance(sample==samples-1?film.ShotDuration:film.ShotDuration*.99f/(samples-1));
                     }
                 }
             }
             Assert.AreEqual(256,count);
+            Assert.That(focused,Is.GreaterThan(120),"shots with somebody to focus on");
+            yield return PlayWait.Frames(3);
+            Assert.AreEqual(0,lens.Focus,"sharp again after the last shot");
             Assert.IsEmpty(issues,string.Join(", ",issues));
         }
 

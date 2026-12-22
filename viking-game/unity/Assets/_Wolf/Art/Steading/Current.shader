@@ -104,6 +104,14 @@ Shader "Wolf/Current"
                     +float2(.54*chop.x+.84*chop.y,-.84*chop.x+.54*chop.y)*.58;
                 float footprint=max(length(ddx(surfaceXZ)),length(ddy(surfaceXZ)));
                 float detail=1-smoothstep(.025,.24,footprint);
+                // Close to, the skin of the water is all small ripples.
+                float close=1-smoothstep(.004,.035,footprint);
+                if(close>0)
+                {
+                    float2 fine=UnpackNormal(SAMPLE_TEXTURE2D(_BumpMap,sampler_BumpMap,downstream*1.31+float2(.09,-.05)*t)).xy
+                        +UnpackNormal(SAMPLE_TEXTURE2D(_BumpMap,sampler_BumpMap,mul(float2x2(.81,-.59,.59,.81),downstream)*1.93-float2(.06,.11)*t)).xy;
+                    ripple+=fine*.62*close*fetch;
+                }
                 tilt=tilt*(1-smoothstep(.18,.9,footprint))+ripple*_BumpScale*(.09+.32*detail);
                 tilt+=i.swell.xy;
                 float churn=0;
@@ -153,18 +161,20 @@ Shader "Wolf/Current"
                     float4 seen=Mirror(i.pos+float3(0,.02,0),normalize(up),.5);
                     sky=lerp(sky,seen.rgb*1.15,seen.a*.86);
                 }
-                float3 water=lerp(_BaseColor.rgb*(.52+.16*(a+b)),sky*.87,fresnel);
+                // A river carries silt: darker and greener than the sea.
+                float3 body=_BaseColor.rgb*lerp(1,float3(.60,.66,.50),stream);
+                float3 water=lerp(body*(.52+.16*(a+b)),sky*.87,fresnel);
                 // Break up the foam along exposed banks, with occasional flecks on high crests.
                 float wash=(1-smoothstep(.08,.86,bank+.45*(b-.5)))*fetch;
                 float froth=fetch*smoothstep(1.64,1.94,a+b+.54*wash);
                 float crest=smoothstep(.105,.21,i.swell.z)*smoothstep(.71,1.44,a+b);
                 float threads=wave(float2(drift.x*.19,drift.y*.19+.032*sin(p.x*.82)+a*.044));
                 float streak=stream*smoothstep(.64,.87,threads)*smoothstep(.68,1.4,a+b);
-                froth=saturate(froth+crest*.81+streak*.5);
+                froth=saturate(froth+crest*.81+streak*.42);
                 // Bubbles gather into strings and tear apart; two layers drift over each other so the lace never repeats.
-                float2 slide=downstream*.23+a*.05;
+                float2 slide=downstream*lerp(.57,.26,sea)+a*.05;
                 float web=SAMPLE_TEXTURE2D(_Foam,sampler_Foam,slide).r*.62+SAMPLE_TEXTURE2D(_Foam,sampler_Foam,slide.yx*2.7+float2(.013,-.02)*t).r*.38;
-                froth*=smoothstep(.30,.62,web+.30*froth);
+                froth*=lerp(smoothstep(.50,.78,web+.22*froth),smoothstep(.30,.62,web+.30*froth),sea);
                 if(_Moorings[0].w>0)
                 {
                     float edge=100;
