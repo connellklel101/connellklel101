@@ -1,0 +1,1211 @@
+// act1/ch04.saga: converted from the prototype by Tools/saga-export/convert.mjs. After the first conversion this file is the source (tech 6.2).
+
+=== dlg_ch04_start
+// Act I: The Wolf · Midsummer, and the war-arrow
+chapter ch04 "The Spear-Thing" place=jorvik year=883
+{ playerAge adult; playerName Ulfr }
+[music: title]
+[amb: wind]
+cutscene cs_ch04_start_1
+// quest ch4_thing: The Spear-Thing
+{ quest ch4_thing active "The jarls of the Great Army have sent out the war-arrow. At midsummer the host gathers at Jorvik to decide whether to march on Wessex. Sigtrygg’s household has come to be counted." }
+beat ch04_camp type=E minutes=1 systems=traversal
+goto dlg_ch04_arrival
+
+=== dlg_ch04_arrival
+checkpoint ch04_cp_arrival
+[stage: place=jorvik, look=jorvik_thing, fx=smoke, cam=drift]
+[amb: crowd]
+[music: feast]
+[stage: Sigtrygg’s crews make camp on the water-meadow below the old west gate, between a Hedeby trader’s stall and a jarl from the Humber who has brought sixty men and, by the sound of it, nine hundred geese.]
+[stage: The tents go up. The fires go in. Somebody finds a barrel. By noon the whole meadow smells of woodsmoke, horse-dung, frying fish and four thousand unwashed men who have been at sea.]
+if horse_sacrificed:
+    [stage: You walked the last mile from the landing. Your horse is in the sacred grove, under the oaks, an offering to the One-Eyed. Your legs remind you of it at every step.]
+eydis(mood=smile, lang=norse): Look at it, Ulfr. Look at it! Every sword in the Danelaw in one field. If the Saxon king could see this he’d wet his holy robes. #ln:ch04_0001
+if eydis_romance:
+    [stage: She bumps your shoulder with hers. Since the hunt in Hagwood she does that a great deal, and pretends each time that it is an accident.]
+    eydis(mood=smile, lang=norse): Stop looking at me and look at the army. The army is the impressive thing here. Allegedly. #ln:ch04_0002
+else:
+    eydis(mood=smile, lang=norse): I want to remember this. When I’m old and fat and toothless, I’ll tell my grandchildren I stood on this field. #ln:ch04_0003
+choice "Eydis is grinning at the whole Great Army as if it were a feast laid out for her.":
+    -> "“You? Old and fat? You’ll die in a shield-wall with a song in your mouth.”" { bond.eydis +1 } #ln:ch04_0004
+        eydis(mood=smile, lang=norse): Ha! That’s the kindest thing anyone’s ever said to me. Say it again at my funeral. #ln:ch04_0005
+        player(mood=smile, lang=norse): Only if you say something nice at mine. #ln:ch04_0006
+        eydis(mood=smile, lang=norse): I will. I’ll say “He was nearly as good as his sister.” They’ll weep. #ln:ch04_0007
+    -> "“Eight thousand men, and they all have to be fed. Somebody’s fields are going to burn for this.”" { folk +2; name +1 } #ln:ch04_0008
+        eydis(mood=neutral, lang=norse): Somebody’s fields always burn, brother. Better theirs than ours. #ln:ch04_0009
+        [stage: She says it lightly. Then she gives you a sideways look, the one she has been giving you more and more often since the spring.]
+        eydis(mood=neutral, lang=norse): You never used to say things like that. #ln:ch04_0010
+        think: I never used to know there was a sister on the other side of those fields. #ln:ch04_0011
+    -> "“If the Saxon king could see this, he’d be counting how many of us are drunk.”" #ln:ch04_0012
+        eydis(mood=smile, lang=norse): ...All of us. By tonight, all of us. #ln:ch04_0013
+        player(mood=smile, lang=norse): That’s what I mean. #ln:ch04_0014
+        eydis(mood=smile, lang=norse): Gods, you’re grim. Have some ale. Be grim tomorrow. #ln:ch04_0015
+if wynstan_joined:
+    [stage: Behind you, Wynstan stands at the edge of the meadow with his hands folded in his sleeves, looking up at the walls of Jorvik with an expression you have not seen on him before.]
+    if ch3_wynstan_collared:
+        [stage: The iron collar at his throat has rubbed the skin raw in the summer heat. He has stopped touching it. He has not stopped noticing it.]
+    wynstan(mood=sad, lang=english): Eoforwic. My mother brought me here when I was seven, to see the minster. The bells rang for the Assumption and I thought it was the sound God made when He was pleased. #ln:ch04_0016
+    [stage: He nods up at the city. Over the wall, the old stone minster stands above the rooftops. A Danish horse-trader has tethered a string of ponies to its door.]
+    wynstan(mood=neutral, lang=english): It’s still standing. I’ll give your people that. They burn everything else and leave the one building that might actually anger God. #ln:ch04_0017
+    choice "Wynstan is looking at the minster.":
+        -> "“The archbishop still says mass there. The jarls let him. It keeps the Saxons quiet.”" { trust.wynstan +1 } #ln:ch04_0018
+            wynstan(mood=smile, lang=english): Do they. Well. Christ preached under Roman occupation; I suppose an archbishop can manage under Danish. Though I imagine the Romans smelled better. #ln:ch04_0019
+            think: Jorvik is half Saxon still. Under the Danish jarls there are Saxon smiths, Saxon priests, Saxon whores and Saxon beggars. My two peoples, living in one city like a married couple who don’t speak. #ln:ch04_0020
+        -> "“Don’t get any ideas about sanctuary, monk.”" { army +2; trust.wynstan -1 } #ln:ch04_0021
+            wynstan(mood=neutral, lang=english): Sanctuary. In a church with a pony tied to the door. I wouldn’t dream of it. #ln:ch04_0022
+            [stage: He says it pleasantly. He does not look at you for some time afterwards.]
+        -> "(Say nothing. Let him look.)" #ln:ch04_0023
+            [stage: You let him look. After a while he crosses himself, small and quick, and turns back to the camp, and starts helping Asgeir with the cooking-pot as if nothing had happened.]
+if ( cenwulf_freed || cenwulf_bought ):
+    beat ch04_gate type=E minutes=1 systems=traversal
+    goto dlg_ch04_cenwulf_jorvik
+goto dlg_ch04_camp_menu
+
+=== dlg_ch04_cenwulf_jorvik
+[stage: place=jorvik, look=jorvik_thing, fx=smoke, cam=pan_left]
+[amb: crowd]
+[music: sorrow]
+[stage: In the afternoon you go up into the city for nails and pitch. The streets inside the Roman walls are a roaring trench of mud and people: Danish and Saxon, Frisian and Irish, all shouting prices at each other in four languages.]
+[stage: At the corner by the old gate, where the beggars sit with their bowls, a hand catches your sleeve. Thin fingers. Iron-hard.]
+cenwulf_old(mood=neutral, lang=english): Alms for a poor pilgrim, lord? A penny for the road to Rome? #ln:ch04_0024
+[stage: You look down. Under a pilgrim’s hood, a long grey beard, a gaunt face, a pair of eyes as sharp as a blade-edge. One of them winks.]
+cutscene cs_ch04_cenwulf_jorvik_1
+[stage: place=jorvik, look=jorvik_thing, fx=smoke, cam=drift]
+choice "Cenwulf holds up his bowl.":
+    -> "Drop in a silver penny." { silver -1; trust.cenwulf +1 } if silver >= 1 #ln:ch04_0025
+        [stage: You drop a penny in the bowl. It rings like a bell. Cenwulf bites it, out of long habit, and tucks it away.]
+        cenwulf_old(mood=smile, lang=english): Danish silver. Stamped with a sword on one side and a cross on the other. They don’t know what they believe either. #ln:ch04_0026
+    -> "Crouch down beside him without paying." #ln:ch04_0027
+        [stage: You crouch. Cenwulf sighs, theatrically, like any beggar cheated of his due.]
+        cenwulf_old(mood=smile, lang=english): Your father always paid. Even the beggars at Haldwick got bread on feast days. I’m only saying. #ln:ch04_0028
+player(mood=neutral, lang=english): You were going south. To find Father’s men. #ln:ch04_0029
+cenwulf_old(mood=neutral, lang=english): And I did. Some of them. Ecca and Ebba on the Tees. Beorhtel at the Wear-mouth ferry, who sat down in the mud and wept when I told him. I’ve a list in my head of eleven names, and every one of them pours out a cup for Eadwulf at Winterfylleth. #ln:ch04_0030
+cenwulf_old(mood=neutral, lang=english): Then I heard the war-arrow was going round. Every Dane north of the Humber coming to Jorvik for a Thing at midsummer. #ln:ch04_0031
+cenwulf_old(mood=angry, lang=english): Your Danes are deciding where to burn next, lad. Somebody in Wessex ought to know before the burning starts. So here I am, an old pilgrim with his bowl, listening. #ln:ch04_0032
+choice "Cenwulf is watching the street over the rim of his bowl.":
+    -> "“You’d warn Wessex? Against my own crew?”" { name -1 } #ln:ch04_0033
+        cenwulf_old(mood=neutral, lang=english): Your crew. Hm. #ln:ch04_0034
+        cenwulf_old(mood=neutral, lang=english): I’d warn a Saxon farmer that the Danes are coming to take his cows and his daughters. Same as I’d warn a Danish farmer, if the Saxons were coming for his. I’m too old for flags, Aldric. I count farms. #ln:ch04_0035
+        think: He’s not wrong. That’s the worst thing about Cenwulf. He’s hardly ever wrong. #ln:ch04_0036
+    -> "“Good. Someone should.”" { folk +3; name +1; trust.cenwulf +1 } #ln:ch04_0037
+        cenwulf_old(mood=smile, lang=english): Spoken like your father. He used to send riders up the coast to every village when he saw a dragon-ship. Said a lord who doesn’t warn his people is just a man with a big chair. #ln:ch04_0038
+        think: *Just a man with a big chair.* I wonder what Osric would say to that. #ln:ch04_0039
+    -> "“If Hrolf’s men see you, they’ll hang you from the gate.”" #ln:ch04_0040
+        cenwulf_old(mood=smile, lang=english): Hrolf’s men don’t look at beggars. Nobody looks at beggars. That’s the beauty of it. I’ve stood three feet from your scarred friend twice this week, and he’s never once looked down. #ln:ch04_0041
+        cenwulf_old(mood=neutral, lang=english): He went into the city yesterday without his bearskin. Plain cloak, no rings, no men. Hrolf Bone-Breaker, walking alone like a farmer come to market. Now that’s a thing I’d like to understand. #ln:ch04_0042
+        think: Hrolf, alone, without his men. Hrolf doesn’t go to the latrine without six men. #ln:ch04_0043
+cenwulf_old(mood=neutral, lang=english): If you’ve need of me, I sleep under the arch of the old Roman gate, with the beggars. Ask for the pilgrim with the bad knee. They’ll know. #ln:ch04_0044
+[stage: He holds up the bowl again, and in a high, cracked beggar’s whine, so that half the street can hear:]
+cenwulf_old(mood=smile, lang=english): God bless you, lord! God bless your generous heart! May your Danish gods be very slightly kinder to you than you deserve! #ln:ch04_0045
+[stage: A Danish carter passing by laughs, and throws the old man a crust. Cenwulf catches it in mid-air without looking.]
+{ set ch4_met_cenwulf_jorvik }
+think: A shield-man of Haldwick, begging at the gate of a Danish city, to spy on the Danes for the Saxons, and calling a Dane by a Saxon name. And the Dane is me. #ln:ch04_0046
+goto dlg_ch04_camp_menu
+
+=== dlg_ch04_camp_menu
+checkpoint ch04_cp_camp_menu
+[stage: place=jorvik, look=jorvik_thing, fx=smoke, cam=drift]
+[amb: crowd]
+[music: feast]
+choice "The afternoon before the Thing. The camp roars around you. The horn for the Thing will not blow until the sun touches the walls.":
+    -> "Walk the market with Wynstan." if ( wynstan_joined && !ch4_did_market ) #ln:ch04_0047
+        beat ch04_market type=E minutes=1 systems=traversal
+        goto dlg_ch04_market
+    -> "Find Sigtrygg among the jarls’ tents." if !ch4_did_sigtrygg #ln:ch04_0048
+        beat ch04_tent type=E minutes=1 systems=traversal
+        goto dlg_ch04_sigtrygg_tent
+    -> "Look for Eydis down by the river." if !ch4_did_eydis #ln:ch04_0049
+        beat ch04_river type=E minutes=1 systems=traversal
+        goto dlg_ch04_eydis_river
+    -> "Walk past Hrolf’s ships." if !ch4_did_hrolf #ln:ch04_0050
+        beat ch04_ships type=E minutes=1 systems=traversal
+        goto dlg_ch04_hrolf_ships
+    -> "The sun is on the walls. Go up to the Thing-field." #ln:ch04_0051
+        beat ch04_thing type=E minutes=1 systems=traversal
+        goto dlg_ch04_thing
+beat ch04_thing type=E minutes=1 systems=traversal
+goto dlg_ch04_thing
+
+=== dlg_ch04_market
+[stage: place=jorvik, look=jorvik_thing, fx=smoke, cam=pan_right]
+[amb: crowd]
+{ set ch4_did_market }
+[stage: The market runs along the river below the city wall: a quarter-mile of stalls and booths and blankets spread on the ground. Amber from the Baltic. Walrus ivory. Wine from the Rhine in sealed jars. Furs. Swords. Salt. People.]
+[stage: Wynstan walks beside you with the expression of a man touring the inside of a whale. Every few steps he stops to stare at something, and you have to go back for him.]
+wynstan(mood=shock, lang=english): Is that... is that a *chalice?* On a blanket? Next to a basket of eels? #ln:ch04_0052
+player(mood=neutral, lang=english): Probably from St. Aidan’s. Or Lindisfarne. Somebody’s always selling bits of Lindisfarne. #ln:ch04_0053
+wynstan(mood=neutral, lang=english): There can’t possibly be any of Lindisfarne left to sell. #ln:ch04_0054
+player(mood=smile, lang=english): There isn’t. That’s a cooking-cup with a cross scratched on it. The real ones went to Denmark years ago. #ln:ch04_0055
+wynstan(mood=shock, lang=english): You people have *forgers?* #ln:ch04_0056
+player(mood=smile, lang=english): We have Frisians. #ln:ch04_0057
+[stage: At the end of the row, under a striped awning, a Frisian trader with a forked beard and a fur hat in the middle of summer is laying out books on a board: two Gospels with their gold covers torn off, a broken reliquary, and a small, thick, battered psalter in a plain leather binding.]
+[stage: Wynstan stops dead. He makes a sound like a man who has stepped on a nail.]
+wynstan(mood=sad, lang=english): That’s Brother Aelfwine’s psalter. From the cloister at St. Cuthred’s. He copied it himself, every letter, over eleven winters. His hands shook so badly at the end that the last psalm goes downhill. #ln:ch04_0058
+[stage: He reaches out, and stops, and does not touch it. As if it were hot. As if it were a body.]
+wigbert_frisian(mood=smile, lang=norse): Ah! The monk knows quality! Very holy book, friend. Very old. Kills fleas. Cures the flux. Twelve pennies, and I am robbing myself. #ln:ch04_0059
+wynstan(mood=neutral, lang=english): What did he say? #ln:ch04_0060
+player(mood=neutral, lang=english): He says it cures the flux. #ln:ch04_0061
+wynstan(mood=angry, lang=english): It does not cure the flux. I can personally attest that it does not cure the flux. Brother Aelfwine died of the flux holding it. #ln:ch04_0062
+choice "Wynstan is staring at the psalter. The Frisian is staring at your purse.":
+    -> "Pay the twelve pennies. (Buy it for Wynstan.)" { church +5; set ch4_psalter_bought; silver -12; trust.wynstan +2 } requires silver >= 12 "Requires 12 silver" #ln:ch04_0063
+        [stage: You count twelve pennies onto the board. The Frisian sweeps them into his hat with the speed of long practice, and pushes the psalter across.]
+        [stage: You put it in Wynstan’s hands. He holds it against his chest with both arms, the way a man holds a child that has been lost in a crowd.]
+        wynstan(mood=sad, lang=english): I... thank you. That’s... I’d have to pray for a year to work off that kind of debt. And I don’t even know which god to address it to. #ln:ch04_0064
+        player(mood=smile, lang=english): Try both. One of them’s bound to be listening. #ln:ch04_0065
+        think: Twelve pennies for a book I can’t read, for a monk I took off a burning beach. Sigtrygg would call it bad trading. Father would have called it... I don’t know what Father would have called it. That’s the trouble. #ln:ch04_0066
+    -> "Tell the Frisian in Norse that the book is cursed. (Haggle.)" { set ch4_psalter_tricked; silver -3; trust.wynstan +1 } requires silver >= 3 "Requires 3 silver" #ln:ch04_0067
+        [stage: You lean in close over the board and lower your voice, in Norse, like a man passing on a confidence.]
+        player(mood=neutral, lang=norse): You know where that came from, friend? St. Cuthred’s. The monk who wrote it died cursing every hand that would ever touch it. That one there’s his brother. He’s been muttering the curse at you since we walked up. #ln:ch04_0068
+        wigbert_frisian(mood=shock, lang=norse): ...He has? #ln:ch04_0069
+        player(mood=neutral, lang=norse): Look at him. Look at his lips moving. #ln:ch04_0070
+        [stage: Wynstan, who has not understood one word, is in fact muttering under his breath. It is the Paternoster. It does not matter.]
+        wigbert_frisian(mood=shock, lang=norse): Three pennies. Three! Take it. Take it away. And tell him to stop! #ln:ch04_0071
+        [stage: You pay three pennies, and put the psalter in Wynstan’s hands, and walk him away before the Frisian can change his mind.]
+        wynstan(mood=neutral, lang=english): What did you say to him? He went white as a fish. #ln:ch04_0072
+        player(mood=smile, lang=english): I told him you were a holy man. #ln:ch04_0073
+        wynstan(mood=smile, lang=english): You lied, then. Thank God. #ln:ch04_0074
+        think: That’s the thing about two tongues. In one of them I can tell the truth, and in the other I can tell a Frisian anything I like. #ln:ch04_0075
+    -> "Walk on. You can’t buy back everything you burned." { set ch4_psalter_left; trust.wynstan -1 } #ln:ch04_0076
+        [stage: You walk on. After a moment, Wynstan follows you. He does not look back at the board. That is the worst of it.]
+        if monastery_burned:
+            wynstan(mood=sad, lang=english): No. You can’t. You’re quite right. There isn’t enough silver in Jorvik. #ln:ch04_0077
+            think: I burned the cloister where that book was written. I don’t get to be generous about it now. #ln:ch04_0078
+        else:
+            wynstan(mood=sad, lang=english): It’s only a book. It’s only a book. That’s what I’ll tell myself, and in about ten years I’ll believe it. #ln:ch04_0079
+[stage: Further along the river, past the fishwives, the market turns into the other market: the one with the ropes and the wooden platform. Saxon women from Mercia. Irish boys. A Pictish man with blue lines on his face, standing very straight.]
+[stage: Wynstan stops walking. You stop with him.]
+wynstan(mood=neutral, lang=english): Tell me honestly. When you walk past that, what do you feel? I’m not preaching. I genuinely want to know what it feels like from inside a Dane. #ln:ch04_0080
+choice "Wynstan is waiting for an honest answer.":
+    -> "“Nothing. I’ve walked past it all my life.”" { name -1 } #ln:ch04_0081
+        wynstan(mood=neutral, lang=english): Nothing. Hm. #ln:ch04_0082
+        player(mood=sad, lang=english): That’s what I tell myself. Then a Saxon woman cries in English, and I understand every word, and it’s not nothing any more. #ln:ch04_0083
+        wynstan(mood=neutral, lang=english): Ah. There it is. The trouble with being bilingual: you lose the right to say you didn’t understand. #ln:ch04_0084
+    -> "“Shame. And then I walk past it anyway.”" { name +1; trust.wynstan +1 } #ln:ch04_0085
+        wynstan(mood=neutral, lang=english): Well. Shame is the beginning of most of the useful things in the world. Penance. Reform. Very good poetry. #ln:ch04_0086
+        wynstan(mood=sad, lang=english): Walking past it anyway is the beginning of all the rest. #ln:ch04_0087
+    -> "“That every one of them was somebody’s Leofrun.”" { bond.leofrun +1; folk +3; name +1 } if knows_leofrun_alive #ln:ch04_0088
+        [stage: Wynstan looks at you. For once he has nothing clever to say.]
+        wynstan(mood=neutral, lang=english): Then you’re a better man than most of the abbots I’ve known. Don’t let it go to your head. The bar was very low. #ln:ch04_0089
+think: Two peoples in one city. The Saxons sell the Danes their bread. The Danes sell the Saxons their daughters. And I stand in the middle of the street understanding both of them. #ln:ch04_0090
+goto dlg_ch04_camp_menu
+
+=== dlg_ch04_sigtrygg_tent
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=zoom_in]
+[amb: fire]
+[music: sorrow]
+{ set ch4_did_sigtrygg }
+[stage: Sigtrygg’s tent is the plainest on the jarls’ row: grey wadmal on ash poles, a fire in front, a chest to sit on. He is sitting on it, sharpening his old axe with long, slow strokes, the way he does when he is thinking and does not want to be asked what about.]
+if has(thor_hammer):
+    [stage: He glances at the hammer at your throat, and the corner of his mouth moves.]
+    sigtrygg(mood=smile, lang=norse): You still wear it. Good. It’s seen eleven shield-walls. It’ll want a twelfth. #ln:ch04_0091
+if ch3_hammer_traded:
+    [stage: His father’s Thor’s hammer hangs at his own throat again. Neither of you looks at it. Both of you know exactly where it is.]
+sigtrygg(mood=neutral, lang=norse): Sit. You’re blocking my light. #ln:ch04_0092
+[stage: You sit on the grass. For a while there is only the scrape of the whetstone and the noise of the camp.]
+sigtrygg(mood=neutral, lang=norse): Hrolf has been going round the tents since dawn. A cask of ale here. A gold ring there. A word about how fat the West Saxon cows are, and how thin the West Saxon king. #ln:ch04_0093
+player(mood=neutral, lang=norse): And you? #ln:ch04_0094
+sigtrygg(mood=neutral, lang=norse): I’ve been sitting on this chest sharpening an axe that was sharp yesterday. #ln:ch04_0095
+choice "Sigtrygg tests the edge with his thumb.":
+    -> "“You don’t want this war.”" { bond.sigtrygg +1; set ch4_sigtrygg_asked_war } #ln:ch04_0096
+        sigtrygg(mood=neutral, lang=norse): I’m fifty-one years old. I’ve got land on the Ouse that grows the best barley in Northumbria and a hall that doesn’t leak. I’ve got a daughter who’ll be a jarl’s wife if she ever stops hitting men long enough to marry one. #ln:ch04_0097
+        sigtrygg(mood=neutral, lang=norse): And I’ve got a son. #ln:ch04_0098
+        [stage: He does not look up from the axe.]
+        sigtrygg(mood=sad, lang=norse): When I was young, I wanted every war. Now I count what I’d lose. That’s all getting old is, Ulfr. Learning to count. #ln:ch04_0099
+    -> "“Hrolf says Wessex is ripe.”" #ln:ch04_0100
+        sigtrygg(mood=neutral, lang=norse): Hrolf says a great many things. He said Mercia was ripe, and it was. He said East Anglia was ripe, and it was. #ln:ch04_0101
+        sigtrygg(mood=neutral, lang=norse): He said Wessex was ripe five years ago. I was there. We left half the army in the marshes, and the other half came home thin. #ln:ch04_0102
+        sigtrygg(mood=neutral, lang=norse): The West Saxons have a king who doesn’t run. That’s rarer than you’d think. Most kings run. #ln:ch04_0103
+    -> "“Whatever the Thing decides, I’ll be beside you.”" { bond.sigtrygg +1; kin +3 } #ln:ch04_0104
+        [stage: The whetstone stops.]
+        sigtrygg(mood=sad, lang=norse): I know you will. That’s what frightens me. #ln:ch04_0105
+        [stage: He starts sharpening again before you can ask him what he means.]
+sigtrygg(mood=neutral, lang=norse): Listen. Arnbjorn is a careful old fox. He’ll want to hear from men who’ve seen the Saxons up close. He may ask for you. #ln:ch04_0106
+player(mood=shock, lang=norse): For me? #ln:ch04_0107
+sigtrygg(mood=neutral, lang=norse): You speak their tongue. You’ve walked their churches. Every jarl on that field knows whose son you are and where you came from. Half of them think it makes you a spy. The other half think it makes you useful. #ln:ch04_0108
+sigtrygg(mood=neutral, lang=norse): If he asks, speak true. Don’t speak for me, and don’t speak for Hrolf. Speak for what you know. #ln:ch04_0109
+choice "Sigtrygg looks at you over the axe.":
+    -> "“What if what I know is that we’ll lose?”" #ln:ch04_0110
+        sigtrygg(mood=neutral, lang=norse): Then say so, and let them call you a coward. Cowards are the only men who ever come back from bad wars. #ln:ch04_0111
+        sigtrygg(mood=neutral, lang=norse): But say it well. A Thing doesn’t listen to truth. It listens to a good voice. #ln:ch04_0112
+    -> "“What if they don’t trust a Saxon to speak about Saxons?”" { name +1 } #ln:ch04_0113
+        sigtrygg(mood=angry, lang=norse): You’re not a Saxon. You’re my son. #ln:ch04_0114
+        [stage: He says it quickly. Too quickly. Then, more quietly:]
+        sigtrygg(mood=sad, lang=norse): You were a Saxon. Once. That’s a thing I gave you... or a thing I couldn’t take away. I’ve never been sure which. #ln:ch04_0115
+        think: Fifteen years and he’s never once said it like that. As if it were a wound he’d given me. Or one I’d given him. #ln:ch04_0116
+    -> "“I’ll speak for my father. Whichever one is asking.”" #ln:ch04_0117
+        [stage: Sigtrygg barks a laugh, and points the axe at you.]
+        sigtrygg(mood=smile, lang=norse): That’s a skald’s answer. Keep it for the Thing. They’ll love it, and none of them will understand it. #ln:ch04_0118
+[stage: As you get up to go, he speaks again, to the axe rather than to you.]
+sigtrygg(mood=neutral, lang=norse): And Ulfr. Stay away from Hrolf tonight. Whatever the Thing decides. Men get drunk after a Thing, and old quarrels come up out of the ale like eels. #ln:ch04_0119
+think: Stay away from Hrolf. He’s been telling me that since I was eight years old. He’s never once told me why. #ln:ch04_0120
+goto dlg_ch04_camp_menu
+
+=== dlg_ch04_eydis_river
+[stage: place=jorvik, look=jorvik_thing, fx=none, cam=pan_right]
+[amb: sea]
+[music: feast]
+{ set ch4_did_eydis }
+[stage: You find Eydis down on the shingle below the boats, with her painted shield face-up across her knees and a pot of paint beside her. Red, white and black: a great coiled serpent eating its own tail, that she has painted and repainted every spring since she was fifteen.]
+[stage: She has a smear of red across her cheekbone. She does not know. You are not going to tell her.]
+eydis(mood=smile, lang=norse): Don’t step on my brushes. I’ve only got two and one of them is a horse. #ln:ch04_0121
+player(mood=neutral, lang=norse): One of them is a horse? #ln:ch04_0122
+eydis(mood=smile, lang=norse): Horse-hair. Off Grani’s tail. She didn’t want to give it. I have the bruise. #ln:ch04_0123
+if sq_boar_done:
+    [stage: Beside her on the stones, wrapped in an oiled cloth, is the curved yellow tusk of the Hagwood boar. She has been using it to hold down the corner of a calf-skin with runes scratched on it in charcoal.]
+    eydis(mood=smile, lang=norse): Mother’s stone. Ragnhild Sharp-Tongue’s. I’ve been drawing the runes for it. The carver says I can have a goose on it if I pay for the goose separately. Geese are expensive, apparently. Runes are cheap. #ln:ch04_0124
+    eydis(mood=smile, lang=norse): She’d have hated it. She’d have hated it so much. It’s perfect. #ln:ch04_0125
+    think: She went into Hagwood for her mother. She came out with a tusk and a rune-stone, and something else she hasn’t got a word for yet. Nor have I. #ln:ch04_0126
+if eydis_romance:
+    [stage: She shifts along the shingle to make room. Not much room. Precisely enough room that you have to sit with your shoulder against hers.]
+    eydis(mood=smile, lang=norse): There. Now you can watch me work. That’s what men do, isn’t it? Sit very close and watch women work. #ln:ch04_0127
+    player(mood=smile, lang=norse): I could help. #ln:ch04_0128
+    eydis(mood=smile, lang=norse): You painted a wolf on your shield when you were fourteen and everyone thought it was a sheep. A drowned sheep. Sit. Watch. Admire. #ln:ch04_0129
+else:
+    [stage: You sit down beside her on the shingle. She goes on painting. The river slaps against the hulls.]
+choice "Eydis paints a careful white tooth on the serpent’s jaw.":
+    -> "“If we go into Wessex, stay close to me in the wall.”" { bond.eydis +1 } #ln:ch04_0130
+        eydis(mood=smile, lang=norse): Close to *you?* You mean you’ll stay close to me. I’m the one with the good shield. #ln:ch04_0131
+        player(mood=neutral, lang=norse): I mean it, Eydis. #ln:ch04_0132
+        [stage: The brush stops. She looks at you properly, and sees that you do.]
+        eydis(mood=neutral, lang=norse): I know you do. You’ve been strange since the spring, brother. Since the old man in the pen. You look at everything like you’re trying to remember where you put it down. #ln:ch04_0133
+        eydis(mood=smile, lang=norse): Fine. I’ll stay close. Somebody has to drag you out when you stop to think in the middle of a battle. #ln:ch04_0134
+    -> "Tell her about Leofrun. All of it." { bond.eydis +1; set ch4_eydis_told_leofrun } if knows_leofrun_alive #ln:ch04_0135
+        player(mood=neutral, lang=norse): My sister. Leofrun. She’s nineteen this year. She lives in my father’s hall, at my uncle’s table, in green silk. Everyone says how good he’s been to her. #ln:ch04_0136
+        player(mood=sad, lang=norse): I keep thinking: if she saw me now, in mail, with a Danish axe, in a Danish camp, deciding whether to burn Saxon farms... what would she see? #ln:ch04_0137
+        [stage: Eydis puts down her brush. She wipes her hands on her trousers, slowly, and thinks about it properly, which is one of the things you have always loved about her.]
+        eydis(mood=smile, lang=norse): She’d see her brother. Taller. Uglier. And she’d run at you and hit you for being dead for fifteen years without sending word. #ln:ch04_0138
+        eydis(mood=smile, lang=norse): That’s what I’d do. Sisters are all the same. #ln:ch04_0139
+        think: Two sisters. One who knows my name, one who knows my face. Neither of them knows both. #ln:ch04_0140
+    -> "“You’ve got paint on your face.”" #ln:ch04_0141
+        eydis(mood=neutral, lang=norse): I have not. #ln:ch04_0142
+        player(mood=smile, lang=norse): Right across your cheek. Red. Like a wound. #ln:ch04_0143
+        [stage: She scrubs at the wrong cheek. Then the right one. She makes it much, much worse.]
+        eydis(mood=neutral, lang=norse): Better? #ln:ch04_0144
+        player(mood=smile, lang=norse): You look like you’ve eaten a Saxon. #ln:ch04_0145
+        eydis(mood=smile, lang=norse): Good. I’ll leave it. It’ll frighten Hrolf’s boys at the Thing. #ln:ch04_0146
+if eydis_romance:
+    [stage: When you get up to go, she catches your wrist. She looks round once, quickly, at the boats, at the crews, at all the eyes of the Great Army. Then she pulls you down and kisses you, hard and quick, and lets you go.]
+    { set ch4_eydis_kissed }
+    eydis(mood=smile, lang=norse): For luck. At the Thing. Don’t say anything stupid. #ln:ch04_0147
+    think: She tastes of river-water and paint. Gods help me. Odin and Christ and all the saints help me. #ln:ch04_0148
+else:
+    eydis(mood=smile, lang=norse): Go on, then. Go and be thoughtful somewhere else. You’re putting me off my teeth. #ln:ch04_0149
+goto dlg_ch04_camp_menu
+
+=== dlg_ch04_hrolf_ships
+[stage: place=jorvik, look=jorvik_thing, fx=smoke, cam=pan_left]
+[amb: crowd]
+[music: tension]
+{ set ch4_did_hrolf }
+[stage: Hrolf’s ships lie along the best stretch of the river, below the old bridge, where the water is deep and the bank is firm: nine of them, black-hulled, with raven-heads on the stems. Nobody else was allowed to moor there. Nobody argued.]
+[stage: His men are everywhere: hard, quiet men with good mail and bad eyes, who look at Sigtrygg’s wolf-pelt mantle on your shoulders and then at your face and then, always, at your hands.]
+if bjarki_dead:
+    [stage: Three big men sitting on a sea-chest by the third ship stop talking when you pass. Bjarki’s brothers. They have his jaw. They have his shaved temples.]
+    if sq_feud_done:
+        [stage: The feud is settled by law. They know it and you know it. The eldest gives you one short nod, stiff as a board. The law says that is all he owes you, and he pays it exactly.]
+    else:
+        bjarki_brother(mood=angry, lang=norse): Walk carefully, Saxon. The river’s deep here. Men fall in. #ln:ch04_0150
+        think: Bjarki’s blood is still on the ground between us. The law hasn’t settled it, and neither have they. #ln:ch04_0151
+if bjarki_spared:
+    [stage: Bjarki sits on the gunwale of his uncle’s ship, mending a sail. A thin white line runs from his ear to his jaw, where your blade kissed him on the holmgang cloak. When he sees you, he stands up, and does not know what to do with his hands.]
+    bjarki(mood=neutral, lang=norse): Ulfr. #ln:ch04_0152
+    player(mood=neutral, lang=norse): Bjarki. #ln:ch04_0153
+    bjarki(mood=angry, lang=norse): ...My uncle says I owe you my life. He says it every day, at every meal, in front of everyone. I’d like to say that I’m grateful. #ln:ch04_0154
+    bjarki(mood=angry, lang=norse): I’m going to sit down now. #ln:ch04_0155
+    [stage: He sits down.]
+if lost_to_bjarki:
+    [stage: Bjarki is holding court on the bank with a cup in his hand, telling a ring of young warriors how he beat Sigtrygg’s Saxon on the cloak at Yule. He sees you, and raises the cup.]
+    bjarki(mood=smile, lang=norse): Here he is! Lads, here he is! The only man I ever beat who thanked me for it afterwards! #ln:ch04_0156
+    if yielded_to_bjarki:
+        think: I let him win to keep the peace between Sigtrygg and Hrolf. Some days it seems like the cleverest thing I ever did. Today isn’t one of those days. #ln:ch04_0157
+    else:
+        think: He beat me fairly. I hate that more than if he’d cheated. #ln:ch04_0158
+[stage: Hrolf himself is sitting on a barrel at the foot of his own gangplank, in his bearskin, in the full heat of midsummer, watching a thrall caulk the seam of his ship. He sees you before you see him. He always does.]
+hrolf(mood=neutral, lang=norse): Sigtrygg’s son. Come to count my ships? There are nine. There were ten. The tenth sank off Frisia with forty men. I think about them every day. #ln:ch04_0159
+[stage: He does not look as if he thinks about them every day. He looks as if he thinks about nothing at all, very carefully.]
+choice "Hrolf Bone-Breaker is waiting for you to say something.":
+    -> "“Good ships. The Army is lucky to have them.” (Respectful.)" { army +3; set ch4_hrolf_greeted } #ln:ch04_0160
+        hrolf(mood=smile, lang=norse): Lucky. Yes. The Army is lucky in a great many things. Lucky to have me. Lucky to have Sigtrygg. Lucky to have a Saxon who speaks such good Norse. #ln:ch04_0161
+        hrolf(mood=smile, lang=norse): You’ll speak tonight, they say. If Arnbjorn asks. I look forward to it. I like to hear what the Saxons think of us. It’s like hearing what the sheep think of the wolf. #ln:ch04_0162
+    -> "“I came to look at the river, not at you.” (Cold.)" { army -2; set ch4_hrolf_cold; kin +2 } #ln:ch04_0163
+        [stage: Hrolf’s men go quiet. Hrolf does not. He smiles, very slowly, with the side of his face that the scar has not pulled tight.]
+        hrolf(mood=smile, lang=norse): Of course. The river. Rivers are beautiful. Rivers go everywhere. North to Haldwick, even, if you follow them far enough. #ln:ch04_0164
+        [stage: He lets that hang in the air between you like a smell.]
+        think: *Haldwick.* He said it on purpose. He wanted to see my face when he said it. #ln:ch04_0165
+    -> "(Say nothing. Meet his eye and hold it.)" #ln:ch04_0166
+        [stage: You hold his eye. One good eye, black and flat as a river stone; one ruined one, milky, crossed by the old scar. You have looked at that face in nightmares every year of your life.]
+        [stage: He holds yours. For a long time. Then he laughs, softly, through his nose.]
+        hrolf(mood=smile, lang=norse): Wolf’s eyes. Sigtrygg always said so. I always thought they looked more like a dog’s. #ln:ch04_0167
+[stage: As you turn to go, a Saxon boy of ten or so comes trotting along the bank with a basket of bread on his head: a baker’s boy from the city, nothing more. He sets the basket down at Hrolf’s feet.]
+[stage: Hrolf reaches into the basket without looking and takes out not a loaf, but a fold of something, small and pale, like a scrap of parchment. It is in his sleeve before you can be sure you saw it. The boy is gone with a silver penny in his fist.]
+choice "A baker’s boy. A scrap of parchment. A silver penny.":
+    -> "Pretend you saw nothing." { set ch4_saw_messenger } #ln:ch04_0168
+        think: Hrolf can’t read. Nobody on these ships can read. So who’s sending Hrolf Bone-Breaker letters? And who reads them to him? #ln:ch04_0169
+    -> "Follow the baker’s boy into the city." { set ch4_saw_messenger } #ln:ch04_0170
+        [stage: You follow the boy up through the water-gate and into the stinking lanes. He is quick, and he knows the city, and in the crush of the fish-market you lose him altogether.]
+        [stage: But not before you see him duck into an alley behind the old minster, where a man in a good blue Saxon cloak is waiting. The man gives the boy a second penny, and turns away. You catch nothing of him but a well-cut cloak and a Northumbrian accent.]
+        saxon_villager(mood=neutral, lang=english): ...and tell nobody, or the Danes will eat you. Go on. #ln:ch04_0171
+        think: A Saxon lord’s servant, in Jorvik, sending notes to Hrolf in a bread-basket. Which Saxon lord sends notes to the man who killed my father? #ln:ch04_0172
+goto dlg_ch04_camp_menu
+
+=== dlg_ch04_thing
+checkpoint ch04_cp_thing
+[stage: place=jorvik, look=jorvik_thing, fx=smoke, cam=zoom_out]
+[amb: crowd]
+[music: ritual]
+cutscene cs_ch04_thing_1
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+{ codex arnbjorn }
+arnbjorn(mood=smile, lang=norse): Here is the question. You know it already, but the law says I must say it, and Ottar is watching me like a hawk watches a vole. #ln:ch04_0173
+[stage: A ripple of laughter. Ottar the Law-Speaker does not laugh.]
+arnbjorn(mood=neutral, lang=norse): Shall the Great Army take the war-arrow south this summer, across the Thames, into the land of the West Saxons? Or shall we sow, and reap, and sit fat in Northumbria, and wait another year? #ln:ch04_0174
+arnbjorn(mood=smile, lang=norse): Speak, those who would speak. And be short. I am old, and I may die before you finish. #ln:ch04_0175
+[stage: Before the laughter has died, a huge figure in a bearskin is already walking to the stone. Men step out of his way without being asked.]
+[sfx: drum]
+hrolf(mood=neutral, lang=norse): I’ll be short, Arnbjorn. I’m always short. Long speeches are for men who aren’t sure. #ln:ch04_0176
+hrolf(mood=neutral, lang=norse): Wessex is fat and its king is a priest. #ln:ch04_0177
+[stage: He lets that sit. A few men laugh. Most of them wait. Hrolf knows how to make men wait.]
+hrolf(mood=neutral, lang=norse): He prays three times a day. He fasts on Fridays. He has monks in his hall writing books about how God loves him. While he prays, his thegns get fat, and his fields get fat, and his churches get fat with silver from the whole of the south. #ln:ch04_0178
+hrolf(mood=angry, lang=norse): Every summer we wait, he builds another wall. Another burh. Another place for his priests to hide behind. Wait five years and there will be a wall at every ford from the Thames to the sea, and our sons will ask us why we were too fat to take it when it was open. #ln:ch04_0179
+hrolf(mood=neutral, lang=norse): Mercia knelt. East Anglia knelt. Northumbria knelt. #ln:ch04_0180
+[stage: He does not look at you when he says *Northumbria*. Everyone else does.]
+hrolf(mood=neutral, lang=norse): Wessex is the last. Take it, and the whole island is ours from the Picts to the sea. Leave it, and one day it comes north and takes back everything you own. I’m done. #ln:ch04_0181
+cutscene cs_ch04_thing_2
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+if bjarki_spared:
+    [stage: Behind Hrolf, at his shoulder, Bjarki stands with his arms folded and the white scar from your blade showing pale on his jaw. He does not cheer. He looks at the ground. Every man on the field knows why.]
+if lost_to_bjarki:
+    [stage: Behind Hrolf, Bjarki is cheering louder than anyone, banging his axe on his shield. When he catches your eye across the field, he grins and mimes a man kneeling on a cloak.]
+if bjarki_dead:
+    [stage: Behind Hrolf stand Bjarki’s three brothers, big and silent. There is a space between them, at Hrolf’s right shoulder, where a fourth man should be standing. Nobody fills it.]
+    hrolf(mood=neutral, lang=norse): My sister’s son would have stood here today. He was killed on a cloak by a man who should never have been allowed to hold a sword in a Danish hall. But that’s a quarrel for another day. #ln:ch04_0182
+    think: He said it to the whole Thing, and he never once looked at me. He didn’t need to. Eight thousand men did it for him. #ln:ch04_0183
+[stage: When the noise has died down, a thick-set greybeard in a farmer’s smock over his mail pushes forward to the stone. His beard is the colour of ripe straw.]
+hauk_barley_beard(mood=neutral, lang=norse): I’m Hauk. They call me Barley-Beard. Some of you have eaten my bread. #ln:ch04_0184
+hauk_barley_beard(mood=neutral, lang=norse): Seven years ago I came over with the Army and I took three hundred acres on the Derwent. My sons were born on it. My wife is buried in it. My Saxon neighbours sell me their wool and buy my barley, and twice now they have helped me get the harvest in, and I them. #ln:ch04_0185
+hauk_barley_beard(mood=neutral, lang=norse): I don’t want Wessex. I want rain in May and sun in August. That’s all. #ln:ch04_0186
+[stage: He is jeered back into the crowd. Somebody throws a crust of bread at him. It bounces off his helmet. He picks it up and eats it, with great dignity.]
+[stage: Then Sigtrygg walks to the stone.]
+[stage: He does not hurry. He never does. The noise does not stop for him the way it stopped for Hrolf; it fades, slowly, unevenly, the way a fire dies down. Men listen to Sigtrygg the Grey because they have stood next to him in a wall. That is a different kind of listening.]
+sigtrygg(mood=neutral, lang=norse): I was in Wessex five years ago. Some of you were with me. Some of you are still there, in the marshes, under the reeds. #ln:ch04_0187
+sigtrygg(mood=neutral, lang=norse): Hrolf says the West Saxon king is a priest. Maybe he is. I fought his fyrd at a river with no name, and they did not fight like priests. They stood. We came at them three times and three times they stood, and the third time it was us that ran. #ln:ch04_0188
+sigtrygg(mood=neutral, lang=norse): We have land now. Barley. Sheep. Halls. Sons. I’m not saying no. I’m saying count the cost before you pay it. A man who buys a horse without looking at its teeth deserves the horse he gets. #ln:ch04_0189
+[stage: A murmur, not a roar. Some heads nod. More of them shake.]
+hrolf(mood=smile, lang=norse): The Grey has grown careful in his old age. It happens. Too much barley. Too many Saxons in his house. #ln:ch04_0190
+[stage: Laughter, and this time it is loud, and this time eight thousand heads turn to look at one man standing behind Sigtrygg’s banner, in a wolf-pelt mantle, with a scar on his palm. You.]
+think: *Too many Saxons in his house.* He means me. Every man on this field knows he means me. #ln:ch04_0191
+[stage: Arnbjorn raises one gold-heavy arm. The laughter stops.]
+arnbjorn(mood=neutral, lang=norse): Hrolf is right about one thing. There is a Saxon in Sigtrygg’s house. Ulfr Sigtryggsson. Come here, boy. #ln:ch04_0192
+[stage: The crowd opens in front of you like water round a ship’s stem.]
+arnbjorn(mood=neutral, lang=norse): You speak their tongue. You’ve walked in their churches with an axe and come out again. You know their farmers and their monks better than any man on this field. I don’t want a skald’s song. I want to know what the Saxons are. #ln:ch04_0193
+arnbjorn(mood=neutral, lang=norse): Come to the stone and tell us. #ln:ch04_0194
+goto dlg_ch04_debate
+
+=== dlg_ch04_debate
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=zoom_in]
+[music: tension]
+cutscene cs_ch04_debate_1
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+if ( has(thor_hammer) && has(wooden_cross) ):
+    think: Thor’s hammer and a monk’s cross, both under my shirt, knocking together every time I breathe. If anyone here saw the cross they’d have me off this field on the end of a spear. #ln:ch04_0195
+think: What are the Saxons? I’m one of them. I’m the thing they’ve asked me to describe. #ln:ch04_0196
+choice "Arnbjorn waits. The whole Thing waits. How do you begin?":
+    -> "“Wessex can be taken. I’ll tell you how.”" { set ch4_open_war } #ln:ch04_0197
+        player(mood=neutral, lang=norse): Wessex can be taken. I’ve fought Saxons since I was sixteen. I’ve stood in their churches and their halls. I know how they fight and I know how they think. And I’ll tell you how it can be done. #ln:ch04_0198
+        [stage: A roar of approval from Hrolf’s side of the field. Hrolf himself does not move. But his good eye narrows, very slightly, as if a dog he had been sure of had done something unexpected.]
+    -> "“Wessex will cost more than it pays.”" { set ch4_open_peace } #ln:ch04_0199
+        player(mood=neutral, lang=norse): Wessex will cost more than it pays. I don’t say that because I’m afraid. I say it because I’ve counted. #ln:ch04_0200
+        [stage: Jeers from Hrolf’s ships. Somebody shouts *Saxon!* and somebody else shouts *Let him speak!*, and the two shouts tangle together and die.]
+        arnbjorn(mood=neutral, lang=norse): Peace in the bands. He has the stone. Go on, boy. #ln:ch04_0201
+    -> "“I’ll tell you what I know. You weigh it.”" { set ch4_open_facts } #ln:ch04_0202
+        player(mood=neutral, lang=norse): Arnbjorn asked what the Saxons are. I’ll tell you what I know, and nothing more. You’re the Thing. You weigh it. #ln:ch04_0203
+        arnbjorn(mood=smile, lang=norse): Ha. A man who doesn’t tell me what to think. I’d almost forgotten what one looked like. Go on. #ln:ch04_0204
+    -> "“My father has spoken for our house. I have nothing to add.”" #ln:ch04_0205
+        goto dlg_ch04_silent
+if ch4_open_war:
+    choice "What do you tell them? (Build your argument for war.)":
+        -> "Strike before the harvest. The fyrd are farmers." { army +3; set ch4_spoke_harvest } #ln:ch04_0206
+            player(mood=neutral, lang=norse): The West Saxon fyrd is not an army. It’s farmers with spears. Good farmers, and brave. But when the barley turns gold, every one of them goes home, because if he doesn’t, his children starve in the winter. #ln:ch04_0207
+            player(mood=neutral, lang=norse): Strike in late summer, before the harvest is in, and the king has to choose: hold his fyrd in the field and let the crops rot, or send them home and fight us with his thegns alone. Either way, he loses something. #ln:ch04_0208
+            [stage: There is a pause. Then Arnbjorn nods, slowly, the way a man nods at a fair price.]
+            arnbjorn(mood=neutral, lang=norse): That’s true. I’d forgotten that. I’ve been a farmer too long. #ln:ch04_0209
+            think: Every word of that is true. And every word of it is a way to make Saxon children go hungry. I said it well. #ln:ch04_0210
+        -> "Their lords quarrel. Some would sell their own king for silver." { army +2; set ch4_hinted_traitors } #ln:ch04_0211
+            player(mood=neutral, lang=norse): The Saxons have one king in Wessex, but under him there are a hundred lords, and they hate each other more than they hate us. Every Saxon lord wants his neighbour’s land. #ln:ch04_0212
+            player(mood=angry, lang=norse): I’ve seen it. There are Saxon lords who’d open a gate to the Danes for the right price, if it meant their brother’s hall came to them after. #ln:ch04_0213
+            [stage: Something goes across the field like a breath of cold air. Men laugh, and nod; they have all bought a Saxon or two in their time.]
+            [stage: But at the edge of the ring, Hrolf has gone very still. He is not laughing. He is looking at you the way a man looks at a stone in the road he has not noticed before, and wonders how long it has been there.]
+            think: Why did I say that? *Their brother’s hall.* It came out of my mouth before I knew it was there. And Hrolf heard it. #ln:ch04_0214
+        -> "Their churches are stuffed with gold. I’ve seen inside them." { army +5; church -5; set ch4_promised_gold } #ln:ch04_0215
+            player(mood=neutral, lang=norse): Their churches. St. Cuthred’s was a poor house on a poor coast, and we took enough silver out of it to fill a ship. In Wessex the churches are rich. Gold on the altars. Gold on the books. Gold on the bones of their dead saints. #ln:ch04_0216
+            [stage: That gets the loudest cheer you have ever had in your life. Men bang their shields. Somebody starts a chant.]
+            if wynstan_joined:
+                [stage: At the very back of the crowd, outside the peace-bands, a small figure in a brown habit turns and walks away, and does not look back.]
+                think: Wynstan didn’t understand a word. He didn’t need to. He heard the cheer, and he heard *St. Cuthred’s* in the middle of it. #ln:ch04_0217
+if ch4_open_peace:
+    choice "What do you tell them? (Build your argument against war.)":
+        -> "A Saxon defending his own hearth fights like three men." { set ch4_spoke_hearth; kin +2 } #ln:ch04_0218
+            player(mood=neutral, lang=norse): In a raid, a Saxon runs. He’s a farmer and he’s surprised and he runs, and you think: these people are sheep. I thought it too. #ln:ch04_0219
+            player(mood=angry, lang=norse): But stand in front of a Saxon with his own wife and children behind him, in his own field, and he won’t run. He’ll die. He’ll die slowly and badly with your axe in him, and he’ll take your foot off on the way down. #ln:ch04_0220
+            if killed_saxon_boy:
+                think: I killed a boy on a farm in Mercia when I was sixteen. He begged in English and I killed him. He wasn’t defending anything. He just wanted to live. I don’t say that part. #ln:ch04_0221
+            if spared_saxon_boy:
+                think: I let a boy go on a farm in Mercia when I was sixteen. He ran. If he’s alive, he’s twenty-four now, with a spear and a field. He’ll be in that fyrd. #ln:ch04_0222
+            player(mood=neutral, lang=norse): In Wessex, every field is his field. Sigtrygg told you. They stood three times. #ln:ch04_0223
+            [stage: Sigtrygg’s crews bang their shields. They are not many. They are very loud.]
+        -> "Their king has built burhs. Every wall is a summer lost." { army -2; set ch4_spoke_burhs; kin +2 } #ln:ch04_0224
+            player(mood=neutral, lang=norse): Hrolf’s right about one thing. The West Saxon king builds walls. A burh at every river, a day’s march apart. Earth banks, timber, ditches. Every man in the shire owes days to dig them. #ln:ch04_0225
+            player(mood=neutral, lang=norse): We are good at many things. We are not good at walls. You can’t row a ship up a rampart. Every burh is a siege, and every siege is a summer, and while you sit in the mud outside it, his fyrd comes and burns your camp. #ln:ch04_0226
+            player(mood=neutral, lang=norse): Hrolf says take Wessex before the walls are built. I’m telling you they’re already built. #ln:ch04_0227
+            arnbjorn(mood=neutral, lang=norse): How do you know that? #ln:ch04_0228
+            player(mood=neutral, lang=norse): Because the Saxons talk. And I listen. #ln:ch04_0229
+            [stage: Arnbjorn looks at you for a long moment. Then he looks at Hrolf. Then he says nothing at all, which from Arnbjorn is a whole speech.]
+        -> "We have land here. The Saxons here are becoming our neighbours." { army -3; set ch4_spoke_neighbours; folk +5 } #ln:ch04_0230
+            player(mood=neutral, lang=norse): Hauk Barley-Beard got a crust thrown at his head. But Hauk is right. We came here to take land. We have taken it. Every man who dies in Wessex is a farm in Northumbria with no one to plough it. #ln:ch04_0231
+            player(mood=neutral, lang=norse): The Saxons in Jorvik sell us bread. The Saxons on the Derwent help Hauk get his harvest in. In twenty years their children and ours will be the same people, speaking a tongue that’s half of each. I’ve heard it starting already. #ln:ch04_0232
+            [stage: Jeers. Laughter. But under it, here and there, an old warrior with a farm and a Saxon wife looks down at his boots and does not jeer.]
+            hauk_barley_beard(mood=smile, lang=norse): Hear him! HEAR him! That’s what I said, but with more words! #ln:ch04_0233
+            think: Half of each. Like me. That’s what I really said. I wonder if anyone heard it. #ln:ch04_0234
+if ch4_open_facts:
+    choice "What do you tell them? (Tell them what you know.)":
+        -> "The fyrd is slow to gather. But it always gathers." { set ch4_spoke_harvest } #ln:ch04_0235
+            player(mood=neutral, lang=norse): The West Saxon fyrd is farmers. When the king calls, it takes them ten days to come. That’s ten days in which we can do anything we like. #ln:ch04_0236
+            player(mood=neutral, lang=norse): But they always come. In my whole life I have never seen a Saxon shire refuse its king. Strike fast, and you’ll win the first month. After that, you’re fighting all of them. #ln:ch04_0237
+            arnbjorn(mood=smile, lang=norse): Good. That’s two answers in one. Hrolf will hear the first half and Sigtrygg will hear the second. #ln:ch04_0238
+        -> "Their king doesn’t run. Their lords might." { set ch4_hinted_traitors } #ln:ch04_0239
+            player(mood=neutral, lang=norse): The West Saxon king doesn’t run. Every man who’s fought him says so. But his lords are men like any lords: they want land, and they want their brothers’ land more. #ln:ch04_0240
+            player(mood=angry, lang=norse): A Saxon lord will sell you a gate if you pay him in the right coin. I’ve seen it happen. Wessex won’t fall to an army. It will fall to a Saxon. #ln:ch04_0241
+            [stage: A thoughtful silence. And at the edge of the ring, Hrolf has stopped smiling.]
+            think: *I’ve seen it happen.* Why did I say that? I was eight. I was under a table. And Hrolf is looking at me now like he’s just remembered the table. #ln:ch04_0242
+        -> "They pray. Then they fight. Don’t mistake one for the other." { church +3; set ch4_spoke_hearth } #ln:ch04_0243
+            player(mood=neutral, lang=norse): Hrolf says the king is a priest. The Saxons pray before battle, every one of them, on their knees in the mud. I’ve watched them through the fog across a river and laughed. #ln:ch04_0244
+            player(mood=neutral, lang=norse): And then they got up off their knees, and came across the river, and I stopped laughing. A man who thinks God is standing behind him doesn’t step back. Don’t mistake their praying for weakness. It’s the opposite. #ln:ch04_0245
+            [stage: Some of the old men nod. Some of them were at the river. The young ones laugh, because the young ones always laugh.]
+[stage: Before you can go on, a voice cuts across the field. Not loud. It does not need to be loud.]
+hrolf(mood=neutral, lang=norse): A question for the Saxon, Arnbjorn. The law lets me ask it. #ln:ch04_0246
+arnbjorn(mood=neutral, lang=norse): ...Ask. #ln:ch04_0247
+hrolf(mood=smile, lang=norse): He tells us what the Saxons are. Good. Very useful. But when the walls meet in Wessex, and the Saxons are singing their hymns across the shields, in his mother’s tongue... #ln:ch04_0248
+hrolf(mood=neutral, lang=norse): Which side of the shields will he be standing on? #ln:ch04_0249
+cutscene cs_ch04_debate_2
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+choice "Which side of the shields will you be standing on?":
+    -> "“Beside Sigtrygg the Grey. Where I have stood since I was sixteen.”" { set ch4_stood_with_sigtrygg; kin +5 } #ln:ch04_0250
+        player(mood=neutral, lang=norse): Beside Sigtrygg the Grey, who took me out of the fire and put a sword in my hand. Where I’ve stood since I was sixteen. Where I’ll stand until one of us is in the ground. #ln:ch04_0251
+        [stage: Sigtrygg’s crews roar. Behind his banner, Sigtrygg does not move at all. But you see his hand close on the shaft of the banner-pole until his knuckles go white.]
+        hrolf(mood=smile, lang=norse): Beside Sigtrygg. Hm. Not in the Army’s wall. In Sigtrygg’s. #ln:ch04_0252
+        hrolf(mood=neutral, lang=norse): I’ll remember that. #ln:ch04_0253
+    -> "“In the Army’s wall. Ask any man who’s stood beside me.”" { army +5; set ch4_stood_with_army } #ln:ch04_0254
+        player(mood=angry, lang=norse): In the Army’s wall. Where I have always stood. I’ve been in eleven walls since I was sixteen, Hrolf. Ask any man who stood beside me in them which way I was facing. #ln:ch04_0255
+        [stage: A few voices from the crowd. Then more. Men you have rowed with. Men you have dragged out of rivers.]
+        svein_red_shield(mood=smile, lang=norse): He was beside me at the Trent! He faced the right way! I checked! #ln:ch04_0256
+        [stage: Laughter. Even some of Hrolf’s men laugh. Hrolf does not.]
+        hrolf(mood=smile, lang=norse): Good. Then he won’t mind standing in the Army’s wall in Wessex. Next to my men. Where we can all see which way he faces. #ln:ch04_0257
+        think: That was a trap, and I walked straight into it with both feet. #ln:ch04_0258
+    -> "“Why so eager to know, Hrolf? A man worried about who’s behind him usually has a reason.”" { army -5; set ch4_turned_on_hrolf; kin +3 } #ln:ch04_0259
+        player(mood=angry, lang=norse): Why so eager to know, Hrolf? In my experience, a man who keeps asking who’s standing behind him has usually done something to deserve a knife there. #ln:ch04_0260
+        cutscene cs_ch04_debate_3
+        [stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+        hrolf(mood=smile, lang=norse): The Saxon has a tongue. Sigtrygg taught him to use it. I wonder what else Sigtrygg taught him. #ln:ch04_0261
+        think: That was stupid. That was so stupid. And it felt like drinking cold water after a long march. #ln:ch04_0262
+    -> "“Ask Bjarki where I stand. Oh. You can’t.”" { army +3; set ch4_turned_on_hrolf; kin -2 } if bjarki_dead #ln:ch04_0263
+        player(mood=angry, lang=norse): You want to know where I stand? Ask your sister’s son. He found out on the holmgang cloak at Yule. #ln:ch04_0264
+        player(mood=angry, lang=norse): Oh. That’s right. You can’t. #ln:ch04_0265
+        cutscene cs_ch04_debate_4
+        [stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+        [stage: The hard men of the Army bang their shields for you, because it was a cruel thing and a brave thing, and the Army loves both. Sigtrygg’s crews do not bang their shields at all.]
+        think: Eydis isn’t cheering. She’s looking at me like she doesn’t know who I am. Neither do I, right now. #ln:ch04_0266
+    -> "“Ask Bjarki. I stood over him with a blade, and let him walk away.”" { set ch4_stood_with_sigtrygg; kin +3 } if bjarki_spared #ln:ch04_0267
+        player(mood=neutral, lang=norse): Ask Bjarki. He’s standing right behind you. I stood over him at Yule with a blade at his throat, and the law gave him to me, and I let him walk away. #ln:ch04_0268
+        player(mood=neutral, lang=norse): That’s where I stand, Hrolf. Over your nephew. Being merciful. #ln:ch04_0269
+        [stage: Every head turns to Bjarki. Bjarki goes the colour of a boiled crab. Hrolf’s face does not change at all, which is how you know you have hurt him.]
+        hrolf(mood=neutral, lang=norse): Merciful. Yes. That’s a Saxon word. We don’t have one for it. #ln:ch04_0270
+arnbjorn(mood=neutral, lang=norse): Enough. You have the stone, Ulfr Sigtryggsson. Finish it. What do you say to the Thing? #ln:ch04_0271
+choice "This is the last thing you will say at the stone. What does Sigtrygg’s son tell the Great Army?":
+    -> "“Send the war-arrow south.” (Argue for war.)" { army +10; set argued_for_war } #ln:ch04_0272
+        player(mood=neutral, lang=norse): So I say: send the war-arrow south. If Wessex has to be fought, fight it now, while it’s still learning to build walls, and fight it hard, and fight it before the harvest. #ln:ch04_0273
+        if ch4_open_peace:
+            [stage: A confused roar. You began by counting the cost and ended by paying it. Hrolf throws back his head and laughs.]
+            hrolf(mood=smile, lang=norse): He changes sides in the middle of a speech! A true Saxon! #ln:ch04_0274
+            think: I started out saying what I believed, and ended up saying what they wanted. I felt the field pulling at me like a tide, and I let it. #ln:ch04_0275
+        else:
+            [stage: The roar comes up off the field and hits you like a wave. Men you do not know are shouting your name. *Ulfr! Ulfr!* The Danish name. Your name.]
+            think: They’re cheering. For me. For the Saxon who told them how to beat the Saxons. It feels like mead and it feels like poison, both at once. #ln:ch04_0276
+        { name -1 }
+    -> "“Keep the arrow in its quiver this summer.” (Argue against war.)" { army -10; set argued_against_war; kin +5 } #ln:ch04_0277
+        player(mood=neutral, lang=norse): So I say: keep the arrow in its quiver this summer. Get the harvest in. Build halls, not graves. Wessex will still be there next year, and so will we, which is more than I can promise if we go. #ln:ch04_0278
+        if ch4_open_war:
+            [stage: A stunned silence. You began by telling them how to win and ended by telling them not to try. Somebody laughs uncertainly, and stops.]
+            hrolf(mood=smile, lang=norse): He sharpens the axe and then won’t swing it. Is that how Saxons fight? It explains a great deal. #ln:ch04_0279
+            think: I told them how it could be done. Then I looked at their faces while they listened, and I saw farms burning in every one of them. #ln:ch04_0280
+        else:
+            [stage: Jeers, mostly. Hrolf’s side of the field howls. But under the howling there is another sound: Sigtrygg’s crews, and Hauk’s settlers, and old men with Saxon wives, banging their shields. More of them than you expected.]
+            think: Not enough. It’s never going to be enough. But they heard it. Somebody had to say it out loud. #ln:ch04_0281
+        { name +1 }
+    -> "“I’ve said what I know. The rest is for jarls to weigh.” (Take no side.)" { set ch4_thing_silent } #ln:ch04_0282
+        player(mood=neutral, lang=norse): I’ve told you what I know. I’m not a jarl. I’m a man who speaks two tongues. The rest is for you to weigh. #ln:ch04_0283
+        arnbjorn(mood=neutral, lang=norse): Hm. A careful answer. Your father’s son. #ln:ch04_0284
+        hrolf(mood=smile, lang=norse): Which father? #ln:ch04_0285
+        [stage: A few men laugh. Most do not understand the joke. You do. So does Sigtrygg.]
+        think: *Which father.* He’s never said it out loud before. In front of everyone. Like he’s testing whether the ice will hold. #ln:ch04_0286
+[stage: You walk back to Sigtrygg’s banner. Thirty paces. It feels like a mile again, but in the other direction.]
+goto dlg_ch04_vote
+
+=== dlg_ch04_silent
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+{ set ch4_thing_silent }
+player(mood=neutral, lang=norse): My father has spoken for our house. I have nothing to add to what Sigtrygg the Grey has said. #ln:ch04_0287
+[stage: A murmur goes round the field: half surprise, half contempt. Arnbjorn raises his white eyebrows.]
+arnbjorn(mood=neutral, lang=norse): A man who won’t speak at a Thing either has nothing to say, or too much. I wonder which you are. #ln:ch04_0288
+hrolf(mood=smile, lang=norse): The pup’s lost his tongue. Perhaps he left it at Haldwick. #ln:ch04_0289
+[stage: Laughter, from Hrolf’s ships. And from no one else. Most of the field does not know what Haldwick is. The ones who do have gone quiet.]
+cutscene cs_ch04_silent_1
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+think: He’s testing me. He wants to see if I flinch when he says it. Fifteen years, and he still wants to know if the boy under the table remembers. #ln:ch04_0290
+choice "Hrolf is waiting to see what you do.":
+    -> "(Say nothing. Walk back to the banner.)" #ln:ch04_0291
+        [stage: You turn your back on the stone and on Hrolf, and walk back to Sigtrygg’s banner without a word. Sigtrygg puts a hand on your shoulder as you pass, and leaves it there.]
+        sigtrygg(mood=neutral, lang=norse): Good. That was well done. A man who doesn’t answer Hrolf gives him nothing to hold. #ln:ch04_0292
+        { bond.sigtrygg +1 }
+    -> "“I left a great many things at Haldwick, Hrolf. So did you.”" { set ch4_turned_on_hrolf; name +1 } #ln:ch04_0293
+        player(mood=neutral, lang=norse): I left a great many things at Haldwick, Hrolf. So did you. #ln:ch04_0294
+        [stage: It is very quiet. Hrolf looks at you for a long time. Then he smiles, and nods, as if you had answered a question he had been asking for years.]
+        think: I shouldn’t have said that. I don’t even know what I meant by it. But he did. He knew exactly what I meant. #ln:ch04_0295
+goto dlg_ch04_vote
+
+=== dlg_ch04_vote
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=zoom_out]
+[music: ritual]
+[stage: Two more men speak at the stone: a jarl from the Humber who wants Wessex, and a jarl from the Tees who wants Wessex more. Nobody else wants to follow you. Then Arnbjorn raises his gold-heavy arms.]
+arnbjorn(mood=neutral, lang=norse): The stone has spoken. Now the spears. Ottar, the words. #ln:ch04_0296
+ottar_lawspeaker(mood=neutral, lang=norse): Let all free men who would carry the war-arrow south, into Wessex, this summer, make the weapon-sound! #ln:ch04_0297
+cutscene cs_ch04_vote_1
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+think: He spoke against it. He stood at the stone and told them to count the cost. And then Hrolf looked at him, and he voted for it. #ln:ch04_0298
+think: What does Hrolf have that can make Sigtrygg the Grey do anything? #ln:ch04_0299
+ottar_lawspeaker(mood=neutral, lang=norse): Let all free men who would keep the arrow in its quiver, and stay in Northumbria this summer, make the weapon-sound! #ln:ch04_0300
+if argued_against_war:
+    cutscene cs_ch04_vote_2
+else:
+    cutscene cs_ch04_vote_3
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+arnbjorn(mood=neutral, lang=norse): The Thing has spoken. The war-arrow goes south. #ln:ch04_0301
+arnbjorn(mood=neutral, lang=norse): We march at the new moon. Every jarl brings every man. We go down the old road to the Trent, and over it, and into Wessex by the Mercian border, and we find the West Saxon king, and we see how well he prays. #ln:ch04_0302
+cutscene cs_ch04_vote_4
+// quest ch4_thing: The Spear-Thing
+{ quest ch4_thing done "The Great Army voted at the Spear-Thing in Jorvik to take the war-arrow south into Wessex. Hrolf spoke for war, Sigtrygg for caution. Then Hrolf looked at Sigtrygg, and Sigtrygg voted for war." }
+goto dlg_ch04_after_thing
+
+=== dlg_ch04_after_thing
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+[amb: crowd]
+[music: feast]
+[stage: The Thing breaks up into the night, and the night turns into a feast. Barrels are broached on every tongue of the river. Hrolf has roasted three oxen and is giving the meat away to anyone who comes to his fires.]
+[stage: Sigtrygg finds you at the edge of the meadow.]
+if argued_against_war:
+    sigtrygg(mood=neutral, lang=norse): You said what I couldn’t say without sounding old. #ln:ch04_0303
+    sigtrygg(mood=sad, lang=norse): It was well spoken. It was a stupid thing to do. Hrolf will remember every word. I’m proud of you. #ln:ch04_0304
+    { bond.sigtrygg +1 }
+if argued_for_war:
+    sigtrygg(mood=neutral, lang=norse): You gave them what they wanted. You gave it to them well. They’ll be singing your name at the fires tonight. #ln:ch04_0305
+    sigtrygg(mood=sad, lang=norse): Hrolf will remember that you helped him. I’d rather he didn’t remember you at all. #ln:ch04_0306
+if ch4_thing_silent:
+    sigtrygg(mood=neutral, lang=norse): Wise. Or frightened. At a Thing, the two look the same from the outside. #ln:ch04_0307
+    sigtrygg(mood=smile, lang=norse): Don’t tell me which it was. I’d rather not know. #ln:ch04_0308
+choice "Sigtrygg is looking at the fires of Hrolf’s camp.":
+    -> "“You spoke against the war. Then you voted for it. Why?”" #ln:ch04_0309
+        [stage: His face closes like a door.]
+        sigtrygg(mood=neutral, lang=norse): A jarl who votes alone against the whole Army doesn’t stay a jarl long. You’ll learn that. #ln:ch04_0310
+        player(mood=neutral, lang=norse): Hrolf looked at you. #ln:ch04_0311
+        sigtrygg(mood=angry, lang=norse): Hrolf looks at everyone. It’s what he does with his one eye. #ln:ch04_0312
+        [stage: He turns away. Then he turns back.]
+        sigtrygg(mood=sad, lang=norse): There are debts between men like Hrolf and me, Ulfr, that are older than you are. Leave them be. They’re not yours to pay. #ln:ch04_0313
+        think: Older than me. I’m twenty-three. What happened twenty-three years ago? Or fifteen? #ln:ch04_0314
+    -> "“Will you fight in Wessex?”" #ln:ch04_0315
+        sigtrygg(mood=neutral, lang=norse): I’ll fight wherever the Army goes. That’s what the arrow means. A man who cuts his mark on it and then stays home is a man with no mark at all. #ln:ch04_0316
+        sigtrygg(mood=neutral, lang=norse): Stay near me in the wall. Near me, or near your sister. Not near Hrolf’s men. #ln:ch04_0317
+        player(mood=neutral, lang=norse): Why not near Hrolf’s men? #ln:ch04_0318
+        sigtrygg(mood=smile, lang=norse): Because they smell. #ln:ch04_0319
+        [stage: It is a joke. He does not smile when he makes it.]
+    -> "(Say nothing. Stand beside him.)" { bond.sigtrygg +1 } #ln:ch04_0320
+        [stage: You stand beside him in the dark and say nothing, the way you used to stand beside him on the steading’s jetty when you were twelve, watching the boats come in.]
+        [stage: After a while he puts his big scarred hand on the back of your neck and squeezes it, once, and lets go.]
+[stage: On your way back through the camp, a thrall in Arnbjorn’s colours finds you and touches your arm. The jarl wants a word.]
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=zoom_in]
+[stage: Arnbjorn sits in front of his tent on a carved chair that his thralls carry everywhere for him, with a cup of Rhenish wine and a fur over his knees in the middle of summer. He waves you to the grass.]
+if argued_for_war:
+    arnbjorn(mood=neutral, lang=norse): You speak well for a young man. Most young men think speaking is shouting. You spoke like a man selling a horse he knew was sound. #ln:ch04_0321
+    arnbjorn(mood=neutral, lang=norse): A man who speaks both tongues is worth a ship in a war like this. Here. #ln:ch04_0322
+    [stage: He slides a gold-and-silver arm-ring off his wrist, one of twenty, and tosses it to you. It is heavy, and warm from his skin.]
+    { army +3; set ch4_arnbjorn_ring; silver +10 }
+    arnbjorn(mood=smile, lang=norse): When we’re in Wessex I’ll want you near me, to tell me what the Saxons are shouting. Don’t get killed before then. #ln:ch04_0323
+if argued_against_war:
+    arnbjorn(mood=neutral, lang=norse): You spoke against the Thing. At the stone. With Hrolf Bone-Breaker watching. That’s either brave or mad, and at your age I couldn’t tell the difference either. #ln:ch04_0324
+    arnbjorn(mood=neutral, lang=norse): I’ll tell you a secret. I agreed with half of it. But an old jarl doesn’t stand against the whole Army. An old jarl waits, and when the young men have bled enough, he says, “Perhaps we should talk now.” #ln:ch04_0325
+    arnbjorn(mood=neutral, lang=norse): If we both live through Wessex, come and find me. I’ll have need of men who can count the cost. #ln:ch04_0326
+    { set ch4_arnbjorn_respect; kin +2 }
+if ch4_thing_silent:
+    arnbjorn(mood=neutral, lang=norse): I called you to the stone to hear what the Saxons are, and you gave me nothing. I’m old. I don’t like being given nothing. #ln:ch04_0327
+    arnbjorn(mood=neutral, lang=norse): But I’ve watched you tonight. You’re not a fool. A man who isn’t a fool and won’t speak usually knows something he’s afraid to say. #ln:ch04_0328
+    arnbjorn(mood=smile, lang=norse): When you’re ready to say it, I’m not hard to find. I’m the one with all the gold. #ln:ch04_0329
+if ( ch4_hinted_traitors || ch4_turned_on_hrolf ):
+    arnbjorn(mood=neutral, lang=norse): And Ulfr. You made Hrolf go quiet tonight. I’ve known him twenty years. I’ve seen him go quiet four times. Two of those men are dead. #ln:ch04_0330
+    arnbjorn(mood=neutral, lang=norse): Sleep with your back to a wall. #ln:ch04_0331
+think: The Saxon who speaks at the Danish Thing. The Dane who knows what Saxons are. Every man here wants to use me for something. Not one of them knows what I’m for. #ln:ch04_0332
+beat ch04_feast type=E minutes=1 systems=traversal
+goto dlg_ch04_night
+
+=== dlg_ch04_night
+checkpoint ch04_cp_night
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+[amb: fire]
+[music: feast]
+[stage: Late. The feast has reached the stage where men are wrestling in the ashes and losing their boots and swearing eternal brotherhood to strangers. Somebody is singing about a giantess. Somebody else is being sick into the river with great feeling.]
+if argued_for_war:
+    [stage: Twice, men you do not know come up and slap you on the back and push cups into your hand. *The Saxon who told us how to beat the Saxons!* You drink what you have to and pour the rest into the grass.]
+if argued_against_war:
+    [stage: Twice, men you do not know walk past Sigtrygg’s fire and spit into it. Once, an old warrior with a Saxon wife sits down beside you without a word, drinks a cup of ale in silence, grips your shoulder, and goes away again.]
+[stage: Eydis is at the next fire, arm-wrestling a Humber man twice her size for a silver ring. She is winning. She is also cheating. Nobody has noticed.]
+[stage: You are watching her when you see it. Across the meadow, in the red light of Hrolf’s ox-fires.]
+cutscene cs_ch04_night_1
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+if ch4_met_cenwulf_jorvik:
+    think: *He went into the city yesterday without his bearskin. Plain cloak, no rings, no men.* Cenwulf saw it too. And now again. Hrolf Bone-Breaker, going to meet someone he doesn’t want the Army to see. #ln:ch04_0333
+if ch4_saw_messenger:
+    think: The baker’s boy. The scrap of parchment in the bread. Somebody sent for him, and he’s going. #ln:ch04_0334
+think: Sigtrygg told me to stay away from Hrolf tonight. He’s told me to stay away from Hrolf all my life. #ln:ch04_0335
+choice "Hrolf’s brown cloak is disappearing into the dark between the ruins.":
+    -> "Follow him." #ln:ch04_0336
+        goto dlg_ch04_follow
+    -> "Let him go. It isn’t your business." #ln:ch04_0337
+        [stage: You sit back down. You pick up your cup. You look at the fire.]
+        think: A Saxon in a hood at the postern. A ring on a gate-bar. Hrolf’s boots on the rushes. *Our friend paid for the whole litter.* #ln:ch04_0338
+        think: Fifteen years I’ve let it go. Every night I’ve let it go, and every night it comes back. #ln:ch04_0339
+        [stage: The cup goes down in the grass. You are on your feet before you know you have decided.]
+        think: ...No. Not this time. #ln:ch04_0340
+        goto dlg_ch04_follow
+goto dlg_ch04_follow
+
+=== dlg_ch04_follow
+checkpoint ch04_cp_follow
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+[amb: night]
+[music: tension]
+[stage: You stand at the edge of the firelight with your heart going like a war-drum. Behind you, at the next fire, Eydis slams a Humber man’s hand down on a barrel-head and howls in triumph.]
+choice "Eydis is right there. She would come if you asked. She would also ask why.":
+    // hint: Eydis will keep watch, and she will know
+    -> "Take Eydis. She can keep watch at the edge of the ruins." { bond.eydis +1; set ch4_eydis_came } #ln:ch04_0341
+        [stage: You catch her eye across the fire and tip your head toward the dark. She is beside you before her opponent has finished swearing, with the silver ring on her thumb and her seax already loose in its sheath.]
+        eydis(mood=smile, lang=norse): Where are we going? Tell me it’s somewhere stupid. #ln:ch04_0342
+        player(mood=neutral, lang=norse): Hrolf just walked into the ruins alone, in a farmer’s cloak, with two of his men trailing him. I want to know why. #ln:ch04_0343
+        [stage: The grin goes off her face like a candle snuffed.]
+        eydis(mood=neutral, lang=norse): That’s very stupid. I love it. What do I do? #ln:ch04_0344
+        player(mood=neutral, lang=norse): Stay at the edge, by the fallen columns. If his men come back this way, or anyone else does, make a noise. Any noise. #ln:ch04_0345
+        eydis(mood=neutral, lang=norse): And if you don’t come out? #ln:ch04_0346
+        player(mood=neutral, lang=norse): Then come in and get me. #ln:ch04_0347
+        eydis(mood=smile, lang=norse): Gods. You’re worse than me. #ln:ch04_0348
+        think: Two of us are louder than one. But if I’m caught in there, there’s nobody I’d rather have outside. #ln:ch04_0349
+    // hint: Quieter
+    -> "Go alone. One man in the dark is quieter than two." #ln:ch04_0350
+        [stage: You leave her to her arm-wrestling. She does not see you go. Nobody does.]
+        think: Alone, then. The way I’ve always been, in this. The only one at Haldwick who saw the gate. The only one in Jorvik who’d understand what Hrolf says to a Saxon. #ln:ch04_0351
+[stage: Behind the camp, the ground climbs into nettles and broken stone. The Romans built here, and the Romans left, and four hundred years have pulled their walls down to the height of a man’s chest. Nobody comes here at night. The Danes say the dead legions still march in the ruins when the moon is up.]
+[stage: You are wearing your mail. It is good mail, Sigtrygg’s gift on your eighteenth birthday, and it is the best thing you own, and it whispers when you walk. Every ring against every ring. In the silence of the ruins, it will sound like a waterfall.]
+if ch3_mail_off:
+    think: At the pen, the night I went for Cenwulf, I left it off. I was cold, and I was quiet, and I was glad of both. #ln:ch04_0352
+if ch3_mail_on:
+    think: At the pen, the night I went for Cenwulf, I kept it on. Every step sang. I swore I’d never do that again. #ln:ch04_0353
+choice "Your mail, or the plain wool tunic underneath it?":
+    // hint: Wool is quieter; guards hear you less
+    -> "Strip to wool. Quiet as a shadow." { set ch4_wore_wool } #ln:ch04_0354
+        [stage: You drag the mail over your head in the shadow of a broken wall and roll it up in your cloak and push it under a fallen column. The night air goes straight through your tunic. You feel naked, and very light.]
+        think: If Hrolf’s men find me now, it’ll be a seax against two axes in a wool shirt. Better they don’t find me. #ln:ch04_0355
+    // hint: Mail is louder; guards hear you more
+    -> "Keep the mail. If it comes to blades, you’ll want it." { set ch4_wore_mail } #ln:ch04_0356
+        [stage: You keep it on. You tuck the skirt of it into your belt and hold your sword-arm still against your side to quiet the rings, and it helps, a little.]
+        think: If they find me, at least they’ll have to work for it. #ln:ch04_0357
+cutscene cs_ch04_follow_1
+if ch4_wore_mail:
+    // The Boar’s Head
+    // overheard hooded_man(english): You’re late.
+    // overheard hrolf(english): You’re paying. I’m never late for the man paying.
+    // overheard hooded_man(english): Keep your raiders away from my lands this summer. Take Wessex if you can. I’ll send word of the king’s movements when I have them.
+    // overheard hrolf(english): And the other thing?
+    // overheard hooded_man(english): The boy. Sigtrygg’s pet. Does he remember?
+    // overheard hrolf(english): He was eight. He remembers nothing.
+    // overheard hooded_man(english): He was at Haldwick, Hrolf. If he ever remembers, you and I both hang. Finish what we began.
+    encounter stealth enc_ch04_bathhouse mission=ch4_bathhouse armour=mail bg=jorvik_night_ruins:
+        caught:
+            goto dlg_ch04_caught
+        partial:
+            if mini.linesHeard >= 5:
+                { set ch4_heard_about_boy }
+            if mini.linesHeard >= 3:
+                { set ch4_heard_wessex }
+            goto dlg_ch04_partial
+        win:
+            goto dlg_ch04_reveal
+else:
+    // The Boar’s Head
+    // overheard hooded_man(english): You’re late.
+    // overheard hrolf(english): You’re paying. I’m never late for the man paying.
+    // overheard hooded_man(english): Keep your raiders away from my lands this summer. Take Wessex if you can. I’ll send word of the king’s movements when I have them.
+    // overheard hrolf(english): And the other thing?
+    // overheard hooded_man(english): The boy. Sigtrygg’s pet. Does he remember?
+    // overheard hrolf(english): He was eight. He remembers nothing.
+    // overheard hooded_man(english): He was at Haldwick, Hrolf. If he ever remembers, you and I both hang. Finish what we began.
+    encounter stealth enc_ch04_bathhouse mission=ch4_bathhouse armour=wool bg=jorvik_night_ruins:
+        caught:
+            goto dlg_ch04_caught
+        partial:
+            if mini.linesHeard >= 5:
+                { set ch4_heard_about_boy }
+            if mini.linesHeard >= 3:
+                { set ch4_heard_wessex }
+            goto dlg_ch04_partial
+        win:
+            goto dlg_ch04_reveal
+goto dlg_ch04_dawn
+
+=== dlg_ch04_reveal
+[stage: place=jorvik, look=jorvik_night_ruins, fx=fog, cam=zoom_in]
+[amb: night]
+[music: tension]
+{ set ch4_heard_about_boy; set ch4_heard_wessex; set heard_finish_it; set knows_osric_traitor }
+[stage: *Finish what we began.*]
+[stage: The words hang in the ruined room like smoke. You are pressed against the cracked plaster on the outside of the bathhouse wall, so close you can hear the lantern’s flame fluttering on the other side.]
+[stage: Through the crack, a hand’s breadth wide, you can see a slice of the room: Hrolf’s shoulder in the brown cloak; the lantern on a broken column; and the hooded man, tall, with his back half to you, a heavy purse no longer in his hand.]
+[stage: He is sweating. It is a close night, and the hood is thick wool, and he is a man used to silk. He puts up both hands, and pushes the hood back off his head, and wipes his face with his sleeve.]
+cutscene cs_ch04_reveal_1
+[stage: place=jorvik, look=jorvik_night_ruins, fx=fog, cam=drift]
+{ codex osric }
+think: It was him. It was always him. I knew it. I’ve known it since I was eight years old, under the table, and I let a grey-bearded Dane tell me children dream. #ln:ch04_0358
+[stage: Inside, Osric is still talking. You cannot stop listening. You cannot breathe.]
+osric(mood=neutral, lang=english): Fifteen years I have been the grieving brother, Hrolf. Do you know how *tiring* that is? To weep on cue at every Winterfylleth mass, in front of the bishop, in front of the whole shire? #ln:ch04_0359
+hrolf(mood=neutral, lang=english): You weep well. I’ve heard. #ln:ch04_0360
+osric(mood=smile, lang=english): I weep beautifully. I had a candle made for the boy the size of a ship’s mast. The girl lights it every year on the anniversary. She cries. I hold her hand. It’s very moving. #ln:ch04_0361
+if knows_leofrun_alive:
+    think: Leofrun. He means Leofrun. My sister lights a candle for me every year, and the man who paid for my death holds her hand while she does it. #ln:ch04_0362
+else:
+    think: The girl. What girl? A girl who lights a candle for *the boy*. For me? #ln:ch04_0363
+hrolf(mood=neutral, lang=english): And if the pup comes south with the Army? He will. Sigtrygg takes him everywhere, like a dog. #ln:ch04_0364
+osric(mood=smile, lang=english): Then the pup dies in Wessex, in a shield-wall, a Dane among Danes. Nobody will ask why. Nobody will even know his name. Battles are so... *convenient*. #ln:ch04_0365
+hrolf(mood=neutral, lang=english): Battles are. #ln:ch04_0366
+[stage: Osric pulls the hood back up over his face. He is a shape again. A hooded man in a ruined room.]
+osric(mood=neutral, lang=english): God keep you, Hrolf. #ln:ch04_0367
+hrolf(mood=neutral, lang=english): Keep your god. #ln:ch04_0368
+[stage: He comes out of the bathhouse door on the far side, three paces from the end of your wall, and stops to let his eyes get used to the dark. He is close enough that you could reach out and touch the hem of his cloak.]
+[stage: Your seax is on your hip. Your hand is on your seax. You do not remember putting it there.]
+choice "Osric is three paces away, alone, in the dark, with his back to you.":
+    -> "Go for him. Now." { set ch4_reached_for_seax; name +1 } #ln:ch04_0369
+        [stage: The seax comes out of its sheath without a sound. You come up off the wall.]
+        cutscene cs_ch04_reveal_2
+        [stage: place=jorvik, look=jorvik_night_ruins, fx=fog, cam=drift]
+        [stage: When you lift your head, Osric is gone. Just a brown shape far off between the columns, going toward the city gate with two Saxon servants who have come out of the dark to meet him.]
+        think: One more step and I’d have had him. One more step and Hrolf’s man would have had me, and I’d be in the river by morning, and nobody would ever know why. #ln:ch04_0370
+        think: Not like this. Not in the dark, with a knife, like him. When I kill Osric, he’s going to see my face, and know my name. My real one. #ln:ch04_0371
+    -> "Stay still. Watch. Remember." { set ch4_stayed_still } #ln:ch04_0372
+        [stage: You do not move. You do not breathe. You watch him the way you would watch a snake on a path.]
+        [stage: Osric shakes out his cloak, and settles his hood, and walks away between the columns toward the city gate, where two Saxon servants come out of the dark to meet him with a horse. He does not hurry. He has never needed to hurry.]
+        think: I watched him go. The way I watched him at the postern. Eight years old and twenty-three, and both times I let him walk away into the dark. #ln:ch04_0373
+        think: But this time I know his name. And he doesn’t know I’m alive. Not really. Not *awake*. #ln:ch04_0374
+[stage: Inside the bathhouse, Hrolf is alone. He weighs the purse in his hand. Then he picks up the lantern, and blows it out, and in the sudden dark you hear him speak, to nobody, in Norse.]
+cutscene cs_ch04_reveal_3
+[stage: place=jorvik, look=jorvik_night_ruins, fx=fog, cam=drift]
+think: *As if I hadn’t meant to.* He meant to kill me under the table. Sigtrygg stopped him. Fifteen years he’s been waiting for another chance. #ln:ch04_0375
+think: And Osric just paid him for it. #ln:ch04_0376
+[stage: You stay in the nettles a long time after the footsteps have gone. Your hands will not stop shaking. You look down at the left one, at the white scar across the palm, and make a fist over it until the shaking stops.]
+if ch4_eydis_came:
+    [stage: At the fallen columns, Eydis is crouched in the shadow with her seax drawn. She sees your face as you come out of the dark, and stands up slowly.]
+    eydis(mood=neutral, lang=norse): Hrolf came out. I didn’t make a noise; he didn’t see me. Then a Saxon went past with two servants and a horse. A tall one. Rich boots. #ln:ch04_0377
+    eydis(mood=shock, lang=norse): Ulfr. What is it? You look like you’ve seen a draugr. #ln:ch04_0378
+    player(mood=neutral, lang=norse): I have. #ln:ch04_0379
+    [stage: She waits. You cannot say it. Not yet. Not here.]
+    eydis(mood=neutral, lang=norse): ...Tell me at dawn. Tonight you look like you’re going to be sick on my boots. #ln:ch04_0380
+    [stage: She puts her arm through yours, the way she did when you were children and you had the nightmares, and walks you back to the fires.]
+else:
+    [stage: You find your way back to the camp the long way round, through the horse-lines, where nobody will see your face. Behind you, the ruins are silent. Ahead, the fires are burning low and men are singing.]
+    [stage: You sit down by Sigtrygg’s fire, where everyone is asleep, and look into the embers, and do not sleep at all.]
+goto dlg_ch04_dawn
+
+=== dlg_ch04_partial
+[stage: place=jorvik, look=jorvik_night_ruins, fx=fog, cam=shake]
+[amb: night]
+[music: tension]
+{ set knows_osric_traitor }
+[stage: A shout. *There! By the wall!* A torch swings round the end of the ruin and the light falls full on you.]
+cutscene cs_ch04_partial_1
+[stage: place=jorvik, look=jorvik_night_ruins, fx=fog, cam=shake]
+[stage: Over the low wall. Through the nettles. A spear-butt cracks against the stone where your head was. You go down a slope of rubble on your back, and come up running, and the dark swallows you.]
+hrolf(mood=angry, lang=norse): FIND HIM! Whoever it is, I want him in the river before the sun’s up! #ln:ch04_0381
+[stage: Torches behind you, spreading out through the ruins. But the ruins are a maze, and Hrolf’s men have been drinking since noon, and you are not.]
+if ch4_eydis_came:
+    [stage: At the fallen columns a hand shoots out of the shadow and drags you down behind the stone. Eydis. She claps her other hand over your mouth, and the two of you lie flat in the nettles while three torches go crashing past a spear’s length away.]
+    eydis(mood=angry, lang=norse): ...You said make a noise if anyone came. Everyone came, Ulfr. *Everyone.* #ln:ch04_0382
+    [stage: She waits until the torches have gone off toward the river. Then she hauls you up by your belt and you run, bent double, back to the fires.]
+else:
+    [stage: You come out of the ruins at the back of the horse-lines, and walk the last hundred paces to Sigtrygg’s fire slowly, like a man coming back from a piss, with your heart trying to climb out through your teeth.]
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+[amb: fire]
+think: I saw his face. One heartbeat. It was enough. It was enough. #ln:ch04_0383
+think: Osric. My uncle. My father’s brother. Here in Jorvik, in a hood, in the dark, paying Hrolf Bone-Breaker in silver. #ln:ch04_0384
+if ch4_heard_about_boy:
+    think: *The boy. Sigtrygg’s pet. Does he remember?* He asked about me. He paid Hrolf, and then he asked about me. #ln:ch04_0385
+    think: *He remembers nothing,* Hrolf said. He was wrong. #ln:ch04_0386
+elif ch4_heard_wessex:
+    think: *Keep your raiders away from my lands. Take Wessex if you can. I’ll send word of the king’s movements.* He’s selling Wessex to the Army. And Hrolf asked about *the other thing*, and I never heard what it was. #ln:ch04_0387
+else:
+    think: *You’re paying. I’m never late for the man paying.* Paying for what? I didn’t hear the rest. I’ll never know what the rest was. #ln:ch04_0388
+think: But I know who opened the postern. I know whose silver bought Haldwick. I know it the way I know my own scar. #ln:ch04_0389
+[stage: Far off, in the ruins, the torches go on searching for a long time.]
+goto dlg_ch04_dawn
+
+=== dlg_ch04_caught
+checkpoint ch04_cp_caught
+[stage: place=jorvik, look=jorvik_night_ruins, fx=fog, cam=shake]
+[amb: night]
+[music: battle]
+{ set ch4_hrolf_suspects; set ch4_saw_ring_only }
+[stage: A hand closes on the back of your collar like a trap. Hrolf’s man has come round the wall behind you without a sound, and he has you.]
+grim(mood=angry, lang=norse): Got you, rat. Let’s see your face. #ln:ch04_0390
+cutscene cs_ch04_caught_1
+[stage: place=jorvik, look=jorvik_night_ruins, fx=fog, cam=drift]
+if ch4_eydis_came:
+    [stage: Grim gets one hand in your hair. And then, from the far end of the ruins, the most terrible noise you have ever heard comes rolling through the dark.]
+    [stage: It is Eydis. She is singing. She is singing the song about the giantess and the fisherman, the long version, the one that has a verse for every part of the giantess, at the top of her voice, and staggering out from between the columns like the drunkest woman in Jorvik.]
+    eydis(mood=smile, lang=norse): GRIM! Grim, is that you? Grim Thorkelsson! You owe me a silver ring and a dance, you troll’s backside, and I’ve come to collect them BOTH! #ln:ch04_0391
+    grim(mood=shock, lang=norse): What... who in Hel’s name... #ln:ch04_0392
+    [stage: She falls on him. She actually falls on him, all her weight, arms round his neck, and the two of them go down in the nettles in a heap, and his hand comes out of your hair.]
+    [stage: You run. Behind you, Eydis is shrieking with laughter and Grim is shouting, and somewhere further off, Hrolf’s voice is roaring for torches.]
+    { bond.eydis +1; set ch4_eydis_distraction }
+    think: She doesn’t know what I was doing. She didn’t ask. She just threw herself on one of Hrolf’s men in the dark because I needed her to. #ln:ch04_0393
+else:
+    [stage: Grim comes at you with his hands, not his axe. He wants you alive. He wants your face. You cannot let him have either.]
+    // In the Ruins: Break Free
+    // enemies: raider "Grim, Hrolf’s Man"
+    encounter combat enc_ch04_caught mode=duel enemies=raider lose=retry firstblood=true bg=jorvik_night_ruins:
+        win:
+            [stage: Your forehead meets the bridge of his nose with a sound like a dropped pot. Grim sits down hard among the stones, holding his face, with blood running between his fingers.]
+            { set ch4_fought_grim; hp -10 }
+    [stage: You go over the wall and down the rubble slope in the dark, and Grim does not follow. Behind you, Hrolf is roaring for torches.]
+cutscene cs_ch04_caught_2
+[stage: place=jorvik, look=jorvik_thing, fx=embers, cam=drift]
+[amb: fire]
+if ch4_wore_wool:
+    [stage: You come back for your mail hours later, when the torches have gone, and it is still there under the fallen column. You carry it back to the camp rolled up in your cloak like a stolen thing.]
+think: I didn’t see his face. I didn’t hear what they said. I saw his hand. #ln:ch04_0394
+think: A silver ring shaped like a boar’s head. The same ring as the postern. The same ring as the cup-hand at the feast. #ln:ch04_0395
+think: Not proof. Cenwulf would say: not in the dark, not without proof. But I don’t need a face. I know whose hand that is. #ln:ch04_0396
+think: And Hrolf knows someone was listening. #ln:ch04_0397
+goto dlg_ch04_dawn
+
+=== dlg_ch04_dawn
+checkpoint ch04_cp_dawn
+cutscene cs_ch04_dawn_1
+[stage: place=jorvik, look=jorvik_thing, fx=fog, cam=drift]
+[amb: wind]
+if ch4_hrolf_suspects:
+    [stage: The first man awake on the meadow is not one of Sigtrygg’s. It is Hrolf, in his bearskin again, walking slowly between the sleeping crews with Grim at his heel.]
+    if ch4_fought_grim:
+        [stage: Grim’s nose is broken and stuffed with linen, and both his eyes are going purple. He looks at every man he passes as if he were trying to match a forehead to a nose.]
+    [stage: They stop at Sigtrygg’s fire. Sigtrygg is already awake, sitting on his chest with a cup of ale. He does not get up.]
+    hrolf(mood=neutral, lang=norse): Grey. One of my men chased a rat through the Roman ruins last night. A big rat. Bigger than a Saxon. Smaller than a Dane. #ln:ch04_0398
+    sigtrygg(mood=neutral, lang=norse): The ruins are full of rats. Full of ghosts, too. Your men should stay out of them. #ln:ch04_0399
+    hrolf(mood=smile, lang=norse): They should. They should. #ln:ch04_0400
+    [stage: His good eye drifts to you. To your face. To your hands. To your torn collar.]
+    hrolf(mood=neutral, lang=norse): And you, Ulfr? Where were you last night, while the Army drank to Wessex? #ln:ch04_0401
+    choice "Hrolf is waiting. Sigtrygg is watching.":
+        -> "“Drinking. Same as everyone.”" #ln:ch04_0402
+            player(mood=neutral, lang=norse): Drinking. Same as everyone. Then sleeping it off. Same as everyone. #ln:ch04_0403
+            hrolf(mood=neutral, lang=norse): Your collar’s torn. #ln:ch04_0404
+            player(mood=neutral, lang=norse): Humber man. Arm-wrestling. Ask Eydis. #ln:ch04_0405
+        -> "“That’s my business.”" { army -2 } #ln:ch04_0406
+            player(mood=angry, lang=norse): That’s my business, Hrolf. #ln:ch04_0407
+            hrolf(mood=smile, lang=norse): Everything in this Army is my business now. The Thing made it so. #ln:ch04_0408
+    [stage: Sigtrygg sets down his cup.]
+    sigtrygg(mood=neutral, lang=norse): He was here. All night. With me. I couldn’t sleep for his snoring. #ln:ch04_0409
+    [stage: He says it flatly, without looking up, the way he would tell a man the price of a horse. It is a lie. You were not here. He knows you were not here. He was awake.]
+    hrolf(mood=neutral, lang=norse): With you. All night. #ln:ch04_0410
+    sigtrygg(mood=angry, lang=norse): Are you calling me a liar at my own fire, Hrolf? #ln:ch04_0411
+    [stage: For a long moment the two old men look at each other across the ash. Something passes between them that you do not understand at all.]
+    hrolf(mood=smile, lang=norse): No. Of course not. My man was dreaming. Children dream, Sigtrygg. Isn’t that what you always say? #ln:ch04_0412
+    cutscene cs_ch04_dawn_2
+    [stage: place=jorvik, look=jorvik_thing, fx=fog, cam=drift]
+    if pro_told_sigtrygg_gate:
+        think: *Children dream.* That’s what Sigtrygg told me, the day I was twelve, the day I told him about the hooded man at the postern. *Children dream, Ulfr.* #ln:ch04_0413
+        think: How does Hrolf know he says that? #ln:ch04_0414
+    else:
+        think: *Children dream.* Sigtrygg used to say it to me when I woke up screaming. How does Hrolf know he says that? #ln:ch04_0415
+    hrolf(mood=smile, lang=norse): We march at the new moon. When we get to Wessex, Ulfr, stand near my men in the wall. I want to keep an eye on you. #ln:ch04_0416
+    hrolf(mood=smile, lang=norse): I only have the one. #ln:ch04_0417
+    [stage: He goes. Grim follows him, looking back twice.]
+    sigtrygg(mood=neutral, lang=norse): Don’t. Don’t tell me where you were. I said you were here. You were here. #ln:ch04_0418
+    [stage: He gets up, and goes down to the river, and stands there with his back to the camp for a long time.]
+    { bond.sigtrygg +1 }
+    think: He lied for me. Without asking. Without wanting to know. Fifteen years he’s never once wanted to know. #ln:ch04_0419
+else:
+    [stage: Later, when the camp is stirring, Hrolf comes along the riverbank in his bearskin with three of his hearth-men, going down to his ships. He nods to Sigtrygg as he passes.]
+    [stage: Then he stops, and looks at you, the way he always looks at you: the way a man looks at a dog he never wanted, that has somehow lived to be old.]
+    hrolf(mood=neutral, lang=norse): You look tired, Sigtrygg’s son. Bad dreams? #ln:ch04_0420
+    choice "Hrolf Bone-Breaker is asking about your dreams.":
+        -> "“No.”" #ln:ch04_0421
+            player(mood=neutral, lang=norse): No. #ln:ch04_0422
+            hrolf(mood=neutral, lang=norse): Good. Dreams are bad for a man before a war. They make him slow. #ln:ch04_0423
+        -> "“Always. Ever since I was eight.”" { name +1 } #ln:ch04_0424
+            player(mood=neutral, lang=norse): Always. Ever since I was eight. #ln:ch04_0425
+            [stage: Something moves behind Hrolf’s good eye. Then it is gone.]
+            hrolf(mood=neutral, lang=norse): Eight. Yes. A bad age for dreams. They stay with a man. #ln:ch04_0426
+            think: *He remembers nothing,* he told Osric. He just stood there and wondered if he was wrong. #ln:ch04_0427
+    [stage: He walks on down to his ships. You watch his back all the way to the river.]
+    think: Last night that man took Osric’s silver to finish me. This morning he asks about my dreams. And I answered him like a son of the house. #ln:ch04_0428
+think: What do I do with this? Who do I tell? Who can I tell? #ln:ch04_0429
+think: There’s nobody in this whole camp who’s on my side in this. Nobody who’s only on my side. Everyone I trust belongs to someone else. #ln:ch04_0430
+goto dlg_ch04_tell
+
+=== dlg_ch04_tell
+checkpoint ch04_cp_tell
+[stage: place=jorvik, look=jorvik_thing, fx=fog, cam=drift]
+[amb: wind]
+[music: sorrow]
+choice "The camp is waking. What you saw is burning a hole in you. Who do you tell?":
+    -> "Tell Eydis." if !ch4_told_eydis #ln:ch04_0431
+        beat ch04_river type=E minutes=1 systems=traversal
+        goto dlg_ch04_tell_eydis
+    -> "Tell Wynstan." if ( wynstan_joined && !ch4_told_wynstan ) #ln:ch04_0432
+        beat ch04_fire type=E minutes=1 systems=traversal
+        goto dlg_ch04_tell_wynstan
+    -> "Go to the old Roman gate and find Cenwulf." if ( ch4_met_cenwulf_jorvik && !ch4_told_cenwulf ) #ln:ch04_0433
+        beat ch04_gate type=E minutes=1 systems=traversal
+        goto dlg_ch04_tell_cenwulf
+    -> "Tell Sigtrygg." if !ch4_told_sigtrygg #ln:ch04_0434
+        beat ch04_ships type=E minutes=1 systems=traversal
+        goto dlg_ch04_tell_sigtrygg
+    -> "Tell no one. Not yet." { set ch4_kept_secret } if ( !ch4_told_eydis && !ch4_told_wynstan && !ch4_told_cenwulf && !ch4_told_sigtrygg ) #ln:ch04_0435
+        think: No. Not yet. Every person I tell is a person Hrolf can find out from. Every person I tell is a person who can get killed for knowing. #ln:ch04_0436
+        think: I’ve carried the postern alone for fifteen years. I can carry this as far as Wessex. #ln:ch04_0437
+        goto dlg_ch04_end
+    -> "That’s enough. The camp is waking. (Go on.)" if ( ch4_told_eydis || ch4_told_wynstan || ch4_told_cenwulf || ch4_told_sigtrygg ) #ln:ch04_0438
+        goto dlg_ch04_end
+goto dlg_ch04_end
+
+=== dlg_ch04_tell_eydis
+[stage: place=jorvik, look=jorvik_thing, fx=fog, cam=pan_right]
+[amb: sea]
+{ bond.eydis +1; set ch4_told_eydis }
+[stage: You find her down at the boats, washing the night off her face in the river. She looks up as you come down the shingle and reads you at once, the way she always has.]
+if ch4_eydis_came:
+    eydis(mood=neutral, lang=norse): Dawn. You said dawn. It’s dawn. Tell me. #ln:ch04_0439
+else:
+    eydis(mood=smile, lang=norse): Where were you last night? I won a silver ring and you weren’t there to be jealous. #ln:ch04_0440
+    [stage: She sees your face. The ring goes into her pouch and the smile goes with it.]
+    eydis(mood=neutral, lang=norse): ...What happened? #ln:ch04_0441
+if knows_osric_traitor:
+    player(mood=neutral, lang=norse): Hrolf went into the Roman ruins last night to meet a Saxon. A Saxon lord. He paid Hrolf a purse of silver, in English, to keep the Army off his lands and to take Wessex. #ln:ch04_0442
+    player(mood=angry, lang=norse): It was my uncle, Eydis. Osric. The one who sits in my father’s chair. He’s the one who opened the postern at Haldwick. He paid Hrolf to kill my father. He paid him to kill me. #ln:ch04_0443
+    if heard_finish_it:
+        player(mood=angry, lang=norse): And last night he paid him again. *Finish what we began.* That’s what he said. He meant me. #ln:ch04_0444
+else:
+    player(mood=neutral, lang=norse): Hrolf went into the Roman ruins last night to meet a Saxon in a hood. I never saw his face. I saw his hand. He wears a silver ring shaped like a boar’s head. #ln:ch04_0445
+    player(mood=angry, lang=norse): The man who opened the postern at Haldwick wore that ring, Eydis. I saw it in the moonlight when I was eight. I’ve seen it every night since. #ln:ch04_0446
+[stage: Eydis stands up out of the river. Water runs off her chin. For a moment she says nothing at all. Then she goes very pale and very calm, which is the most frightening thing Eydis can do.]
+eydis(mood=angry, lang=norse): Hrolf. #ln:ch04_0447
+eydis(mood=angry, lang=norse): Hrolf took silver from a Saxon to kill your father. And now to kill you. And he sat at our Yule fire and drank Father’s mead. #ln:ch04_0448
+eydis(mood=angry, lang=norse): Then we kill him. Tonight. I’ll hold his arms, you cut. #ln:ch04_0449
+choice "Eydis means it. She would do it tonight.":
+    -> "“Not yet. I need proof, and a king who’ll listen.”" { name +1 } #ln:ch04_0450
+        player(mood=neutral, lang=norse): Not yet. Hrolf is the Army. Kill him in the night and his men burn us all in our tents, and the Thing hangs whoever’s left. I need proof. A witness. Somebody who’ll listen. #ln:ch04_0451
+        eydis(mood=neutral, lang=norse): Somebody who’ll listen. A *king*, you mean. A Saxon king. #ln:ch04_0452
+        [stage: She looks at you, a long, odd look, as if you had just told her you were going on a voyage and not said where.]
+        eydis(mood=neutral, lang=norse): You’re talking like one of them, brother. #ln:ch04_0453
+        player(mood=neutral, lang=norse): I am one of them. #ln:ch04_0454
+        eydis(mood=sad, lang=norse): You’re one of us too. Don’t forget that half. I’m in it. #ln:ch04_0455
+    -> "“In Wessex. When the walls meet, nobody counts who falls.”" { army -2; name -1 } #ln:ch04_0456
+        player(mood=angry, lang=norse): Not here. In Wessex. When the walls meet and the blood is up, nobody counts how a man falls, or who was standing behind him. #ln:ch04_0457
+        [stage: Eydis looks at you. Then, slowly, she grins: a wolf’s grin, her father’s grin.]
+        eydis(mood=smile, lang=norse): Now that sounds like a Dane. #ln:ch04_0458
+        think: That’s exactly what Osric said. *Battles are so convenient.* I’ve been his nephew a long time. #ln:ch04_0459
+    -> "“If you touch him, he’ll kill you. I can’t lose you too.”" { bond.eydis +1 } #ln:ch04_0460
+        player(mood=sad, lang=norse): If you go near him, he’ll kill you. He’s Hrolf. I’ve lost a father and a sister and a name to that man. I won’t lose you to him too. #ln:ch04_0461
+        [stage: She opens her mouth to argue. Then she closes it. She puts a wet hand on your face, just for a moment.]
+        eydis(mood=smile, lang=norse): You haven’t lost your sister. You’ve got two. And the one standing here is very hard to kill. #ln:ch04_0462
+eydis(mood=neutral, lang=norse): Does Father know? #ln:ch04_0463
+player(mood=neutral, lang=norse): I don’t know. #ln:ch04_0464
+[stage: Something flickers across her face. She pushes it away hard.]
+eydis(mood=angry, lang=norse): He doesn’t. He couldn’t. He loves you, Ulfr. He’d have killed Hrolf himself. #ln:ch04_0465
+think: She said it too fast. Like Sigtrygg says things too fast. She heard the same question in her own head, and she slammed the door on it. #ln:ch04_0466
+goto dlg_ch04_tell
+
+=== dlg_ch04_tell_wynstan
+[stage: place=jorvik, look=jorvik_thing, fx=fog, cam=drift]
+[amb: wind]
+{ set ch4_told_wynstan; trust.wynstan +1 }
+[stage: Wynstan is sitting on an upturned bucket behind the cooking-fire, mending the hem of his habit with a needle made of fishbone, and muttering a psalm to keep time.]
+if ch4_psalter_bought:
+    [stage: Brother Aelfwine’s psalter is on his knee, open, held down against the wind with his thumb.]
+wynstan(mood=neutral, lang=english): You’ve the face of a man who’s seen the Last Judgement and found his name on the wrong list. Sit. Tell me. I’m very discreet. I’m a monk among heathens; who would I tell? #ln:ch04_0467
+[stage: You sit. You tell him, in English, low, with your back to the camp.]
+if knows_osric_traitor:
+    player(mood=angry, lang=english): Osric. My uncle. In the ruins, last night, paying Hrolf in silver. With the boar’s-head ring on his hand. #ln:ch04_0468
+    if heard_finish_it:
+        player(mood=angry, lang=english): He told Hrolf to finish what they began. And he laughed about Leofrun lighting candles for me. #ln:ch04_0469
+else:
+    player(mood=angry, lang=english): A Saxon in a hood, paying Hrolf in silver in the ruins. I never saw his face. I saw a silver boar’s-head ring on his hand. The same ring as the postern. #ln:ch04_0470
+[stage: Wynstan puts down the needle. He is quiet for a long moment.]
+if has(charter):
+    wynstan(mood=neutral, lang=english): Show me the charter. #ln:ch04_0471
+    [stage: You take it out of your pack, wrapped in oiled cloth. He unfolds it on his knee with the care of a man handling a saint’s finger-bone, and runs one ink-stained fingertip down to the last lines.]
+    cutscene cs_ch04_tell_wynstan_1
+    [stage: place=jorvik, look=jorvik_thing, fx=fog, cam=drift]
+    wynstan(mood=neutral, lang=english): One week before. A man doesn’t draw up his brother’s will a week before his brother dies, unless he’s already paid for the funeral. #ln:ch04_0472
+    wynstan(mood=angry, lang=english): This parchment says *what* he wanted. Last night says *how* he got it. Put them side by side in front of the right man, and they don’t say *perhaps* any more. They say *murder*. #ln:ch04_0473
+    if ch3_wynstan_three_things:
+        wynstan(mood=neutral, lang=english): Do you remember what I told you by the river? Three things. A document. A witness. A king. #ln:ch04_0474
+        wynstan(mood=smile, lang=english): You have the document. You’re the witness, God help us all. Now all you need is a king. I’m told there’s one in Wessex. Isn’t that convenient. You’re going there anyway. #ln:ch04_0475
+    else:
+        wynstan(mood=smile, lang=english): You know what you need now? A king. Somebody whose word is law, who’ll look at this parchment and at your face and believe the pair of them. I’m told there’s one in Wessex. You’re going there anyway. #ln:ch04_0476
+    think: Wessex. I’m marching to Wessex to kill Saxons for Hrolf. And the only man in England who could hang Osric is the Saxon king I’m marching to kill. #ln:ch04_0477
+elif ch2_charter_burned:
+    wynstan(mood=sad, lang=english): There was a parchment. In the archive at St. Cuthred’s. A charter, under the Haldwick seal. It would have hanged him. It would have hanged him from his own gate. #ln:ch04_0478
+    wynstan(mood=sad, lang=english): I watched it curl up and go black in the fire. I think about that more than I think about the abbey roof, God forgive me. #ln:ch04_0479
+    wynstan(mood=neutral, lang=english): So. No document. One witness, who’s a Dane by every law in England. And a king, somewhere, who has never heard of either of us. Well. Abraham started with less. #ln:ch04_0480
+else:
+    wynstan(mood=neutral, lang=english): Then you need proof. Words in a ruin at night are smoke. A king won’t hang a lord on a Dane’s say-so. #ln:ch04_0481
+    wynstan(mood=neutral, lang=english): But Osric is a careful man. Careful men write things down. They can’t help it. Somewhere there’s a parchment with his name on it that he’d very much like to burn. Find that, and you won’t need to be believed. #ln:ch04_0482
+choice "Wynstan folds his hands in his sleeves and looks at you.":
+    -> "“What would you do, monk? Honestly.”" #ln:ch04_0483
+        wynstan(mood=neutral, lang=english): Honestly? I’d pray. And then I’d remember that God gave us legs as well as knees, and run very fast in the direction of the nearest Saxon bishop. #ln:ch04_0484
+        wynstan(mood=smile, lang=english): You can’t fight Osric with an axe, Aldric. He’s too clever, and you’re too Danish. You fight Osric with ink and witnesses and the king’s law. It’s slower. It’s much more painful. He’ll hate it. #ln:ch04_0485
+    -> "“Pray for me. Whatever god answers.”" { church +2; trust.wynstan +1 } #ln:ch04_0486
+        wynstan(mood=smile, lang=english): I already do. Every night. You’re quite a large item on the list. Somewhere between the abbot’s gout and the conversion of the Danes. #ln:ch04_0487
+        wynstan(mood=smile, lang=english): I’ll move you up. You’ve earned it. #ln:ch04_0488
+    -> "“Not a word of this to anyone. Swear it.”" #ln:ch04_0489
+        wynstan(mood=neutral, lang=english): I’m a monk among heathens with a collar of opinions and no friends but you. Who would I tell? The goats? #ln:ch04_0490
+        wynstan(mood=smile, lang=english): ...But yes. I swear it. On the psalter of a man who died of the flux. You won’t find a holier oath in Jorvik. #ln:ch04_0491
+goto dlg_ch04_tell
+
+=== dlg_ch04_tell_cenwulf
+[stage: place=jorvik, look=jorvik_thing, fx=smoke, cam=pan_left]
+[amb: crowd]
+{ set ch4_told_cenwulf; trust.cenwulf +1 }
+[stage: The old Roman gate is a black arch of fitted stone that the Danes have patched with timber. Under it, out of the rain that is not falling, the beggars of Jorvik sleep in a heap of rags like a litter of dogs.]
+[stage: You ask for the pilgrim with the bad knee. A one-legged man points with his crutch. Cenwulf is already sitting up, as if he had been expecting you since before dawn.]
+cenwulf_old(mood=neutral, lang=english): You’ve seen something. Sit. Talk low. The man on my left is deaf, but the one on my right is a Dane’s spy and very bad at it. #ln:ch04_0492
+if knows_osric_traitor:
+    player(mood=neutral, lang=english): Hrolf. In the Roman ruins last night. With a Saxon in a hood, who paid him silver. I saw his face, Cenwulf. In the lantern light. #ln:ch04_0493
+    player(mood=angry, lang=english): It was Osric. With the ring on his finger. #ln:ch04_0494
+    [stage: The old man closes his eyes. When he opens them, there is water in them, and fire behind the water.]
+    cenwulf_old(mood=angry, lang=english): I said I’d not put a name to a ring in the dark. Not without proof. Well, you’ve seen his face by lantern-light, and you’ve heard him buy a Dane. That’s enough daylight for me. #ln:ch04_0495
+    cenwulf_old(mood=angry, lang=english): Osric. #ln:ch04_0496
+    [stage: He says it like a man pulling a splinter out of his own flesh after fifteen years.]
+    cenwulf_old(mood=sad, lang=english): God forgive me. I stood at his side at your father’s grave. I sang at the mass he paid for. I took his bread for a month before he turned me out. #ln:ch04_0497
+else:
+    player(mood=angry, lang=english): Hrolf. In the Roman ruins. With a Saxon in a hood, who paid him silver. I never saw his face. But I saw the ring, Cenwulf. A boar’s head. In the lantern light. #ln:ch04_0498
+    [stage: Cenwulf goes very still.]
+    cenwulf_old(mood=neutral, lang=english): A boar’s head again. I told you I’d not put a name to a ring in the dark. #ln:ch04_0499
+    cenwulf_old(mood=angry, lang=english): It’s still dark, lad. But it’s getting lighter. By God, it’s getting lighter. #ln:ch04_0500
+cenwulf_old(mood=neutral, lang=english): Listen. Your Danes march at the new moon. An old pilgrim with a bad knee walks slower than an army, but he starts sooner. I’ll be over the Thames before your first ship is off the mud. #ln:ch04_0501
+cenwulf_old(mood=neutral, lang=english): I’ll carry word to Wessex that the Army is coming, and by which road. And I can carry another word, if you want it carried. #ln:ch04_0502
+choice "Cenwulf is waiting. What word do you want carried into Wessex?":
+    -> "“Tell them Aldric of Haldwick is alive. And that he knows.”" { set ch4_cenwulf_tells_wessex; name +2 } #ln:ch04_0503
+        player(mood=neutral, lang=english): Tell them Aldric, son of Eadwulf of Haldwick, is alive. Tell them he knows who opened the gate. Tell anyone who’ll listen. #ln:ch04_0504
+        [stage: Cenwulf grins. It is a terrible grin, all gums and old scars, and it is the happiest thing you have ever seen.]
+        cenwulf_old(mood=smile, lang=english): Oh, I’ll tell them, lad. I’ll tell the king’s doorkeeper and the king’s cook and the king’s own confessor. I’ll tell every alehouse from the Thames to the sea. They’ll be sick of your name by Lammas. #ln:ch04_0505
+        think: Aldric. Alive. Out loud, in Wessex, in an old man’s mouth. There’s no taking it back now. #ln:ch04_0506
+    -> "“Tell them nothing of me. Not yet. Just warn them.”" #ln:ch04_0507
+        player(mood=neutral, lang=english): Tell them nothing of me. Not yet. If Osric hears that Aldric is alive and remembers, I’m dead before we reach the Thames. Just warn the farms. Let them get their children and their cattle into the burhs. #ln:ch04_0508
+        cenwulf_old(mood=sad, lang=english): Wise. Your father was wise like that. Too wise, maybe. It didn’t save him. #ln:ch04_0509
+        cenwulf_old(mood=neutral, lang=english): I’ll warn the farms. And I’ll keep your name in my mouth like a coin under the tongue, until you tell me to spend it. #ln:ch04_0510
+[stage: He gets up, with a grunt, on his bad knee, and shoulders his bundle and his pilgrim’s staff. Then he grips your forearm, warrior to warrior, the old way.]
+cenwulf_old(mood=neutral, lang=english): Stay alive in Wessex, Aldric. Whatever wall they put you in. Keep your shield up and your eyes open, and watch the men on your own side as close as the ones in front. #ln:ch04_0511
+cenwulf_old(mood=sad, lang=english): That’s what your father forgot. Don’t you forget it. #ln:ch04_0512
+[stage: And he limps off through the waking city toward the south gate, an old pilgrim among a hundred, and you lose him in the crowd before he has gone fifty paces.]
+goto dlg_ch04_tell
+
+=== dlg_ch04_tell_sigtrygg
+[stage: place=jorvik, look=jorvik_thing, fx=fog, cam=zoom_in]
+[amb: wind]
+[music: sorrow]
+{ set ch4_told_sigtrygg }
+[stage: Sigtrygg is down at the water’s edge below the *Grey Mare*, alone, washing his face and his beard in the river, the way he has done every morning of your life.]
+[stage: You stand beside him. He does not look up.]
+if knows_osric_traitor:
+    player(mood=neutral, lang=norse): I followed Hrolf last night. Into the Roman ruins. He met a Saxon lord there, who paid him silver to keep the Army off his lands, and to take Wessex. #ln:ch04_0513
+    player(mood=neutral, lang=norse): It was Osric, Father. My uncle. The lord of Haldwick. #ln:ch04_0514
+else:
+    player(mood=neutral, lang=norse): I followed Hrolf last night. Into the Roman ruins. He met a Saxon in a hood there, who paid him silver. I didn’t see his face. He wore a silver ring. A boar’s head. The same ring I saw at the postern, the night you took me. #ln:ch04_0515
+cutscene cs_ch04_tell_sigtrygg_1
+[stage: place=jorvik, look=jorvik_thing, fx=fog, cam=drift]
+if knows_osric_traitor:
+    sigtrygg(mood=neutral, lang=norse): Osric. #ln:ch04_0516
+    [stage: He says the name the way a man says the name of a village he has been to. Not the way a man says a name he is hearing for the first time.]
+    sigtrygg(mood=neutral, lang=norse): Men pay Hrolf for many things. Saxon lords most of all. Half the lords in Northumbria pay the Army to look the other way. It’s cheaper than a wall. #ln:ch04_0517
+else:
+    sigtrygg(mood=neutral, lang=norse): A boar’s head. Saxon lords wear boars the way our jarls wear ravens. Half the halls in Northumbria have a boar over the door. #ln:ch04_0518
+    sigtrygg(mood=neutral, lang=norse): Men pay Hrolf for many things, Ulfr. Saxon lords most of all. #ln:ch04_0519
+[stage: He dries his hands on his tunic, slowly, finger by finger. His hands are shaking. Sigtrygg the Grey’s hands do not shake. You have seen them hold a shield-wall together in a river with blood to the elbow, and they did not shake.]
+sigtrygg(mood=neutral, lang=norse): You’ll say nothing of this. Not to Arnbjorn. Not to the Thing. Not to anyone. Not before the march. #ln:ch04_0520
+player(mood=neutral, lang=norse): Why? #ln:ch04_0521
+sigtrygg(mood=angry, lang=norse): Because a man who accuses Hrolf Bone-Breaker of taking Saxon silver, without proof, in front of the Army he’s leading to war, is a man who doesn’t see the end of the summer. And I’ve buried enough. #ln:ch04_0522
+choice "Sigtrygg will not look at you.":
+    -> "“You didn’t ask who Osric is.”" { bond.sigtrygg -1; set ch4_sigtrygg_pressed } if knows_osric_traitor #ln:ch04_0523
+        player(mood=neutral, lang=norse): You didn’t ask who Osric is. You didn’t ask what Haldwick has to do with Hrolf. You just... knew. #ln:ch04_0524
+        [stage: A pause. A little too long.]
+        sigtrygg(mood=angry, lang=norse): Every jarl in Northumbria knows the name of the lord of Haldwick, boy. He pays tribute to the Army every Lammas. I’ve eaten his silver. So have you. #ln:ch04_0525
+        player(mood=neutral, lang=norse): That’s not what I asked. #ln:ch04_0526
+        sigtrygg(mood=sad, lang=norse): Then don’t ask it. Let it lie, son. For me. Let it lie until we’re home again. #ln:ch04_0527
+        think: *Let it lie.* He said that when I was twelve, too. *Let the dead sleep, boy.* He’s been asking me to let it lie for fifteen years. I’m only now starting to wonder what he’s asking me to let lie *on*. #ln:ch04_0528
+    -> "“Did you know? About the postern? About any of it?”" { bond.sigtrygg -1; set ch4_sigtrygg_pressed } #ln:ch04_0529
+        player(mood=neutral, lang=norse): Did you know? About the gate? About the silver? Any of it? #ln:ch04_0530
+        [stage: He turns, at last, and looks at you. His eyes are wet. It might be the river.]
+        sigtrygg(mood=neutral, lang=norse): I knew Hrolf had a Saxon friend. Every warlord has a Saxon friend. That’s all I knew. That’s all I’m going to say. #ln:ch04_0531
+        [stage: He walks away up the shingle, too fast for an old man, and does not look back.]
+        think: *That’s all I’m going to say.* Not *that’s all there is.* #ln:ch04_0532
+    -> "“I’ll say nothing. For you.”" { bond.sigtrygg +1; kin +3 } #ln:ch04_0533
+        player(mood=neutral, lang=norse): I’ll say nothing. For you. #ln:ch04_0534
+        [stage: Something goes out of his shoulders. He puts his hand on the back of your neck, and pulls your forehead against his, hard, the way he did when you were twelve and had won your first fight.]
+        sigtrygg(mood=sad, lang=norse): Good. Good lad. Stay alive. Stay near me. When we’re home, we’ll talk. I swear it. We’ll talk about all of it. #ln:ch04_0535
+        think: *All of it.* There’s an *all of it*. I knew there was. I’ve always known there was. #ln:ch04_0536
+goto dlg_ch04_tell
+
+=== dlg_ch04_end
+[stage: place=jorvik, look=jorvik_thing, fx=smoke, cam=drift]
+[amb: crowd]
+[music: tension]
+if heard_finish_it:
+    // quest pro_ring: The Boar’s-Head Ring
+    { quest pro_ring active "In a ruined Roman bathhouse in Jorvik you watched the hooded man push back his hood: your uncle Osric, wearing the boar’s-head ring, paying Hrolf to keep raiders off his lands and take Wessex. Then: “Finish what we began.” He opened the postern. He bought your father’s death. Now he has paid for yours." }
+elif knows_osric_traitor:
+    // quest pro_ring: The Boar’s-Head Ring
+    { quest pro_ring active "In a ruined Roman bathhouse in Jorvik, a hooded Saxon paid Hrolf in silver. When you were seen, his hood fell back for a heartbeat: your uncle Osric, with the boar’s-head ring on his hand. You did not hear everything they said. You heard enough." }
+else:
+    // quest pro_ring: The Boar’s-Head Ring
+    { quest pro_ring active "In a ruined Roman bathhouse in Jorvik, a hooded Saxon paid Hrolf in silver. You never saw his face. As you fled, you saw his hand: a silver ring shaped like a boar’s head. The same ring as the postern. Hrolf knows someone was listening." }
+if knows_osric_traitor:
+    // quest ch3_postern: The Postern Gate
+    { quest ch3_postern done "Who opened the postern at Haldwick? Osric. Your father’s own brother, with a boar’s-head ring on his hand, who wept in the ashes and paid for your mass. You saw his face in Jorvik, by lantern-light, while he paid Hrolf Bone-Breaker." }
+else:
+    // quest ch3_postern: The Postern Gate
+    { quest ch3_postern active "Who opened the postern at Haldwick? A man with a boar’s-head ring on his hand. In Jorvik you saw that ring again, on a hooded Saxon paying Hrolf in silver. You know whose hand it is. You cannot yet prove it." }
+cutscene cs_ch04_end_1
+[stage: place=jorvik, look=jorvik_thing, fx=smoke, cam=drift]
+if knows_osric_traitor:
+    think: Osric. I have his face now. I have his name. I’ve had them both since I was eight, and now I’m allowed to know it. #ln:ch04_0537
+else:
+    think: A boar’s head on a hooded man’s hand. Not a face. Not proof. But I know. In my bones, I know. #ln:ch04_0538
+if heard_finish_it:
+    think: *If he ever remembers, you and I both hang.* So that’s my worth to them. A rope. I’m the rope around both their necks, and they mean to cut it in Wessex. #ln:ch04_0539
+think: I’m marching south to kill Saxons in a Danish army led by the man who killed my father, who was paid by the Saxon who stole my father’s hall. #ln:ch04_0540
+think: If there’s a god who arranges these things, Wynstan’s or Thorvald’s, he has a filthy sense of humour. #ln:ch04_0541
+think: Ulfr marches. Aldric watches. And somewhere between them, the two of us are going to have to decide which one comes home. #ln:ch04_0542
+goto dlg_ch04_midsummer
+
+=== dlg_ch04_midsummer
+checkpoint ch04_cp_midsummer
+[stage: Chapter 4 complete. Midsummer in Jorvik.]
+beat ch04_roam type=E minutes=5 systems=traversal
+choice "The army is forming up on the south road.":
+    -> "March to Ashby Ridge.  (Chapter 5)" #ln:ch04_march
+        goto dlg_ch05_start
+    -> "Stay in Jorvik a little longer." #ln:ch04_stay
+        goto dlg_ch04_midsummer
+goto dlg_ch05_start

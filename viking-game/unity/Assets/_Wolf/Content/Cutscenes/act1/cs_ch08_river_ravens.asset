@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch08_river_ravens
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch08_river_ravens
+  Sequence: dlg_ch08_river
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Eydis steps down into the Parrett.
+    Speaker: 
+    MinimumSeconds: 4.8
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Lower your spears. Let them talk.
+    Speaker: beornoth
+    MinimumSeconds: 4.8
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: By the third boat the ravens keep their steel high.
+    Speaker: 
+    MinimumSeconds: 4.8
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Skuli watches you instead of his captain.
+    Speaker: 
+    MinimumSeconds: 4.8
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Decide quickly, brother. Hrolf won't wait for you.
+    Speaker: eydis
+    MinimumSeconds: 4.8
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

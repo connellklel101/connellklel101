@@ -95,8 +95,12 @@ namespace Wolf.World
                 done(win);
                 return;
             }
-            if (kind == "stealth" && Services.TryGet(out GameModeService modes)) { modes.Push(GameMode.Stealth); _pushed = GameMode.Stealth; }
-            Go(o, null, r => done(win));
+            if ((kind == "stealth" || kind == "shieldwall") && Services.TryGet(out GameModeService modes))
+            {
+                _pushed = kind == "stealth" ? GameMode.Stealth : GameMode.ShieldWall;
+                modes.Push(_pushed.Value);
+            }
+            Go(o, null, result => done(Contains(results, result) ? result : win));
         }
 
         // ---- the live objective ----
@@ -108,10 +112,31 @@ namespace Wolf.World
             _done = done;
             _encounterDone = encounterDone;
             _found = 0;
+            if (o.Goal == BeatGoal.FindAll) o.Progress = 0f;
             foreach (var t in o.Targets) if (t != null) { t.Live = true; t.Used = false; }
             Debug.Log("[Mission] " + o.BeatId + ": " + o.Objective);
             _play = o.Play as IObjectivePlay;
             _play?.Begin(o);
+            if(SessionFlow.IsHub(o.BeatId) && Services.TryGet(out StoryService story))
+            {
+                if(story.State.SavedPose!=null)
+                {
+                    var parts=story.State.SavedPose.Split(' ');
+                    story.State.SavedPose=null;
+                    bool Number(int i,out float f)=>float.TryParse(parts[i],System.Globalization.NumberStyles.Float,
+                        System.Globalization.CultureInfo.InvariantCulture,out f) && float.IsFinite(f);
+                    if(parts.Length==5 && parts[0]==o.BeatId && Number(1,out float x) && Number(2,out float y) &&
+                        Number(3,out float z) && Number(4,out float yaw))
+                    {
+                        var pos=new Vector3(x,y,z);
+                        if(Vector3.Distance(pos,Player.position)<500 &&
+                           Physics.Raycast(pos+Vector3.up*.4f,Vector3.down,1.5f,~0,QueryTriggerInteraction.Ignore))
+                            Warp(pos,Quaternion.Euler(0,yaw,0));
+                    }
+                }
+                if(!story.State.Discovered.Contains(o.BeatId))story.State.Discovered.Add(o.BeatId);
+                if(SessionFlow.Visiting)o.Hint="Visiting • Open the journal to return";
+            }
         }
 
         void Update()
@@ -136,6 +161,7 @@ namespace Wolf.World
                     _found++;
                     if (!string.IsNullOrEmpty(it.FoundNote)) Services.Events.Raise(new ObjectiveNote(it.FoundNote));
                     int need = _current.Count > 0 ? _current.Count : _current.Targets.Length;
+                    _current.Progress = (float)_found / need;
                     if (_found >= need) Complete();
                     return;
                 default:
@@ -144,16 +170,27 @@ namespace Wolf.World
             }
         }
 
-        void Complete()
+        public void FinishObjective(IObjectivePlay play, string result = "win")
         {
+            if (play != null && play == _play) Complete(result);
+        }
+
+        void Complete(string result = "win")
+        {
+            if(SessionFlow.Visiting)return;
             var done = _done;
             var encounterDone = _encounterDone;
             string id = _current != null ? _current.BeatId : "";
+            if(result=="win" && _current && !string.IsNullOrEmpty(_current.Objective) && Services.TryGet(out StoryService book))
+            {
+                var entries=book.State.Completed;
+                if(!entries.Contains(_current.Objective))entries.Add(_current.Objective);
+            }
             Clear();
             PopMode();
             Debug.Log("[Mission] " + id + " done");
             done?.Invoke();
-            encounterDone?.Invoke("win");
+            encounterDone?.Invoke(result);
         }
 
         void Clear()

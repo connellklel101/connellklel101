@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch04_start_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch04_start_1
+  Sequence: dlg_ch04_start
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: 'Midsummer, 883. A rider comes up the river-path at a gallop with a split arrow in his fist: a war-arrow, its shaft notched with the marks of every jarl who has already said yes.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: steading_spring
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: none
+    Fade: in
+  - Caption: Sigtrygg takes the arrow, and turns it over in his scarred hands, and is quiet for longer than a jarl should be. Then he cuts his own mark into the shaft and sends it on.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "Three days later, three ships go down the river to the Ouse: the *Grey Mare*, the *Sea-Wolf*, the *Hound*. Every free man of Sigtrygg\u2019s household who can pull an oar is aboard."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_day
+    Camera: panRight
+    Ambient: sea
+    Sfx: horn
+    Fx: none
+    Fade: 
+  - Caption: Jorvik. The old Roman city of the Saxons, the new city of the Danes. Longships crowd the river three and four deep, so close that men walk from hull to hull across the water.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: zoomOut
+    Ambient: crowd
+    Sfx: drum
+    Fx: smoke
+    Fade: 
+  - Caption: The smoke of a thousand cook-fires hangs over the walls. Tents and turf-huts and lean-tos spill out of every gate and down to the water-meadows. Horses. Dogs. Smiths. Whores. Priests of three gods.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: panLeft
+    Ambient: 
+    Sfx: 
+    Fx: smoke
+    Fade: 
+  - Caption: 'Behind the camp the Romans left their bones: broken walls of fitted stone, a bathhouse with no roof, columns lying in the nettles like felled giants. The Danes do not go there after dark. Ghosts.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_night_ruins
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: dust
+    Fade: 
+  - Caption: "On the Thing-field below the walls, the banners of the jarls go up one by one. A white horse. A black ship. Two crossed axes. Sigtrygg\u2019s grey wolf on its pole."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: zoomIn
+    Ambient: 
+    Sfx: horn
+    Fx: smoke
+    Fade: 
+  - Caption: "And the biggest of them, planted in the very centre of the field, where every man must walk past it: Hrolf Bone-Breaker\u2019s raven, black on blood-red."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: drum
+    Fx: 
+    Fade: 
+  - Caption: Old Jarl Arnbjorn rides in last, heavy with gold arm-rings, on a horse older than half the army. He has outlived three kings of Northumbria. He will speak for the Great Army at the Thing.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Tomorrow, at the Spear-Thing, eight thousand free men will clash their spears on their shields, and decide whether this is the summer they take Wessex.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: embers
+    Fade: out

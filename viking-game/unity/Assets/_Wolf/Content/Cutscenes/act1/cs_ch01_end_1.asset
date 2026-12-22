@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: Down on the river-bank, a pyre burns against the frozen dark. Three men stand beside it, unmoving.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: steading_winter
     Camera: zoomOut
     Ambient: wind
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: embers
     Fade: black
   - Caption: Bjarki's brothers. They do not speak. They do not drink. They watch the hall on the rise above them, where one window still shows a light.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: And behind them, a fourth figure in a bearskin, the firelight red in the scar across his eye.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Not yet. Not on Sigtrygg's land. Not while I need his ships.
+    Speaker: hrolf
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -47,6 +55,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: There's a long summer coming. Long summers are full of accidents.
+    Speaker: hrolf
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

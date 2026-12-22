@@ -6,21 +6,21 @@
    {
     "bg": "title",
     "camera": "drift",
-    "caption": "Northumbria. The Year of Our Lord 867.",
+    "caption": "Northumbria. The year of our Lord, eight hundred and sixty-seven.",
     "fade": "in",
     "fx": "fog"
    },
    {
     "bg": "title",
     "camera": "panRight",
-    "caption": "Two summers ago a Great Army of Danes came over the whale-road. Last winter they took Jorvik, and set a frightened Saxon on its throne to collect their silver.",
+    "caption": "Two summers ago, the Danes came over the whale-road. Last winter, they took Jorvik.",
     "fx": "fog"
    },
    {
     "ambient": "sea",
     "bg": "longship_sea_night",
     "camera": "panLeft",
-    "caption": "Their ships go wherever the rivers go. Men say the Danes do not sleep in winter. Men say a great many things, and lock their doors.",
+    "caption": "They row by night. By the time you hear the horn, they’re already ashore.",
     "fx": "fog",
     "sfx": "horn"
    },
@@ -28,26 +28,26 @@
     "ambient": "wind",
     "bg": "haldwick_yard_night",
     "camera": "zoomIn",
-    "caption": "Haldwick stands on a fist of black rock above the sea. Its walls have never fallen. Not to Picts. Not to Mercians. Not to anyone.",
+    "caption": "But Haldwick stands on a fist of black rock. No army has ever taken it.",
     "fade": "black",
     "fx": "fog"
    },
    {
     "bg": "haldwick_yard_night",
     "camera": "panLeft",
-    "caption": "On the seaward side there is a small gate, the postern, barred with oak. At dusk each night an old shield-man named Cenwulf tests the bar with both hands.",
+    "caption": "One small gate faces the sea. Every night, Cenwulf puts both hands to the oak bar.",
     "fx": "fog"
    },
    {
     "bg": "haldwick_yard_night",
     "camera": "drift",
-    "caption": "He has done it for twenty years. Tonight he did it too. The bar was sound."
+    "caption": "Twenty winters he’s done it. Tonight, too. The bar held."
    },
    {
     "ambient": "crowd",
     "bg": "haldwick_hall_feast",
     "camera": "zoomIn",
-    "caption": "Tonight is the Winterfylleth feast, the first full moon of winter. Ealdorman Eadwulf has opened his hall to every thegn, priest and fisherman in his lands.",
+    "caption": "Inside, the first full moon of winter brings every household to Eadwulf’s fire.",
     "fade": "black",
     "fx": "embers",
     "music": "feast",
@@ -58,26 +58,26 @@
      "id": "eadwulf",
      "mood": "smile"
     },
-    "text": "Eat! Drink! The harvest is in, the walls are high, and the Danes are a long way south. Haldwick toasts its own!",
+    "text": "Eat! Drink! Our walls are high, and the Danes are a long way south. To Haldwick!",
     "who": "eadwulf",
     "ln": "pro_cs_0001"
    },
    {
-    "caption": "At his right hand sits his younger brother Osric, who smiles at every guest and remembers every name.",
+    "caption": "That’s Osric, his younger brother. He knows the name of every man in this hall.",
     "closeup": {
      "id": "osric",
      "mood": "smile"
     }
    },
    {
-    "caption": "Under the high table, his daughter Leofrun, four years old, is feeding the hall dog things she should not.",
+    "caption": "Beneath the table, little Leofrun is sharing her supper with the dog.",
     "closeup": {
      "id": "leofrun_child",
      "mood": "smile"
     }
    },
    {
-    "caption": "And his son Aldric, eight winters old, is about to learn the first lesson of the sword.",
+    "caption": "And this is Aldric. Eight winters old. Tonight, he’ll learn his first lesson with a sword.",
     "closeup": {
      "id": "aldric_child",
      "mood": "neutral"
@@ -1276,6 +1276,4512 @@
      "mood": "neutral"
     },
     "fade": "out"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_start_1",
+  "sequence": "dlg_ch02_start",
+  "shots": [
+   {
+    "bg": "longship_sea_day",
+    "camera": "drift",
+    "caption": "Early spring, in the Year of Our Lord 883. The ice has gone out of the river. The geese have come north. And the ships have come out from under their turf.",
+    "fade": "in",
+    "fx": "fog"
+   },
+   {
+    "bg": "longship_sea_day",
+    "camera": "panRight",
+    "caption": "Eleven hulls on the grey sea, running north along the coast with the dawn wind behind them. Three are Sigtrygg’s. Eight are Hrolf’s.",
+    "fx": "fog",
+    "sfx": "horn"
+   },
+   {
+    "bg": "longship_sea_day",
+    "camera": "zoomIn",
+    "caption": "The *Sea-Wolf* runs at the head of Sigtrygg’s three: twenty oars a side, a wolf’s head on the prow, a striped sail she has not needed since the wind dropped."
+   },
+   {
+    "caption": "Ulfr Sigtryggsson has the steering-oar in his fist and the whole crew’s lives in the other hand. It is the first time Sigtrygg has given him a ship.",
+    "closeup": {
+     "id": "ulfr",
+     "mood": "neutral"
+    }
+   },
+   {
+    "closeup": {
+     "id": "eydis",
+     "mood": "smile"
+    },
+    "mood": "smile",
+    "text": "Pull, you lazy goats! Pull, or I’ll tell your mothers you rowed like Christians!",
+    "who": "eydis"
+   },
+   {
+    "bg": "longship_sea_day",
+    "camera": "panLeft",
+    "caption": "Off the steerboard side, close enough to throw a stone, runs the *Corpse-Gull*: Hrolf’s own ship, black-hulled, with a raven painted on a sail the colour of an old bruise."
+   },
+   {
+    "caption": "Hrolf Bone-Breaker stands at her prow in his bearskin and does not hold on to anything. He has not looked at the coast once. He has been looking at the *Sea-Wolf*.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   },
+   {
+    "bg": "longship_sea_day",
+    "camera": "zoomIn",
+    "caption": "Then, faint across the water, a sound none of the Danes has a word for. A bell.",
+    "fx": "fog",
+    "sfx": "bell"
+   },
+   {
+    "bg": "monastery_dawn",
+    "camera": "zoomIn",
+    "caption": "On a green headland above a shingle beach: a stone church, a cluster of thatched cells, a wall built to keep out sheep. The monastery of St. Cuthred.",
+    "fx": "fog",
+    "sfx": "bell"
+   },
+   {
+    "bg": "monastery_dawn",
+    "camera": "drift",
+    "caption": "Somebody up there has seen the sails. The bell rings and rings, faster and faster, the way a heart does.",
+    "fx": "fog",
+    "sfx": "bell"
+   },
+   {
+    "caption": "Ulfr flexes his left hand on the oar. The old scar across his palm is aching in the cold. It always aches before a fight.",
+    "closeup": {
+     "detail": "scar",
+     "id": "ulfr",
+     "mood": "neutral"
+    },
+    "fade": "out"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_landing_1",
+  "sequence": "dlg_ch02_landing",
+  "shots": [
+   {
+    "bg": "monastery_dawn",
+    "camera": "zoomIn",
+    "caption": "The *Sea-Wolf* hits the shingle at the run. Her keel screams on the stones, and before she has stopped moving the first Danes are over the side, up to their thighs in the freezing surf.",
+    "fade": "black",
+    "fx": "fog",
+    "sfx": "horn"
+   },
+   {
+    "bg": "monastery_dawn",
+    "camera": "shake",
+    "caption": "Ulfr is over the side with them. The sea takes his breath. Then the shingle is under his boots, and the shield is on his arm, and there is no more time for thinking.",
+    "fx": "fog",
+    "sfx": "splash"
+   },
+   {
+    "bg": "monastery_dawn",
+    "camera": "panRight",
+    "caption": "Up the path from the beach, the monks are running. Brown habits scattering across the green like startled hens, toward the woods, toward the church, toward anywhere.",
+    "fx": "smoke",
+    "sfx": "bell"
+   },
+   {
+    "bg": "monastery_dawn",
+    "camera": "panLeft",
+    "caption": "But not everyone runs. At the gate-field below the wall, a handful of the village men have come out with spears and hay-forks to stand in front of their houses.",
+    "fx": "smoke",
+    "sfx": "drum"
+   },
+   {
+    "closeup": {
+     "id": "saxon_warrior",
+     "mood": "angry"
+    },
+    "lang": "english",
+    "mood": "angry",
+    "name": "Fyrdman",
+    "text": "Stand! Stand, in God’s name! For St. Cuthred and the brothers! Let them come!",
+    "who": "saxon_warrior"
+   },
+   {
+    "closeup": {
+     "id": "eydis",
+     "mood": "angry"
+    },
+    "mood": "angry",
+    "text": "With me, Ulfr! Shield to shield! Let’s show Hrolf whose ship hit the beach first!",
+    "who": "eydis"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_chapel_1",
+  "sequence": "dlg_ch02_chapel",
+  "shots": [
+   {
+    "bg": "monastery_chapel",
+    "camera": "zoomIn",
+    "caption": "Ulfr puts his boot to the church door. The bar inside was never meant for this. It splits with a crack like a bone, and the door swings in.",
+    "fade": "black",
+    "fx": "dust",
+    "sfx": "door"
+   },
+   {
+    "ambient": "fire",
+    "bg": "monastery_chapel",
+    "camera": "drift",
+    "caption": "Cold. Quiet. The smell of beeswax and old stone. Light falls through three narrow windows in long grey bars, full of turning dust.",
+    "fx": "dust"
+   },
+   {
+    "bg": "monastery_chapel",
+    "camera": "panRight",
+    "caption": "Painted saints look down from the walls with flat gold eyes. The bell has stopped. The only sound is the fire outside, and the crows.",
+    "fx": "dust"
+   },
+   {
+    "caption": "And at the altar, alone, stands a young monk with a fresh tonsure and a brown habit, holding a great bronze candlestick the way a man holds a club.",
+    "closeup": {
+     "id": "wynstan",
+     "mood": "angry"
+    },
+    "sfx": "sword"
+   },
+   {
+    "closeup": {
+     "id": "wynstan",
+     "mood": "angry"
+    },
+    "lang": "english",
+    "mood": "angry",
+    "text": "Come on, then. I warn you, I’ve been fasting. I’m very irritable.",
+    "who": "wynstan"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_archive_with_1",
+  "sequence": "dlg_ch02_archive_with",
+  "shots": [
+   {
+    "bg": "monastery_archive",
+    "camera": "zoomIn",
+    "caption": "The armarium is a stone cell no bigger than a byre-stall. Shelves to the ceiling. Iron-bound chests along every wall. A slit window. Dust as thick as wool.",
+    "fade": "black",
+    "fx": "dust",
+    "sfx": "door"
+   },
+   {
+    "bg": "monastery_archive",
+    "camera": "panRight",
+    "caption": "Rolls of parchment tied with cord. Wax seals hanging from them on threads, brown and red and green, like strange fruit.",
+    "fx": "dust",
+    "sfx": "page"
+   },
+   {
+    "bg": "monastery_archive",
+    "camera": "drift",
+    "fx": "dust",
+    "lang": "english",
+    "mood": "neutral",
+    "text": "Mind the Gospels. Those covers are worth more than your ship. Please don’t tell your friends I said so.",
+    "who": "wynstan"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_archive_with_2",
+  "sequence": "dlg_ch02_archive_with",
+  "shots": [
+   {
+    "caption": "A ship, with a boar standing above it, tusks lowered. The seal of Haldwick.",
+    "closeup": {
+     "detail": "charter",
+     "id": "ulfr",
+     "mood": "shock"
+    },
+    "music": "tension",
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "Father’s hall. Father’s table. Father’s big hand pressing a silver seal-matrix into a puddle of hot red wax...",
+    "fade": "white",
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "closeup": {
+     "id": "eadwulf",
+     "mood": "smile"
+    },
+    "lang": "english",
+    "mood": "smile",
+    "text": "There. That’s Haldwick’s word, Aldric. A boar on a ship. When you see that, you know the lord of Haldwick has promised something.",
+    "who": "eadwulf"
+   },
+   {
+    "bg": "monastery_archive",
+    "camera": "zoomIn",
+    "caption": "The archive comes back. The dust. The smoke drifting in through the slit window. The seal in Ulfr’s hand.",
+    "fade": "white",
+    "fx": "dust"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_archive_alone_1",
+  "sequence": "dlg_ch02_archive_alone",
+  "shots": [
+   {
+    "bg": "monastery_archive",
+    "camera": "zoomIn",
+    "caption": "The armarium is a stone cell no bigger than a byre-stall. Shelves to the ceiling. Iron-bound chests along every wall. A slit window. Dust as thick as wool.",
+    "fade": "black",
+    "fx": "dust",
+    "sfx": "door"
+   },
+   {
+    "bg": "monastery_archive",
+    "camera": "panRight",
+    "caption": "Rolls of parchment tied with cord. Wax seals hanging from them on threads, brown and red and green, like strange fruit.",
+    "fx": "dust",
+    "sfx": "page"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_archive_alone_2",
+  "sequence": "dlg_ch02_archive_alone",
+  "shots": [
+   {
+    "caption": "A ship, with a boar standing above it, tusks lowered. The seal of Haldwick.",
+    "closeup": {
+     "detail": "charter",
+     "id": "ulfr",
+     "mood": "shock"
+    },
+    "music": "tension",
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "Father’s hall. Father’s table. Father’s big hand pressing a silver seal-matrix into a puddle of hot red wax...",
+    "fade": "white",
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "closeup": {
+     "id": "eadwulf",
+     "mood": "smile"
+    },
+    "lang": "english",
+    "mood": "smile",
+    "text": "There. That’s Haldwick’s word, Aldric. A boar on a ship. When you see that, you know the lord of Haldwick has promised something.",
+    "who": "eadwulf"
+   },
+   {
+    "bg": "monastery_archive",
+    "camera": "zoomIn",
+    "caption": "The archive comes back. The dust. The smoke drifting in through the slit window. The seal in Ulfr’s hand.",
+    "fade": "white",
+    "fx": "dust"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_freed_1",
+  "sequence": "dlg_ch02_freed",
+  "shots": [
+   {
+    "bg": "monastery_dawn",
+    "camera": "panLeft",
+    "caption": "The back door of St. Cuthred’s opens on a little square garden of herbs and gravestones, still wet with dew.",
+    "fade": "black",
+    "fx": "smoke",
+    "music": "sorrow",
+    "sfx": "door"
+   },
+   {
+    "bg": "monastery_dawn",
+    "camera": "drift",
+    "caption": "Eleven old men come out of it into the smoke. Slowly. Too slowly. Holding each other’s sleeves like children crossing a river.",
+    "fx": "smoke"
+   },
+   {
+    "bg": "monastery_dawn",
+    "camera": "zoomIn",
+    "caption": "Two hundred paces of open grass to the gap in the wall. Ulfr stands at the corner of the church with his shield up and watches the yard, where Hrolf’s men are busy with the lead.",
+    "fx": "smoke",
+    "sfx": "footstep"
+   },
+   {
+    "bg": "monastery_dawn",
+    "camera": "panRight",
+    "caption": "Nobody looks round. Nobody sees. One by one, the brown habits reach the wall, and climb through the gap, and are gone into the green dark of the trees.",
+    "fx": "smoke"
+   },
+   {
+    "caption": "The last of them, the ancient one they call Hereric, stops at the gap. He turns his blind white eyes toward the church. He makes the sign of the cross, slowly, in the direction of the stranger at the corner.",
+    "closeup": {
+     "id": "saxon_monk",
+     "mood": "sad"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_freed_2",
+  "sequence": "dlg_ch02_freed",
+  "shots": [
+   {
+    "bg": "monastery_chapel",
+    "camera": "shake",
+    "caption": "The great door bangs open against the wall. Smoke and daylight pour in together. And in the middle of them, filling the doorway, a bearskin.",
+    "fade": "black",
+    "fx": "smoke",
+    "music": "tension",
+    "sfx": "door"
+   },
+   {
+    "caption": "Hrolf Bone-Breaker walks up the nave of St. Cuthred’s with six of his crew behind him, and looks at everything, and says nothing at all.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   },
+   {
+    "caption": "He reaches up with his axe and hooks down the great cross from above the altar. It hits the flagstones and the gold cracks off one arm in a long curl, like bark. Wood. Pale ash wood underneath.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "angry"
+    },
+    "sfx": "sword"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_freed_3",
+  "sequence": "dlg_ch02_freed",
+  "shots": [
+   {
+    "ambient": "fire",
+    "bg": "monastery_chapel",
+    "camera": "zoomOut",
+    "caption": "The altar cloth goes up in a sheet of flame. The fire races up the hangings, into the old dry rafters, into the dark under the lead.",
+    "fx": "embers",
+    "sfx": "fire_whoosh"
+   },
+   {
+    "caption": "Wynstan watches the painted saints blister and blacken on the walls. His lips are moving. He does not seem to know they are.",
+    "closeup": {
+     "id": "wynstan",
+     "mood": "sad"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_thrall_1",
+  "sequence": "dlg_ch02_thrall",
+  "shots": [
+   {
+    "bg": "monastery_chapel",
+    "camera": "shake",
+    "caption": "The great door bangs open against the wall. Smoke and daylight pour in together. And in the middle of them, filling the doorway, a bearskin.",
+    "fade": "black",
+    "fx": "smoke",
+    "music": "tension",
+    "sfx": "door"
+   },
+   {
+    "caption": "Hrolf Bone-Breaker walks up the nave of St. Cuthred’s with six of his crew behind him. He looks at the altar. At the cross. At the monk on the end of Ulfr’s rope.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_thrall_2",
+  "sequence": "dlg_ch02_thrall",
+  "shots": [
+   {
+    "ambient": "fire",
+    "bg": "monastery_chapel",
+    "camera": "zoomOut",
+    "caption": "The altar cloth goes up in a sheet of flame. The fire races up the hangings, into the old dry rafters, into the dark under the lead.",
+    "fx": "embers",
+    "sfx": "fire_whoosh"
+   },
+   {
+    "caption": "Wynstan stands on the end of his rope and watches the painted saints blister and blacken on the walls. His lips are moving. He does not seem to know they are.",
+    "closeup": {
+     "id": "wynstan",
+     "mood": "sad"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_archive_late_1",
+  "sequence": "dlg_ch02_archive_late",
+  "shots": [
+   {
+    "bg": "monastery_archive",
+    "camera": "zoomIn",
+    "caption": "The armarium is a stone cell no bigger than a byre-stall, shelves to the ceiling, chests along every wall. Smoke is already curling in through the slit window.",
+    "fade": "black",
+    "fx": "smoke",
+    "sfx": "door"
+   },
+   {
+    "bg": "monastery_archive",
+    "camera": "panRight",
+    "caption": "Wynstan goes along the shelves like a man rescuing children from a flood, sweeping rolls into his arms, muttering their names. Ulfr goes for the chests.",
+    "fx": "smoke",
+    "sfx": "page"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_archive_late_2",
+  "sequence": "dlg_ch02_archive_late",
+  "shots": [
+   {
+    "caption": "A ship, with a boar standing above it, tusks lowered. The seal of Haldwick.",
+    "closeup": {
+     "detail": "charter",
+     "id": "ulfr",
+     "mood": "shock"
+    },
+    "music": "tension",
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "Father’s hall. Father’s table. Father’s big hand pressing a silver seal-matrix into a puddle of hot red wax...",
+    "fade": "white",
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "closeup": {
+     "id": "eadwulf",
+     "mood": "smile"
+    },
+    "lang": "english",
+    "mood": "smile",
+    "text": "There. That’s Haldwick’s word, Aldric. A boar on a ship. When you see that, you know the lord of Haldwick has promised something.",
+    "who": "eadwulf"
+   },
+   {
+    "bg": "monastery_archive",
+    "camera": "zoomIn",
+    "caption": "The archive comes back. The smoke. The roar of the fire through the wall. The seal in Ulfr’s hand.",
+    "fade": "white",
+    "fx": "smoke"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_archive_late_3",
+  "sequence": "dlg_ch02_archive_late",
+  "shots": [
+   {
+    "bg": "monastery_archive",
+    "camera": "zoomIn",
+    "caption": "In the empty armarium the smoke thickens. The first shelf catches. The rolls curl and blacken, one by one, like leaves in autumn.",
+    "fx": "embers",
+    "music": "sorrow",
+    "sfx": "fire_whoosh"
+   },
+   {
+    "bg": "monastery_archive",
+    "camera": "drift",
+    "caption": "Somewhere in the fourth chest a disc of red wax softens, and slumps, and runs. For one moment, before it goes, a shape shows in it: a ship, with a boar above it.",
+    "fx": "embers"
+   },
+   {
+    "bg": "black",
+    "caption": "Nobody sees. There is nobody left to see.",
+    "fade": "black"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_burned_1",
+  "sequence": "dlg_ch02_burned",
+  "shots": [
+   {
+    "bg": "monastery_chapel",
+    "camera": "shake",
+    "caption": "The great door bangs open. Hrolf’s crew pour into the church with torches in their fists, whooping, and see the altar already burning, and cheer.",
+    "fade": "black",
+    "fx": "embers",
+    "music": "battle",
+    "sfx": "door"
+   },
+   {
+    "caption": "Hrolf Bone-Breaker walks up the nave behind them, and looks at the fire, and looks at Ulfr standing beside it with the candle still in his hand.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    }
+   },
+   {
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    },
+    "lang": "norse",
+    "mood": "smile",
+    "text": "Well. Sigtrygg’s son does what he’s told. I’d heard otherwise.",
+    "who": "hrolf"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_burned_2",
+  "sequence": "dlg_ch02_burned",
+  "shots": [
+   {
+    "bg": "monastery_archive",
+    "camera": "zoomIn",
+    "caption": "In the empty armarium, the fire climbs the shelves. The rolls curl and blacken, one by one, like leaves in autumn.",
+    "fade": "black",
+    "fx": "embers",
+    "music": "sorrow",
+    "sfx": "fire_whoosh"
+   },
+   {
+    "bg": "monastery_archive",
+    "camera": "panRight",
+    "caption": "It reaches the iron-bound chests. It finds the gaps under the lids. It goes inside.",
+    "fx": "embers"
+   },
+   {
+    "caption": "In the fourth chest, near the top, lies a roll of good white calfskin tied with blue cord. A disc of red wax hangs from it: a ship, with a boar standing above it.",
+    "closeup": {
+     "detail": "charter",
+     "id": "ulfr",
+     "mood": "neutral"
+    },
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "monastery_archive",
+    "camera": "zoomIn",
+    "caption": "The wax softens. The boar’s head slumps. The ship runs, red, like blood, into the ash.",
+    "fx": "embers"
+   },
+   {
+    "bg": "monastery_archive",
+    "camera": "drift",
+    "caption": "Fifteen years it waited in the dark for someone to come and read it. Someone came. He could not read.",
+    "fx": "ash"
+   },
+   {
+    "bg": "black",
+    "caption": "Whatever it said is gone forever.",
+    "fade": "black"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_burned_3",
+  "sequence": "dlg_ch02_burned",
+  "shots": [
+   {
+    "ambient": "fire",
+    "bg": "monastery_dawn",
+    "camera": "zoomOut",
+    "caption": "By noon, the church of St. Cuthred is a roaring tower of flame. The lead roof sags and melts and runs down the walls in silver rivers.",
+    "fade": "black",
+    "fx": "embers",
+    "music": "sorrow"
+   },
+   {
+    "bg": "monastery_dawn",
+    "camera": "panLeft",
+    "caption": "The cells burn. The bakehouse burns. The infirmary burned an hour ago. The bell-rope burns through, and the bell falls, and rings one last time as it hits the ground.",
+    "fx": "ash"
+   },
+   {
+    "caption": "Wynstan stands on the shingle with his hands roped behind him and watches his home burn. He does not weep. He does not pray. He does not say a single word.",
+    "closeup": {
+     "id": "wynstan",
+     "mood": "sad"
+    }
+   },
+   {
+    "caption": "Ulfr stands beside him. It is a long time before either of them moves.",
+    "closeup": {
+     "id": "ulfr",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_departure_1",
+  "sequence": "dlg_ch02_departure",
+  "shots": [
+   {
+    "bg": "monastery_dawn",
+    "camera": "zoomOut",
+    "caption": "Noon. The tide is turning. Behind the beach, where St. Cuthred’s stood this morning, a black pillar of smoke climbs a mile into the clean spring sky.",
+    "fade": "black",
+    "fx": "ash"
+   },
+   {
+    "bg": "monastery_dawn",
+    "camera": "panRight",
+    "caption": "The captives go down to the ships in a long roped line: young monks, village women, two boys from the mill. Hrolf’s crews take the most. Sigtrygg’s take the rest.",
+    "fx": "ash",
+    "sfx": "chain"
+   },
+   {
+    "caption": "Hrolf stands on the shingle with a cup of the brothers’ own wine, watching the smoke the way other men watch a sunset.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_departure_2",
+  "sequence": "dlg_ch02_departure",
+  "shots": [
+   {
+    "bg": "monastery_dawn",
+    "camera": "zoomOut",
+    "caption": "Noon. The tide is turning. Behind the beach, the church of St. Cuthred burns from the roof down, its lead stripped and loaded, its rafters falling in.",
+    "fade": "black",
+    "fx": "smoke"
+   },
+   {
+    "bg": "monastery_dawn",
+    "camera": "panRight",
+    "caption": "The captives go down to the ships in a roped line: village women, two boys from the mill, a few young monks caught in the fields. Fewer than Hrolf wanted. Hrolf has noticed.",
+    "fx": "smoke",
+    "sfx": "chain"
+   },
+   {
+    "caption": "He stands on the shingle with a cup of the brothers’ own wine, and he does not watch the fire. He watches Sigtrygg’s son.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_departure_3",
+  "sequence": "dlg_ch02_departure",
+  "shots": [
+   {
+    "bg": "monastery_dawn",
+    "camera": "drift",
+    "caption": "Among the captives roped on the deck of the *Grey Mare* sits the old lay-brother from the gate-field, his scalp crusted with dried blood. He has not said a word since they took him.",
+    "fx": "smoke"
+   },
+   {
+    "caption": "His eyes follow the young steersman of the *Sea-Wolf* up and down the beach. Something about the way that Dane stands. Something about the way he holds his left hand.",
+    "closeup": {
+     "id": "cenwulf_old",
+     "mood": "sad"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_voyage_1",
+  "sequence": "dlg_ch02_voyage",
+  "shots": [
+   {
+    "bg": "longship_sea_day",
+    "camera": "panLeft",
+    "caption": "The wind comes round to the north in the afternoon. The striped sail goes up, and fills, and the *Sea-Wolf* leans into the swell and begins to run for home.",
+    "fade": "in"
+   },
+   {
+    "bg": "longship_sea_day",
+    "camera": "zoomOut",
+    "caption": "Behind her, low on the horizon, a smudge of smoke. Then a thread. Then nothing."
+   },
+   {
+    "caption": "In the middle of the ship, wedged between two sea-chests and a roll of stripped lead, a monk of St. Cuthred’s is discovering what the sea does to men who were born in flat country.",
+    "closeup": {
+     "id": "wynstan",
+     "mood": "hurt"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_camp_1",
+  "sequence": "dlg_ch02_camp",
+  "shots": [
+   {
+    "ambient": "fire",
+    "bg": "longship_sea_night",
+    "camera": "drift",
+    "caption": "Night. The eleven ships lie drawn up on a sandy beach at a river-mouth, a day’s sail from home. Fires dot the dunes. Men sing, and drink the brothers’ wine, and argue about shares.",
+    "fade": "black",
+    "fx": "embers",
+    "music": "tension"
+   },
+   {
+    "bg": "longship_sea_night",
+    "camera": "panRight",
+    "caption": "Sigtrygg’s crews have their fires at the north end of the beach. Hrolf’s have the south. Nobody decided it. Nobody had to.",
+    "fx": "embers"
+   },
+   {
+    "caption": "A big shape comes along the tide-line from the south, alone, into the light of the *Sea-Wolf*’s fire, and sits down on a driftwood log as if he had been invited.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    },
+    "sfx": "footstep"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch02_end_1",
+  "sequence": "dlg_ch02_end",
+  "shots": [
+   {
+    "ambient": "sea",
+    "bg": "longship_sea_night",
+    "camera": "zoomOut",
+    "caption": "The fires on the beach burn down, one by one, until only the stars are left, and the sea, and the black shapes of the ships.",
+    "fade": "black",
+    "fx": "none",
+    "music": "sorrow"
+   },
+   {
+    "bg": "longship_sea_night",
+    "camera": "panLeft",
+    "caption": "On the deck of the *Grey Mare*, among the roped captives, one man is still awake. An old man in a lay-brother’s grey tunic, with a scalp-cut crusted black.",
+    "sfx": "chain"
+   },
+   {
+    "caption": "He has not slept. He has been watching the *Sea-Wolf*’s fire all night, and the young steersman sitting beside it.",
+    "closeup": {
+     "id": "cenwulf_old",
+     "mood": "sad"
+    }
+   },
+   {
+    "caption": "Something about the way that Dane stands. Something about the way he holds his left hand, curled, as though it still hurts him.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "cenwulf_old",
+     "mood": "neutral"
+    }
+   },
+   {
+    "bg": "longship_sea_night",
+    "camera": "drift",
+    "caption": "Tomorrow, the ships come home.",
+    "fade": "out"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_start_1",
+  "sequence": "dlg_ch03_start",
+  "shots": [
+   {
+    "bg": "steading_spring",
+    "camera": "drift",
+    "caption": "Morning mist on the river. Somewhere in it, a horn: one long note, then two short. Sigtrygg’s ships are coming home.",
+    "fade": "in",
+    "fx": "fog"
+   },
+   {
+    "bg": "longship_sea_day",
+    "camera": "panRight",
+    "caption": "The *Grey Mare* first, then the *Sea-Wolf*, then the *Hound*, low in the water with lead and wine and the plunder of St. Cuthred’s.",
+    "fx": "fog",
+    "sfx": "horn"
+   },
+   {
+    "ambient": "crowd",
+    "bg": "steading_spring",
+    "camera": "zoomIn",
+    "caption": "The whole steading comes down to the landing to meet them: wives, children, thralls, dogs, old men on sticks. The first green of the year is on the fields. The lambs are out.",
+    "sfx": "cheer"
+   },
+   {
+    "bg": "steading_spring",
+    "camera": "panLeft",
+    "caption": "Then the captives come ashore. A long roped line of them, blinking at the green hills of a country that looks like their own and is not.",
+    "sfx": "chain"
+   },
+   {
+    "caption": "Village women from the coast. Two boys from the mill. Young monks with their tonsures already growing out. The children on the landing stop cheering, and stare.",
+    "closeup": {
+     "id": "thrall",
+     "mood": "sad"
+    }
+   },
+   {
+    "caption": "Sigtrygg stands at the end of the landing with a set of bronze scales and a tally-stick, and counts them as they pass. He does not look at their faces. He never has.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "neutral"
+    }
+   },
+   {
+    "caption": "The last in the line is an old man in a lay-brother’s grey tunic, with dried blood in his beard and an iron collar new around his neck. He stumbles on the plank. Nobody helps him up.",
+    "closeup": {
+     "id": "cenwulf_old",
+     "mood": "sad"
+    }
+   },
+   {
+    "bg": "steading_spring",
+    "camera": "zoomOut",
+    "caption": "They are herded up the slope to the thrall pen behind the byre: a palisade of split oak, a gate with a chain, a roof of turf over one end for when it rains."
+   },
+   {
+    "bg": "steading_spring",
+    "camera": "drift",
+    "caption": "Two days from now, on the spring tide, a Frisian slave-ship is due up the river. Whatever is in that pen when it comes will go with it.",
+    "fade": "out",
+    "fx": "fog"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_pen_1",
+  "sequence": "dlg_ch03_pen",
+  "shots": [
+   {
+    "bg": "slave_pen_night",
+    "camera": "zoomIn",
+    "caption": "Night. The thrall pen behind the byre. Split-oak stakes black against a sky full of cold stars. The ground inside is trampled mud and old straw.",
+    "fade": "black",
+    "fx": "fog",
+    "sfx": "footstep"
+   },
+   {
+    "bg": "slave_pen_night",
+    "camera": "panRight",
+    "caption": "Thirty-odd people in a space built for twenty. They sleep sitting up, in heaps, for the warmth. A baby is coughing somewhere under the turf roof.",
+    "fx": "fog",
+    "sfx": "chain"
+   },
+   {
+    "bg": "slave_pen_night",
+    "camera": "drift",
+    "caption": "Ulfr walks the outside of the palisade with the lantern held high and the tally-stick in his other hand, counting heads through the gaps between the stakes.",
+    "fx": "fog"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_pen_2",
+  "sequence": "dlg_ch03_pen",
+  "shots": [
+   {
+    "caption": "Something moves in the old man’s face. Something very old, coming up from a very long way down.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "cenwulf_old",
+     "mood": "shock"
+    },
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "The scar. White in the lantern-light. A straight line across the palm, as though someone had opened the hand like a letter.",
+    "closeup": {
+     "detail": "scar",
+     "id": "ulfr",
+     "mood": "neutral"
+    },
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_pen_3",
+  "sequence": "dlg_ch03_pen",
+  "shots": [
+   {
+    "bg": "memory_flash",
+    "caption": "Smoke and torchlight. Rushes on the floor. A quiet corner by the doors of a great hall.",
+    "fade": "white",
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "haldwick_hall_feast",
+    "camera": "zoomIn",
+    "caption": "A boy of eight lunges for a sword in a red leather scabbard. Not the hilt: the blade.",
+    "fx": "embers"
+   },
+   {
+    "caption": "The edge opens his palm like a letter. For a moment there is no pain at all.",
+    "closeup": {
+     "detail": "scar",
+     "id": "aldric_child",
+     "mood": "hurt"
+    },
+    "fade": "red",
+    "sfx": "sword"
+   },
+   {
+    "bg": "memory_flash",
+    "camera": "drift",
+    "caption": "A grey-streaked shield-man on his knees in the rushes, tearing a strip from his own sleeve with his teeth. Binding the hand, tight and quick."
+   },
+   {
+    "closeup": {
+     "id": "cenwulf",
+     "mood": "smile"
+    },
+    "lang": "english",
+    "mood": "smile",
+    "text": "First lesson of the sword, and the only one that matters: the sharp end belongs to the other fellow.",
+    "who": "cenwulf"
+   },
+   {
+    "closeup": {
+     "id": "cenwulf",
+     "mood": "smile"
+    },
+    "lang": "english",
+    "mood": "smile",
+    "text": "You’ll carry that mark all your life. Every time you see it, think of old Cenwulf telling you so.",
+    "who": "cenwulf"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "A gap-toothed grin. A laugh like a barrel rolling. Fifteen years gone.",
+    "fade": "white",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "The same eyes. The same grin, with fewer teeth. The beard gone grey and long, the face gone to bone. The same man.",
+    "closeup": {
+     "id": "cenwulf_old",
+     "mood": "sad"
+    },
+    "fade": "white"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_pen_4",
+  "sequence": "dlg_ch03_pen",
+  "shots": [
+   {
+    "bg": "memory_flash",
+    "caption": "The feast. A handsome man at Father’s right hand, with a neat beard and a rich green robe, who smiled at every guest and remembered every name.",
+    "fade": "white",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "A silver ring on his cup-hand, worked into the shape of a boar’s head. It catches the torchlight.",
+    "closeup": {
+     "detail": "ring",
+     "id": "osric",
+     "mood": "smile"
+    }
+   },
+   {
+    "bg": "haldwick_yard_night",
+    "camera": "zoomIn",
+    "caption": "And later: moonlight on the postern. A hooded man’s hand on the bar. A glint of silver.",
+    "fade": "black",
+    "fx": "fog"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_pen_5",
+  "sequence": "dlg_ch03_pen",
+  "shots": [
+   {
+    "bg": "memory_flash",
+    "caption": "A little girl with fair braids under the high table, feeding a white dog the bishop’s fish.",
+    "fade": "white"
+   },
+   {
+    "closeup": {
+     "id": "leofrun_child",
+     "mood": "smile"
+    },
+    "lang": "english",
+    "mood": "smile",
+    "text": "Aldric! Hwita stole a whole fish off the bishop’s plate!",
+    "who": "leofrun_child"
+   },
+   {
+    "bg": "haldwick_exterior_burning",
+    "camera": "zoomOut",
+    "caption": "And the last thing: a burning hall falling away behind a Danish shoulder, and somewhere in the noise, a little girl crying.",
+    "fade": "black",
+    "fx": "embers",
+    "sfx": "scream"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_free_success_1",
+  "sequence": "dlg_ch03_free_success",
+  "shots": [
+   {
+    "ambient": "night",
+    "bg": "forest_night",
+    "camera": "zoomIn",
+    "caption": "The treeline. Old oaks and birches, black against a sky going grey in the east. The steading behind is a few sparks of firelight in the fog.",
+    "fade": "black",
+    "fx": "fog",
+    "music": "sorrow"
+   },
+   {
+    "caption": "Cenwulf leans against a birch trunk, breathing hard, holding his collar with both hands so that the broken chain does not clink.",
+    "closeup": {
+     "id": "cenwulf_old",
+     "mood": "sad"
+    },
+    "sfx": "chain"
+   },
+   {
+    "closeup": {
+     "id": "cenwulf_old",
+     "mood": "smile"
+    },
+    "lang": "english",
+    "mood": "smile",
+    "text": "Fifteen years I’ve been praying for somebody to open a gate for me. I never once thought it’d be you holding the key.",
+    "who": "cenwulf_old"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_free_success_2",
+  "sequence": "dlg_ch03_free_success",
+  "shots": [
+   {
+    "bg": "forest_night",
+    "camera": "zoomOut",
+    "caption": "He turns, and goes into the trees, an old man walking south in the grey dawn.",
+    "fx": "fog",
+    "sfx": "footstep"
+   },
+   {
+    "bg": "forest_night",
+    "camera": "drift",
+    "caption": "Ulfr watches until the birches close behind him. Then he watches the place where he was, for a long time after.",
+    "fx": "fog"
+   },
+   {
+    "caption": "The first Oath-Token. One of Eadwulf’s men, sworn again, to Eadwulf’s son.",
+    "closeup": {
+     "detail": "scar",
+     "id": "ulfr",
+     "mood": "neutral"
+    },
+    "fade": "out"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_free_caught_1",
+  "sequence": "dlg_ch03_free_caught",
+  "shots": [
+   {
+    "bg": "slave_pen_night",
+    "camera": "shake",
+    "caption": "A shout. A horn. Torches flare in the longhouse doorway. The steading wakes up all at once, like a kicked hive.",
+    "fade": "red",
+    "fx": "fog",
+    "music": "tension",
+    "sfx": "horn"
+   },
+   {
+    "bg": "forest_night",
+    "camera": "zoomIn",
+    "caption": "Ulfr drags Cenwulf the last twenty paces to the treeline and into the black under the oaks. Behind them, voices. Dogs. Torches spreading out across the field.",
+    "fx": "fog",
+    "sfx": "footstep"
+   },
+   {
+    "bg": "forest_night",
+    "camera": "static",
+    "caption": "And then, in front of them, between two birch trunks, a shape that was not there a moment ago. Broad as a door. Grey-bearded.",
+    "fx": "fog",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "Jarl Sigtrygg the Grey stands in the path with no torch and no sword, as if he has been waiting there a long time.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "sigtrygg",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_buy_1",
+  "sequence": "dlg_ch03_buy",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "steading_spring",
+    "camera": "drift",
+    "caption": "Morning. Mist lifting off the river. The steading going about its business: milking, smithing, mending the nets.",
+    "fade": "black",
+    "fx": "fog",
+    "music": "title"
+   },
+   {
+    "bg": "steading_spring",
+    "camera": "zoomIn",
+    "caption": "Sigtrygg sits on a stool outside the byre with his bronze scales and a pile of hack-silver, sorting the plunder of St. Cuthred’s into shares.",
+    "sfx": "chain"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_buy_2",
+  "sequence": "dlg_ch03_buy",
+  "shots": [
+   {
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "neutral"
+    },
+    "lang": "norse",
+    "mood": "neutral",
+    "text": "An old man with no teeth. What do you want with him?",
+    "who": "sigtrygg"
+   },
+   {
+    "closeup": {
+     "id": "ulfr",
+     "mood": "neutral"
+    },
+    "lang": "norse",
+    "mood": "neutral",
+    "text": "He tells good stories.",
+    "who": "player"
+   },
+   {
+    "caption": "A pause. A little too long.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "sigtrygg",
+     "mood": "neutral"
+    },
+    "duration": 4000,
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "sad"
+    },
+    "lang": "norse",
+    "mood": "sad",
+    "text": "...Stories. Hm.",
+    "who": "sigtrygg"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_buy_3",
+  "sequence": "dlg_ch03_buy",
+  "shots": [
+   {
+    "bg": "steading_spring",
+    "camera": "panLeft",
+    "caption": "Down at the river, where the willows hide them from the steading, Ulfr sets the collar on a flat stone and strikes the rivet out with the back of his axe.",
+    "fade": "black",
+    "fx": "fog",
+    "sfx": "chain"
+   },
+   {
+    "caption": "Three blows. The iron splits and falls in the mud. Cenwulf puts his hand to his bare throat and stands very still.",
+    "closeup": {
+     "id": "cenwulf_old",
+     "mood": "sad"
+    },
+    "sfx": "shield_hit"
+   },
+   {
+    "closeup": {
+     "id": "cenwulf_old",
+     "mood": "smile"
+    },
+    "lang": "english",
+    "mood": "smile",
+    "text": "Bought and paid for by my own lord’s son. There’s a story for the alehouse. They’ll never believe it.",
+    "who": "cenwulf_old"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_buy_4",
+  "sequence": "dlg_ch03_buy",
+  "shots": [
+   {
+    "bg": "steading_spring",
+    "camera": "zoomOut",
+    "caption": "He walks away south along the river-path, an old man with a hay-fork stride and nothing in his hands, into the morning mist.",
+    "fx": "fog",
+    "sfx": "footstep"
+   },
+   {
+    "caption": "The first Oath-Token. One of Eadwulf’s men, sworn again, to Eadwulf’s son.",
+    "closeup": {
+     "detail": "scar",
+     "id": "ulfr",
+     "mood": "neutral"
+    },
+    "fade": "out"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_leave_1",
+  "sequence": "dlg_ch03_leave",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "steading_spring",
+    "camera": "zoomIn",
+    "caption": "Morning. A fat-bellied Frisian trading ship ties up at Sigtrygg’s landing, low and broad, with a high stern and a red-and-white sail furled on the yard.",
+    "fade": "black",
+    "fx": "fog",
+    "sfx": "horn"
+   },
+   {
+    "bg": "steading_spring",
+    "camera": "panRight",
+    "caption": "Folkmar the Frisian walks the line of captives with Sigtrygg beside him, pinching arms, peering at teeth, arguing every price.",
+    "sfx": "chain"
+   },
+   {
+    "caption": "The old man from the gate-field is last in the line. Folkmar looks at him and laughs, and says something in Frisian, and Sigtrygg shrugs.",
+    "closeup": {
+     "id": "cenwulf_old",
+     "mood": "sad"
+    },
+    "sfx": "chain"
+   },
+   {
+    "bg": "longship_sea_day",
+    "camera": "zoomOut",
+    "caption": "They take him anyway. A thrall thrown into the bargain. He walks up the plank onto the Frisian ship without being pushed.",
+    "sfx": "splash"
+   },
+   {
+    "caption": "At the top of the plank he turns and looks back once, at the landing. At the Danes. At one Dane in particular.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "cenwulf_old",
+     "mood": "neutral"
+    }
+   },
+   {
+    "ambient": "sea",
+    "bg": "longship_sea_day",
+    "camera": "panLeft",
+    "caption": "Then the oars come out, and the Frisian ship swings out into the current, and goes away down the river toward the sea.",
+    "fade": "out"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_end_1",
+  "sequence": "dlg_ch03_end",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "steading_spring",
+    "camera": "drift",
+    "caption": "Dawn. The river shore below Sigtrygg’s steading. Grey water, grey mist, the first birds.",
+    "fade": "black",
+    "fx": "fog",
+    "music": "sorrow"
+   },
+   {
+    "bg": "steading_spring",
+    "camera": "zoomIn",
+    "caption": "Ulfr sits on the upturned hull of an old boat at the water’s edge, with the tally-stick across his knees, looking north.",
+    "fx": "fog"
+   },
+   {
+    "caption": "North, up the coast, three days’ sail. A fist of black rock above the sea. A hall that has never fallen. Except once.",
+    "closeup": {
+     "detail": "scar",
+     "id": "ulfr",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch03_end_2",
+  "sequence": "dlg_ch03_end",
+  "shots": [
+   {
+    "bg": "steading_spring",
+    "camera": "zoomOut",
+    "caption": "Up on the rise behind the shore, at the corner of the byre, a broad grey figure stands in the mist with his arms folded.",
+    "fx": "fog",
+    "sfx": "footstep"
+   },
+   {
+    "caption": "Sigtrygg the Grey. He has been standing there a long time. He does not come down. He does not call out.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "sad"
+    }
+   },
+   {
+    "caption": "He watches his son look north. And there is something in his face that nobody on the steading has ever seen there. It might be fear.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "sigtrygg",
+     "mood": "neutral"
+    }
+   },
+   {
+    "bg": "steading_spring",
+    "camera": "drift",
+    "caption": "Then he turns, and goes back up to the hall, and when Ulfr looks round, there is nobody there at all.",
+    "fade": "out",
+    "fx": "fog"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_start_1",
+  "sequence": "dlg_ch04_start",
+  "shots": [
+   {
+    "bg": "steading_spring",
+    "camera": "drift",
+    "caption": "Midsummer, 883. A rider comes up the river-path at a gallop with a split arrow in his fist: a war-arrow, its shaft notched with the marks of every jarl who has already said yes.",
+    "fade": "in",
+    "fx": "none"
+   },
+   {
+    "caption": "Sigtrygg takes the arrow, and turns it over in his scarred hands, and is quiet for longer than a jarl should be. Then he cuts his own mark into the shaft and sends it on.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "neutral"
+    }
+   },
+   {
+    "ambient": "sea",
+    "bg": "longship_sea_day",
+    "camera": "panRight",
+    "caption": "Three days later, three ships go down the river to the Ouse: the *Grey Mare*, the *Sea-Wolf*, the *Hound*. Every free man of Sigtrygg’s household who can pull an oar is aboard.",
+    "fx": "none",
+    "sfx": "horn"
+   },
+   {
+    "ambient": "crowd",
+    "bg": "jorvik_thing",
+    "camera": "zoomOut",
+    "caption": "Jorvik. The old Roman city of the Saxons, the new city of the Danes. Longships crowd the river three and four deep, so close that men walk from hull to hull across the water.",
+    "fx": "smoke",
+    "music": "ritual",
+    "sfx": "drum"
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "panLeft",
+    "caption": "The smoke of a thousand cook-fires hangs over the walls. Tents and turf-huts and lean-tos spill out of every gate and down to the water-meadows. Horses. Dogs. Smiths. Whores. Priests of three gods.",
+    "fx": "smoke"
+   },
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "drift",
+    "caption": "Behind the camp the Romans left their bones: broken walls of fitted stone, a bathhouse with no roof, columns lying in the nettles like felled giants. The Danes do not go there after dark. Ghosts.",
+    "fx": "dust"
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "zoomIn",
+    "caption": "On the Thing-field below the walls, the banners of the jarls go up one by one. A white horse. A black ship. Two crossed axes. Sigtrygg’s grey wolf on its pole.",
+    "fx": "smoke",
+    "sfx": "horn"
+   },
+   {
+    "caption": "And the biggest of them, planted in the very centre of the field, where every man must walk past it: Hrolf Bone-Breaker’s raven, black on blood-red.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "neutral"
+    },
+    "sfx": "drum"
+   },
+   {
+    "caption": "Old Jarl Arnbjorn rides in last, heavy with gold arm-rings, on a horse older than half the army. He has outlived three kings of Northumbria. He will speak for the Great Army at the Thing.",
+    "closeup": {
+     "id": "arnbjorn",
+     "mood": "neutral"
+    }
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "drift",
+    "caption": "Tomorrow, at the Spear-Thing, eight thousand free men will clash their spears on their shields, and decide whether this is the summer they take Wessex.",
+    "fade": "out",
+    "fx": "embers",
+    "music": "tension"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_cenwulf_jorvik_1",
+  "sequence": "dlg_ch04_cenwulf_jorvik",
+  "shots": [
+   {
+    "caption": "Cenwulf. Thinner than in the spring, and browner, and with a pilgrim’s scallop-shell sewn to his hood. Very much alive.",
+    "closeup": {
+     "id": "cenwulf_old",
+     "mood": "smile"
+    },
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "id": "cenwulf_old",
+     "mood": "smile"
+    },
+    "lang": "english",
+    "mood": "smile",
+    "text": "Don’t gape, lad. You’ll give me away. Drop a penny in the bowl and crouch down like you’re asking me to pray for your sins.",
+    "who": "cenwulf_old"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_thing_1",
+  "sequence": "dlg_ch04_thing",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "zoomOut",
+    "caption": "Sunset. The horn for the Thing sounds three times from the old west gate, and the whole meadow rises and walks up the slope toward the Thing-field, eight thousand men with their spears on their shoulders.",
+    "fade": "black",
+    "fx": "smoke",
+    "sfx": "horn"
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "panRight",
+    "caption": "The field is ringed with hazel poles and a rope of twisted hide: the peace-bands. Inside the ring no man may draw a blade. Outside it, a man may do as he likes.",
+    "fx": "dust"
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "zoomIn",
+    "caption": "At the centre stands a single grey stone, as tall as a man, older than the Romans. The speaking-stone. Every free man of the Army has the right to stand beside it, once, and be heard.",
+    "fx": "embers",
+    "sfx": "drum"
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "drift",
+    "fx": "embers",
+    "lang": "norse",
+    "mood": "neutral",
+    "name": "Ottar the Law-Speaker",
+    "text": "I hallow this Thing in the name of Thor who keeps the law, and of Tyr who gave his hand for an oath. Let no man break the peace of the bands. Let no man speak false at the stone.",
+    "who": "dane_warrior"
+   },
+   {
+    "caption": "Ottar the Law-Speaker, who carries every law of the Danelaw in his head because none of it is written down, dips a bundle of twigs in an ox’s blood and shakes it over the stone, and over the front ranks.",
+    "closeup": {
+     "id": "dane_warrior",
+     "mood": "neutral"
+    },
+    "sfx": "drum"
+   },
+   {
+    "caption": "Then Jarl Arnbjorn climbs onto the step beside the stone, slowly, one hand on a thrall’s shoulder. His arms clink with gold to the elbow. He waits until there is no sound at all on the field but the wind.",
+    "closeup": {
+     "id": "arnbjorn",
+     "mood": "neutral"
+    }
+   },
+   {
+    "closeup": {
+     "id": "arnbjorn",
+     "mood": "neutral"
+    },
+    "lang": "norse",
+    "mood": "neutral",
+    "text": "Free men of the Army. The war-arrow has gone round. You have come. Now we decide what it was for.",
+    "who": "arnbjorn"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_thing_2",
+  "sequence": "dlg_ch04_thing",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "shake",
+    "caption": "The roar comes up off the field like a wave breaking. Spears hammer on shield-rims. Hrolf’s raven-men howl like dogs.",
+    "fx": "dust",
+    "sfx": "cheer"
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "panLeft",
+    "fx": "dust",
+    "lang": "norse",
+    "mood": "angry",
+    "name": "Svein Red-Shield",
+    "text": "WESSEX! I’ve got three sons and one farm! I want two more farms before I die! WESSEX!",
+    "who": "dane_warrior"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_debate_1",
+  "sequence": "dlg_ch04_debate",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "zoomIn",
+    "caption": "Thirty paces from Sigtrygg’s banner to the speaking-stone. It feels like a mile. Every step, eight thousand pairs of eyes.",
+    "fx": "embers",
+    "sfx": "footstep"
+   },
+   {
+    "caption": "Hrolf has stepped back to the edge of the ring with his arms folded, the way a man stands to watch a dog-fight he has money on.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    }
+   },
+   {
+    "caption": "Sigtrygg, behind his banner, says nothing. His face says: speak true.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "sigtrygg",
+     "mood": "neutral"
+    }
+   },
+   {
+    "caption": "Ulfr puts his scarred hand on the cold grey stone. It is older than the Danes, and older than the Saxons, and it does not care who wins.",
+    "closeup": {
+     "detail": "scar",
+     "id": "ulfr",
+     "mood": "neutral"
+    },
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_debate_2",
+  "sequence": "dlg_ch04_debate",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "zoomIn",
+    "caption": "Silence. The kind of silence a field of eight thousand men makes only once or twice in a life.",
+    "fx": "embers",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "Hrolf waits. One good eye, one milky. Both of them on you.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_debate_3",
+  "sequence": "dlg_ch04_debate",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "shake",
+    "caption": "For a heartbeat nobody breathes. Then the field explodes: half of it in laughter, half in fury. Hrolf’s men surge toward the peace-bands.",
+    "fx": "embers",
+    "sfx": "cheer"
+   },
+   {
+    "closeup": {
+     "id": "arnbjorn",
+     "mood": "angry"
+    },
+    "lang": "norse",
+    "mood": "angry",
+    "text": "PEACE IN THE BANDS! The first man to cross that rope with a blade drawn, I hang from the old gate myself!",
+    "who": "arnbjorn"
+   },
+   {
+    "caption": "Hrolf raises one hand, and his men stop as if on a chain. He is smiling. It is the worst smile you have ever seen.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_debate_4",
+  "sequence": "dlg_ch04_debate",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "shake",
+    "caption": "Bjarki’s brothers come for the rope with their hands on their axes. It takes six of Arnbjorn’s hearth-men to hold them back.",
+    "fx": "embers",
+    "sfx": "shield_hit"
+   },
+   {
+    "closeup": {
+     "id": "bjarki_brother",
+     "mood": "angry"
+    },
+    "lang": "norse",
+    "mood": "angry",
+    "name": "Bjarki’s Brother",
+    "text": "Outside the bands, Saxon! OUTSIDE THE BANDS!",
+    "who": "bjarki_brother"
+   },
+   {
+    "caption": "Hrolf does not move. He does not need to. He has the look of a man who has just been handed a gift.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_silent_1",
+  "sequence": "dlg_ch04_silent",
+  "shots": [
+   {
+    "caption": "*Haldwick.* Said out loud, at the Spear-Thing, in front of the whole Great Army. As if it were a joke.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "smile"
+    },
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "Rushes on a hall floor. Boots. Blood running in the cracks between the flagstones. A voice saying *Our friend paid for the whole litter.*",
+    "fade": "white"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_vote_1",
+  "sequence": "dlg_ch04_vote",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "shake",
+    "caption": "It starts with Hrolf’s ships: spear-shafts slammed against shield-rims, once, together.",
+    "fx": "dust",
+    "sfx": "shield_hit"
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "shake",
+    "caption": "Then twice. Then the whole field takes it up, thousands of shafts on thousands of shields, and the sound of it is like the sky being beaten with a hammer.",
+    "fx": "dust",
+    "sfx": "shield_hit"
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "zoomOut",
+    "caption": "Crows go up off the walls of Jorvik in a black cloud. Horses scream in the water-meadow. The ground shakes under your feet.",
+    "fx": "dust",
+    "sfx": "drum"
+   },
+   {
+    "caption": "Sigtrygg stands with his spear grounded, its butt in the grass, and does not move.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "neutral"
+    }
+   },
+   {
+    "caption": "Across the field, Hrolf turns his head and looks at him. Just looks. For a long moment.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   },
+   {
+    "caption": "And Sigtrygg the Grey lifts his spear, and brings it down on his shield with the rest. Once. Hard. Without looking at anyone.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "sad"
+    },
+    "sfx": "shield_hit"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_vote_2",
+  "sequence": "dlg_ch04_vote",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "panLeft",
+    "caption": "A clash. Thinner. Ragged. But longer and louder than anyone on the field expected: Hauk’s settlers, the old men with Saxon wives, the farmers from the Derwent. Your words, in their spears.",
+    "fx": "dust",
+    "sfx": "shield_hit"
+   },
+   {
+    "caption": "Arnbjorn listens to it with his head on one side, like a man listening to rain on a roof and wondering whether it will hold. Then he looks across the field at you.",
+    "closeup": {
+     "id": "arnbjorn",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_vote_3",
+  "sequence": "dlg_ch04_vote",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "panLeft",
+    "caption": "A clash. Thin. Scattered. Hauk Barley-Beard bangs his shield as if he means to break it, and a few hundred men with him. It dies away into jeers.",
+    "fx": "dust",
+    "sfx": "shield_hit"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_vote_4",
+  "sequence": "dlg_ch04_vote",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "shake",
+    "caption": "The roar that follows does not stop for a long time. Men are lifting Hrolf onto their shoulders. Hrolf allows it, the way a mountain allows snow.",
+    "fx": "embers",
+    "music": "battle",
+    "sfx": "cheer"
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "drift",
+    "caption": "And above the field, as the sun goes down behind the walls, the smoke of a thousand fires turns red.",
+    "fade": "out",
+    "fx": "embers"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_night_1",
+  "sequence": "dlg_ch04_night",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "zoomIn",
+    "caption": "Hrolf rises from his place at the fire. He hands his cup to one of his men, and says something, and the man laughs.",
+    "fx": "embers",
+    "music": "tension",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "Then he does something you have never once seen him do in fifteen years. He takes off the bearskin.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "panLeft",
+    "caption": "Under it, a plain brown cloak, the kind any farmer wears to market. He pulls the hood up. He walks out of the firelight, alone, with no rings on his arms, toward the black shapes of the Roman ruins behind the camp.",
+    "fx": "smoke"
+   },
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "drift",
+    "caption": "A few heartbeats later, two of his hearth-men get up from the fire, one after the other, casually, and wander off in the same direction. Not with him. After him. Watching his back.",
+    "fx": "fog"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_follow_1",
+  "sequence": "dlg_ch04_follow",
+  "shots": [
+   {
+    "ambient": "night",
+    "bg": "jorvik_night_ruins",
+    "camera": "drift",
+    "caption": "The ruins. Moonlight on old stone. Nettles to the waist. Somewhere an owl.",
+    "fade": "black",
+    "fx": "fog"
+   },
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "zoomIn",
+    "caption": "Ahead, the old bathhouse: four walls and no roof, and a lantern burning inside, throwing a yellow square of light onto the broken plaster. Two voices. Low.",
+    "fx": "fog"
+   },
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "panRight",
+    "caption": "And between you and the light, moving slowly among the columns: the two hearth-men, with their hands on their axes, walking the ruins like dogs walking a fence.",
+    "fx": "fog",
+    "sfx": "footstep"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_reveal_1",
+  "sequence": "dlg_ch04_reveal",
+  "shots": [
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "zoomIn",
+    "caption": "Lantern light. A tall man in his fifties. Handsome. Grey at the temples. A neat, greying beard, trimmed by somebody who is paid to do nothing else.",
+    "fx": "fog",
+    "music": "none",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "Fifteen years older. A little heavier. The same face that smiled at every guest at the feast in Haldwick, and remembered every name.",
+    "closeup": {
+     "id": "osric",
+     "mood": "neutral"
+    },
+    "duration": 4200,
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "Osric.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "ulfr",
+     "mood": "shock"
+    },
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "He lowers his hand from his face. On his finger, in the lantern light: a silver ring, worked into the shape of a boar’s head.",
+    "closeup": {
+     "detail": "ring",
+     "id": "osric",
+     "mood": "neutral"
+    },
+    "duration": 4500,
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "The postern. Moonlight. A hooded man’s hand on the oak bar. A glint of silver. The bar lifting out of its brackets, slow, with all the time in the world.",
+    "fade": "white",
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "The feast. The same hand tightening on a silver cup while Father said *never in my seat*. The same ring, cold against your nose. *Grow tall, little nephew.*",
+    "fade": "white"
+   },
+   {
+    "bg": "haldwick_hall_burning",
+    "camera": "shake",
+    "caption": "The hall burning. Father on the rushes. Hrolf’s boots. *Our friend paid for the whole litter.*",
+    "fade": "red",
+    "fx": "embers",
+    "sfx": "scream"
+   },
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "zoomIn",
+    "caption": "Our friend.",
+    "fade": "black",
+    "fx": "fog",
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_reveal_2",
+  "sequence": "dlg_ch04_reveal",
+  "shots": [
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "shake",
+    "caption": "A torch swings round the corner of the ruin. One of Hrolf’s hearth-men, walking his round. The light passes over the wall where you were crouching a heartbeat ago.",
+    "fx": "fog",
+    "sfx": "footstep"
+   },
+   {
+    "caption": "You drop flat into the nettles. The torchlight slides over your back, and on, and away.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "ulfr",
+     "mood": "angry"
+    },
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_reveal_3",
+  "sequence": "dlg_ch04_reveal",
+  "shots": [
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "zoomIn",
+    "caption": "Darkness. The smell of a snuffed wick. One heavy footstep on old Roman stone.",
+    "fade": "black",
+    "fx": "fog",
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "detail": "eyes",
+     "id": "hrolf",
+     "mood": "neutral"
+    },
+    "lang": "norse",
+    "mood": "neutral",
+    "text": "“Finish it.” As if I hadn’t meant to fifteen years ago.",
+    "who": "hrolf"
+   },
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "drift",
+    "caption": "He spits on the floor of the bathhouse, and walks out into the ruins, and his two hearth-men fall in behind him out of the dark, and they are gone.",
+    "fx": "fog",
+    "sfx": "footstep"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_partial_1",
+  "sequence": "dlg_ch04_partial",
+  "shots": [
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "shake",
+    "caption": "Inside the bathhouse, the hooded man whirls toward the noise, and his hood catches on the corner of the broken column and is dragged back off his head.",
+    "fx": "fog",
+    "sfx": "scream"
+   },
+   {
+    "caption": "One heartbeat. Lantern light, through the crack, on a face you have not seen in fifteen years. Handsome. Grey at the temples. Frightened.",
+    "closeup": {
+     "id": "osric",
+     "mood": "shock"
+    },
+    "duration": 3600,
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "His hand flies up to drag the hood back. On it, a silver ring. A boar’s head.",
+    "closeup": {
+     "detail": "ring",
+     "id": "osric",
+     "mood": "shock"
+    },
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "The postern. Moonlight on the same hand. The bar lifting.",
+    "fade": "white",
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "shake",
+    "caption": "Then you are running.",
+    "fade": "black",
+    "fx": "fog",
+    "sfx": "footstep"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_caught_1",
+  "sequence": "dlg_ch04_caught",
+  "shots": [
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "shake",
+    "caption": "You twist. The collar tears. For a heartbeat you are free and turned the wrong way, facing the crack in the bathhouse wall.",
+    "fx": "fog",
+    "sfx": "shield_hit"
+   },
+   {
+    "caption": "Through the crack: the hooded man, snatching up the lantern by its handle. On his hand, in the swinging light, a silver ring shaped like a boar’s head.",
+    "closeup": {
+     "detail": "ring",
+     "id": "hooded_man",
+     "mood": "neutral"
+    },
+    "duration": 4000,
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "The postern. Moonlight. The same glint on the same hand.",
+    "fade": "white",
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "shake",
+    "caption": "The lantern goes out. The face stays hidden. And Grim is coming at you again.",
+    "fade": "black",
+    "fx": "fog"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_caught_2",
+  "sequence": "dlg_ch04_caught",
+  "shots": [
+   {
+    "bg": "jorvik_night_ruins",
+    "camera": "zoomOut",
+    "caption": "Torches spill out of the ruins in every direction. But the night is dark, and the camp is drunk, and a man in the shadows between eight thousand men is very hard to find.",
+    "fx": "fog",
+    "sfx": "footstep"
+   },
+   {
+    "closeup": {
+     "id": "hrolf",
+     "mood": "angry"
+    },
+    "lang": "norse",
+    "mood": "angry",
+    "text": "Let him run. A rat in the ruins always goes home to its nest. And I know every nest in this camp.",
+    "who": "hrolf"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_dawn_1",
+  "sequence": "dlg_ch04_dawn",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "jorvik_thing",
+    "camera": "drift",
+    "caption": "Dawn over Jorvik. Mist on the river. The fires of the Great Army burned down to grey ash, and eight thousand men asleep where they fell.",
+    "fade": "black",
+    "fx": "fog",
+    "music": "sorrow"
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "zoomIn",
+    "caption": "Ulfr sits by Sigtrygg’s dead fire with his seax across his knees, and has not slept, and is not tired.",
+    "fx": "fog"
+   },
+   {
+    "caption": "He keeps opening and closing his left hand, and looking at the scar.",
+    "closeup": {
+     "detail": "scar",
+     "id": "ulfr",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_dawn_2",
+  "sequence": "dlg_ch04_dawn",
+  "shots": [
+   {
+    "caption": "Sigtrygg’s face does not move. But his hand, on his knee, closes into a fist.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "sigtrygg",
+     "mood": "shock"
+    },
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_tell_wynstan_1",
+  "sequence": "dlg_ch04_tell_wynstan",
+  "shots": [
+   {
+    "caption": "*...should Ealdorman Eadwulf die without heir, the hall and lands of Haldwick to pass entire to his brother Osric...* And the date. One week before the Night of Wolves.",
+    "closeup": {
+     "detail": "charter",
+     "id": "wynstan",
+     "mood": "neutral"
+    },
+    "sfx": "page"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_tell_sigtrygg_1",
+  "sequence": "dlg_ch04_tell_sigtrygg",
+  "shots": [
+   {
+    "caption": "Sigtrygg’s hands are in the river. They stop moving.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "neutral"
+    },
+    "sfx": "splash"
+   },
+   {
+    "caption": "For a long time he looks at the water running over his fingers. He does not look at you.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "sigtrygg",
+     "mood": "neutral"
+    },
+    "duration": 4200,
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch04_end_1",
+  "sequence": "dlg_ch04_end",
+  "shots": [
+   {
+    "bg": "jorvik_thing",
+    "camera": "zoomOut",
+    "caption": "The days until the new moon go by in a roar of preparation. Smiths beat out spear-heads from dawn to dark. Carts creak up from every farm in Northumbria with flour, salt fish, ale.",
+    "fx": "smoke",
+    "sfx": "drum"
+   },
+   {
+    "bg": "jorvik_thing",
+    "camera": "panRight",
+    "caption": "Horses are bought and stolen and bought again. Shields are painted. Boys who have never been in a wall boast about the walls they will break.",
+    "fx": "dust",
+    "sfx": "horn"
+   },
+   {
+    "caption": "Hrolf is everywhere: at every fire, at every forge, with a word and a ring for everyone. The Army loves him the way a fire loves wind.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    }
+   },
+   {
+    "caption": "Sigtrygg checks the rivets on his shield-boss every night, one by one, the way some men tell their beads.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "sad"
+    }
+   },
+   {
+    "caption": "And Ulfr watches Hrolf, all the time, from the corner of his eye. And sometimes, when he turns, he finds Hrolf watching him.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "ulfr",
+     "mood": "neutral"
+    }
+   },
+   {
+    "bg": "army_march",
+    "camera": "drift",
+    "caption": "On the night of the new moon, the horns blow from every jarl’s tent at once, and the Great Army goes south.",
+    "fade": "out",
+    "fx": "dust",
+    "music": "battle"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_start_1",
+  "sequence": "dlg_ch05_start",
+  "shots": [
+   {
+    "bg": "army_march",
+    "camera": "panRight",
+    "caption": "The Great Army goes south down the old Roman road: a river of men and horses and carts four miles long, under a cloud of its own dust.",
+    "fade": "in",
+    "fx": "dust",
+    "sfx": "horn"
+   },
+   {
+    "bg": "army_march",
+    "camera": "drift",
+    "caption": "Eight thousand spears. Banners of every jarl in Northumbria. Behind the fighting men, the tail: wives, children, thralls, smiths, cattle, priests of Odin with their sacred wagons, and the merchants who follow every army like gulls.",
+    "fx": "dust",
+    "sfx": "drum"
+   },
+   {
+    "caption": "Hrolf’s ravens ride at the head. They always do. Where the road forks, they are the ones who choose.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   },
+   {
+    "ambient": "fire",
+    "bg": "burning_farmstead",
+    "camera": "zoomIn",
+    "caption": "Behind the outriders, the farms burn. A barn. A mill. A wooden church with its bell still ringing as the roof goes in.",
+    "fx": "smoke",
+    "sfx": "fire_whoosh"
+   },
+   {
+    "bg": "burning_farmstead",
+    "camera": "panLeft",
+    "caption": "Every day the smoke goes up ahead of the Army like a signal: *we are coming*. Every night the sky to the south is red with somebody’s harvest.",
+    "fx": "ash"
+   },
+   {
+    "bg": "army_march",
+    "camera": "zoomOut",
+    "caption": "And over the column, every day, from the Humber to the Trent, the ravens. A black cloud of them, following the Army south, patient as priests. They know what armies are for.",
+    "fx": "dust",
+    "sfx": "arrow"
+   },
+   {
+    "ambient": "sea",
+    "bg": "longship_sea_day",
+    "camera": "panRight",
+    "caption": "They cross the Trent on a bridge of boats lashed together, a thousand men at a time, and on the far bank the land is Mercian, and the Mercians have fled.",
+    "fx": "fog",
+    "sfx": "splash"
+   },
+   {
+    "caption": "Ulfr marches in Sigtrygg’s column, with his shield on his back and a war-arrow’s worth of thoughts in his head, and watches the smoke, and watches Hrolf.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "ulfr",
+     "mood": "neutral"
+    }
+   },
+   {
+    "bg": "army_march",
+    "camera": "zoomIn",
+    "caption": "On the ninth day the scouts come back at a gallop. The West Saxon fyrd is waiting at a ford on the Mercian border, on a ridge above the river. A place called Ashby.",
+    "fade": "out",
+    "fx": "dust",
+    "sfx": "horn"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_village_1",
+  "sequence": "dlg_ch05_village",
+  "shots": [
+   {
+    "bg": "border_village",
+    "camera": "zoomIn",
+    "caption": "Eleven houses and a church, in a ring around a green. Hrolf’s outriders came through at dawn. Now there are eleven black squares and the stump of a tower.",
+    "fx": "smoke",
+    "sfx": "fire_whoosh"
+   },
+   {
+    "bg": "border_village",
+    "camera": "panLeft",
+    "caption": "Dead pigs in the lane. A cart on its side. A child’s wooden horse, on its back, in the middle of the green, as if somebody had put it down for a moment and meant to come back.",
+    "fx": "ash"
+   },
+   {
+    "bg": "border_village",
+    "camera": "drift",
+    "caption": "The Army flows round the village like a river round a rock, and does not look at it, and goes on.",
+    "fx": "ash"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_camp_1",
+  "sequence": "dlg_ch05_camp",
+  "shots": [
+   {
+    "bg": "army_march",
+    "camera": "zoomOut",
+    "caption": "The evening before the battle. The Great Army comes over the last rise and sees the river below it: the Ashby, wide and brown and slow, glinting in the low sun.",
+    "fade": "black",
+    "fx": "dust",
+    "sfx": "horn"
+   },
+   {
+    "ambient": "wind",
+    "bg": "ashby_ford",
+    "camera": "panRight",
+    "caption": "There is one ford: a long gravel bar where the water runs knee-deep for two hundred paces. On the far side, the ground climbs to a long green ridge.",
+    "fx": "fog"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "zoomIn",
+    "caption": "On the ridge, the fires of the West Saxon fyrd. Hundreds of them. And somewhere among them, faint across the water, a church bell, rung by hand, for vespers.",
+    "fx": "embers",
+    "sfx": "bell"
+   },
+   {
+    "caption": "Old Arnbjorn sits his horse on the rise and looks at the ridge for a long time. Then he says one word, and the word goes down the column from jarl to jarl: *camp*.",
+    "closeup": {
+     "id": "arnbjorn",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_camp_2",
+  "sequence": "dlg_ch05_camp",
+  "shots": [
+   {
+    "caption": "Sigtrygg’s head comes up like a hound’s.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "angry"
+    },
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "id": "hrolf",
+     "mood": "smile"
+    },
+    "lang": "norse",
+    "mood": "smile",
+    "text": "The Saxons will shout things across the shields. Orders. Insults. Prayers. I want a man beside my ravens who understands every word.",
+    "who": "hrolf"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_camp_sigtrygg_1",
+  "sequence": "dlg_ch05_camp_sigtrygg",
+  "shots": [
+   {
+    "caption": "The old jarl’s face in the firelight. Every scar on it. Every year.",
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "sad"
+    },
+    "music": "sorrow",
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "id": "sigtrygg",
+     "mood": "sad"
+    },
+    "lang": "norse",
+    "mood": "sad",
+    "text": "There’s something I should have told you. Years ago. When you were twelve, and you told me about the gate, and I said children dream. I should have...",
+    "who": "sigtrygg"
+   },
+   {
+    "caption": "He stops. His mouth is open on the next word. It does not come.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "sigtrygg",
+     "mood": "sad"
+    },
+    "duration": 4200,
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_camp_river_1",
+  "sequence": "dlg_ch05_camp_river",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "zoomIn",
+    "caption": "*I will lift up mine eyes unto the hills, from whence cometh my help...*",
+    "fx": "fog",
+    "sfx": "bell"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "A chapel of grey stone above the sea. Candles. Father’s big hand on the back of your neck to keep you still. Mother singing beside you, with Leofrun asleep on her shoulder.",
+    "fade": "white"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "*My help cometh from the Lord, which made heaven and earth.* You knew every word. You sang it standing on the bench so you could see over the thegns’ heads.",
+    "fade": "white"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "drift",
+    "caption": "You still know every word. You did not know that, until this moment.",
+    "fade": "black",
+    "fx": "fog"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_battle_morning_1",
+  "sequence": "dlg_ch05_battle_morning",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "ashby_ford",
+    "camera": "zoomOut",
+    "caption": "Dawn at Ashby ford. Mist on the river, thick as wool. The sun a white coin behind it.",
+    "fade": "in",
+    "fx": "fog",
+    "music": "battle"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "panRight",
+    "caption": "Horns from the ridge. Saxon horns, high and harsh. Then the mist begins to lift, and the Saxon wall is there.",
+    "fx": "fog",
+    "sfx": "horn"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "zoomIn",
+    "caption": "A line of shields along the whole crest of the ridge, rim to rim, five deep, half a mile long. Round shields, painted, bossed with iron. Spear-points above them like a hedge of thorns.",
+    "fx": "dust",
+    "sfx": "drum"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "panLeft",
+    "caption": "Banners over the wall: the golden dragon of Wessex in the centre; the saints of a dozen churches; and on the right of their line, facing the Danish right, a great red bull on a field of white.",
+    "fx": "dust",
+    "sfx": "bell"
+   },
+   {
+    "caption": "Under the bull, a big man in a spangenhelm with a brown beard spread over his mail like a bib, walking the front of his line and slapping his men on the back of the helmet as he passes. Beornoth.",
+    "closeup": {
+     "id": "beornoth",
+     "mood": "angry"
+    },
+    "sfx": "horn"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "drift",
+    "caption": "Priests walk the Saxon line with crosses and holy water. Along the whole ridge, a thousand men go down on one knee in the wet grass and pray.",
+    "fx": "fog",
+    "sfx": "bell"
+   },
+   {
+    "ambient": "battle",
+    "bg": "ashby_ford",
+    "camera": "panRight",
+    "caption": "On the near bank, the Great Army forms its wall. Arnbjorn’s white horse in the centre. Sigtrygg’s grey wolf on the left, by the willows. Hrolf’s ravens on the right, where the ridge comes down to the water.",
+    "fx": "dust",
+    "sfx": "shield_hit"
+   },
+   {
+    "caption": "Two shields down the line from Ulfr, on his left: a painted serpent eating its own tail, and above it, a sharp grin under a helmet.",
+    "closeup": {
+     "id": "eydis",
+     "mood": "smile"
+    }
+   },
+   {
+    "caption": "And on Ulfr’s right, at the end of the Danish line, shoulder to shoulder with him: Hrolf’s ravens. Grim is the man beside him. Grim does not look at him at all.",
+    "closeup": {
+     "id": "hrolf",
+     "mood": "neutral"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_battle_morning_2",
+  "sequence": "dlg_ch05_battle_morning",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "zoomIn",
+    "caption": "Arnbjorn’s horn. One long note. The Danish wall steps off the bank and into the river.",
+    "fx": "dust",
+    "sfx": "horn"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "shake",
+    "caption": "The water is cold. Knee-deep, then thigh-deep, dragging at your mail. Gravel sliding under your boots. The banging of the shields goes on, slower now, step by step.",
+    "fx": "fog",
+    "sfx": "splash"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "shake",
+    "caption": "Arrows from the ridge. They come down out of the mist like rain, and men go down in the river and do not get up, and the line closes over them without breaking step.",
+    "fx": "dust",
+    "sfx": "arrow"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "shake",
+    "caption": "Then the Saxon wall comes down off the ridge to meet you at the water’s edge, five deep, roaring, with Beornoth’s red bull above it.",
+    "fx": "dust",
+    "sfx": "horn"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "shake",
+    "caption": "The walls meet.",
+    "fx": "sparks",
+    "sfx": "shield_hit"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_battle_morning_3",
+  "sequence": "dlg_ch05_battle_morning",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "panRight",
+    "caption": "Two shields down the line, Eydis turns her head at the wrong moment. Or the right one.",
+    "fade": "red",
+    "fx": "dust",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "She sees it. Hrolf’s ravens lowering their shields. Stepping back up the ford, in good order, together, without a horn. Grim looking straight at her brother’s back as he goes.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "eydis",
+     "mood": "shock"
+    },
+    "duration": 4200,
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "id": "eydis",
+     "mood": "angry"
+    },
+    "lang": "norse",
+    "mood": "angry",
+    "text": "HROLF! That was no rout! You bastards, you STEPPED BACK! I SAW YOU!",
+    "who": "eydis"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_battle_morning_4",
+  "sequence": "dlg_ch05_battle_morning",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "panLeft",
+    "caption": "Two shields down the line, Eydis is locked blade to blade with a Saxon twice her weight, her painted serpent hammered half to splinters. She never turns her head.",
+    "fx": "dust",
+    "sfx": "shield_hit"
+   },
+   {
+    "caption": "All she will ever know is that the right of the line broke. Lines break. That is what she will be told, and she will have no reason not to believe it.",
+    "closeup": {
+     "id": "eydis",
+     "mood": "angry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_battle_morning_5",
+  "sequence": "dlg_ch05_battle_morning",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "panRight",
+    "caption": "Two shields down the line, Eydis turns her head at the wrong moment. Or the right one.",
+    "fade": "red",
+    "fx": "dust",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "She sees it. Hrolf’s ravens lowering their shields. Stepping back up the ford, in good order, together, without a horn. Grim looking straight at her brother’s back as he goes.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "eydis",
+     "mood": "shock"
+    },
+    "duration": 4200,
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "id": "eydis",
+     "mood": "angry"
+    },
+    "lang": "norse",
+    "mood": "angry",
+    "text": "HROLF! That was no rout! You bastards, you STEPPED BACK! I SAW YOU!",
+    "who": "eydis"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_battle_morning_6",
+  "sequence": "dlg_ch05_battle_morning",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "panLeft",
+    "caption": "Two shields down the line, Eydis is locked blade to blade with a Saxon twice her weight, her painted serpent hammered half to splinters. She never turns her head.",
+    "fx": "dust",
+    "sfx": "shield_hit"
+   },
+   {
+    "caption": "All she will ever know is that the right of the line broke. Lines break. That is what she will be told, and she will have no reason not to believe it.",
+    "closeup": {
+     "id": "eydis",
+     "mood": "angry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_battle_morning_7",
+  "sequence": "dlg_ch05_battle_morning",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "panRight",
+    "caption": "Two shields down the line, Eydis turns her head at the wrong moment. Or the right one.",
+    "fade": "red",
+    "fx": "dust",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "She sees it. Hrolf’s ravens lowering their shields. Stepping back up the ford, in good order, together, without a horn. Grim looking straight at her brother’s back as he goes.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "eydis",
+     "mood": "shock"
+    },
+    "duration": 4200,
+    "sfx": "heartbeat"
+   },
+   {
+    "closeup": {
+     "id": "eydis",
+     "mood": "angry"
+    },
+    "lang": "norse",
+    "mood": "angry",
+    "text": "HROLF! That was no rout! You bastards, you STEPPED BACK! I SAW YOU!",
+    "who": "eydis"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_battle_morning_8",
+  "sequence": "dlg_ch05_battle_morning",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "panLeft",
+    "caption": "Two shields down the line, Eydis is locked blade to blade with a Saxon twice her weight, her painted serpent hammered half to splinters. She never turns her head.",
+    "fx": "dust",
+    "sfx": "shield_hit"
+   },
+   {
+    "caption": "All she will ever know is that the right of the line broke. Lines break. That is what she will be told, and she will have no reason not to believe it.",
+    "closeup": {
+     "id": "eydis",
+     "mood": "angry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_collapse_1",
+  "sequence": "dlg_ch05_collapse",
+  "shots": [
+   {
+    "ambient": "battle",
+    "bg": "ashby_ford",
+    "camera": "shake",
+    "caption": "There is no wall on your right any more. There is a door. And the Saxons are coming through it.",
+    "fade": "black",
+    "fx": "dust",
+    "music": "battle",
+    "sfx": "scream"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "panRight",
+    "caption": "Up the ford, in good order, Hrolf’s ravens are walking backwards with their shields up. Not running. Walking. Grim is the last of them. He raises his axe to you, as if in salute.",
+    "fx": "dust",
+    "sfx": "horn"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "shake",
+    "caption": "Ulfr is alone at the end of the line. A spear-point skids off his helmet. An axe takes the rim off his shield. He kills the man with the axe. Another one comes.",
+    "fx": "sparks",
+    "sfx": "shield_hit"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_collapse_2",
+  "sequence": "dlg_ch05_collapse",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "shake",
+    "caption": "He holds the gap. Alone, in the river, on the gravel, with Saxons on three sides. He holds it for longer than any man on the ridge would have believed.",
+    "fx": "sparks",
+    "sfx": "sword"
+   },
+   {
+    "caption": "On the ridge, under the red bull, Beornoth of Wessex stops shouting orders and simply watches.",
+    "closeup": {
+     "id": "beornoth",
+     "mood": "shock"
+    }
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "zoomIn",
+    "caption": "Saxon thegns see it. Fyrdmen see it. A Dane at the end of a broken line who does not run, does not yield, does not fall. They will talk about it at their fires for a long time.",
+    "fx": "dust",
+    "sfx": "scream"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_collapse_3",
+  "sequence": "dlg_ch05_collapse",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "shake",
+    "caption": "He holds the gap for a while. Long enough that the Saxons in the river have to stop and deal with him. Long enough that the men on the ridge notice.",
+    "fx": "sparks",
+    "sfx": "sword"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_collapse_4",
+  "sequence": "dlg_ch05_collapse",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "shake",
+    "caption": "He holds the gap for as long as one man can, which is not long. But he goes down facing them, and the men on the ridge see that too.",
+    "fx": "sparks",
+    "sfx": "sword"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_collapse_5",
+  "sequence": "dlg_ch05_collapse",
+  "shots": [
+   {
+    "closeup": {
+     "id": "eydis",
+     "mood": "angry"
+    },
+    "lang": "norse",
+    "mood": "angry",
+    "text": "ULFR! ULFR! Let go of me! Let GO, he’s still out there, HROLF LEFT HIM!",
+    "who": "eydis"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "panLeft",
+    "caption": "Sigtrygg’s men have her by both arms, dragging her back across the ford as the Danish line gives way. She fights them every step of the way.",
+    "fx": "dust"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_collapse_6",
+  "sequence": "dlg_ch05_collapse",
+  "shots": [
+   {
+    "closeup": {
+     "id": "eydis",
+     "mood": "hurt"
+    },
+    "lang": "norse",
+    "mood": "hurt",
+    "text": "ULFR! The right’s broken! ULFR, come BACK!",
+    "who": "eydis"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "panLeft",
+    "caption": "Sigtrygg’s men drag her back across the ford as the Danish line gives way. She is still shouting your name when the mist closes over her.",
+    "fx": "dust"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_collapse_7",
+  "sequence": "dlg_ch05_collapse",
+  "shots": [
+   {
+    "bg": "ashby_ford",
+    "camera": "shake",
+    "caption": "A spear-shaft takes Ulfr across the back of the helmet. The world rings like a bell.",
+    "fx": "dust",
+    "sfx": "shield_hit"
+   },
+   {
+    "bg": "ashby_ford",
+    "camera": "zoomOut",
+    "caption": "He goes down on his knees in the river. The water is red. His shield is gone. He does not remember letting go of it.",
+    "fx": "fog",
+    "sfx": "splash"
+   },
+   {
+    "bg": "black",
+    "camera": "drift",
+    "caption": "The sky. Grey, and very high, and full of ravens.",
+    "sfx": "heartbeat"
+   },
+   {
+    "caption": "His left hand, open in the shallows. The white scar across the palm. The water running over it.",
+    "closeup": {
+     "detail": "scar",
+     "id": "ulfr",
+     "mood": "hurt"
+    },
+    "sfx": "heartbeat"
+   },
+   {
+    "bg": "memory_flash",
+    "caption": "*The sharp end belongs to the other fellow.*",
+    "fade": "white",
+    "sfx": "heartbeat"
+   },
+   {
+    "ambient": "none",
+    "bg": "black",
+    "caption": "Darkness.",
+    "duration": 4000,
+    "fade": "black",
+    "music": "none",
+    "sfx": "heartbeat"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_aftermath_1",
+  "sequence": "dlg_ch05_aftermath",
+  "shots": [
+   {
+    "bg": "battlefield_aftermath",
+    "camera": "zoomOut",
+    "caption": "Evening. The ford at Ashby, after. The river running slow and brown over the gravel, and the gravel covered in the dead.",
+    "fade": "in",
+    "fx": "smoke"
+   },
+   {
+    "bg": "battlefield_aftermath",
+    "camera": "panRight",
+    "caption": "Saxons moving among the bodies with spears and sacks. Stripping mail. Pulling rings off fingers. Putting a spear-point, quickly, into any Dane who moves.",
+    "fx": "smoke",
+    "sfx": "footstep"
+   },
+   {
+    "bg": "battlefield_aftermath",
+    "camera": "drift",
+    "caption": "On the far bank, nothing. The Great Army has gone back up into the trees. The Danish fires are burning on the slope again, fewer than last night.",
+    "fx": "smoke"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_aftermath_2",
+  "sequence": "dlg_ch05_aftermath",
+  "shots": [
+   {
+    "caption": "Beornoth, thegn of Wessex, who has never lost a ford in his life, and did not lose this one.",
+    "closeup": {
+     "id": "beornoth",
+     "mood": "neutral"
+    },
+    "sfx": "footstep"
+   },
+   {
+    "closeup": {
+     "id": "beornoth",
+     "mood": "neutral"
+    },
+    "lang": "english",
+    "mood": "neutral",
+    "text": "Swearing in English, is he. Danes don’t swear in English. Not well, anyway. They swear like cows trying to sing.",
+    "who": "beornoth"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch05_cart_1",
+  "sequence": "dlg_ch05_cart",
+  "shots": [
+   {
+    "ambient": "wind",
+    "bg": "battlefield_aftermath",
+    "camera": "zoomOut",
+    "caption": "Night. A cart full of wounded men, Saxon and Dane together, jolting south down a rutted road with chains clinking at every pothole.",
+    "fade": "black",
+    "fx": "fog",
+    "music": "sorrow",
+    "sfx": "chain"
+   },
+   {
+    "bg": "army_march",
+    "camera": "panRight",
+    "caption": "Behind it, over the ridge, the fires of the Great Army on the far side of the Ashby, getting smaller. Somewhere among them, Sigtrygg. Somewhere, Eydis. Somewhere, Hrolf.",
+    "fx": "fog",
+    "sfx": "footstep"
+   },
+   {
+    "caption": "Beornoth rides beside the cart on a horse too small for him, singing a hymn very loudly and very badly, and stopping every few verses to tell the wounded to stop moaning, it puts him off his note.",
+    "closeup": {
+     "id": "beornoth",
+     "mood": "smile"
+    }
+   },
+   {
+    "caption": "Ulfr lies in the straw with his head bound and his feet chained, and looks up at the stars over Wessex.",
+    "closeup": {
+     "detail": "eyes",
+     "id": "ulfr",
+     "mood": "hurt"
+    }
+   },
+   {
+    "bg": "army_march",
+    "camera": "drift",
+    "caption": "The same stars that were over the ford last night. Over Eydis’s cloak. Over the Saxon hymn. They do not care which side of the river they shine on.",
+    "fade": "out",
+    "fx": "fog"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch06_cart",
+  "sequence": "dlg_ch06_start",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 9000,
+    "caption": "Wessex • The south road to Cyneburh, six days after Ashby.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 8000,
+    "caption": "And all the saints in glory stand…",
+    "who": "beornoth"
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "If you miss that note again, the dead will get out and walk.",
+    "who": "player"
+   },
+   {
+    "camera": "static",
+    "duration": 8000,
+    "caption": "Three wounded. Two dead. Danes in the cart? Put them in the pit.",
+    "who": "ceolberht"
+   },
+   {
+    "camera": "static",
+    "duration": 8000,
+    "caption": "This one’s the king’s. Count him twice.",
+    "who": "beornoth"
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "The wheel catches. Iron draws tight across the scar on your palm.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 10000,
+    "caption": "Behind you the oak leaves of the gate swing shut. Someone starts the hymn again, in tune.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch06_hall_entry",
+  "sequence": "dlg_ch06_king",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 9000,
+    "caption": "The king’s hall • Cyneburh",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "The benches fall silent, one after another.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "On your knees.",
+    "who": "saebald"
+   },
+   {
+    "camera": "static",
+    "duration": 10000,
+    "caption": "The king finishes the letter. He reads the last line a second time.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "Shall I send for an interpreter, my lord?",
+    "who": "aethelhard"
+   },
+   {
+    "camera": "static",
+    "duration": 8000,
+    "caption": "Keep your head down. Let him speak first.",
+    "who": "wynstan"
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "I think we shall understand one another.",
+    "who": "eadric"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch06_baptism_accept",
+  "sequence": "dlg_ch06_baptism",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "In the name of the Father, and of the Son…",
+    "who": "aethelhard"
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "For a moment the river holds no sound at all.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "Haldwick. A candle in the chapel. Your father’s hand sheltering the flame.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "…and of the Holy Spirit.",
+    "who": "aethelhard"
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "The prodigal returns.",
+    "who": "aethelhard"
+   },
+   {
+    "camera": "static",
+    "duration": 8000,
+    "caption": "Give him a dry cloak. We have work for him.",
+    "who": "eadric"
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "On the bank, Wynstan closes his hand around a little wooden cross.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch06_baptism_pretend",
+  "sequence": "dlg_ch06_baptism",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "In the name of the Father, and of the Son…",
+    "who": "aethelhard"
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "For a moment the river holds no sound at all.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "Yule. Sigtrygg raises his horn. The hammer lies warm against your chest.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "…and of the Holy Spirit.",
+    "who": "aethelhard"
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "Forgive me, Odin. It’s only water.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 8000,
+    "caption": "Give him a dry cloak. We have work for him.",
+    "who": "eadric"
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "On the bank, Wynstan closes his hand around a little wooden cross.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch06_baptism_refuse",
+  "sequence": "dlg_ch06_baptism",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "On the bank a woman gasps. You step out of the current.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 8000,
+    "caption": "The heathen heart is hard. Bring the boys down from the house.",
+    "who": "aethelhard"
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "Do we get to go home after?",
+    "who": "tosti"
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "Tosti, receive the water of life.",
+    "who": "aethelhard"
+   },
+   {
+    "camera": "static",
+    "duration": 6000,
+    "caption": "I can stand by myself. Take your hands off me.",
+    "who": "bersi"
+   },
+   {
+    "camera": "static",
+    "duration": 7000,
+    "caption": "Bersi comes up coughing. Across the water his eyes find yours.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 8000,
+    "caption": "There is room for a hundred men on the steps. You stand alone.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch07_arrival",
+  "sequence": "dlg_ch07_start",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "Cyneburh • Two days before the feast of Saint Michael.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5440,
+    "caption": "Two hulls from Haldwick. The first carries silver. The second carries its price.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4624,
+    "caption": "Look at the big one. Waldric the Frank. I'd sooner wrestle the mast.",
+    "who": "beornoth"
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "Osric, Ealdorman of Haldwick, friend of the king!",
+    "who": "saebald"
+   },
+   {
+    "camera": "static",
+    "duration": 5916,
+    "caption": "A woman walks beside him. She holds the hem of her sleeve as if it were a child's hand.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "My silver and my spears are yours, lord.",
+    "who": "osric"
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "For two heartbeats your uncle has no face at all.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "No. It can't be. Aldric?",
+    "who": "osric"
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "My brother's boy!",
+    "who": "osric"
+   },
+   {
+    "camera": "static",
+    "duration": 4828,
+    "caption": "His arms close around you. The benches scrape as the whole court rises.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4488,
+    "caption": "A silver boar. A bar lifting in the dark. The postern at Haldwick.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "Smile, nephew. Everyone's watching.",
+    "who": "osric"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch07_lookback",
+  "sequence": "dlg_ch07_leofrun",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "Osric takes her by the elbow.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "She looks back once.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5576,
+    "caption": "Haldwick • A white dog, cold under the table, and two small hands dividing a fish.",
+    "who": "",
+    "fade": "white"
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "Wilfrith bows as she passes.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "The oak bites into your palm.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch07_cup",
+  "sequence": "dlg_ch07_cup",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "The high jug, my lord. From your uncle.",
+    "who": "bassa"
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "A blue cuff passes across the rim.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "So the goose caught the priest by his good leg and…",
+    "who": "beornoth"
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "The noise of the hall slips under water.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "To long life, nephew.",
+    "who": "osric"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch07_fall",
+  "sequence": "dlg_ch07_cup",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "You reach for the door. The floor comes up first.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "There is a bell somewhere. You count to three. Then nothing.",
+    "who": "",
+    "fade": "black"
+   },
+   {
+    "camera": "static",
+    "duration": 4200,
+    "caption": "Stay with me. Breathe. That's it.",
+    "who": "hereswith"
+   }
+  ]
+ },
+ {
+  "id": "cs_sq_hand",
+  "sequence": "dlg_sq_wrestle",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The yard falls quiet.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Beornoth shakes the mud from his hands.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 6720,
+    "caption": "A man learns a good deal about a friend when he's trying to put him on his back.",
+    "who": "beornoth"
+   }
+  ]
+ },
+ {
+  "id": "cs_sq_birthday",
+  "sequence": "dlg_sq_birthday",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "20 September • The river meadow",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Leofrun turns her face into the wind.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5796,
+    "caption": "Twenty today. I had a brother for four years and a ghost for sixteen.",
+    "who": "leofrun"
+   }
+  ]
+ },
+ {
+  "id": "cs_sq_brooch",
+  "sequence": "dlg_sq_brooch",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5376,
+    "caption": "The little brooch is still bright where her thumb has rubbed it.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Mother wore it when she carried you.",
+    "who": "leofrun"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Keep it. I know your face now.",
+    "who": "leofrun"
+   }
+  ]
+ },
+ {
+  "id": "cs_sq_spring",
+  "sequence": "dlg_sq_priest",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Dawn at the spring",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Ealhstan washes his hands in the cold water.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "I have been rehearsing my testimony for sixteen years.",
+    "who": "ealhstan"
+   }
+  ]
+ },
+ {
+  "id": "cs_sq_flight",
+  "sequence": "dlg_sq_priest",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "A dark trail ends at the last tree.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The old priest has spilled more than he has drunk.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "No more knives. I'll come.",
+    "who": "ealhstan"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch08_eydis_turns",
+  "sequence": "dlg_ch08_river",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Somerset • The landing at Brueford",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "A line of spears spreads out on the bank.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "A woman calls the boats in.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "She hears your voice.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "There you are!",
+    "who": "eydis"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "For a moment the banks of the river are as quiet as home.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Two armies wait for one word.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch08_river_ravens",
+  "sequence": "dlg_ch08_river",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Eydis steps down into the Parrett.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Lower your spears. Let them talk.",
+    "who": "beornoth"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "By the third boat the ravens keep their steel high.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Skuli watches you instead of his captain.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Decide quickly, brother. Hrolf won't wait for you.",
+    "who": "eydis"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch08_capture",
+  "sequence": "dlg_ch08_capture",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The blade falls into the reeds.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Her knees give way in the shallows.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Look at me, Ulfr. I'll remember your face like this.",
+    "who": "eydis"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The third boat is already out in the current.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "They stepped back together. Just like Ashby.",
+    "who": "eydis"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The rope goes round her wrists.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch08_freed",
+  "sequence": "dlg_ch08_free",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The bow comes away from the jetty.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The first oars catch the water.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "This makes us even for the knife throwing!",
+    "who": "eydis"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "She looks back at her brother.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The hull slips past the reeds.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch08_bargain",
+  "sequence": "dlg_ch08_pen",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Eydis whistles twice.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The gate stands open. The survivors make for the bank.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The Danes keep the cattle. The river is theirs.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Ask her if we're friends now.",
+    "who": "beornoth"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Tell him I haven't decided.",
+    "who": "eydis"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch08_return",
+  "sequence": "dlg_ch08_steps",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Cyneburh • Rain at the gate",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The road ends at Eadric's hall.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The king has come out to meet you.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Osric listens from the steps.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Come up here. Give me your account.",
+    "who": "eadric"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch09_thorn",
+  "sequence": "dlg_ch09_border",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Thornford • Under the moot oak",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Look where the new earth lies.",
+    "who": "ceolmund"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Ask him to show you the book.",
+    "who": "gunnar"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The king’s seal passes to Ulfr.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch09_prayer",
+  "sequence": "dlg_ch09_prayer",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Cyneburh • Evening prayer",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Keep the children of our enemies safe.",
+    "who": "eadric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The king tries the words again in Norse.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch09_witan_opens",
+  "sequence": "dlg_ch09_witan",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The Witan • Midwinter, 883",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The west benches fill first.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Let every man here hear the charge.",
+    "who": "eadric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Merry Christmas, nephew.",
+    "who": "osric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Waldric stays at the door.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Lay the tablet where they can see it.",
+    "who": "wynstan"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch09_judgment_of_god",
+  "sequence": "dlg_ch09_lists",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Let the lists be set.",
+    "who": "eadric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Snow falls on the hazel rods.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "You can still withdraw.",
+    "who": "waldric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The blessing",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Leofrun watches from the rail.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Let God show the right. Begin.",
+    "who": "sigeweard"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch09_horns",
+  "sequence": "dlg_ch09_horns",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The council has heard enough.",
+    "who": "eadric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "A horn on the east wall.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The beacon at Eorlsdun",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Bring up the horses!",
+    "who": "beornoth"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Osric offers his wrists.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The verdict will wait for Twelfth Night.",
+    "who": "eadric"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch09_too_calm",
+  "sequence": "dlg_ch09_horns",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Night • The guest hall",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Osric plays alone.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "He moves both colours.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Across the yard, Leofrun watches.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Still no answer from the hill.",
+    "who": "ceolberht"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Twelfth Night • Eight days later",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch10_verdict",
+  "sequence": "dlg_ch10_feast",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Twelfth Night • Cyneburh, 884",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Eadric rises.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Osric stands between two guards.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Therefore—",
+    "who": "eadric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The south watch goes dark.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The choir has stopped.",
+    "who": "wynstan"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch10_gates",
+  "sequence": "dlg_ch10_gate",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The bar lifts from within.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The first rank passes under the arch.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Fire on the thatch.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The servers reach for their knives.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Come, child.",
+    "who": "osric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The king is taken east.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Shields on the door!",
+    "who": "beornoth"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch10_three_fires",
+  "sequence": "dlg_ch10_fires",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Smoke rolls over the hall steps.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The king’s bower",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The water gate",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The minster",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Next time, whelp.",
+    "who": "hrolf"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch10_rescue_king",
+  "sequence": "dlg_ch10_k_end",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The last shield falls.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "A path up the stair.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "He knew the names of all my watch.",
+    "who": "eadric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "I never ordered it. It had my seal on it.",
+    "who": "eadric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Down! The timbers are going!",
+    "who": "beornoth"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch10_rescue_leofrun",
+  "sequence": "dlg_ch10_l_end",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "At the water gate",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Come north. You’ll be safe.",
+    "who": "osric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "You said he was dead.",
+    "who": "leofrun"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "She leaps for the boards.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Every gate has a man who can be bought, nephew. I bought two.",
+    "who": "osric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Don’t let go.",
+    "who": "leofrun"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch10_rescue_wynstan",
+  "sequence": "dlg_ch10_w_end",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The vestry opens.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Keep them together!",
+    "who": "wynstan"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The last book is safe.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Fire takes the choir.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "A ship slips away.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "All of them. All of them.",
+    "who": "wynstan"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch10_dawn",
+  "sequence": "dlg_ch10_dawn",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Dawn • The western bank",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Beornoth counts the survivors.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The last crossing",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "West. Into the Fens.",
+    "who": "eadric"
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "Osric’s ship clears the water gate.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 5200,
+    "caption": "The Broken Winter",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch11_reeds",
+  "sequence": "dlg_ch11_punt",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Act III • The Broken Winter",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The last boats out of Cyneburh",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The heron’s channel",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The reed beds go on for miles.",
+    "who": "wynstan"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Keep the pole moving.",
+    "who": "beornoth"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Chapter 11 • The Fen Kingdom",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch11_hartsey",
+  "sequence": "dlg_ch11_council",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Hartsey • 14 January, 884",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The landing",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The fowler’s hut",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "My kingdom fits beside a single fire.",
+    "who": "eadric"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Then mind where you put your feet.",
+    "who": "mildgyth"
+   }
+  ]
+ },
+ {
+  "id": "cs_ch11_hurdle_fire",
+  "sequence": "dlg_ch11_scouts",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Gull Reach • Candlemas Eve",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The far end first!",
+    "who": "cudda"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Fire runs along the willow hurdles.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Let Hrolf walk on water now.",
+    "who": "mildgyth"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The northern road is gone.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch11_informer",
+  "sequence": "dlg_ch11_informer",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The ferry at dusk",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "A dry cuff. A wet landing.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Show me your hands.",
+    "who": "mildgyth"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Silver for the number of fires.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The watchers wait for judgement.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch11_night_raid",
+  "sequence": "dlg_ch11_raid",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "Candlemas Eve",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "A light across the marsh",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The landing burns.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "To the boats!",
+    "who": "beornoth"
+   },
+   {
+    "camera": "static",
+    "duration": 4800,
+    "caption": "The Danes are on the causeway.",
+    "who": ""
+   }
+  ]
+ },
+ {
+  "id": "cs_ch11_willow",
+  "sequence": "dlg_ch11_mere",
+  "shots": [
+   {
+    "camera": "static",
+    "duration": 4600,
+    "caption": "From the watch-willow, the whole mere lies open.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4600,
+    "caption": "Beyond the huts, smoke on the north bank.",
+    "who": ""
+   },
+   {
+    "camera": "static",
+    "duration": 4600,
+    "caption": "Under the ice, a bronze bell.",
+    "who": ""
    }
   ]
  }

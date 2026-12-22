@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: Snow falls on Sigtrygg's steading through the long dark of midwinter.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: steading_winter
     Camera: drift
     Ambient: wind
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: There are nine nights until the blot in Thorvald's grove. The ice is thick on the river. The ships sleep under their turf.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: steading_winter
     Camera: panLeft
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: And Ulfr Sigtryggsson, who was once Aldric of Haldwick, waits for the spring with a Saxon scar in one hand and a Danish hammer at his throat.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

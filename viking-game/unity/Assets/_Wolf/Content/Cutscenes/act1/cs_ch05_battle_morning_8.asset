@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch05_battle_morning_8
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch05_battle_morning_8
+  Sequence: dlg_ch05_battle_morning
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Two shields down the line, Eydis is locked blade to blade with a Saxon twice her weight, her painted serpent hammered half to splinters. She never turns her head.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: panLeft
+    Ambient: 
+    Sfx: shield_hit
+    Fx: dust
+    Fade: 
+  - Caption: All she will ever know is that the right of the line broke. Lines break. That is what she will be told, and she will have no reason not to believe it.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

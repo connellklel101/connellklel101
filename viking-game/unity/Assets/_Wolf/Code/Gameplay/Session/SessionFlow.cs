@@ -19,6 +19,8 @@ namespace Wolf.Session
     {
         public string Slot = "", Kind = "", Chapter = "", LastHub = "", Difficulty = "", SavedAtUtc = "";
         public DateTime? SavedLocal;
+        public int Seconds;
+        public string Preview;
         public bool Damaged, Readable;
     }
 
@@ -31,7 +33,9 @@ namespace Wolf.Session
     {
         public const string TitleScene = "S_frontend", StoryScene = "S_story", FirstSequence = "dlg_pro_start", ManualPrefix = "manual_";
         /// <summary>Where a new game is played: the Prologue's Haldwick. S_story (the story alone) when it isn't built.</summary>
-        public const string FirstLevel = "L_haldwick_867";
+        public const string FirstLevel = "L_haldwick_867", TrainingLevel = "L_steading_871", WallLevel = "L_stream_875",
+            FarmLevel = "L_first_raid_farmstead", ShipLevel = "L_longship_875",
+            YuleLevel = "L_sigtrygg_steading", MonasteryLevel = "L_st_cuthred", SpringLevel = "L_spring_883", JorvikLevel = "L_jorvik_883", AshbyLevel = "L_ashby_883", CourtLevel = "L_cyneburh_883";
         public const int ManualSlots = 10; // tech 4.5: manual_1 to manual_10
         const string DifficultyKey = "difficulty";
 
@@ -50,16 +54,80 @@ namespace Wolf.Session
         }
 
         /// <summary>Loads a slot (a damaged one from its .bak). Throws when neither reads: the caller tells the player.</summary>
+        public static readonly (string id,string title,string scene,string sequence)[] Hubs={
+            ("ch01_roam","Sigtrygg’s steading • Winter",YuleLevel,"dlg_ch01_winter"),
+            ("ch03_roam","Sigtrygg’s steading • Spring",SpringLevel,"dlg_ch03_spring"),
+            ("ch04_roam","Jorvik",JorvikLevel,"dlg_ch04_midsummer"),
+            ("ch06_roam","Cyneburh • Summer",CourtLevel,"dlg_ch06_roam"),
+            ("ch07_roam","Cyneburh • Autumn",CourtLevel,"dlg_ch07_roam"),
+            ("ch10_bank","The riverbank",CourtLevel,"dlg_ch10_bank"),
+            ("ch11_roam","Hartsey",CourtLevel,"dlg_ch11_camp")
+        };
+
+        public static bool Visiting=>Services.TryGet(out StoryService story) && story.State.ReturnTo!=null;
+        public static bool IsHub(string beat)=>Array.Exists(Hubs,h=>h.id==beat);
+
+        // Settlements span different years. A visit cannot advance the older story.
+        public static void Visit(string id)
+        {
+            var story=Services.Get<StoryService>();
+            var m=UnityEngine.Object.FindAnyObjectByType<Wolf.World.MissionDirector>();
+            string here=m && m.Current?m.Current.BeatId:null;
+            int index=Array.FindIndex(Hubs,h=>h.id==id);
+            if(index<0 || !IsHub(here) || !story.State.Discovered.Contains(id) || Loading || Replaying)
+                throw new InvalidOperationException("Travel requires a discovered settlement and free roam.");
+            var hub=Hubs[index];
+            MustLoad(hub.scene);
+            var current=story.State;
+            var home=current.ReturnTo??current;
+            if(current.ReturnTo==null)home.HomeHub=here;
+            if(home.HomeHub==id)
+            {
+                home.SecondsPlayed=current.SecondsPlayed;
+                story.Replace(home);
+            }
+            else
+            {
+                var visit=SaveGame.FromJson(new SaveGame{Story=home}.ToJson()).Story;
+                visit.SecondsPlayed=current.SecondsPlayed;
+                visit.ReturnTo=home;
+                story.Replace(visit);
+            }
+            Go(hub.scene,hub.sequence);
+        }
+
+        public static bool Replaying => Services.TryGet(out StoryService service) && service.State.Replay;
+        public const string ArchivePrefix="chapter_start_";
+        public static void ArchiveChapter(string chapter,string sequence)
+        {
+            if(Visiting || Replaying || !Services.TryGet(out SaveService saves) || !Services.TryGet(out StoryService story))return;
+            var entry=new SaveGame{Slot=ArchivePrefix+chapter,Kind="replay",Chapter=chapter,Story=story.State,
+                Resume=new ResumePoint{Scene=SceneManager.GetActiveScene().name,Sequence=sequence}};
+            entry.Other["difficulty"]=RunDifficulty().ToString().ToLowerInvariant();
+            try { saves.Write(entry); }
+            catch(Exception ex) when(ex is IOException || ex is UnauthorizedAccessException)
+            { Debug.LogWarning("Could not record chapter start. "+ex.Message); }
+        }
+
         public static void Load(string slot)
         {
             var save = Services.Get<SaveService>().Read(slot);
             string scene = save.Resume.Scene;
             if (string.IsNullOrEmpty(scene) || !Application.CanStreamedLevelBeLoaded(scene)) scene = StoryScene;
             MustLoad(scene); // before anything changes, so the caller's failure leaves the session as it was
+            if(save.Other.Has("roamPose"))save.Story.SavedPose=save.Other.Str("roamPose");
+            // Existing saves predate discovery tracking. Only restore settlements the chapter history proves were visited.
+            if(save.Story.Discovered.Count==0)
+            {
+                int chapter=save.Chapter.StartsWith("ch") && int.TryParse(save.Chapter.Substring(2),out int n)?n:0;
+                foreach(var hub in Hubs)
+                    if(int.Parse(hub.id.Substring(2,2))<chapter)save.Story.Discovered.Add(hub.id);
+            }
+            save.Story.Replay=slot.StartsWith(ArchivePrefix,StringComparison.Ordinal);
             Services.Get<StoryService>().Replace(save.Story);
             if (TryParse(save.Other.Str(DifficultyKey), out var d)) SetDifficulty(d);
             var settings = Services.Get<SettingsService>();
-            settings.Profile.LastSlot = slot;
+            if(!save.Story.Replay)settings.Profile.LastSlot = slot;
             settings.SaveSoon();
             Go(scene, string.IsNullOrEmpty(save.Resume.Sequence) ? FirstSequence : save.Resume.Sequence);
         }
@@ -86,7 +154,7 @@ namespace Wolf.Session
 
         /// <summary>Tech 4.5: a save holds the state as it was at the start of its resume point, so none is taken
         /// mid-scene, mid-fight or mid-cutscene.</summary>
-        public static bool CanSave => Services.TryGet(out GameModeService m) && !Loading
+        public static bool CanSave => !Replaying && !Visiting && Services.TryGet(out GameModeService m) && !Loading
             && !m.Has(GameMode.Dialogue) && !m.Has(GameMode.Combat) && !m.Has(GameMode.Cutscene) && !m.Has(GameMode.ShieldWall);
 
         /// <summary>The running game's difficulty (the story context), Warrior when none is set.</summary>
@@ -117,6 +185,7 @@ namespace Wolf.Session
         /// resume point once it exists.</summary>
         public static void SaveManual(string slot)
         {
+            if (!CanSave) throw new InvalidOperationException("Cannot save here.");
             if (RunDifficulty() == Difficulty.Valhalla) throw new InvalidOperationException("a Valhalla run has no manual saves");
             var story = Services.Get<StoryService>().State;
             var runner = UnityEngine.Object.FindAnyObjectByType<DialogueRunner>();
@@ -124,6 +193,17 @@ namespace Wolf.Session
             save.Resume.Scene = SceneManager.GetActiveScene().name;
             save.Resume.Sequence = runner != null ? runner.CurrentSequence ?? "" : "";
             if (story.Context.TryGetValue(DifficultyKey, out var word)) save.Other[DifficultyKey] = word;
+            save.Chapter=CheckpointService.ChapterOf(save.Resume.Sequence);
+            if(slot=="quick")save.Kind="quick";
+            var m=UnityEngine.Object.FindAnyObjectByType<Wolf.World.MissionDirector>();
+            if(m &&
+                m.Player && m.Current && IsHub(m.Current.BeatId))
+            {
+                var at=m.Player.position;
+                save.Other["roamPose"]=FormattableString.Invariant($"{m.Current.BeatId} {at.x:R} {at.y:R} {at.z:R} {m.Player.eulerAngles.y:R}");
+            }
+            var cp=UnityEngine.Object.FindAnyObjectByType<CheckpointService>();
+            if(cp)cp.AddPreview(save);
             Services.Get<SaveService>().Write(save);
             var settings = Services.Get<SettingsService>();
             settings.Profile.LastSlot = slot;
@@ -138,6 +218,7 @@ namespace Wolf.Session
             foreach (var path in Directory.GetFiles(saves.Folder, "*.json"))
             {
                 string slot = Path.GetFileNameWithoutExtension(path);
+                if(slot.StartsWith(ArchivePrefix,StringComparison.Ordinal))continue;
                 try { saves.PathOf(slot); } catch (ArgumentException) { continue; } // not a name the game writes
                 var save = TryRead(path);
                 bool damaged = save == null;
@@ -160,6 +241,8 @@ namespace Wolf.Session
         {
             var info = new SlotInfo { Slot = slot, Damaged = damaged, Readable = save != null };
             if (save == null) return info;
+            info.Seconds=(int)save.Story.SecondsPlayed;
+            info.Preview=save.Other.Str("preview");
             info.Kind = save.Kind;
             info.Chapter = save.Chapter;
             info.LastHub = save.LastHub;

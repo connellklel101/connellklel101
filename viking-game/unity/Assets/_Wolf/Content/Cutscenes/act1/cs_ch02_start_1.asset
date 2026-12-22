@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch02_start_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch02_start_1
+  Sequence: dlg_ch02_start
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Early spring, in the Year of Our Lord 883. The ice has gone out of the river. The geese have come north. And the ships have come out from under their turf.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_day
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: fog
+    Fade: in
+  - Caption: "Eleven hulls on the grey sea, running north along the coast with the dawn wind behind them. Three are Sigtrygg\u2019s. Eight are Hrolf\u2019s."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_day
+    Camera: panRight
+    Ambient: 
+    Sfx: horn
+    Fx: fog
+    Fade: 
+  - Caption: "The *Sea-Wolf* runs at the head of Sigtrygg\u2019s three: twenty oars a side, a wolf\u2019s head on the prow, a striped sail she has not needed since the wind dropped."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_day
+    Camera: zoomIn
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "Ulfr Sigtryggsson has the steering-oar in his fist and the whole crew\u2019s lives in the other hand. It is the first time Sigtrygg has given him a ship."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "Pull, you lazy goats! Pull, or I\u2019ll tell your mothers you rowed like Christians!"
+    Speaker: eydis
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "Off the steerboard side, close enough to throw a stone, runs the *Corpse-Gull*: Hrolf\u2019s own ship, black-hulled, with a raven painted on a sail the colour of an old bruise."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_day
+    Camera: panLeft
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Hrolf Bone-Breaker stands at her prow in his bearskin and does not hold on to anything. He has not looked at the coast once. He has been looking at the *Sea-Wolf*.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Then, faint across the water, a sound none of the Danes has a word for. A bell.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_day
+    Camera: zoomIn
+    Ambient: 
+    Sfx: bell
+    Fx: fog
+    Fade: 
+  - Caption: 'On a green headland above a shingle beach: a stone church, a cluster of thatched cells, a wall built to keep out sheep. The monastery of St. Cuthred.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_dawn
+    Camera: zoomIn
+    Ambient: 
+    Sfx: bell
+    Fx: fog
+    Fade: 
+  - Caption: Somebody up there has seen the sails. The bell rings and rings, faster and faster, the way a heart does.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_dawn
+    Camera: drift
+    Ambient: 
+    Sfx: bell
+    Fx: fog
+    Fade: 
+  - Caption: Ulfr flexes his left hand on the oar. The old scar across his palm is aching in the cold. It always aches before a fight.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: out

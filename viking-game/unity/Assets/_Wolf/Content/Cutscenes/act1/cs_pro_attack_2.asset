@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: You get inside. You don't know how. Somebody's legs, a gap, the great doors, smoke.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_hall_burning
     Camera: zoomIn
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: embers
     Fade: black
   - Caption: Aldric! Here! *Here*, boy!
+    Speaker: eadwulf
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Your father in shirt and mail-coat, his sword bare, his gold torc gleaming red in the firelight. The roof-beams are catching. Burning thatch drips from the rafters like rain.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_hall_burning
     Camera: shake
     Ambient: 
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: embers
     Fade: 
   - Caption: Under the table. Under the high table, now. Don't come out. Don't come out for anything.
+    Speaker: eadwulf
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -47,6 +55,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: He shoves you down into the dark beneath the high table, among the bones and the spilled ale and the rushes, and turns to face the doors.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_hall_burning
     Camera: zoomIn
     Ambient: 

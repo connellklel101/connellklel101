@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch06_hall_entry
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch06_hall_entry
+  Sequence: dlg_ch06_king
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "The king\u2019s hall \u2022 Cyneburh"
+    Speaker: 
+    MinimumSeconds: 9
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: The benches fall silent, one after another.
+    Speaker: 
+    MinimumSeconds: 7.0000005
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: On your knees.
+    Speaker: saebald
+    MinimumSeconds: 6.0000005
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: The king finishes the letter. He reads the last line a second time.
+    Speaker: 
+    MinimumSeconds: 10
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Shall I send for an interpreter, my lord?
+    Speaker: aethelhard
+    MinimumSeconds: 7.0000005
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Keep your head down. Let him speak first.
+    Speaker: wynstan
+    MinimumSeconds: 8
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: I think we shall understand one another.
+    Speaker: eadric
+    MinimumSeconds: 7.0000005
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

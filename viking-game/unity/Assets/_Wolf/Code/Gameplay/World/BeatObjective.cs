@@ -21,6 +21,8 @@ namespace Wolf.World
         public string BeatId = "";
         public BeatGoal Goal = BeatGoal.Reach;
         public string Objective = "";
+        public string Hint { get; set; }
+        public float Progress { get; set; }
         public ReachZone Zone;
         public Interactable[] Targets = new Interactable[0];
         public int Count;

@@ -1,3 +1,2 @@
 # Sequences act1 jumps to that live in Saga files not written yet.
 # SagaCheck and Wolf/Saga/Validate All read this: jumps to these are warnings, not errors.
-dlg_hub_winter   # ch01.saga, dlg_ch01_end: Ch 1 ends into the winter hub (Act I hub, not ported yet)

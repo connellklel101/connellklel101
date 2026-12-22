@@ -1,5 +1,5 @@
 /* Shared widgets (tech 5.15): every menu screen styles its controls with these classes. Needs Theme.uss first.
-   No gap, z-index, box-shadow or inline styles. Focus is always an ember border, whether UI Toolkit's own :focus
+   Focus is always an ember border, whether UI Toolkit's own :focus
    or a screen's --focus class (screens that drive focus from the Menu map). */
 
 .wolf-hidden { display: none; }
@@ -14,10 +14,12 @@
 .wolf-button {
     color: var(--parchment); font-size: 22px; -unity-text-align: middle-center;
     min-width: 150px; height: 48px; padding: 0 22px; margin: 0 6px;
-    background-color: var(--iron); border-width: 2px; border-color: var(--ember-dim); border-radius: 3px;
+    background-color: rgba(36, 46, 50, .77); border-width: 1px; border-color: rgba(201, 171, 126, .32); border-radius: 3px;
+    border-left-width: 3px; border-left-color: rgb(138, 104, 68);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, .32);
 }
 .wolf-button:hover { background-color: rgb(44, 40, 36); }
-.wolf-button:focus, .wolf-button--focus { border-color: var(--ember); background-color: rgb(52, 40, 30); }
+.wolf-button:focus, .wolf-button--focus { border-color: var(--ember); background-color: rgb(73, 50, 33); color: rgb(255, 235, 192); }
 .wolf-button:active { background-color: var(--ember-dim); }
 .wolf-button--primary { background-color: var(--ember-dim); border-color: var(--ember); }
 .wolf-button--primary:hover { background-color: rgb(150, 82, 38); }
@@ -107,4 +109,24 @@
 /* ---- refused cells: last, so they beat the button, binding and primary rules above ---- */
 .wolf-cell--off, .wolf-button--primary.wolf-cell--off:hover {
     color: rgb(110, 106, 98); border-color: rgb(60, 58, 54); background-color: var(--iron);
+}
+
+.wolf-button, .wolf-row, .wolf-tab {
+    transition-property: background-color, border-color, color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+}
+.fe-page, .pm-panel, .set-frame, .set-body, .pm-book .unity-scroll-view, .fe-item, .pm-item, .pm-panel > .unity-label {
+    transition-property: opacity, translate, scale, background-color, border-color, color;
+    transition-duration: 210ms, 240ms, 120ms, 120ms, 120ms, 120ms;
+    transition-timing-function: ease-out;
+}
+.fe-item:hover, .pm-item:hover { translate: 4px 0; }
+.fe-item:active, .pm-item:active { scale: 0.982 0.982; }
+.wolf-enter, .pm-panel > .wolf-enter {
+    opacity: .15; translate: -14px 0;
+    transition-duration: 0s;
+}
+.wolf-still, .wolf-still .fe-backdrop, .wolf-still .fe-item, .wolf-still .pm-item {
+    transition-duration: 0s; translate: 0 0; scale: 1 1;
 }

@@ -19,7 +19,7 @@ MonoBehaviour:
   HasShield: 1
   Health: 100
   Attacks: []
-  Prefab: {fileID: 0}
+  Prefab: {fileID: 813006101079175771, guid: 9c9061aafa5edbe4d81a2c9737f1c4b1, type: 3}
   Colour: {r: 0.55, g: 0.25, b: 0.2, a: 1}
   Aggression: 0.5
   BreatherMin: 0.8

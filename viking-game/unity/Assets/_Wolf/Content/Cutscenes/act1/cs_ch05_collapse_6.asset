@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch05_collapse_6
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch05_collapse_6
+  Sequence: dlg_ch05_collapse
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "ULFR! The right\u2019s broken! ULFR, come BACK!"
+    Speaker: eydis
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "Sigtrygg\u2019s men drag her back across the ford as the Danish line gives way. She is still shouting your name when the mist closes over her."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: panLeft
+    Ambient: 
+    Sfx: 
+    Fx: dust
+    Fade: 

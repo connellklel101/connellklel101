@@ -45,10 +45,13 @@ namespace Wolf.Stealth
         float _rateScale = 1f, _range = 12f, _tick;
         bool _running;
 
+        public System.Action OnAlert;
         public bool Running => _running;
         public IReadOnlyList<Watchman> Live => _live;
         public int Catches { get; private set; }
         public bool Hidden { get; private set; }
+        public bool InSight {get; private set;}
+        public bool Audible {get; private set;}
         public float Visibility { get; private set; }
         public bool ShowsMeter { get; private set; } = true;
         public bool CarryingBack => _retry.Running;
@@ -86,6 +89,7 @@ namespace Wolf.Stealth
             Catches = 0;
             _tick = 0f;
             if (_player != null) { _lastSpot = _player.position; _lastFacing = _player.rotation; }
+            InSight=Audible=false;
             _running = true;
             Services.Register(this);
             Debug.Log("[Stealth] " + (objective != null ? objective.BeatId : "?") + ": " + _live.Count + " watchmen, " + d + ", sight " + _range + " m");
@@ -141,6 +145,7 @@ namespace Wolf.Stealth
             Visibility = StealthRules.Visibility(light, gait, Hidden);
             float noise = StealthRules.NoiseRadius(gait, Armour);
             if (noise > 0f) Services.Events.Raise(new NoiseEmitted(feet, noise));
+            InSight=Audible=false;
             float range = StealthRules.EffectiveRange(_range, light);
 
             foreach (var w in _live)
@@ -149,13 +154,14 @@ namespace Wolf.Stealth
                 float dist = to.magnitude;
                 float angle = Vector3.Angle(Flat(w.transform.forward), Flat(to));
                 bool seen = Visibility >= StealthRules.Unseen && StealthRules.InCone(dist, angle, range) && Clear(w, chest, dist);
+                InSight |= seen;
                 if (seen)
                 {
                     w.Detection = StealthRules.Fill(w.Detection, dt, Visibility, dist, range, _rateScale);
                     w.LastKnown = feet;
                 }
                 else w.Detection = StealthRules.Fade(w.Detection, dt);
-                if (noise > 0f && Vector3.Distance(Flat(w.transform.position), Flat(feet)) <= noise) w.Hear(feet);
+                if (noise > 0f && Vector3.Distance(Flat(w.transform.position), Flat(feet)) <= noise) { Audible=true; w.Hear(feet); }
                 if (w.Level == Alertness.Alert) { Caught(w); return; }
             }
         }
@@ -189,6 +195,7 @@ namespace Wolf.Stealth
         void Caught(Watchman by)
         {
             Catches++;
+            if (OnAlert != null) { OnAlert(); return; }
             string line = KindLines.Length > 0 ? KindLines[(Catches - 1) % KindLines.Length] : null;
             Debug.Log("[Stealth] caught by " + by.name + " (" + Catches + "); back to " + _lastSpot);
             _retry.Begin(_mission, CarrySeconds, _lastSpot, _lastFacing, line, Back);

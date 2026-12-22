@@ -8,13 +8,27 @@
     border-left-width: 3px; border-color: var(--ember); border-radius: 2px;
 }
 .hud-objective__text { color: var(--parchment); font-size: 26px; white-space: normal; }
+.hud-objective__track { width: 340px; height: 4px; margin-top: 7px; background-color: rgba(0,0,0,0.65); }
+.hud-objective__fill { height: 100%; background-color: var(--ember); }
 .hud-note { color: var(--ember); font-size: 22px; -unity-font-style: italic; margin-top: 4px; white-space: normal; }
 
 /* A small ember diamond over where to go; it rides the screen edge when the place is off screen. */
-.hud-marker {
-    position: absolute; width: 18px; height: 18px; margin-left: -9px; margin-top: -9px; rotate: 45deg;
+.hud-marker { position: absolute; width: 0; height: 0; }
+.hud-bearing {
+    position: absolute; width: 18px; height: 18px; left: -9px; top: -9px; rotate: 45deg;
     background-color: var(--ember); border-width: 2px; border-color: var(--parchment); opacity: 0.9;
 }
+
+.hud-bearing--edge {
+    background-color: transparent; border-width: 0; border-left-width: 5px; border-top-width: 5px;
+    border-color: rgb(249, 199, 104); opacity: 1;
+}
+.hud-metres {
+    position: absolute; top: -46px; left: -38px; width: 76px; height: 28px;
+    -unity-text-align: middle-center; background-color: var(--iron-soft); border-radius: 3px;
+    color: var(--parchment); font-size: 19px; -unity-font-style: bold;
+}
+.hud-metres--below { top: 18px; }
 
 .hud-prompt { position: absolute; flex-direction: row; align-items: center; translate: -50% -100%; }
 .hud-prompt__key {
@@ -61,3 +75,27 @@
     align-items: center; justify-content: center;
 }
 .hud-fade__text { color: var(--parchment); font-size: 30px; -unity-font-style: italic; max-width: 900px; white-space: normal; -unity-text-align: middle-center; }
+
+.hud-vitals {
+    position: absolute; bottom: 48px; left: 48px; width: 370px;
+    background-color: rgba(14, 18, 20, 0.78); padding: 7px 16px 9px 14px;
+    border-left-width: 3px; border-color: rgb(185, 151, 98); border-radius: 2px;
+}
+.hud-vital { flex-direction: row; align-items: center; height: 30px; }
+.hud-vital__label { font-size: 20px; width: 84px; color: var(--parchment); }
+.hud-track {
+    flex-grow: 1; height: 13px; background-color: rgb(40, 40, 39);
+    border-width: 1px; border-color: rgb(148, 133, 105); border-radius: 3px; overflow: hidden;
+}
+.hud-track__line { height: 100%; width: 100%; }
+.hud-track__health { background-color: rgb(223, 75, 57); }
+.hud-track__stamina { background-color: rgb(90, 197, 162); }
+
+.hud-defence {
+    position: absolute; left: 50%; top: 69%; translate: -50% 0;
+    background-color: rgba(15, 17, 20, .9); border-radius: 4px; min-width: 270px;
+}
+.hud-defence__label { color: var(--parchment); font-size: 25px; -unity-font-style: bold; -unity-text-align: middle-center; padding: 8px 20px; }
+.hud-defence__time { background-color: rgb(130, 203, 224); height: 5px; }
+.hud-defence--evade .hud-defence__time { background-color: rgb(255, 110, 70); }
+.hud-defence--counter .hud-defence__time { background-color: rgb(252, 198, 91); }

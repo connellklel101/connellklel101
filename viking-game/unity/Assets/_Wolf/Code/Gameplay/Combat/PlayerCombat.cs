@@ -95,9 +95,17 @@ namespace Wolf.Combat
                 if (block) Self.BlockDown(); else Self.BlockUp();
             }
 
-            if (Input.AttackPressed)
+            bool simple=Wolf.Core.Services.TryGet(out Wolf.Core.SettingsService cfg) && cfg.Current.Gameplay.SimpleCombat;
+            if (simple && Input.Live && !block && Input.AttackHeld && Self.CanAct && !Self.RiposteOpen)
             {
-                if (block) { Self.RequestBash(); _attackPending = false; }
+                _attackPending=false;
+                Self.RequestLight();
+            }
+            else if (Input.AttackPressed)
+            {
+                if (Self.TryCounter()) _attackPending = false;
+                else if (Self.RiposteOpen) { Self.RequestLight(); _attackPending = false; }
+                else if (block) { Self.RequestBash(); _attackPending = false; }
                 else { _attackPending = true; _attackHeld = 0f; }
             }
             if (_attackPending)

@@ -1,0 +1,69 @@
+3D models and textures from Poly Haven (CC0)
+https://polyhaven.com/license
+Mesh detail, material channels and sizes adapted for Unity.
+
+Brown Mud 03 — Rob Tuytel
+https://polyhaven.com/a/brown_mud_03
+
+Snow 02 — Rob Tuytel
+https://polyhaven.com/a/snow_02
+
+Mud Forest — eye-candy.xyz
+https://polyhaven.com/a/mud_forest
+
+Brown Mud Rocks 01 — Rob Tuytel
+https://polyhaven.com/a/brown_mud_rocks_01
+
+Medieval Wood — Rob Tuytel
+https://polyhaven.com/a/medieval_wood
+
+Dark Wooden Planks — Amal Kumar
+https://polyhaven.com/a/dark_wooden_planks
+
+Knotted Pine Bark — Dimitrios Savva
+https://polyhaven.com/a/knotted_pine_bark
+
+Mossy Stone Wall — Amal Kumar
+https://polyhaven.com/a/mossy_stone_wall
+
+Thatch Roof Angled — Rob Tuytel, Dimitrios Savva
+https://polyhaven.com/a/thatch_roof_angled
+
+Grass Ground — Charlotte Baglioni
+https://polyhaven.com/a/grass_ground
+
+Snow 03 — Rob Tuytel
+https://polyhaven.com/a/snow_03
+
+Poly Wool Herringbone — colormass, Rico Cilliers
+https://polyhaven.com/a/poly_wool_herringbone
+
+Mossy Rock — Rob Tuytel
+https://polyhaven.com/a/mossy_rock
+
+Brown Leather — Rob Tuytel
+https://polyhaven.com/a/brown_leather
+
+Grass Medium 01 — Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/grass_medium_01
+
+Rock Moss Set 01 — Kless Gyzen
+https://polyhaven.com/a/rock_moss_set_01
+
+Wine Barrel 01 — James Ray Cock
+https://polyhaven.com/a/wine_barrel_01
+
+Dry Branches Medium 01 — Rico Cilliers
+https://polyhaven.com/a/dry_branches_medium_01
+
+Fern 02 — Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/fern_02
+
+Tree Stump 01 — Rob Tuytel
+https://polyhaven.com/a/tree_stump_01
+
+Fir Sapling Medium — Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/fir_sapling_medium
+
+Tree Small 02 — Rico Cilliers
+https://polyhaven.com/a/tree_small_02

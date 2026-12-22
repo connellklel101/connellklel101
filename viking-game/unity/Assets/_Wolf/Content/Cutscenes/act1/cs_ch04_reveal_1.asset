@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch04_reveal_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch04_reveal_1
+  Sequence: dlg_ch04_reveal
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Lantern light. A tall man in his fifties. Handsome. Grey at the temples. A neat, greying beard, trimmed by somebody who is paid to do nothing else.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_night_ruins
+    Camera: zoomIn
+    Ambient: 
+    Sfx: heartbeat
+    Fx: fog
+    Fade: 
+  - Caption: Fifteen years older. A little heavier. The same face that smiled at every guest at the feast in Haldwick, and remembered every name.
+    Speaker: 
+    MinimumSeconds: 4.2000003
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 
+  - Caption: Osric.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 
+  - Caption: "He lowers his hand from his face. On his finger, in the lantern light: a silver ring, worked into the shape of a boar\u2019s head."
+    Speaker: 
+    MinimumSeconds: 4.5
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 
+  - Caption: "The postern. Moonlight. A hooded man\u2019s hand on the oak bar. A glint of silver. The bar lifting out of its brackets, slow, with all the time in the world."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: memory_flash
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: white
+  - Caption: The feast. The same hand tightening on a silver cup while Father said *never in my seat*. The same ring, cold against your nose. *Grow tall, little nephew.*
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: memory_flash
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: white
+  - Caption: "The hall burning. Father on the rushes. Hrolf\u2019s boots. *Our friend paid for the whole litter.*"
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: haldwick_hall_burning
+    Camera: shake
+    Ambient: 
+    Sfx: scream
+    Fx: embers
+    Fade: red
+  - Caption: Our friend.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_night_ruins
+    Camera: zoomIn
+    Ambient: 
+    Sfx: heartbeat
+    Fx: fog
+    Fade: black

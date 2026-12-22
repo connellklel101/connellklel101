@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace Wolf.Combat
 {
     /// <summary>
-    /// Attacker tokens (act1 3, tech 5.3): only a holder may start an attack, at most 1/2/3/3 by difficulty; the rest
+    /// Attacker tokens (act1 3, tech 5.3): only a holder may start an attack, one at a time; the rest
     /// circle. A token is handed back when the attack ends; the longest-waiting asker gets the next one.
     /// </summary>
     public sealed class AttackTokens

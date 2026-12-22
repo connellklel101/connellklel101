@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch07_arrival
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch07_arrival
+  Sequence: dlg_ch07_start
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "Cyneburh \u2022 Two days before the feast of Saint Michael."
+    Speaker: 
+    MinimumSeconds: 4.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Two hulls from Haldwick. The first carries silver. The second carries its price.
+    Speaker: 
+    MinimumSeconds: 5.44
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Look at the big one. Waldric the Frank. I'd sooner wrestle the mast.
+    Speaker: beornoth
+    MinimumSeconds: 4.624
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Osric, Ealdorman of Haldwick, friend of the king!
+    Speaker: saebald
+    MinimumSeconds: 4.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: A woman walks beside him. She holds the hem of her sleeve as if it were a child's hand.
+    Speaker: 
+    MinimumSeconds: 5.9160004
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: My silver and my spears are yours, lord.
+    Speaker: osric
+    MinimumSeconds: 4.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: For two heartbeats your uncle has no face at all.
+    Speaker: 
+    MinimumSeconds: 4.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: No. It can't be. Aldric?
+    Speaker: osric
+    MinimumSeconds: 4.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: My brother's boy!
+    Speaker: osric
+    MinimumSeconds: 4.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: His arms close around you. The benches scrape as the whole court rises.
+    Speaker: 
+    MinimumSeconds: 4.828
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: A silver boar. A bar lifting in the dark. The postern at Haldwick.
+    Speaker: 
+    MinimumSeconds: 4.4880004
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Smile, nephew. Everyone's watching.
+    Speaker: osric
+    MinimumSeconds: 4.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

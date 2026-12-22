@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch04_debate_4
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch04_debate_4
+  Sequence: dlg_ch04_debate
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "Bjarki\u2019s brothers come for the rope with their hands on their axes. It takes six of Arnbjorn\u2019s hearth-men to hold them back."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: shake
+    Ambient: 
+    Sfx: shield_hit
+    Fx: embers
+    Fade: 
+  - Caption: Outside the bands, Saxon! OUTSIDE THE BANDS!
+    Speaker: bjarki_brother
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Hrolf does not move. He does not need to. He has the look of a man who has just been handed a gift.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

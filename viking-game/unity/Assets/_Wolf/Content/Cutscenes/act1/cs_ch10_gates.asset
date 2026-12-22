@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch10_gates
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch10_gates
+  Sequence: dlg_ch10_gate
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: The bar lifts from within.
+    Speaker: 
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: The first rank passes under the arch.
+    Speaker: 
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Fire on the thatch.
+    Speaker: 
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: The servers reach for their knives.
+    Speaker: 
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Come, child.
+    Speaker: osric
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: The king is taken east.
+    Speaker: 
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Shields on the door!
+    Speaker: beornoth
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: The horn of Haldwick sounds over the sea for the last time.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: shake
     Ambient: battle
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: smoke
     Fade: red
   - Caption: A torch arcs through the fog and lands on the stable thatch. For a heartbeat nothing happens. Then the whole roof goes up with a roar like a wave.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: panRight
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: embers
     Fade: 
   - Caption: Men stumble out of the stables, half-dressed, drunk, unarmed. The Danes are waiting for them.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: shake
     Ambient: 
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: embers
     Fade: 
   - Caption: TO THE HALL! Shields to the hall! Guard the ealdorman! *Shields!*
+    Speaker: cenwulf
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -47,6 +55,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Cenwulf with a half-buckled helmet, holding the hall steps with four men. Iron on iron. The sound fills your teeth.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: shake
     Ambient: 

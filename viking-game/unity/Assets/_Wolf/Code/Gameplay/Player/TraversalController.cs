@@ -1,4 +1,5 @@
 using UnityEngine;
+using Wolf.Combat;
 
 namespace Wolf.Player
 {
@@ -18,10 +19,13 @@ namespace Wolf.Player
 
         LocomotionMotor _motor;
         Vector3 _velocity;
-        float _sprintLeft, _recovering;
+        Combatant _fighter;
+        StaminaModel _energy;
+        bool _exhausted;
         bool _crouched;
 
         /// <summary>Set by dialogue and cutscenes.</summary>
+        public bool WalkOnly { get; set; }
         public bool Locked { get; set; }
         /// <summary>Combat's own lock (an action owns the body), kept apart so neither undoes the other's.</summary>
         public bool CombatLocked { get; set; }
@@ -38,25 +42,60 @@ namespace Wolf.Player
         public Gait Gait { get; private set; }
         public float Speed => new Vector3(_velocity.x, 0f, _velocity.z).magnitude;
         public bool Crouched => _crouched;
-        public float SprintShare => Def != null && Def.SprintLimited ? _sprintLeft / Def.SprintSeconds : 1f;
+        public float SprintShare => _energy?.Share ?? 1f;
 
         void Awake()
         {
             _motor = GetComponent<LocomotionMotor>();
             if (Def == null) Def = ScriptableObject.CreateInstance<LocomotionDef>();
-            _sprintLeft = Def.SprintSeconds;
+            _fighter = GetComponent<Combatant>();
+            _energy = _fighter ? _fighter.Stamina : new StaminaModel();
             _motor.Gravity = Def.Gravity;
             _motor.Resize(Def.Height, Def.Radius);
+        }
+
+        Transform companion;
+        float side;
+        void Follow(ref Vector3 wish)
+        {
+            if(!Input || !Input.Live || Held || wish.sqrMagnitude>.01f || !Wolf.Core.Services.TryGet(out Wolf.Core.GameModeService modes) ||
+               modes.Current!=Wolf.Core.GameMode.Explore)
+            {companion=null;return;}
+            if(Input.Actions.FindAction("Gameplay/Follow")?.WasPressedThisFrame()==true)
+            {
+                if(companion){companion=null;return;}
+                float best=12;
+                foreach(var actor in FindObjectsByType<UlfrPose>())
+                {
+                    if(!actor.Companion || actor.transform.IsChildOf(transform))continue;
+                    var fighter=actor.GetComponentInParent<Combatant>();
+                    if(fighter && (fighter.Team==Team.Enemy || fighter.IsDead))continue;
+                    float distance=Vector3.Distance(actor.transform.position,transform.position);
+                    if(distance>=best)continue;
+                    companion=actor.transform;
+                    best=distance;
+                }
+                if(companion)side=Vector3.Dot(transform.position-companion.position,companion.right)<0?-1:1;
+                Wolf.Core.Services.Events.Raise(new Wolf.Core.ObjectiveNote(companion?"Walking together • Move to stop":"No companion within 12 m"));
+            }
+            if(!companion)return;
+            var offset=companion.position+companion.right*side*1.2f-companion.forward*.45f-transform.position;
+            offset.y=0;
+            if(!companion.gameObject.activeInHierarchy || offset.magnitude>16 ||
+               Physics.SphereCast(transform.position+Vector3.up,.28f,offset.normalized,out _,Mathf.Min(.65f,offset.magnitude),~0,QueryTriggerInteraction.Ignore))
+            {companion=null;return;}
+            if(offset.magnitude>.32f)wish=offset.normalized*(offset.magnitude>2.4f?.92f:.35f);
         }
 
         void Update()
         {
             float dt = Time.deltaTime;
             Vector2 stick = Input != null && !Held ? Input.Move : Vector2.zero;
-            if (Input != null && !Held && Input.CrouchPressed) SetCrouch(!_crouched);
+            if (Input != null && !Held && !WalkOnly && Input.CrouchPressed) SetCrouch(!_crouched);
 
             Vector3 wish = ToWorld(stick);
-            float tilt = Mathf.Clamp01(stick.magnitude);
+            Follow(ref wish);
+            float tilt = companion ? Mathf.Clamp01(wish.magnitude) : Mathf.Clamp01(stick.magnitude);
             Gait = PickGait(tilt);
             float top = TopSpeed(Gait) * SpeedScale * CombatSpeed;
             Vector3 target = tilt > 0.01f ? wish.normalized * top * (Gait == Gait.Walk ? 1f : Mathf.Max(tilt, 0.6f)) : Vector3.zero;
@@ -65,18 +104,22 @@ namespace Wolf.Player
                 ? Def.Jog / Mathf.Max(0.01f, Def.AccelerateTime)
                 : Def.Jog / Mathf.Max(0.01f, Def.DecelerateTime);
             _velocity = Vector3.MoveTowards(_velocity, target, rate * dt);
-            UpdateSprint(dt);
             Turn(wish, dt);
+            Vector3 start = transform.position;
             _motor.Move(_velocity, dt);
+            Vector3 moved = transform.position-start;
+            moved.y=0;
+            UpdateSprint(dt, moved.magnitude, tilt);
         }
 
         Gait PickGait(float tilt)
         {
             if (tilt < 0.01f) return Gait.Still;
+            if (WalkOnly || (companion && tilt<.5f)) return Gait.Walk;
             if (_crouched) return Gait.Crouch;
             bool walk = tilt < Def.WalkTilt || (Input != null && Input.WalkHeld);
             if (walk) return Gait.Walk;
-            bool canSprint = Facing == null && (!Def.SprintLimited || (_recovering <= 0f && _sprintLeft > 0f));
+            bool canSprint = Facing == null && !KeepFacing && !_exhausted && !_energy.Winded && _energy.Current>0;
             return Input != null && Input.SprintHeld && canSprint ? Gait.Sprint : Gait.Jog;
         }
 
@@ -92,21 +135,15 @@ namespace Wolf.Player
             }
         }
 
-        void UpdateSprint(float dt)
+        void UpdateSprint(float dt, float distance, float tilt)
         {
-            if (!Def.SprintLimited) return;
-            if (_recovering > 0f)
-            {
-                _recovering -= dt;
-                if (_recovering <= 0f) _sprintLeft = Def.SprintSeconds;
-                return;
-            }
-            if (Gait == Gait.Sprint)
-            {
-                _sprintLeft -= dt;
-                if (_sprintLeft <= 0f) _recovering = Def.SprintRecovery; // 8 s sprint, then 4 s at jog
-            }
-            else _sprintLeft = Mathf.Min(Def.SprintSeconds, _sprintLeft + dt * Def.SprintSeconds / Def.SprintRecovery);
+            if (!_fighter || !_fighter.isActiveAndEnabled) _energy.Tick(dt,false);
+            // Compare with jogging at the same stick tilt. Pressing against a wall costs nothing.
+            float jogDistance=Def.Jog*SpeedScale*CombatSpeed*Mathf.Max(.6f,tilt)*dt;
+            if (Def.SprintLimited && Gait == Gait.Sprint && dt>0 && distance>jogDistance)
+                _energy.SpendRaw(dt * _energy.Max / Mathf.Max(1,Def.SprintSeconds));
+            if (_energy.Current <= 0) _exhausted = true;
+            else if (_energy.Share >= .25f) _exhausted = false;
         }
 
         void Turn(Vector3 wish, float dt)

@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: He misses once. Twice. The third time he throws his whole weight behind the swing, wide, far too wide, and the door opens.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: holmgang_dawn
     Camera: shake
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: snow
     Fade: white
   - Caption: Your blow lands. Bjarki spins and goes down on the oxhide, and the frost around him blooms red.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: holmgang_dawn
     Camera: zoomIn
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: snow
     Fade: red
   - Caption: A thousand men are shouting. You can't hear any of them. Only your own heart, and his breathing.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: holmgang_dawn
     Camera: static
     Ambient: 

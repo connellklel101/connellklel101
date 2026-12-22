@@ -10,6 +10,8 @@ cutscene cs_ch01_start_1
 goto dlg_ch01_arrive
 
 === dlg_ch01_arrive
+checkpoint ch01_cp_road
+beat ch01_ride type=E minutes=1 systems=traversal
 [stage: place=sigtrygg_steading, look=steading_winter, fx=snow, cam=drift]
 [amb: wind]
 [music: feast]
@@ -33,6 +35,7 @@ choice "Asgeir takes Kolfaxi's bridle.":
     -> "(Say nothing. Look up at the hall.)" #ln:ch01_0012
         [stage: You look up at the hall. Its roof is a long black ridge against the stars, its gable-ends carved into dragon heads. Its walls are built on the stones of an older Saxon house that stood here once and burned.]
         think: Danish roof, Saxon stones. Somebody should carve that on my grave. #ln:ch01_0013
+beat ch01_door type=E minutes=0.25 systems=traversal
 [stage: You stamp the snow from your boots. The doors swing open on a wall of heat, smoke and noise.]
 goto dlg_ch01_hall_entry
 
@@ -71,6 +74,7 @@ eydis(mood=smile): Father won't stand for a while yet. He's waiting until they'v
 goto dlg_ch01_hall
 
 === dlg_ch01_hall
+checkpoint ch01_cp_feast
 [stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=drift]
 [amb: crowd]
 [music: feast]
@@ -79,6 +83,7 @@ if ch1_hall_seen:
 else:
     { set ch1_hall_seen }
     [stage: Smoke, song, the smell of pork fat and wet fur. A dog steals a rib. Two of Hrolf's men are arm-wrestling across a trestle with a pile of hack-silver between them. The skald is tuning his harp, badly.]
+beat ch01_feast type=E minutes=3 systems=interaction
 choice "The hall is yours, for a little while.":
     -> "Stay with Eydis a while." if !ch1_talked_eydis #ln:ch01_0027
         goto dlg_ch01_hall_eydis
@@ -103,26 +108,28 @@ player: The dogs don't steal my ale. #ln:ch01_0035
 eydis(mood=smile): The dogs don't *love* you like I do. #ln:ch01_0036
 [stage: She pulls her seax from its sheath and spins it once on the table, point down, so it stands quivering in the board.]
 eydis(mood=smile): Father's going to tell the knife-throwing story. He always tells the knife-throwing story. I want a rematch first, so that when he tells it, it's *out of date*. #ln:ch01_0037
-eydis(mood=smile): The knot on the third roof-post. One throw each. Loser drinks Asgeir's home-brewed mead. #ln:ch01_0038
+eydis(mood=smile): The knot on the third roof-post. Five throws. Lose three and you drink Asgeir's home-brewed mead. #ln:ch01_0038
 think: Asgeir's mead could strip tar off a ship. She's serious. #ln:ch01_0039
 [stage: She throws first. The seax turns twice in the smoky air and thunks into the post a finger's width from the knot. A few people at the nearest table cheer.]
 eydis(mood=smile): Beat that, Saxon. #ln:ch01_0040
-choice "You weigh her seax in your hand.":
-    -> "Take your time. Breathe out. Throw." { bond.eydis +1; set ch1_beat_eydis_knives } #ln:ch01_0041
+encounter minigame enc_ch01_knives place=sigtrygg_steading:
+    win:
+        { bond.eydis +1; set ch1_beat_eydis_knives }
         [sfx: arrow]
         [stage: You let the breath out of your chest until the hall goes quiet inside your head. The knife leaves your hand without you deciding it should.]
         [stage: *Thunk.* Dead centre of the knot. The handle hums.]
         eydis(mood=angry): ...Lucky. #ln:ch01_0042
         [stage: She glares at the post for a long moment. Then she laughs, and punches you hard in the shoulder, and takes the cup of Asgeir's mead and drinks the whole thing in one long swallow without blinking.]
         eydis(mood=smile): *Gods.* Oh, gods. That's not mead, that's a *curse*. Fine. Fine! Twice. You've beaten me twice. I'm going to have to kill you in your sleep. #ln:ch01_0043
-    -> "Throw hard and fast, the way you would in a fight." #ln:ch01_0044
+    lose:
         [sfx: arrow]
         [stage: You throw it like you mean it. The seax slams into the post so hard the beam shivers, a hand's breadth below the knot.]
         eydis(mood=smile): Ha! Below the knot! You'd have hit him in the belly instead of the heart. Drink, Saxon, drink! #ln:ch01_0045
         [stage: Asgeir's mead tastes like burning pine-pitch and regret. Eydis laughs so hard she has to hold onto the table.]
         eydis(mood=smile): Though to be fair, a man stabbed in the belly is still having a very bad Yule. #ln:ch01_0046
     // hint: Eydis hates being handed anything.
-    -> "Miss on purpose. Let her have it." { bond.eydis -1; set ch1_let_eydis_win } #ln:ch01_0047
+    yield:
+        { bond.eydis -1; set ch1_let_eydis_win }
         [stage: You throw it wide. Deliberately wide. It clatters off the post and skids under a bench.]
         [stage: Eydis does not cheer. She looks at the knife. She looks at you. Her eyes go narrow.]
         eydis(mood=angry): Don't you *ever* do that to me again. #ln:ch01_0048
@@ -319,6 +326,7 @@ think: There it is. He's been wanting this all night. He wants it more than he w
 goto dlg_ch01_hall
 
 === dlg_ch01_toast
+checkpoint ch01_cp_toast
 [stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=zoom_in]
 [amb: crowd]
 [music: feast]
@@ -424,6 +432,8 @@ sigtrygg(mood=neutral): Aye. Let them. #ln:ch01_0201
 goto dlg_ch01_night
 
 === dlg_ch01_night
+checkpoint ch01_cp_forge
+beat ch01_forge type=E minutes=0.5 systems=traversal
 [stage: place=sigtrygg_steading, look=steading_winter, fx=snow, cam=drift]
 [amb: night]
 [music: sorrow]
@@ -499,6 +509,9 @@ sigtrygg(mood=smile): ...Get some sleep. #ln:ch01_0247
 goto dlg_ch01_vigil
 
 === dlg_ch01_vigil
+checkpoint ch01_cp_grove
+beat ch01_grove type=E minutes=1 systems=traversal
+beat ch01_staves type=I minutes=1 systems=interaction
 [stage: place=sigtrygg_steading, look=steading_winter, fx=snow, cam=drift]
 [amb: night]
 [music: sorrow]
@@ -534,6 +547,7 @@ cutscene cs_ch01_vigil_1
 goto dlg_ch01_holmgang
 
 === dlg_ch01_holmgang
+checkpoint ch01_cp_dawn
 cutscene cs_ch01_holmgang_1
 { codex bjarki_brother }
 [stage: place=sigtrygg_steading, look=holmgang_dawn, fx=snow, cam=zoom_in]
@@ -550,6 +564,10 @@ else:
     think: Cloak under my boots. Shield on my arm. The bearded axe in my hand, the one that hooked the Pict. Bjarki in front of me. #ln:ch01_0266
 think: Fifteen winters of Ulfr, and eight of Aldric, and none of it matters now except my feet. #ln:ch01_0267
 thorvald(mood=neutral): Begin. #ln:ch01_0268
+goto dlg_ch01_cloak
+
+=== dlg_ch01_cloak
+checkpoint ch01_cp_cloak
 // Holmgang: Ulfr vs Bjarki
 encounter holmgang enc_ch01_holmgang enemies=bjarki lose=branch yield=true firstblood=true shields=3 place=sigtrygg_steading look=holmgang_dawn:
     lose:
@@ -753,6 +771,7 @@ think: Saxon blood, Bjarki said. Thin as whey. It looked just like his, on the f
 goto dlg_ch01_fireside
 
 === dlg_ch01_fireside
+checkpoint ch01_cp_hearth
 [stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=drift]
 [amb: fire]
 [music: sorrow]
@@ -823,4 +842,13 @@ cutscene cs_ch01_end_4
 // quest ch1_yule: Yule at Sigtrygg’s Hall
 { quest ch1_yule done "Sigtrygg named you his son before the whole hall and gave you his father's Thor's hammer. Bjarki called you a Saxon dog, and the holmgang followed. In the spring, the ships sail for St. Cuthred's." }
 think: Winter at the steading. Time to put my house in order before the ice breaks. #ln:ch01_0387
-goto dlg_hub_winter
+goto dlg_ch01_winter
+
+=== dlg_ch01_winter
+checkpoint ch01_cp_winter
+[stage: Chapter 1 complete. Winter settles over Sigtrygg’s steading.]
+beat ch01_roam type=E minutes=5 systems=traversal
+goto dlg_ch02_start
+
+=== dlg_hub_winter
+goto dlg_ch01_winter

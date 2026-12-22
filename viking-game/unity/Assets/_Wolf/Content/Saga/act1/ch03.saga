@@ -1,0 +1,745 @@
+// act1/ch03.saga: converted from the prototype by Tools/saga-export/convert.mjs. After the first conversion this file is the source (tech 6.2).
+
+=== dlg_ch03_start
+// Act I: The Wolf · The sharp end
+chapter ch03 "The Old Man in Chains" place=sigtrygg_steading year=883
+{ playerAge adult; playerName Ulfr }
+[music: title]
+[amb: wind]
+cutscene cs_ch03_start_1
+goto dlg_ch03_homecoming
+
+=== dlg_ch03_homecoming
+checkpoint ch03_cp_homecoming
+[stage: place=sigtrygg_steading, look=steading_spring, fx=none, cam=drift]
+[amb: crowd]
+[music: title]
+[stage: Home. The longhall on its rise above the river, smoke curling from the roof-hole. The byre, the smithy, the bath-house, the barns. The training yard where you learned to bleed. The fields going green. The same as every spring of your life.]
+[stage: It looks smaller than when you left. It always does, after a raid.]
+if wynstan_joined:
+    if monks_freed:
+        [stage: Wynstan comes ashore behind you without being told, holding the hem of his habit out of the mud with the air of a bishop arriving at a slightly disappointing cathedral. Nobody has tied him. Nobody quite knows what to do with him.]
+        wynstan(mood=neutral, lang=english): So this is the den of the wolves. It’s very... *agricultural*. I imagined more skulls. #ln:ch03_0001
+        player(mood=smile, lang=english): The skulls are in the hall. We keep them for feast days. #ln:ch03_0002
+        wynstan(mood=shock, lang=english): You’re joking. You’re joking? Saxon, tell me you’re joking. #ln:ch03_0003
+        [stage: Sigtrygg, passing, gives the free monk a long look, and gives you a longer one.]
+        sigtrygg(mood=neutral, lang=norse): The monk who stayed. He sleeps in the byre loft. He eats with the free men. If he steals, he’s yours to hang. If he preaches, he’s Thorvald’s. #ln:ch03_0004
+        wynstan(mood=neutral, lang=english): What did he say? He looked at me like I was a horse with an unusual number of legs. #ln:ch03_0005
+        player(mood=smile, lang=english): He said welcome. #ln:ch03_0006
+        wynstan(mood=smile, lang=english): Liar. But thank you. #ln:ch03_0007
+    if wynstan_thrall:
+        [stage: Wynstan comes ashore on the end of your rope. Old Asgeir limps over with an iron collar in one hand and a hammer in the other, the way he would for any new thrall on the steading.]
+        asgeir(mood=neutral, lang=norse): Your monk, Saxon. He’ll want a ring round his neck like the rest, or the next man who finds him wandering will take him for a runaway. #ln:ch03_0008
+        wynstan(mood=neutral, lang=english): Is that what I think it is? It is, isn’t it. It’s jewellery. Danish jewellery. #ln:ch03_0009
+        choice "Asgeir holds out the iron collar.":
+            -> "“Put it on him. It’s the custom. It’ll keep him safe.”" { army +2; set ch3_wynstan_collared; trust.wynstan -1 } #ln:ch03_0010
+                [stage: You hold the monk’s shoulder while Asgeir closes the collar round his neck and taps the rivet flat with three neat blows. Wynstan does not flinch. He looks straight ahead, at the river, at nothing.]
+                wynstan(mood=neutral, lang=english): Well. Now I match the others. I always did want to fit in. #ln:ch03_0011
+                think: It’s the custom. A thrall without a collar gets beaten for a runaway or stolen by the first man who finds him. It’s the custom. I keep saying that. It doesn’t get any lighter. #ln:ch03_0012
+            -> "“No collar. He’s mine. Everybody on this steading knows whose he is.”" { set ch3_wynstan_no_collar; kin -2; trust.wynstan +1 } #ln:ch03_0013
+                asgeir(mood=shock, lang=norse): No collar? On a thrall? Your father won’t like it. #ln:ch03_0014
+                player(mood=neutral, lang=norse): Then my father can come and tell me so himself. #ln:ch03_0015
+                [stage: Asgeir shrugs, and spits, and limps away with the collar. Wynstan watches him go.]
+                wynstan(mood=smile, lang=english): I gather I’ve been spared a necklace. Is that a mark of great favour among Danes? Are we engaged? #ln:ch03_0016
+    if monastery_burned:
+        [stage: Wynstan comes ashore on the end of your rope. He walks where he is led and stands where he is put. He has not spoken since the beach. He will not look at you.]
+        [stage: Asgeir closes a thrall’s collar round his neck with three neat blows of a hammer. The monk does not flinch. He looks past the hammer, past Asgeir, past you, at the river.]
+        think: I could say something. I don’t know what. *I’m sorry I burned your home* is not a sentence a man can say with a rope in his hand. #ln:ch03_0017
+[stage: Eydis is already in the middle of a crowd of children, telling them the story of the landing. In her version, she killed nine Saxons, one of them with a bucket.]
+if ch2_eydis_covered:
+    eydis(mood=smile, lang=norse): And then Hrolf said, “Where are my monks?”, and I said, “They ran like hares!”, and he believed me, because I am a *very* good liar! #ln:ch03_0018
+    [stage: She catches your eye over the children’s heads and winks.]
+[stage: At the landing, Sigtrygg is still weighing silver. Kolbeinn is standing beside him trying to look as if he has been on a hundred raids.]
+if ch2_child_taken:
+    [stage: His two captives sit at the end of the line: the fat monk from the path, and the miller’s little daughter, who has her face pressed into the monk’s habit and will not let go of it.]
+    kolbeinn(mood=smile, lang=norse): Steersman! The Frisian will give me a whole cow’s worth for the girl, Asgeir says. A *cow*! #ln:ch03_0019
+    think: A whole cow. He’s fifteen. I was proud of a cow too, once. #ln:ch03_0020
+sigtrygg(mood=neutral, lang=norse): Ulfr. Come here. #ln:ch03_0021
+[stage: He hands you the tally-stick: a square rod of ash, freshly notched. One notch for every head in the pen.]
+sigtrygg(mood=neutral, lang=norse): Folkmar the Frisian comes on the spring tide, the day after tomorrow. He’ll take the lot. He’ll also try to tell me there were fewer than there were. He always does. #ln:ch03_0022
+sigtrygg(mood=smile, lang=norse): Go down to the pen tonight, when they’re settled, and count them again. Write it on the stick. I want two counts that agree, and I want them in your hand, not Asgeir’s. Asgeir counts like a drunk goat. #ln:ch03_0023
+asgeir(mood=angry, lang=norse): I heard that, Jarl. #ln:ch03_0024
+sigtrygg(mood=smile, lang=norse): You were meant to. #ln:ch03_0025
+choice "Sigtrygg holds out the tally-stick.":
+    -> "“I’ll count them.”" { kin +2 } #ln:ch03_0026
+        sigtrygg(mood=smile, lang=norse): Good. Then come and eat. There’s lamb. Real lamb, not salt cod. I’ve been dreaming about it for three days. #ln:ch03_0027
+    -> "“Why me?”" #ln:ch03_0028
+        sigtrygg(mood=neutral, lang=norse): Because you can count. Because you don’t drink on watch. Because you speak their tongue, and if one of them is sick or dying I’d rather know it before Folkmar does, so I can knock it off the price. #ln:ch03_0029
+        sigtrygg(mood=neutral, lang=norse): And because you’ll be awake anyway. You always are, after a raid. #ln:ch03_0030
+        think: He notices everything. He always has. Except the things he decides not to. #ln:ch03_0031
+    -> "“I’ve had enough of captives for one spring.”" { kin -2; name +1 } #ln:ch03_0032
+        [stage: Sigtrygg looks at you. Not angry. Weighing.]
+        sigtrygg(mood=neutral, lang=norse): So have I, most springs. Count them anyway. A thing doesn’t get lighter for not looking at it. #ln:ch03_0033
+        think: That’s the most Christian thing I’ve ever heard him say. I’m not going to tell him. #ln:ch03_0034
+beat ch03_hall type=E minutes=1 systems=traversal
+goto dlg_ch03_evening
+
+=== dlg_ch03_evening
+checkpoint ch03_cp_evening
+[stage: place=sigtrygg_steading, look=sigtrygg_hall_yule, fx=embers, cam=drift]
+[amb: fire]
+[music: feast]
+[stage: That evening the hall is loud with homecoming. Lamb on the spit. The brothers’ wine in every cup, and very little of it left by moonrise. Hallbjorn the skald has made a verse about St. Cuthred’s already, and it is not a good verse, and nobody cares.]
+if monastery_burned:
+    hallbjorn(mood=smile, lang=norse): *Ulfr the fire-bringer, Sigtrygg’s grey wolf-son, fed the Christ-house to the flame, red wolf, red sky, red morning...* #ln:ch03_0035
+    [stage: The hall roars and pounds the boards. Men you hardly know slap you on the back. Somebody puts a cup in your hand. You drink it. It tastes of nothing.]
+if monks_freed:
+    hallbjorn(mood=smile, lang=norse): *Eleven old crows flew out of the Christ-house, and the wolf watched them go, for the wolf was not hungry...* #ln:ch03_0036
+    [stage: There is laughter, some of it friendly. Some of it is from the men who rowed for a thin share. Asgeir glares the worst of them into silence.]
+if wynstan_thrall:
+    hallbjorn(mood=smile, lang=norse): *...and the wolf-son took a Christ-man on a rope, to lead him to the gold, as a hound leads to the hare...* #ln:ch03_0037
+    [stage: Laughter, and a few men crane round to look at the monk. You hope very much that nobody translates it.]
+[stage: Thorvald the godi sits at Sigtrygg’s left hand in his antlered hood, eating nothing, watching everything. When you pass, he turns his white old head and looks at you for longer than you like.]
+{ codex thorvald }
+thorvald(mood=neutral, lang=norse): You smell of their church, Ulfr. Beeswax and old stone. It’s on you like a fog. #ln:ch03_0038
+if sq_odin_done:
+    thorvald(mood=neutral, lang=norse): Odin had his due at midwinter. He remembers who gave it, and how. He’ll be watching you this spring. #ln:ch03_0039
+if horse_sacrificed:
+    thorvald(mood=neutral, lang=norse): You gave the god your own horse at the blot. That was well done. The god is not ungrateful. He is also not finished. #ln:ch03_0040
+choice "Thorvald waits, his rune-staff across his knees.":
+    -> "“It’ll wash out.”" { name -1 } #ln:ch03_0041
+        thorvald(mood=neutral, lang=norse): Some things do. Some don’t. A dyer will tell you: it depends what the cloth was before. #ln:ch03_0042
+    -> "“Maybe I like the smell.”" { army -2; name +1 } #ln:ch03_0043
+        [stage: Thorvald smiles. It is not a comfortable thing to see on that face.]
+        thorvald(mood=neutral, lang=norse): Two wolves fight in every man, they say in the south. I never believed it. One wolf usually eats the other before the man is ten. #ln:ch03_0044
+        thorvald(mood=neutral, lang=norse): You are the first I have seen where they are still circling. #ln:ch03_0045
+    -> "(Walk on without a word.)" #ln:ch03_0046
+        [stage: You walk on. You can feel his eyes between your shoulder-blades all the way down the hall.]
+[stage: You eat. You drink a little. When the singing is at its loudest, and Sigtrygg is deep in an argument with Asgeir about a horse that died eleven years ago, you take the tally-stick and a lantern and slip out into the dark.]
+beat ch03_count type=E minutes=1 systems=traversal
+goto dlg_ch03_pen
+
+=== dlg_ch03_pen
+checkpoint ch03_cp_pen
+[music: none]
+[amb: night]
+cutscene cs_ch03_pen_1
+[stage: place=sigtrygg_steading, look=slave_pen_night, fx=fog, cam=drift]
+[stage: *One. Two. Three.* A notch with your knife for every head. *Seven. Eight.* Some of them look up into the lantern-light. Most do not. *Twelve.*]
+if ch2_child_taken:
+    [stage: Near the gate, the miller’s little daughter is curled up in Brother Eanbald’s lap, asleep at last, her thumb in her mouth. The fat monk is awake. He is holding her as if the whole world might come through the stakes and try to take her.]
+    choice "You have half a loaf in your pouch from the feast.":
+        -> "Pass the bread through the stakes." { set ch3_fed_girl; folk +3 } #ln:ch03_0047
+            [stage: You crouch and push the bread through the gap between two stakes. The monk stares at it. Then at you. He recognizes you, you think: the Dane who did not stop it, on the path.]
+            [stage: He takes the bread without a word, and breaks it in two, and puts the bigger half in the sleeping girl’s hand, where she will find it when she wakes.]
+        -> "Keep counting." #ln:ch03_0048
+            [stage: *Thirteen. Fourteen.* You count her. You count him. You keep walking.]
+[stage: *Twenty-one. Twenty-two.* At the far corner of the pen, where the stakes meet the byre wall, an old man is sitting alone with his back against the timber. He is awake. His eyes catch the lantern and hold it.]
+[stage: The lay-brother from the gate-field. The one with the hay-fork. Asgeir’s old man, who fought like a hearth-man. His scalp-cut has been badly bound with a strip of his own tunic. There is an iron collar on his neck.]
+[stage: You lift the lantern to make the notch. The light falls on your left hand, the hand with the knife, on the long white scar across the palm.]
+[stage: The old man is not looking at your face any more. He is staring at your hand.]
+cutscene cs_ch03_pen_2
+{ codex cenwulf_old }
+cenwulf_old(mood=neutral, lang=english): Where did you get that scar, Dane? #ln:ch03_0049
+[stage: His voice is hoarse, as if he has not used it in days. He speaks English. You answer in English, before you can stop yourself. Before you even know you are doing it.]
+player(mood=neutral, lang=english): A sword. #ln:ch03_0050
+cenwulf_old(mood=neutral, lang=english): Whose sword? #ln:ch03_0051
+[stage: You stop.]
+[stage: The old man leans forward into the lantern-light, slowly, as if every inch costs him something. And when he speaks again, his voice is cracking down the middle like old wood.]
+cenwulf_old(mood=sad, lang=english): “The sharp end belongs to the other fellow.” #ln:ch03_0052
+[music: sorrow]
+cutscene cs_ch03_pen_3
+[stage: place=sigtrygg_steading, look=slave_pen_night, fx=fog, cam=zoom_in]
+[stage: A long silence. The baby under the turf roof has stopped coughing. Somewhere up at the hall, Hallbjorn is singing again.]
+player(mood=shock, lang=english): ...Cenwulf. #ln:ch03_0053
+[stage: The old man’s face breaks. Tears run down into his beard, and he does not wipe them, and he does not look away.]
+cenwulf_old(mood=sad, lang=english): Aldric. Christ have mercy. *Aldric.* #ln:ch03_0054
+cenwulf_old(mood=sad, lang=english): They told us you burned with the hall. I dug through the ash for three days looking for your bones. #ln:ch03_0055
+{ set met_cenwulf; name +1; trust.cenwulf +1 }
+think: Aldric. Nobody has called me that in fifteen years. Nobody alive. I thought nobody alive even knew it. #ln:ch03_0056
+think: I didn’t know I was still waiting for someone to say it. #ln:ch03_0057
+if ch2_saved_old_man:
+    cenwulf_old(mood=sad, lang=english): It was you. On the field. Some Dane shouted to take me alive, and I thought: there’s God having His joke at the end. Saved by a heathen’s greed. #ln:ch03_0058
+    cenwulf_old(mood=sad, lang=english): It was you. It wasn’t greed at all, was it. You knew me. Some part of you knew me. #ln:ch03_0059
+    think: *He stood like someone I knew.* I thought it was a ghost. It was. #ln:ch03_0060
+player(mood=neutral, lang=english): You were there that night. Tell me what happened. #ln:ch03_0061
+cenwulf_old(mood=angry, lang=english): We were betrayed, boy. #ln:ch03_0062
+cenwulf_old(mood=angry, lang=english): The postern was barred from the inside. I checked it myself at dusk. Someone opened it. Someone inside the walls. #ln:ch03_0063
+cenwulf_old(mood=angry, lang=english): And three days after we buried your father, your uncle Osric was sitting in his chair. #ln:ch03_0064
+player(mood=shock, lang=english): Osric... #ln:ch03_0065
+cutscene cs_ch03_pen_4
+[stage: place=sigtrygg_steading, look=slave_pen_night, fx=fog, cam=zoom_in]
+cenwulf_old(mood=neutral, lang=english): He took your sister in. Raised her like his own. #ln:ch03_0066
+[stage: The words go into you like a knife between ribs. You do not feel them at first. Then you do.]
+player(mood=shock, lang=english): Leofrun? Leofrun is *alive?* #ln:ch03_0067
+cenwulf_old(mood=neutral, lang=english): She was, the last I heard. Fair and tall and nineteen this year, and sitting at the high table of Haldwick in a silk gown. #ln:ch03_0068
+cenwulf_old(mood=angry, lang=english): He always was good at looking like a good man, your uncle. #ln:ch03_0069
+{ bond.leofrun +1; set knows_leofrun_alive }
+cutscene cs_ch03_pen_5
+[stage: place=sigtrygg_steading, look=slave_pen_night, fx=fog, cam=drift]
+if pro_promised_leofrun:
+    think: *I’ll find her.* I promised her that. I promised her a hundred things that night. I thought for fifteen years that every one of them burned. #ln:ch03_0070
+else:
+    think: Fifteen years I’ve thought she burned. Fifteen years I haven’t let myself think about her at all. She was four. #ln:ch03_0071
+think: She’s nineteen. She’s alive. She’s sitting at my father’s table, at the right hand of the man in my father’s chair. #ln:ch03_0072
+// quest ch3_postern: The Postern Gate
+{ quest ch3_postern active "Cenwulf swears the postern at Haldwick was barred from the inside at dusk, and opened from the inside that night. Someone within the walls let the Danes in. Three days after Eadwulf was buried, Osric sat in his chair. Who opened the gate?" }
+goto dlg_ch03_cenwulf_talk
+
+=== dlg_ch03_cenwulf_talk
+[stage: place=sigtrygg_steading, look=slave_pen_night, fx=fog, cam=drift]
+choice "Cenwulf grips the stakes between you with both hands. There is so much to ask.":
+    -> "“How did you end up at St. Cuthred’s?”" { set ch3_asked_monastery } if !ch3_asked_monastery #ln:ch03_0073
+        cenwulf_old(mood=angry, lang=english): Osric turned us out. All your father’s hearth-men. Within the month. Said he’d no need of old dogs that bit. #ln:ch03_0074
+        cenwulf_old(mood=sad, lang=english): Some of the lads went south, to Mercia, to sell their spears. Some went home to their fathers’ farms. Some just went to the alehouse and never came out. #ln:ch03_0075
+        cenwulf_old(mood=neutral, lang=english): Me, I swore an oath to your father on his own sword, and I couldn’t swear it again to any other man. So I gave myself to God instead. He’s a poor paymaster, but He doesn’t give orders like Osric. #ln:ch03_0076
+        cenwulf_old(mood=sad, lang=english): Fifteen years I kept the gate at St. Cuthred’s. Cut wood. Mended walls. Taught the novices to hold a stick so they didn’t poke their own eyes out. And every Winterfylleth, a mass for your father. And for you. #ln:ch03_0077
+        if wynstan_joined:
+            player(mood=neutral, lang=english): Brother Wynstan. Do you know him? #ln:ch03_0078
+            cenwulf_old(mood=smile, lang=english): The clever one with the mouth? He’s here? Ha! He was the worst novice I ever taught. Couldn’t hold a stick to save his life. Could argue the hind leg off a donkey and make the donkey thank him for it. #ln:ch03_0079
+        if monastery_burned:
+            cenwulf_old(mood=sad, lang=english): I saw the smoke from the ship. I saw it all the way down the coast. Fifteen years, that place was my home. #ln:ch03_0080
+            [stage: He does not ask who set the fire. He does not have to. You find you cannot look at him.]
+    -> "“Tell me about Leofrun.”" { bond.leofrun +1; set ch3_asked_leofrun } if !ch3_asked_leofrun #ln:ch03_0081
+        cenwulf_old(mood=neutral, lang=english): I saw her once. Easter, four years gone. Osric brought his household to the minster at Jorvik... the Christian one, the old one, before your Danes turned half of it into a cattle-market. #ln:ch03_0082
+        cenwulf_old(mood=smile, lang=english): Tall. Fair. She walked behind him in green silk with her head up. Laughing at something. She laughs like your mother did, with her whole face. #ln:ch03_0083
+        player(mood=sad, lang=english): Does she remember? Me? That night? #ln:ch03_0084
+        cenwulf_old(mood=sad, lang=english): I don’t know, lad. I was a lay-brother in a grey sack at the back of the crowd. I couldn’t get within a spear’s length. And Osric’s men know my face. #ln:ch03_0085
+        cenwulf_old(mood=angry, lang=english): He shows her off like a jewel. His ward. His dear dead brother’s child. Everyone says how good he’s been to her. Everyone. #ln:ch03_0086
+        think: *Everyone says how good he’s been to her.* My uncle gave me a silver penny at the feast and told me to grow tall. Everyone said how good he was to me, too. #ln:ch03_0087
+    -> "“The others. Father’s men. Are any of them still alive?”" { set ch3_asked_men } if !ch3_asked_men #ln:ch03_0088
+        cenwulf_old(mood=neutral, lang=english): Some. A dozen, maybe. Scattered like seed. #ln:ch03_0089
+        cenwulf_old(mood=neutral, lang=english): Wulfgar the Ox went to Mercia; last I heard he was a thegn’s shield-man at Tamworth, getting fat. Ecca and Ebba, the twins, have a farm on the Tees. Old Beorhtel keeps the ferry at the Wear-mouth. #ln:ch03_0090
+        cenwulf_old(mood=sad, lang=english): Every Winterfylleth, wherever they are, they pour out a cup for Eadwulf. I know because they send word to me, one way or another. A man doesn’t forget the lord who fed him. #ln:ch03_0091
+        cenwulf_old(mood=neutral, lang=english): And if they knew Eadwulf’s son was alive... #ln:ch03_0092
+        [stage: He does not finish. He does not need to. You can see it in his face: something that has been dead for fifteen years, sitting up in its grave.]
+        think: A dozen old men with old spears, scattered across three kingdoms. It’s nothing. It’s not an army. It’s not even a crew. #ln:ch03_0093
+        think: It’s more than I had this morning. #ln:ch03_0094
+    -> "“Did anyone come looking for me?”" { set ch3_asked_search } if !ch3_asked_search #ln:ch03_0095
+        cenwulf_old(mood=sad, lang=english): I did. God forgive me, I did, for three days, in the ash. Every little bone I found, I thought it was you. Most of them were dogs. #ln:ch03_0096
+        cenwulf_old(mood=sad, lang=english): Then Osric came. He stood in the ruins of the hall with his hand on my shoulder and wept like a woman. *The Danes don’t take boys,* he said. *They took him to the fire. Let him rest.* So I let you rest. #ln:ch03_0097
+        cenwulf_old(mood=angry, lang=english): He paid for a mass for you. A big one, with the bishop. Gold candles. I stood at the back and sang. #ln:ch03_0098
+        think: He wept. Of course he wept. He always was good at looking like a good man. #ln:ch03_0099
+        think: *Our friend paid for the whole litter.* And then he paid for the mass. #ln:ch03_0100
+    -> "“Who opened the postern, Cenwulf?”" { set ch3_asked_postern } if !ch3_asked_postern #ln:ch03_0101
+        cenwulf_old(mood=angry, lang=english): If I knew that, I’d have killed him, or died in the trying. I’ve had fifteen years to think on it, and I know only this. #ln:ch03_0102
+        cenwulf_old(mood=angry, lang=english): The bar was sound at dusk. I tested it with both hands. In the morning I found it lying in the yard, *inside* the wall, set down neat against the stones. Not broken. Not hacked. Lifted out of its brackets by a man with all the time in the world. #ln:ch03_0103
+        cenwulf_old(mood=angry, lang=english): And young Wilfrith, who had the seaward wall-walk that night, we found with his throat cut from behind. He never drew. He let someone walk right up to him in the dark. Someone he knew. Someone he’d no reason to fear. #ln:ch03_0104
+        cenwulf_old(mood=neutral, lang=english): A man of the hall, Aldric. Not a thrall, not a stranger. A man who knew where every guard would be standing. #ln:ch03_0105
+        if met_cenwulf:
+            choice "You saw a man at the postern that night. A hooded man. A silver ring.":
+                -> "Tell him about the hooded man and the ring." { set ch3_told_ring } #ln:ch03_0106
+                    player(mood=angry, lang=english): I saw him, Cenwulf. I was in the yard looking for Hwita. A man in a hood lifted the bar. I never saw his face. I saw his hand. A silver ring, shaped like a boar’s head. #ln:ch03_0107
+                    [stage: Cenwulf goes absolutely still. In the lantern-light, his face is the colour of tallow.]
+                    cenwulf_old(mood=shock, lang=english): A boar’s head. #ln:ch03_0108
+                    cenwulf_old(mood=shock, lang=english): God help me. #ln:ch03_0109
+                    [stage: He closes his eyes for a long moment. When he opens them, he has put something away behind them, carefully, the way a man sheathes a blade he is not ready to use.]
+                    cenwulf_old(mood=neutral, lang=english): I’ll not put a name to a ring, boy. Not in the dark. Not without proof. I’ve seen men hanged on less, and some of them were innocent. #ln:ch03_0110
+                    cenwulf_old(mood=angry, lang=english): But you know what you saw. And I know what I knew. And if ever the two of those meet in daylight, in front of a king... *then* we’ll say his name. #ln:ch03_0111
+                    think: He knows. Or he thinks he does. The same as me. A ring on a cup-hand at the feast. A ring on a gate-bar in the moonlight. A man who wept in the ashes. #ln:ch03_0112
+                    think: Not proof. Not yet. But I’m not eight any more, and nobody is going to tell me that children dream. #ln:ch03_0113
+                -> "Keep it to yourself for now." #ln:ch03_0114
+                    think: A hood. A ring. Moonlight. He’d believe me. That’s the trouble: he’d believe me, and he’d go and get himself killed for it, collar and all. #ln:ch03_0115
+                    think: Not yet. Not until I know. #ln:ch03_0116
+    -> "“What happened to Hwita? The white dog.”" { set ch3_asked_hwita } if ( !ch3_asked_hwita && ch3_asked_search ) #ln:ch03_0117
+        [stage: For the first time, something like a smile comes into the old man’s ruined face.]
+        cenwulf_old(mood=smile, lang=english): Hwita. God love her. She came back. #ln:ch03_0118
+        if pro_postern_hwita:
+            cenwulf_old(mood=sad, lang=english): Three days after the fire she came out of the woods with an axe-cut the length of her flank, all crusted black. Some Dane had paid for it, I’d wager. She went straight up to the ruin of the hall, looking for you. #ln:ch03_0119
+        else:
+            cenwulf_old(mood=sad, lang=english): Three days after the fire she came out of the woods with her coat full of burrs and half her tail burned off, and went straight up to the ruin of the hall, looking for you. #ln:ch03_0120
+        cenwulf_old(mood=sad, lang=english): She wouldn’t come away. I fed her for a year, on the hill above the ruins. Then Osric rebuilt the hall, and his men set the dogs on her, and she went to your mother’s grave and lay down on it, and she didn’t get up again. #ln:ch03_0121
+        [stage: You find you have to look away, into the dark beyond the lantern. It is a long time before you can look back.]
+        think: I went into the yard that night to find her. That’s why I saw the gate. That’s why I’m alive. She saved my life and I never even knew she lived. #ln:ch03_0122
+    -> "(That’s enough. Someone is coming.)" #ln:ch03_0123
+        goto dlg_ch03_pen_leave
+goto dlg_ch03_cenwulf_talk
+
+=== dlg_ch03_pen_leave
+[stage: place=sigtrygg_steading, look=slave_pen_night, fx=fog, cam=drift]
+[sfx: footstep]
+[stage: Footsteps on the path from the hall. A lantern bobbing. One of the night-watch, doing his round, humming a drinking song through his nose.]
+cenwulf_old(mood=neutral, lang=english): Go. Go, lad, before they see you talking to the old Saxon in the corner. #ln:ch03_0124
+[stage: His hand comes through the stakes and catches your wrist. His grip is still strong. Old, and bony, and strong.]
+cenwulf_old(mood=sad, lang=english): Come back, Aldric. Or don’t. But don’t leave me wondering. I’ve done fifteen years of wondering. I’ve no more room for it. #ln:ch03_0125
+[stage: He lets go. He sits back against the byre wall, in the dark beyond the lantern, and closes his eyes, and is only an old thrall again.]
+geir_watchman(mood=neutral, lang=norse): Ulfr? That you? What are you doing down here in the dark? #ln:ch03_0126
+player(mood=neutral, lang=norse): Counting. Father wants a tally before Folkmar comes. #ln:ch03_0127
+[stage: You hold up the stick. Geir squints at it, shrugs, and walks on, humming.]
+[stage: You look down at the tally-stick in your hand. Thirty-one notches. One of them is your father’s shield-man.]
+beat ch03_river type=E minutes=1 systems=traversal
+goto dlg_ch03_reckoning
+
+=== dlg_ch03_reckoning
+checkpoint ch03_cp_reckoning
+[stage: place=sigtrygg_steading, look=steading_spring, fx=fog, cam=drift]
+[amb: night]
+[music: sorrow]
+[stage: You do not go back to the hall. You walk. Down past the byre and the smithy, along the river-path where the willows trail their fingers in the water, until the noise of the feast is only a glow on the hill behind you.]
+[stage: The river is black and quiet. Frogs. An owl. The smell of turned earth and woodsmoke. It is a good country, this. You have loved it your whole life.]
+think: *Aldric.* He said it like it was the most ordinary name in the world. Like he’d said it every day for fifteen years and was only picking up where he left off. #ln:ch03_0128
+think: The postern was opened from the inside. Someone in my father’s hall let the Danes in. Somebody Father fed, and trusted, and toasted at his table. #ln:ch03_0129
+think: Three days after the funeral, Osric was in the chair. And Leofrun... Leofrun is alive. Leofrun is *alive*, and she’s been alive every day I didn’t think about her. #ln:ch03_0130
+if ch2_charter_read:
+    think: And the charter. *Should Ealdorman Eadwulf die without heir.* Dated a week before. Granting Haldwick to Osric. Hidden with the monks at St. Cuthred’s, where it would be safe, and old, and real, when it was needed. #ln:ch03_0131
+    think: It isn’t a coincidence. It isn’t bad luck. It’s a *plan*. It was always a plan. And I was the part of it that went wrong. #ln:ch03_0132
+else:
+    if has(charter):
+        think: And the parchment against my chest, with Father’s seal on it, that I still can’t read. It was waiting in a chest at St. Cuthred’s. Waiting for someone. I need to know what it says. #ln:ch03_0133
+    if ch2_charter_burned:
+        think: Every hall between the Tees and the Tweed sent its parchments to St. Cuthred’s. Haldwick too. And I put a torch to them and walked away without looking. #ln:ch03_0134
+        think: Whatever was in there is ash. If there was ever proof of anything, I burned it with my own hand. #ln:ch03_0135
+think: And the Danes who came through that gate. Hrolf, with his axe. Sigtrygg the Grey, who carried me out of the fire. #ln:ch03_0136
+think: Did they know? Did they know whose hand lifted the bar? Did they *care?* #ln:ch03_0137
+if pro_told_sigtrygg_gate:
+    think: *Children dream, Ulfr.* I told him about the hooded man when I was twelve. He wouldn’t look at me. He said children dream. #ln:ch03_0138
+if ch1_asked_haldwick:
+    think: *Do you ever think about Haldwick?* He stirred the fire for a long time. *No.* He wouldn’t look at me then either. #ln:ch03_0139
+think: I’ve been Ulfr for fifteen years. Sigtrygg’s son. I’ve stood in eleven shield-walls with Danes on either side of me, and every one of them would have died for me, and I for them. #ln:ch03_0140
+think: And tonight an old Saxon in a collar called me by a dead boy’s name, and I answered to it. In English. Without even thinking. #ln:ch03_0141
+think: Which of us is real? The one who answered, or the one who’s been answering to Ulfr all this time? #ln:ch03_0142
+if wynstan_joined:
+    goto dlg_ch03_wynstan_talk
+goto dlg_ch03_eydis_talk
+
+=== dlg_ch03_wynstan_talk
+[stage: place=sigtrygg_steading, look=steading_spring, fx=fog, cam=drift]
+[sfx: footstep]
+if monks_freed:
+    [stage: Someone is sitting on the river-bank under the willows, a dark shape against the water, with a blanket round his shoulders. A brown habit. A pale tonsure catching the starlight.]
+    wynstan(mood=neutral, lang=english): Ah. The Dane who isn’t. Couldn’t sleep either? The byre loft is warm, but the cows have opinions, and they express them all night. #ln:ch03_0143
+if wynstan_thrall:
+    [stage: Someone is sitting on the river-bank under the willows, a dark shape against the water. A brown habit. A pale tonsure catching the starlight. He is supposed to be in the thrall-hut, and he is not.]
+    wynstan(mood=neutral, lang=english): Before you say anything: I haven’t run away. I’m sitting. There’s a great difference, theologically. Running is a sin. Sitting is merely Benedictine. #ln:ch03_0144
+if monastery_burned:
+    [stage: Someone is sitting on the river-bank under the willows, a dark shape against the water, with an iron collar at his throat that catches the starlight. He should be in the thrall-hut. He is not. He does not turn round.]
+    wynstan(mood=neutral, lang=english): If you’ve come to drag me back, I’ll go. I only wanted to see water that wasn’t on fire. #ln:ch03_0145
+[stage: You sit down beside him on the cold grass. For a while neither of you says anything.]
+if trust.wynstan >= 0:
+    wynstan(mood=neutral, lang=english): You look like a man who has seen a ghost. Which, in a heathen country, I suppose is just a Tuesday. #ln:ch03_0146
+    wynstan(mood=neutral, lang=english): What happened? #ln:ch03_0147
+else:
+    wynstan(mood=neutral, lang=english): You look terrible. I’d say I’m sorry, but I’ve been praying very specifically for something to make you look like that, so I suppose I’m just impressed. #ln:ch03_0148
+    [stage: But he glances at you sidelong, and something in his face changes, and he says, more quietly:]
+    wynstan(mood=neutral, lang=english): ...What happened? #ln:ch03_0149
+choice "The monk is waiting.":
+    -> "Tell him everything. Cenwulf, the postern, Osric, Leofrun." { set ch3_told_wynstan; trust.wynstan +1 } #ln:ch03_0150
+        [stage: So you tell him. All of it. The old man in the corner of the pen. The scar. *The sharp end belongs to the other fellow.* The postern barred at dusk and lifted in the night. Osric in the chair three days after the funeral. Leofrun, alive, in silk.]
+        [stage: It comes out of you in English, in a flood, faster than you can choose the words. You have never said so many English words together in your whole adult life. Wynstan does not interrupt once. That, more than anything, tells you he is listening.]
+        wynstan(mood=shock, lang=english): Cenwulf. *Old Cenwulf?* Who kept our gate? Who taught the novices to hold a stick? He’s here? #ln:ch03_0151
+        wynstan(mood=sad, lang=english): He used to tell us a story about a little lord who grabbed his sword by the blade. To teach us not to be stupid. He told it every year. I always thought he made it up. #ln:ch03_0152
+        wynstan(mood=neutral, lang=english): Show me your hand. #ln:ch03_0153
+        [stage: You hold it out. He looks at the scar for a long time in the starlight. He does not touch it.]
+        wynstan(mood=neutral, lang=english): Well. That’s a relic, then. Saints have been made from less. #ln:ch03_0154
+    -> "Tell him only part of it." #ln:ch03_0155
+        player(mood=neutral, lang=english): One of the captives knew my father. Served him. He told me things. #ln:ch03_0156
+        wynstan(mood=neutral, lang=english): Things. Yes. That’s very informative. I shall write it in my chronicle: “This day the Dane learned *things*.” Posterity will be gripped. #ln:ch03_0157
+        [stage: But he lets it lie. And after a while, without either of you deciding to, you find you have told him most of it anyway.]
+if ch2_charter_read:
+    wynstan(mood=neutral, lang=english): So. Let me lay it out, the way we’d lay out a case before the abbot. A charter giving Haldwick to Osric, written a week before the raid, under your father’s own seal. A gate opened from inside by a man the guards knew. Osric in the chair three days after the funeral. #ln:ch03_0158
+    wynstan(mood=neutral, lang=english): In a court of law, that is what’s called a *pattern*. In a monastery, we’d call it a sin with a great deal of forethought. #ln:ch03_0159
+    wynstan(mood=neutral, lang=english): Your father didn’t seal that charter, you know. Or if he did, somebody put it in front of him among a pile of others, and he pressed the wax without reading. Lords do. It’s why they keep clerks. #ln:ch03_0160
+else:
+    if has(charter):
+        wynstan(mood=neutral, lang=english): And the parchment from the armarium. The one with the seal. You still haven’t let me read it. #ln:ch03_0161
+        choice "The charter is against your chest.":
+            -> "Give it to him. Let him read it now, by starlight." { set ch2_charter_read; trust.wynstan +1 } #ln:ch03_0162
+                [stage: He has to hold it close to his face and tilt it to the stars. His lips move. Then they stop moving.]
+                wynstan(mood=neutral, lang=english): “...grant to Osric, brother of Eadwulf, the lands and hall of Haldwick, should Ealdorman Eadwulf die without heir...” #ln:ch03_0163
+                wynstan(mood=neutral, lang=english): It’s dated the feast of St. Michael, in the year... #ln:ch03_0164
+                [stage: He stops.]
+                wynstan(mood=shock, lang=english): A week. One week before Haldwick fell. Whoever wrote this knew Haldwick would fall. #ln:ch03_0165
+                [stage: He looks up from the parchment. He looks at your face.]
+                wynstan(mood=sad, lang=english): That’s your family, isn’t it. #ln:ch03_0166
+                [stage: You do not answer. You do not need to. A frog plops into the river. Up on the hill, the feast is still roaring.]
+                think: *Should Ealdorman Eadwulf die without heir.* I was the heir. Whoever wrote this expected me to burn. #ln:ch03_0167
+                // quest ch2_charter: The Haldwick Charter
+                { quest ch2_charter active "Wynstan read you the charter from St. Cuthred’s archive. Under the Haldwick seal it grants Haldwick to your uncle Osric “should Ealdorman Eadwulf die without heir”. It is dated one week before Haldwick fell." }
+            -> "Not yet." #ln:ch03_0168
+                wynstan(mood=neutral, lang=english): Not yet. Of course. It’s only waited fifteen years. What’s another night. #ln:ch03_0169
+    if ch2_charter_burned:
+        wynstan(mood=neutral, lang=english): If there was ever anything written down about it, a grant, a will, a writ, anything at all with Haldwick’s seal on it, it would have been in our armarium. Every hall from the Tees to the Tweed sent its parchments to us. #ln:ch03_0170
+        [stage: He stops. He does not say the rest. He does not have to. You both watched the smoke.]
+        think: I burned it. Whatever it was. If it was ever there, I burned it, and I’ll never know. #ln:ch03_0171
+wynstan(mood=neutral, lang=english): Here is the thing, though. And I’m going to say it plainly, because you’re a Dane, apparently, and you like things plain. #ln:ch03_0172
+wynstan(mood=neutral, lang=english): If you mean to do anything about this, anything at all except brood by rivers, you’ll need three things. A document. A witness. And a king who wants to listen. #ln:ch03_0173
+{ set ch3_wynstan_three_things }
+if has(charter):
+    wynstan(mood=neutral, lang=english): You have a document. Of a sort. #ln:ch03_0174
+else:
+    wynstan(mood=neutral, lang=english): You have no document. #ln:ch03_0175
+wynstan(mood=neutral, lang=english): You have a witness. Of a sort. Sitting in a pen behind your father’s byre with an iron ring round his neck, waiting for a Frisian slaver to take him across the sea on the day after tomorrow. #ln:ch03_0176
+wynstan(mood=smile, lang=english): And a king... well. One thing at a time. Even God took six days. #ln:ch03_0177
+choice "Wynstan has put it plainly. Now he is looking at you.":
+    -> "“What would you do, monk?”" #ln:ch03_0178
+        wynstan(mood=neutral, lang=english): Me? I’m a monk. I’d pray. Then I’d do something very foolish and blame it on the Holy Spirit. #ln:ch03_0179
+        wynstan(mood=neutral, lang=english): But he’s your father’s man, not mine. He knew your name when nobody else in the world remembered it. I think that’s worth more than a cow, whatever the Frisians are paying this spring. #ln:ch03_0180
+    -> "“I’m a Dane. Danes don’t steal from their own fathers.”" { name -1 } #ln:ch03_0181
+        wynstan(mood=neutral, lang=english): Then buy him. You’ve got silver; I watched Hrolf’s man count it into your hand. Or ask for him. Or don’t, and live with it. Those are the choices of a Dane, I assume. Danish theology is refreshingly short. #ln:ch03_0182
+    -> "“If I do this, I can’t undo it.”" { name +1 } #ln:ch03_0183
+        wynstan(mood=neutral, lang=english): No. That’s the trouble with choices. They’re very difficult to put back in the box. #ln:ch03_0184
+        wynstan(mood=neutral, lang=english): But you were born Aldric and raised Ulfr. You’ve been one long unchosen choice since you were eight. Perhaps it’s time you made one on purpose. #ln:ch03_0185
+        think: One long unchosen choice. He’s known me two days. I hate how right he is. #ln:ch03_0186
+if ( trust.wynstan >= 3 && !has(wooden_cross) ):
+    [stage: Before you get up, Wynstan fishes inside his habit and pulls something out on a leather cord. He holds it out to you.]
+    [stage: A cross. Plain, carved of ash wood, small enough to close in a fist. Worn smooth and dark by years of somebody’s thumb.]
+    wynstan(mood=neutral, lang=english): Brother Hereric carved it. He was eighty-one and nearly blind, and he made one for every novice who came through the gate, by feel, in the dark. This one’s mine. I’ve had it since I was nine. #ln:ch03_0187
+    wynstan(mood=sad, lang=english): Take it. Don’t argue. You needn’t believe in anything; it doesn’t mind. It’s just... a piece of the place. Something that didn’t burn. #ln:ch03_0188
+    choice "He is holding out the wooden cross.":
+        -> "Take it. Hang it next to the hammer." { give wooden_cross; name +1; trust.wynstan +1 } #ln:ch03_0189
+            [stage: You take it. You hang it round your neck, where it knocks gently against Thor’s hammer with a sound like two pieces of kindling.]
+            if has(thor_hammer):
+                wynstan(mood=smile, lang=english): Oh, that’s marvellous. A hammer and a cross. Thorvald and the bishop will both want you burned. You’ll be the warmest man in Northumbria. #ln:ch03_0190
+            else:
+                wynstan(mood=smile, lang=english): There. Now you’ll at least frighten the godi. #ln:ch03_0191
+            think: Two gods round my neck. Two names in my mouth. Two fathers. One of them dead and one of them asleep up on that hill. I wonder if they can see each other. #ln:ch03_0192
+        -> "Take it, but keep it hidden in your pouch." { give wooden_cross } #ln:ch03_0193
+            [stage: You take it and put it in your belt-pouch, out of sight. Wynstan watches it go and says nothing, which for him is practically a sermon.]
+[stage: Wynstan gets up, and brushes the grass off his habit, and looks at you for a moment longer.]
+wynstan(mood=neutral, lang=english): Whatever you decide, Aldric, or Ulfr, or whoever is sitting on this riverbank tonight: decide it soon. The Frisians come on the tide. #ln:ch03_0194
+[stage: He goes back up the path toward the steading, a brown shape vanishing into the fog.]
+goto dlg_ch03_eydis_talk
+
+=== dlg_ch03_eydis_talk
+[stage: place=sigtrygg_steading, look=steading_spring, fx=fog, cam=drift]
+if bond.eydis >= 2:
+    [sfx: footstep]
+    [stage: You are halfway back to the steading when Eydis falls into step beside you out of the dark. She has her spear over her shoulder and a cloak thrown on over her shift. She has been looking for you.]
+    eydis(mood=smile, lang=norse): You missed the end of the feast. Asgeir fell into the hearth. It was magnificent. He’s fine. His beard isn’t. #ln:ch03_0195
+    eydis(mood=neutral, lang=norse): Then I went to bed, and you weren’t in your bench, and Geir said he’d seen you down at the thrall pen talking to an old Saxon in the dark. In *English*. #ln:ch03_0196
+    eydis(mood=neutral, lang=norse): So. What is it? #ln:ch03_0197
+    choice "Eydis stops on the path and waits. She is not going to move until you answer.":
+        -> "Tell her the truth. All of it." { bond.eydis +1; set ch3_told_eydis } #ln:ch03_0198
+            player(mood=neutral, lang=norse): He was my father’s shield-man, Eydis. The one who taught me the sword. The one who gave me this. #ln:ch03_0199
+            [stage: You hold up your left hand. She looks at the scar. She has seen it every day of her life. She has never once asked about it.]
+            player(mood=neutral, lang=norse): He says someone opened the gate that night from inside. He says my uncle took my father’s hall three days after. He says my sister is alive. #ln:ch03_0200
+            [stage: Eydis says nothing for a long time.]
+            eydis(mood=neutral, lang=norse): You have a sister. #ln:ch03_0201
+            player(mood=sad, lang=norse): I had a sister. Leofrun. She was four. #ln:ch03_0202
+            eydis(mood=hurt, lang=norse): ...You never told me that. Fifteen years, and you never once told me that. #ln:ch03_0203
+            player(mood=sad, lang=norse): I thought she was dead. #ln:ch03_0204
+            [stage: She is quiet. Then she does something she has not done since you were both children: she reaches out and takes your scarred hand, and holds it, hard.]
+            eydis(mood=smile, lang=norse): Well. Now you’ve got two. Gods help you. #ln:ch03_0205
+            if ch2_told_eydis_charter:
+                eydis(mood=angry, lang=norse): The parchment. The uncle. The gate. It’s all one thing, isn’t it. It’s one big ugly thing. #ln:ch03_0206
+            eydis(mood=neutral, lang=norse): Whatever you’re going to do about the old man, and I can see in your face you’re going to do *something*, I won’t help you. I’m Sigtrygg’s daughter. That pen is his silver. #ln:ch03_0207
+            eydis(mood=smile, lang=norse): But I won’t see anything, either. I’m going to bed. I sleep very heavily. Everybody says so. #ln:ch03_0208
+        -> "“Just an old Saxon. He was asking for water.”" #ln:ch03_0209
+            eydis(mood=neutral, lang=norse): In English. For half the night. #ln:ch03_0210
+            eydis(mood=sad, lang=norse): Fine. Keep it. You always keep the Saxon things in a box with the lid nailed down. I’ve never asked what’s in it. #ln:ch03_0211
+            eydis(mood=neutral, lang=norse): But one day you’re going to have to open it, brother, and I’d like to be standing next to you when you do. Not finding out about it from Geir. #ln:ch03_0212
+            [stage: She punches your shoulder, not hard, and walks away up the hill.]
+else:
+    [stage: The steading is dark when you climb back up from the river. The feast is over. Somebody has thrown a cloak over Asgeir, who is asleep beside the hall door with a singed beard. The watch-fire by the pen burns low.]
+    think: Eydis will be asleep. Sigtrygg will be asleep. I could wake him. I could tell him. #ln:ch03_0213
+    if pro_told_sigtrygg_gate:
+        think: *Children dream, Ulfr.* No. I told him once. I’m not twelve now. #ln:ch03_0214
+    else:
+        think: No. Not yet. Not until I know what I’m going to do. #ln:ch03_0215
+goto dlg_ch03_decide
+
+=== dlg_ch03_decide
+checkpoint ch03_cp_decide
+[stage: place=sigtrygg_steading, look=slave_pen_night, fx=fog, cam=zoom_in]
+[amb: night]
+[music: tension]
+[stage: The pen. The watch-fire. Two watchmen walking their rounds, and one sitting by the fire with his spear across his knees. The pen key hangs on its peg beside the watch-fire, where it always hangs.]
+[stage: In the far corner, an old man sits with his back to the byre wall and his eyes closed. He is not asleep. He is waiting. He has been waiting for fifteen years.]
+[stage: The day after tomorrow, Folkmar the Frisian comes on the spring tide.]
+think: I could take him tonight. Out past the watch, out to the trees. If they see me, there’ll be no lie in the world that explains Sigtrygg’s son at the thrall pen in the dark with the key in his hand. #ln:ch03_0216
+think: I could buy him in the morning. Ask Sigtrygg plainly. Pay for him. Sigtrygg would ask why. I would have to give him an answer. #ln:ch03_0217
+think: Or I could do nothing. Let Folkmar take him. Count him onto the ship like the rest and write the notch on the stick. Ulfr Sigtryggsson has done it a hundred times. #ln:ch03_0218
+choice "Cenwulf, your father’s shield-man.":
+    // hint: Stealth. If you are caught, Kin will suffer.
+    -> "Free him tonight. Get him to the treeline unseen." #ln:ch03_0219
+        beat ch03_chest type=E minutes=1 systems=traversal
+        goto dlg_ch03_free_prep
+    // hint: Costs 15 silver. Sigtrygg will ask why.
+    -> "Buy him from Sigtrygg in the morning." #ln:ch03_0220
+        beat ch03_bargain type=E minutes=1 systems=traversal
+        goto dlg_ch03_buy
+    // hint: He will be sold across the sea.
+    -> "Leave him. Let the Frisians have him." #ln:ch03_0221
+beat ch03_farewell type=E minutes=1 systems=traversal
+goto dlg_ch03_leave
+
+=== dlg_ch03_free_prep
+checkpoint ch03_cp_free_prep
+[stage: place=sigtrygg_steading, look=steading_spring, fx=fog, cam=drift]
+[amb: night]
+[stage: You go back to the hall first, to your bench by the wall, where your sea-chest and your gear are stowed. Everyone is asleep. The long-fire has burned down to a red eye in the dark.]
+[stage: You are still wearing your mail. Twenty pounds of riveted iron rings, taken off a dead Mercian thegn three summers ago. It has turned a dozen blades. It also chimes like a sack of pots every time you take a step.]
+think: Mail rings. Wool doesn’t. But if it goes wrong, if there’s a fight, if somebody comes at me in the dark with a spear before they see who I am... #ln:ch03_0222
+choice "Your mail-shirt. Do you take it off?":
+    // hint: Quieter: guards hear you less.
+    -> "Take off the mail. Wool and leather only. Quiet." { set ch3_mail_off } #ln:ch03_0223
+        [stage: You haul the mail-shirt over your head and lower it into your sea-chest, link by link, so that it does not rattle. Without it you feel naked and light, as though you might float off the floor.]
+        [stage: Dark wool tunic. Dark cloak. Soft boots. Your seax on your belt and nothing else.]
+        think: If they catch me now, at least I’ll look like what I am. A thief. #ln:ch03_0224
+        goto dlg_ch03_free_wool
+    // hint: Louder: guards hear you more easily.
+    -> "Keep the mail on. If it goes wrong, you want iron on you." { set ch3_mail_on } #ln:ch03_0225
+goto dlg_ch03_free_mail
+
+=== dlg_ch03_free_wool
+[stage: place=sigtrygg_steading, look=slave_pen_night, fx=fog, cam=drift]
+[music: tension]
+[stage: Out of the hall. Down the slope, keeping to the shadow of the byre. The watch-fire is a red smudge in the fog. Somebody is snoring in the hayloft. The key hangs on its peg, ten paces from the fire.]
+// The Old Man in Chains
+encounter stealth enc_ch03_free_cenwulf mission=ch3_free_cenwulf armour=wool bg=slave_pen_night:
+    caught:
+        goto dlg_ch03_free_caught
+    partial:
+        goto dlg_ch03_free_partial
+    win:
+        goto dlg_ch03_free_success
+goto dlg_ch03_free_success
+
+=== dlg_ch03_free_mail
+[stage: place=sigtrygg_steading, look=slave_pen_night, fx=fog, cam=drift]
+[music: tension]
+[stage: Out of the hall. Down the slope, keeping to the shadow of the byre, your mail whispering at every step. The watch-fire is a red smudge in the fog. The key hangs on its peg, ten paces from the fire.]
+// The Old Man in Chains
+encounter stealth enc_ch03_free_cenwulf mission=ch3_free_cenwulf armour=mail bg=slave_pen_night:
+    caught:
+        goto dlg_ch03_free_caught
+    partial:
+        goto dlg_ch03_free_partial
+    win:
+        goto dlg_ch03_free_success
+goto dlg_ch03_free_success
+
+=== dlg_ch03_free_partial
+[stage: place=forest_night, fx=fog, cam=drift]
+[amb: night]
+[stage: You are three steps from the treeline, with Cenwulf stumbling at your back, when a lantern swings round behind you, and a voice calls out across the field.]
+geir_watchman(mood=angry, lang=norse): Hoy! Who’s that? Who’s out there by the trees? #ln:ch03_0226
+[stage: Cenwulf freezes. You push him down into the bracken with one hand and turn round into the lantern-light, alone, before you have decided to.]
+choice "Geir is coming across the field with his spear and his lantern.":
+    -> "(In Norse, loud and slurred:) “It’s Ulfr, you goat. Walking off Asgeir’s mead.”" { set ch3_bluffed_geir } #ln:ch03_0227
+        player(mood=smile, lang=norse): Gods, Geir, it’s me. It’s Ulfr. Go back to your fire. I’m walking off Asgeir’s mead before it walks off with me. #ln:ch03_0228
+        [stage: The lantern stops. Geir peers. Then he laughs.]
+        geir_watchman(mood=smile, lang=norse): Asgeir’s mead! Thor’s mercy on you. I had one cup at Yule and saw my dead grandmother. #ln:ch03_0229
+        geir_watchman(mood=smile, lang=norse): Don’t fall in the river. The jarl would have my hide. #ln:ch03_0230
+        [stage: The lantern swings away. You stand very still until it is a speck by the watch-fire again. Then you let out a breath you have been holding for what feels like half the night.]
+    -> "(Stay silent. Wait for him to give up.)" #ln:ch03_0231
+        [stage: You drop into the bracken beside Cenwulf and stop breathing. The lantern comes closer. Closer. Twenty paces. Ten.]
+        [stage: An owl goes up out of the trees in a clatter of wings, right over Geir’s head. He yelps and swears and nearly drops the lantern.]
+        geir_watchman(mood=angry, lang=norse): Odin’s *birds*. Bloody owls. Bloody fog. #ln:ch03_0232
+        [stage: He turns back toward the fire, muttering. You lie in the bracken with your face in the wet ferns until your heart is quiet again.]
+        think: Odin’s bird. Saving a Saxon. Thorvald would have a great deal to say about that. #ln:ch03_0233
+goto dlg_ch03_free_success
+
+=== dlg_ch03_free_success
+checkpoint ch03_cp_free_success
+cutscene cs_ch03_free_success_1
+[stage: place=forest_night, fx=fog, cam=drift]
+{ set cenwulf_freed; folk +10; oath +1; trust.cenwulf +1 }
+[stage: He looks at you in the grey light. He looks for a long time, as if he is trying to fit the boy he remembers inside the man in front of him, and is surprised that it fits.]
+cenwulf_old(mood=smile, lang=english): You’ve your father’s shoulders. And your mother’s stubbornness; God help any woman who marries you. #ln:ch03_0234
+choice "Cenwulf has nothing. No weapon, no cloak, no silver. Only a broken chain and a long road.":
+    -> "Give him your seax." { set ch3_gave_seax; trust.cenwulf +1 } #ln:ch03_0235
+        [stage: You unbuckle your seax, scabbard and all, and hold it out to him hilt-first.]
+        cenwulf_old(mood=neutral, lang=english): A Dane’s knife. #ln:ch03_0236
+        [stage: He takes it. He weighs it. He draws it an inch, looks at the edge, and grunts with approval.]
+        cenwulf_old(mood=smile, lang=english): Good steel. Remember now: the sharp end belongs to the other fellow. #ln:ch03_0237
+        player(mood=smile, lang=english): I remember. #ln:ch03_0238
+    -> "Give him silver for the road." { set ch3_gave_silver; silver -5; trust.cenwulf +1 } requires silver >= 5 "Needs 5 silver" #ln:ch03_0239
+        [stage: You press a fistful of hack-silver into his hand. Danish silver, cut from a Saxon church plate.]
+        cenwulf_old(mood=sad, lang=english): A ferryman’s fee and a month of bread. More than I’ve had in my hand since your father paid me last. #ln:ch03_0240
+        cenwulf_old(mood=smile, lang=english): I’ll spend it well. On ale, mostly. Then on the rest. #ln:ch03_0241
+    -> "Give him your cloak." { set ch3_gave_cloak; trust.cenwulf +1 } #ln:ch03_0242
+        [stage: You unpin your cloak and swing it round his thin shoulders, and pin it again at his throat, over the collar, so that the iron does not show.]
+        cenwulf_old(mood=neutral, lang=english): Wolf-fur. Hm. I’ll look like a Dane. #ln:ch03_0243
+        player(mood=neutral, lang=english): It’s safer than looking like a runaway thrall. #ln:ch03_0244
+        cenwulf_old(mood=sad, lang=english): Aye. And it’s warm. Your father pinned his cloak on me like that once, at a siege in Lindsey, in the snow. I never gave it back. He never asked. #ln:ch03_0245
+[stage: He grips your forearm, warrior to warrior, the old way. His fingers are like iron roots.]
+cenwulf_old(mood=neutral, lang=english): I’ll find the others. Your father’s men. Some of us are still alive. #ln:ch03_0246
+cenwulf_old(mood=smile, lang=english): When you come home, Aldric, and you will, we’ll be waiting. #ln:ch03_0247
+cutscene cs_ch03_free_success_2
+[stage: place=sigtrygg_steading, look=steading_spring, fx=fog, cam=drift]
+[stage: You are back on your bench before the cocks crow. Nobody has seen you. In the morning, when the count is taken, there is a broken chain in the corner of the pen and one notch too many on the tally-stick.]
+sigtrygg(mood=neutral, lang=norse): One of the thralls ran in the night. The old one, from the gate. Picked the lock, or broke it. #ln:ch03_0248
+asgeir(mood=angry, lang=norse): At his age? With that head? He won’t get ten miles. I’ll take the dogs out. #ln:ch03_0249
+sigtrygg(mood=neutral, lang=norse): No. #ln:ch03_0250
+[stage: Sigtrygg does not explain. He looks at the broken chain. Then, for just a moment, he looks at you.]
+sigtrygg(mood=neutral, lang=norse): An old man with no teeth. Folkmar wouldn’t have paid for him anyway. Let the wolves have him. #ln:ch03_0251
+think: He looked at me. He doesn’t know. He can’t know. Nobody saw. #ln:ch03_0252
+think: He looked at me the way he looked at the fire, that night I asked him about Haldwick. #ln:ch03_0253
+goto dlg_ch03_end
+
+=== dlg_ch03_free_caught
+checkpoint ch03_cp_free_caught
+[sfx: horn]
+cutscene cs_ch03_free_caught_1
+[stage: place=forest_night, fx=fog, cam=drift]
+[amb: night]
+{ set ch3_caught_by_sigtrygg }
+[stage: Nobody moves. Behind you, across the field, the torches are coming closer. Cenwulf’s breath rasps in the dark.]
+sigtrygg(mood=angry, lang=norse): Asgeir! Geir! Back to the hall, all of you! It’s a fox at the hens! *Back!* #ln:ch03_0254
+[stage: His voice carries across the field like a horn. The torches stop. Hesitate. Turn back, one by one, toward the steading.]
+[stage: Sigtrygg does not look at them go. He is looking at Cenwulf.]
+sigtrygg(mood=neutral, lang=norse): I know that face. #ln:ch03_0255
+[stage: Cenwulf does not understand the Norse. He does not need to. He knows that face too. You see it go through him like a spear: the grey braids, the broad shoulders, the scarred hands.]
+cenwulf_old(mood=angry, lang=english): You. You were in the hall. That night. You were in my lord’s hall. #ln:ch03_0256
+sigtrygg(mood=neutral, lang=norse): He stood in front of the hall steps with a broken sword and four men. I remember. He fought well. I thought he was dead. #ln:ch03_0257
+[stage: For a long moment, the jarl and the shield-man look at each other in the grey dark, across fifteen years and one burning hall.]
+sigtrygg(mood=neutral, lang=english): Go, old man. Before I remember who I am. #ln:ch03_0258
+[stage: He says it in English. Slow and heavy, the words of a man who has not spoken them in a long, long time. You did not know he could.]
+[stage: Cenwulf stares at him. Then at you. Then he grips your forearm, once, hard, the old way.]
+cenwulf_old(mood=neutral, lang=english): I’ll find the others. When you come home, Aldric, we’ll be waiting. #ln:ch03_0259
+[stage: He goes into the trees. Neither of you watches him go. You are watching each other.]
+{ bond.sigtrygg -1; set cenwulf_freed; folk +10; kin -10; oath +1; trust.cenwulf +1 }
+sigtrygg(mood=neutral, lang=norse): Aldric. #ln:ch03_0260
+[stage: The name, in his mouth, in Norse. You have never heard him say it. Not once in fifteen years.]
+sigtrygg(mood=angry, lang=norse): That’s what he called you. I heard him. Is that what you are now? Is that who walks out of my hall in the night and steals from my pen? #ln:ch03_0261
+choice "Sigtrygg is waiting for an answer. He has never looked at you like this.":
+    -> "“He was my father’s man. I couldn’t let him go to the Frisians.”" { name +1 } #ln:ch03_0262
+        player(mood=neutral, lang=norse): He was my father’s man. He taught me the sword before you did. I couldn’t count him onto a Frisian ship like a cow. #ln:ch03_0263
+        sigtrygg(mood=neutral, lang=norse): Your father’s man. #ln:ch03_0264
+        sigtrygg(mood=angry, lang=norse): I am your father. I have been your father for fifteen winters. I taught you the sword. I taught you to read the wind. I sat up with you every night for two years when you woke screaming. #ln:ch03_0265
+        sigtrygg(mood=sad, lang=norse): And the first time a Saxon in a collar says an old name in the dark, you go to him like a dog to a whistle. #ln:ch03_0266
+    -> "“You let him go. Why?”" #ln:ch03_0267
+        player(mood=neutral, lang=norse): You let him go. You sent the watch back. You could have had him dragged back to the pen. Why didn’t you? #ln:ch03_0268
+        [stage: Sigtrygg is silent for a long time.]
+        sigtrygg(mood=neutral, lang=norse): Because he fought well that night. Because I owed him a death and he didn’t take it. Because... #ln:ch03_0269
+        [stage: He stops. He looks away, into the trees, where Cenwulf has gone.]
+        sigtrygg(mood=sad, lang=norse): Because some debts you pay when you can, boy, and not when you choose. #ln:ch03_0270
+        think: *Some debts.* What debt? What does Sigtrygg the Grey owe a Saxon shield-man he left for dead? #ln:ch03_0271
+    -> "“I’m sorry, Father.”" { kin +3; name -1 } #ln:ch03_0272
+        player(mood=sad, lang=norse): I’m sorry, Father. I should have come to you. #ln:ch03_0273
+        sigtrygg(mood=neutral, lang=norse): Aye. You should. #ln:ch03_0274
+        [stage: Some of the hardness goes out of his shoulders. Not all of it.]
+        sigtrygg(mood=sad, lang=norse): And if you had, I’d have said no. So perhaps you were right not to. That’s what I can’t forgive. #ln:ch03_0275
+sigtrygg(mood=neutral, lang=norse): Listen to me now, and hear me. #ln:ch03_0276
+sigtrygg(mood=neutral, lang=norse): Whatever that old man told you, he was there that night, and he saw what an old man sees in the dark and the smoke and the fire. Half of it. Less. #ln:ch03_0277
+sigtrygg(mood=sad, lang=norse): Some things are better left in the ash, Ulfr. You think you want to dig. You don’t. There’s nothing down there but bones, and some of them will be people you love. #ln:ch03_0278
+think: *People you love.* He didn’t say *people you loved*. He said *love*. #ln:ch03_0279
+sigtrygg(mood=neutral, lang=norse): I’ll tell Asgeir the old one broke the lock and the fox took the blame. That’s the last lie I tell for you this spring. Don’t make me tell another. #ln:ch03_0280
+[stage: He turns and walks back toward the steading, and does not look back once. His shoulders, going away into the fog, look older than you have ever seen them.]
+think: He knew Cenwulf’s face. He spoke English. He let him go. *Some debts you pay when you can.* #ln:ch03_0281
+think: What do you know, Father? What did you see that night, that you’ve never once told me? #ln:ch03_0282
+goto dlg_ch03_end
+
+=== dlg_ch03_buy
+checkpoint ch03_cp_buy
+cutscene cs_ch03_buy_1
+[stage: place=sigtrygg_steading, look=steading_spring, fx=none, cam=drift]
+[amb: wind]
+[stage: He does not look up when your shadow falls across the scales.]
+sigtrygg(mood=neutral, lang=norse): You’ve not slept. You’ve got the face. Sit, if you’re going to stand there. #ln:ch03_0283
+player(mood=neutral, lang=norse): I want to buy one of the thralls. #ln:ch03_0284
+[stage: Now he looks up.]
+sigtrygg(mood=neutral, lang=norse): Which one? #ln:ch03_0285
+player(mood=neutral, lang=norse): The old man. The one from the gate-field. Asgeir’s hay-fork. #ln:ch03_0286
+[stage: Sigtrygg sets down the scales. Very carefully, so the pans do not swing.]
+sigtrygg(mood=neutral, lang=norse): Folkmar would give me 15 for him, maybe, if I swore he could still row. It’s a poor price. I’d take it from my son. #ln:ch03_0287
+if silver >= 15:
+    choice "Sigtrygg names the price: 15 silver.":
+        -> "Pay him. Count the silver into the scale-pan." { silver -15 } #ln:ch03_0288
+            [stage: You count it out, piece by piece, onto the bronze pan. A cut arm-ring. Three coins from Jorvik. A twist of a church candlestick. It is a great deal of silver for one old man. Sigtrygg watches every piece.]
+        -> "Offer him the Thor’s hammer instead, and keep your silver." { bond.sigtrygg -1; set ch3_hammer_traded; kin -5; take thor_hammer } if has(thor_hammer) #ln:ch03_0289
+            [stage: You lift the hammer over your head on its thong and hold it out over the scales.]
+            [stage: Sigtrygg does not take it. He looks at it hanging there between you, turning slightly in the wind, the iron his father wore at the Danevirke.]
+            sigtrygg(mood=hurt, lang=norse): You’d give me back my father’s hammer. For an old Saxon. #ln:ch03_0290
+            [stage: A long silence. Then he takes it, and closes his big fist round it, and puts it inside his tunic without looking at it.]
+            sigtrygg(mood=sad, lang=norse): Keep your silver, then. You’ll need it. I won’t need this. #ln:ch03_0291
+            think: I had the silver. I gave him the hammer anyway. I don’t know why. Maybe because a man should pay for a thing like this with something that hurts. #ln:ch03_0292
+else:
+    [stage: You have {silver} silver. It is not enough. Sigtrygg sees it in your face before you say anything; he has been counting other men’s silver for forty years.]
+    choice "You don’t have 15 silver.":
+        -> "Pay 15 silver." { silver -15 } requires silver >= 15 "Needs 15 silver" #ln:ch03_0293
+        -> "Offer him the Thor’s hammer." { bond.sigtrygg -1; set ch3_hammer_traded; kin -5; take thor_hammer } if has(thor_hammer) #ln:ch03_0294
+            [stage: You lift the hammer over your head on its thong and hold it out over the scales.]
+            [stage: Sigtrygg does not take it. He looks at it hanging there between you, turning slightly in the wind, the iron his father wore at the Danevirke.]
+            sigtrygg(mood=hurt, lang=norse): You’d give me back my father’s hammer. For an old Saxon. #ln:ch03_0295
+            [stage: A long silence. Then he takes it, and closes his big fist round it, and puts it inside his tunic without looking at it.]
+            sigtrygg(mood=sad, lang=norse): Done, then. #ln:ch03_0296
+            think: It’s the most precious thing I own. It’s the most precious thing he ever gave me. I just sold it back to him for a Saxon he doesn’t know I know. #ln:ch03_0297
+        -> "Promise him your share of the next raid." { set ch3_owes_sigtrygg; kin -5 } #ln:ch03_0298
+            player(mood=neutral, lang=norse): I haven’t got it. Not now. Take it from my share of the summer. The whole share, if you want. #ln:ch03_0299
+            sigtrygg(mood=neutral, lang=norse): Your whole summer’s share. For an old man who can’t row. #ln:ch03_0300
+            [stage: He looks at you a long time. The look of a man adding up a sum, and getting an answer he does not like.]
+            sigtrygg(mood=neutral, lang=norse): A man who sells his summer before it comes is a man in a hurry. I’ll take it. I’ll hold you to it. #ln:ch03_0301
+            think: He will, too. Sigtrygg forgets nothing he’s owed. It’s one of the things I’ve always loved about him. Until now. #ln:ch03_0302
+[stage: Sigtrygg gets up off the stool with a grunt and walks to the pen. He unlocks the gate himself. He goes in, among the captives, and comes out leading the old man by the chain on his collar, and puts the end of it in your hand.]
+cutscene cs_ch03_buy_2
+[stage: place=sigtrygg_steading, look=steading_spring, fx=none, cam=drift]
+{ set cenwulf_bought; oath +1; trust.cenwulf +1 }
+[stage: Sigtrygg looks at Cenwulf. Properly, for the first time: the long grey beard, the gaunt face, the way the old man stands with his weight on the balls of his feet even now, even in a collar.]
+[stage: Something passes across the jarl’s face, too quick to name. Then it is gone, and he turns his back and goes back to his scales.]
+sigtrygg(mood=neutral, lang=norse): Take him off my land before Folkmar comes. I don’t want to explain to a Frisian why I’m one thrall short. #ln:ch03_0303
+think: He didn’t ask what stories. He always asks. He’s the most curious man I know about everything that isn’t that night. #ln:ch03_0304
+beat ch03_release type=E minutes=1 systems=traversal
+cutscene cs_ch03_buy_3
+[stage: place=sigtrygg_steading, look=steading_spring, fx=fog, cam=drift]
+cenwulf_old(mood=neutral, lang=english): The grey one. Your Danish father. #ln:ch03_0305
+player(mood=neutral, lang=english): Sigtrygg. #ln:ch03_0306
+cenwulf_old(mood=neutral, lang=english): Sigtrygg. Aye. I know him. I didn’t know his name, but I know him. He was in the hall that night, lad. Standing behind the one with the scarred eye. #ln:ch03_0307
+player(mood=neutral, lang=english): He carried me out of the fire. He saved my life. #ln:ch03_0308
+cenwulf_old(mood=neutral, lang=english): Did he. Then God bless him for it, and I mean that. #ln:ch03_0309
+cenwulf_old(mood=sad, lang=english): But ask yourself one day, when you’re ready, why a gate gets opened. And who it gets opened *for*. #ln:ch03_0310
+think: *Who it gets opened for.* Hrolf. The Danes. All of them. Sigtrygg too. I’ve always known that. I’ve always known that and not known it, both at once. #ln:ch03_0311
+[stage: He grips your forearm, warrior to warrior, the old way. His fingers are like iron roots.]
+cenwulf_old(mood=neutral, lang=english): I’ll find the others. Your father’s men. Some of us are still alive. #ln:ch03_0312
+cenwulf_old(mood=smile, lang=english): When you come home, Aldric, and you will, we’ll be waiting. #ln:ch03_0313
+cutscene cs_ch03_buy_4
+goto dlg_ch03_end
+
+=== dlg_ch03_leave
+checkpoint ch03_cp_leave
+[stage: place=sigtrygg_steading, look=slave_pen_night, fx=fog, cam=drift]
+[amb: night]
+[music: sorrow]
+[stage: You go back to the pen one more time, before dawn, with the tally-stick. You tell yourself it is to finish the count.]
+[stage: Cenwulf is awake in his corner. When the lantern comes round the byre, he sits up straight, and his whole ruined face lights up like a boy’s, because he thinks you have come for him.]
+[stage: You make the last notch on the stick. You do not open the gate. You do not look at him.]
+[stage: You see him understand. You see it go out of his face, all of it, all at once, like a lamp blown out.]
+think: Fifteen years. I’m a Dane. I’m Sigtrygg’s son. If I start opening gates for every Saxon who knew my name, where does it end? #ln:ch03_0314
+think: That’s what I tell myself. It sounds better in my head than it will ever sound out loud. #ln:ch03_0315
+[stage: You turn to go.]
+cenwulf_old(mood=angry, lang=english): Your father would’ve— #ln:ch03_0316
+[stage: He stops himself. You hear him stop. You hear the breath go out of him.]
+cenwulf_old(mood=sad, lang=english): No. Go on, then, Dane. #ln:ch03_0317
+{ set cenwulf_sold }
+[stage: You go on.]
+choice "Will you watch the Frisian ship depart?":
+    -> "Go down to the landing and watch." { set ch3_left_cenwulf_watched } #ln:ch03_0318
+        beat ch03_landing type=E minutes=1 systems=traversal
+        cutscene cs_ch03_leave_1
+        [stage: place=sigtrygg_steading, look=steading_spring, fx=none, cam=drift]
+        think: He didn’t look angry. He looked like a man looking at a grave. My grave. The second one he’s stood over. #ln:ch03_0319
+        think: *They told us you burned with the hall.* Maybe I did. Maybe that’s the truth of it, and the man standing on this landing is just something the Danes made out of the ash. #ln:ch03_0320
+    -> "Stay away from the landing. Take the *Sea-Wolf* out to check her seams." #ln:ch03_0321
+        [stage: You take the *Sea-Wolf* out onto the river with Kolbeinn and four of the crew, and spend the morning checking seams that do not need checking, as far upstream as the river goes.]
+        [stage: When you come back in the afternoon, the Frisian ship has gone, and the pen is empty, and the gate stands open, and somebody is already raking out the old straw.]
+        think: I didn’t watch. That’s not the same as not knowing. I keep waiting for it to feel like the same thing. #ln:ch03_0322
+// quest ch3_cenwulf: The Old Man in Chains
+{ quest ch3_cenwulf failed "You left Cenwulf, your father’s shield-man, in the pen. Folkmar the Frisian took him across the sea with the other captives from St. Cuthred’s. Somewhere, perhaps, he is still alive." }
+goto dlg_ch03_end
+
+=== dlg_ch03_end
+checkpoint ch03_cp_end
+cutscene cs_ch03_end_1
+[stage: place=sigtrygg_steading, look=steading_spring, fx=fog, cam=drift]
+[amb: wind]
+think: Haldwick. I haven’t let myself say it, even in my head, for years. It’s like pressing on a bruise to see if it still hurts. #ln:ch03_0323
+think: It still hurts. #ln:ch03_0324
+think: Somewhere up there, in Father’s hall, in Father’s chair, sits the man who wept in the ashes and paid for my mass. And beside him, in green silk, a girl who laughs like Mother did. #ln:ch03_0325
+if cenwulf_sold:
+    think: And somewhere on the grey sea, an old man in a collar who knew my name, going east on a Frisian ship because I couldn’t find it in me to open a gate. #ln:ch03_0326
+    { name -1 }
+    think: Ulfr, then. That’s what I chose. I should be glad. It’s so much easier. #ln:ch03_0327
+else:
+    think: And somewhere to the south, an old man on a road, going to find the others. A dozen old spears. Scattered like seed. *We’ll be waiting.* #ln:ch03_0328
+    think: For what? For Aldric of Haldwick to come home? Aldric is a scar on a Dane’s hand. Aldric is a name an old man says in the dark. #ln:ch03_0329
+    think: ...Then why did it feel like coming up for air, when he said it? #ln:ch03_0330
+think: Who opened the gate? Someone Father trusted. Someone with a silver ring on his hand. #ln:ch03_0331
+think: Fifteen years I’ve been asking that in my sleep. Now I’m awake, and I’m asking it in daylight. And I don’t think I can stop. #ln:ch03_0332
+cutscene cs_ch03_end_2
+// quest ch3_postern: The Postern Gate
+{ quest ch3_postern active "Cenwulf swears the postern at Haldwick was barred from the inside at dusk, and opened from the inside that night. Someone within the walls let the Danes in. Three days after Eadwulf was buried, Osric sat in his chair. Who opened the gate?" }
+if cenwulf_freed:
+    // quest ch3_cenwulf: The Old Man in Chains
+    { quest ch3_cenwulf done "You freed Cenwulf, your father’s shield-man, from Sigtrygg’s pen and set him on the road south to find the rest of Eadwulf’s scattered men. “When you come home, Aldric, we’ll be waiting.”" }
+if cenwulf_bought:
+    // quest ch3_cenwulf: The Old Man in Chains
+    { quest ch3_cenwulf done "You bought Cenwulf, your father’s shield-man, from Sigtrygg, struck off his collar, and set him on the road south to find the rest of Eadwulf’s scattered men. Sigtrygg did not ask why. “Stories. Hm.”" }
+[stage: Spring comes on fast after that. The fields go green. The lambs grow fat. And in Jorvik, men say, the jarls of the Great Army are sending out the war-arrow for a Thing at midsummer, to decide whether the spring of 883 will be the spring they take Wessex.]
+think: Spring at the steading. Time to put my house in order. Before the Thing. Before whatever comes after it. #ln:ch03_0333
+goto dlg_ch03_spring
+
+=== dlg_ch03_spring
+checkpoint ch03_cp_spring
+beat ch03_roam type=E minutes=5 systems=traversal
+goto dlg_ch04_start

@@ -39,6 +39,17 @@ namespace Wolf.Stealth
         public bool Running => _running;
         public float Progress { get; private set; }
         public bool InPocket => _inPocket;
+        public float CoverProgress
+        {
+            get
+            {
+                if(!_inPocket || !_running)return 0;
+                float lost=GiveUpSeconds;
+                foreach(var r in Raiders)
+                    if(r && r.gameObject.activeSelf)lost=Mathf.Min(lost,r.Lost);
+                return GiveUpSeconds>0?Mathf.Clamp01(lost/GiveUpSeconds):1;
+            }
+        }
         public int Restarts { get; private set; }
         public int RaidersOut
         {
@@ -122,7 +133,9 @@ namespace Wolf.Stealth
                 if (_inPocket)
                 {
                     r.Lost += dt;
-                    r.Target = r.transform.position + r.transform.forward * 4f; // runs on past
+                    // Follow the escape route past cover instead of running into a wall.
+                    var ahead=RouteMath.PointAt(_route,RouteMath.Progress(_route,Flat2(r.transform.position))+3f);
+                    r.Target=new Vector3(ahead.X,feet.y,ahead.Y);
                     if (r.Lost >= GiveUpSeconds) r.gameObject.SetActive(false);
                     continue;
                 }

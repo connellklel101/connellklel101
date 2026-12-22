@@ -1,16 +1,15 @@
 using UnityEditor;
 using UnityEngine;
-using F = Wolf.EditorTools.PlaceholderFigures;
 
 namespace Wolf.EditorTools
 {
     /// <summary>
-    /// Modelled props (viking-game/art/sculta): placed by the level builders, painted here by part name, no colliders.
+    /// Modelled props (Sculta boards with Blender fittings): placed by the level builders, painted here by part name, no colliders.
     /// With a model missing, a plain disc stands in.
     /// </summary>
     public static class PropModels
     {
-        public const string ShieldPath = "Assets/_Wolf/Art/Models/ShieldRound.obj";
+        public const string ShieldPath = "Assets/_Wolf/Art/Models/ShieldBound.obj";
 
         public static Material Bone => SandboxKit.Mat("M_ShieldBone", new Color(0.86f, 0.8f, 0.66f), 0.15f);
         public static Material Blood => SandboxKit.Mat("M_ShieldRed", new Color(0.55f, 0.09f, 0.07f), 0.15f);
@@ -36,11 +35,44 @@ namespace Wolf.EditorTools
                 go = Object.Instantiate(model, parent);
                 go.name = name;
                 foreach (var r in go.GetComponentsInChildren<MeshRenderer>())
-                    r.sharedMaterial = Paint(r.gameObject.name, paintA, paintB);
+                {
+                    var color = Paint(r.gameObject.name, paintA, paintB);
+                    if (r.name.StartsWith("board"))
+                    {
+                        var filter=r.GetComponent<MeshFilter>();
+                        string path=Surfaces.Dir+"/ShieldBound_"+r.name+".asset";
+                        var panel=AssetDatabase.LoadAssetAtPath<Mesh>(path);
+                        if(!panel)
+                        {
+                            // The source OBJ has no UVs. Map the boards in their shared local plane.
+                            panel=Object.Instantiate(filter.sharedMesh);
+                            float start=(r.name[5]-'0')*.381966f;
+                            panel.uv=System.Array.ConvertAll(panel.vertices,v=>new Vector2(v.x+.5f,v.y+.5f+start));
+                            panel.RecalculateTangents();
+                            SandboxBuilder.EnsureFolder(Surfaces.Dir);
+                            AssetDatabase.CreateAsset(panel,path);
+                        }
+                        filter.sharedMesh=panel;
+                        color=FieldArt.Surface("medieval_wood",color.GetColor("_BaseColor"),.26f);
+                    }
+                    r.sharedMaterial = color;
+                }
             }
             go.transform.localPosition = at;
             go.transform.localRotation = facing;
             return go;
+        }
+
+        internal static Transform ArmShield(Transform holder, Material paint)
+        {
+            var pivot=SandboxKit.Group("Shield",holder);
+            pivot.localPosition=new Vector3(-.38f,1.05f,.18f);
+            var board=Shield("Round shield",pivot,Vector3.zero,Quaternion.Euler(-90,0,0),paint,Bone);
+            board.transform.localScale*=.79f;
+            // Wall hooks need the folded grip. Open the hand clearance on carried shields.
+            var handle=board.transform.Find("grip");
+            if(handle) handle.localScale=new Vector3(1,1,2.5f);
+            return pivot;
         }
 
         static Material Paint(string part, Material a, Material b)
@@ -48,9 +80,18 @@ namespace Wolf.EditorTools
             if (part.StartsWith("board") && part.Length > 5 && int.TryParse(part.Substring(5), out int i)) return i % 2 == 0 ? a : b;
             switch (part)
             {
-                case "boss": return Iron;
-                case "rim": return Rawhide;
-                case "grip": return F.Wood;
+                case "boss":
+                    var forged=FieldArt.Surface("shield_iron",Color.white,.51f,false,false);
+                    forged.SetFloat("_Metallic",.68f);
+                    return forged;
+                case "studs":
+                    var brass=SandboxKit.Mat("M_ShieldStuds",new Color(.72f,.49f,.25f),.58f);
+                    brass.SetFloat("_Metallic",.78f);
+                    brass.enableInstancing=true;
+                    return brass;
+                case "rim": return FieldArt.Surface("brown_leather",new Color(.78f,.61f,.48f),.28f);
+                case "grip": return FieldArt.Surface("medieval_wood",new Color(.78f,.61f,.46f),.24f);
+                case "lacing": return Rawhide;
                 default: return Seam;
             }
         }

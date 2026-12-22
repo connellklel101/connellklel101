@@ -29,7 +29,10 @@ namespace Wolf.Cinematics
         [Serializable]
         public sealed class Shot
         {
-            public string Caption = "";
+            public string Caption = "", Speaker = "";
+            public bool HasDialogue => !string.IsNullOrWhiteSpace(Speaker) && Speaker != "narrator"
+                && !string.IsNullOrWhiteSpace(Caption);
+            public float MinimumSeconds;
             public string Backdrop = "";
             public string Camera = "drift";
             public string Ambient = "", Sfx = "", Fx = "", Fade = "";
@@ -45,8 +48,8 @@ namespace Wolf.Cinematics
         /// <summary>Reading time for a placeholder caption: 3 s, plus a second for every 3 words past 9.</summary>
         public static float ShotSeconds(Shot s)
         {
-            int words = string.IsNullOrEmpty(s.Caption) ? 0 : s.Caption.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Length;
-            return Mathf.Max(3f, 3f + (words - 9) / 3f);
+            int words = !s.HasDialogue ? 0 : s.Caption.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Length;
+            return Mathf.Max(s.MinimumSeconds, Mathf.Max(3f, words / 3f));
         }
     }
 }

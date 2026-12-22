@@ -71,21 +71,40 @@ namespace Wolf.Tests
         }
 
         [Test]
+        public void SavedMonitorFollowsTheScreenAcrossReorderingAndUnplugging()
+        {
+            var g = new GameSettings().Graphics;
+            string[] names = {"Desk", "Side", "Side"};
+            g.Monitor = 2;
+            Assert.AreEqual(2,SettingsRules.MonitorIndex(g,names));
+            g.MonitorName = "Side";
+            Assert.AreEqual(2,SettingsRules.MonitorIndex(g,names));
+            Assert.AreEqual(0,SettingsRules.MonitorIndex(g,new[]{"Side","Desk"}));
+            Assert.AreEqual(-1,SettingsRules.MonitorIndex(g,new[]{"Desk"}));
+            Assert.AreEqual(-1,SettingsRules.MonitorIndex(g,new string[0]));
+        }
+
+        [Test]
         public void JsonRoundTripsEveryField()
         {
             var s = new GameSettings();
             s.ApplyPreset(QualityPreset.Medium);
+            s.Graphics.MonitorName = "Side"; s.Graphics.Monitor = 2;
             s.Graphics.Display = DisplayMode.Windowed; s.Graphics.Width = 2560; s.Graphics.Height = 1440; s.Graphics.RefreshHz = 143.86f;
             s.Audio.Voice = 37; s.Audio.Mono = true;
             s.Gameplay.MouseSensX = 0.12f; s.Gameplay.Sprint = PressMode.Toggle; s.Gameplay.Difficulty = Difficulty.Skald; s.Gameplay.Hints = HintLevel.Full;
             s.Controls.Bindings = "{\"bindings\":[{\"path\":\"<Keyboard>/f\"}]}";
             s.Accessibility.ColourBlind = ColourBlind.Tritanopia; s.Accessibility.SubtitleSize = SubtitleSize.Huge;
+            s.Accessibility.ImpactFrames = false;
+            s.Accessibility.ReduceMenuMotion = true;
 
             var text = Json.Write(s.ToJson());
             var back = new GameSettings();
             back.Read((JsonObject)Json.Read(text));
             Assert.AreEqual(text, Json.Write(back.ToJson()));
             Assert.AreEqual(0.12f, back.Gameplay.MouseSensX);
+            Assert.IsFalse(back.Accessibility.ImpactFrames);
+            Assert.IsTrue(back.Accessibility.ReduceMenuMotion);
             StringAssert.Contains("\"sprint\":\"Toggle\"", text, "enums are written by name");
             Assert.AreEqual(text, Json.Write(s.Clone().ToJson()));
         }
@@ -187,6 +206,12 @@ namespace Wolf.Tests
                 var bus = new Wolf.Core.EventBus();
                 var first = new Wolf.Core.SettingsService(bus, dir);
                 var next = first.Current.Clone();
+                next.Graphics.Monitor = 1;
+                next.Graphics.MonitorName = "Side";
+                first.Apply(next);
+                var saved = new Wolf.Core.SettingsService(bus, dir).Current.Graphics;
+                Assert.AreEqual(1, saved.Monitor);
+                Assert.AreEqual("Side", saved.MonitorName);
                 next.Audio.Music = 33;
                 var seen = new List<string>();
                 using (bus.Subscribe((in Wolf.Core.SettingsChanged e) => seen.Add(e.Section)))

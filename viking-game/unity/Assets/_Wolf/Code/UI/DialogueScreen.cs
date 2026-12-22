@@ -13,8 +13,6 @@ namespace Wolf.UI
     /// The dialogue screen (tech 5.7.2, 5.7.4, 5.15): subtitles with speaker and tongue, the choice list with its
     /// timer and locked options, cutscene captions, fades and the hold-to-skip bar. It only shows what it is told, as
     /// the player's subtitle settings and hint level (tech 5.17) say.
-    /// shortcut: Subtitles off hides nothing yet: every line is text only (no voice-over), so hiding it would lose it;
-    /// hide voiced lines once DialogueLine says which are voiced.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class DialogueScreen : MonoBehaviour, IDialogueView, ICaptionView
@@ -27,7 +25,89 @@ namespace Wolf.UI
         readonly List<VisualElement> _rows = new List<VisualElement>();
         readonly List<bool> _locked = new List<bool>();
         int _focus = -1;
-        IDisposable _sub;
+        IDisposable _sub, _dates;
+        VisualElement _dateCard;
+        float _remaining;
+        string _sequence;
+
+        // Story bible section 2. Dates within a season are campaign anchors.
+        static readonly (string sequence,int year,int month,int day,string place)[] Dates =
+        {
+            ("dlg_pro_start",867,10,6,"Haldwick"),
+            ("dlg_pro_montage_871",871,7,6,"Sword training"),
+            ("dlg_pro_montage_875",875,8,6,"The first raid"),
+            ("dlg_ch01_start",882,12,21,"Yule"),
+            ("dlg_ch01_holmgang",882,12,22,"The duel"),
+            ("dlg_ch02_start",883,3,10,"The monastery raid"),
+            ("dlg_ch03_start",883,4,18,"Homecoming"),
+            ("ch03_spring_tide",883,4,20,"Spring tide"),
+            ("dlg_ch04_start",883,6,24,"Midsummer"),
+            ("dlg_ch04_dawn",883,6,25,"Jorvik"),
+            ("dlg_ch05_start",883,8,14,"Ashby Ridge"),
+            ("dlg_ch05_battle_morning",883,8,15,"Ashby Ford"),
+            ("dlg_ch06_start",883,8,21,"Wessex"),
+            ("dlg_ch07_start",883,9,27,"Cyneburh"),
+            ("dlg_ch08_test",883,10,5,"The king’s errand"),
+            ("dlg_ch09_board",883,12,22,"Christmas court"),
+            ("dlg_ch09_ring",883,12,23,"Christmas court"),
+            ("dlg_ch09_vigil",883,12,24,"Christmas Eve"),
+            ("dlg_ch09_witan",883,12,25,"The Witan"),
+            ("dlg_ch09_horns",883,12,28,"Cyneburh"),
+            ("dlg_ch10_feast",884,1,5,"Twelfth Night"),
+            ("dlg_ch10_dawn",884,1,6,"The western bank"),
+            ("dlg_ch11_council",884,1,14,"Hartsey"),
+            ("dlg_ch11_scouts",884,2,1,"Candlemas Eve")
+        };
+
+        void OnSequence(in SequenceStarted e)
+        {
+            _sequence=e.Id;
+            ShowDate(e.Id);
+        }
+
+        void ShowDate(string id)
+        {
+            if (_dateCard == null) return;
+            for (int i=0; i<Dates.Length; i++)
+            {
+                var d=Dates[i];
+                if (d.sequence!=id) continue;
+                var calendar=new System.Globalization.JulianCalendar();
+                DateTime Date(int k) => calendar.ToDateTime(Dates[k].year,Dates[k].month,Dates[k].day,0,0,0,0);
+                var today=Date(i);
+                string elapsed="";
+                if (i>0)
+                {
+                    int last=i-1;
+                    if (Dates[last].sequence=="ch03_spring_tide" && !Services.Get<StoryService>().State.Flag("cenwulf_sold").Truthy)
+                        last--;
+                    var previous=Date(last);
+                    int months=(d.year-Dates[last].year)*12+d.month-Dates[last].month;
+                    if (d.day<Dates[last].day) months--;
+                    var parts=new List<string>();
+                    void Add(int n,string unit) { if(n>0) parts.Add(n+" "+unit+(n==1?"":"s")); }
+                    Add(months/12,"year");
+                    Add(months%12,"month");
+                    Add((today-calendar.AddMonths(previous,months)).Days,"day");
+                    elapsed="   ·   "+string.Join(", ",parts)+" later";
+                }
+                string month=System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(d.month);
+                _dateCard.Q<Label>("date-place").text=d.place+elapsed;
+                _dateCard.Q<Label>("date-day").text=$"{today.DayOfWeek}, {d.day} {month} {d.year} AD";
+                _dateCard.RemoveFromClassList("dlg-hidden");
+                _dateCard.style.opacity=1;
+                _remaining=5;
+                return;
+            }
+        }
+
+        void Update()
+        {
+            if (_remaining<=0 || AudioListener.pause) return;
+            _remaining-=Time.unscaledDeltaTime;
+            if (_remaining<=0) _dateCard.AddToClassList("dlg-hidden");
+            else _dateCard.style.opacity=Mathf.Min(1,_remaining*2);
+        }
         bool _speakerNames = true, _langTags = true;
         HintLevel _hints = HintLevel.Subtle;
 
@@ -43,12 +123,17 @@ namespace Wolf.UI
             _fade = root.Q("fade"); _skip = root.Q("skip"); _skipFill = root.Q("skip-fill");
             _speaker = root.Q<Label>("speaker"); _text = root.Q<Label>("text"); _prompt = root.Q<Label>("prompt");
             _captionText = root.Q<Label>("caption-text");
+            _dateCard=root.Q("date-card");
+            _dates=Services.Events.Subscribe<SequenceStarted>(OnSequence);
             _sub = Services.Events.Subscribe<SettingsChanged>(OnSettings);
             ApplySettings();
         }
 
         void OnDisable()
         {
+            HideChoices();
+            _dates?.Dispose();
+            _remaining=0;
             _sub?.Dispose();
             _sub = null;
         }
@@ -68,6 +153,7 @@ namespace Wolf.UI
             for (int i = 0; i <= (int)SubtitleSize.Huge; i++) _root?.EnableInClassList("dlg-size-" + i, i == (int)x.SubtitleSize);
             var bg = LineBackground;
             bg.a = x.SubtitleBackground / 100f;
+            if(_captionText!=null)_captionText.style.fontSize=22+5*(int)x.SubtitleSize;
             _line.style.backgroundColor = bg; // a player's value, so a runtime style (tech 5.15)
             if (_captionText != null) _captionText.style.backgroundColor = bg; // captions are subtitles too
             if (!_speakerNames) _speaker.style.display = DisplayStyle.None;
@@ -82,8 +168,12 @@ namespace Wolf.UI
             if (_langTags && !string.IsNullOrEmpty(line.Lang)) _line.AddToClassList("lang-" + line.Lang);
             _line.EnableInClassList("dlg-thought", line.Thought);
             _speaker.text = line.Speaker ?? "";
+            int hue=0;
+            foreach(char c in _speaker.text)hue=(31*hue+c)%360;
+            _speaker.style.color=Services.TryGet(out SettingsService cfg)&&cfg.Current.Gameplay.SpeakerColours
+                ? new StyleColor(Color.HSVToRGB(hue/360f,.38f,1f)) : new StyleColor(StyleKeyword.Null);
             _speaker.style.display = !_speakerNames || string.IsNullOrEmpty(line.Speaker) ? DisplayStyle.None : DisplayStyle.Flex;
-            _text.text = line.Text ?? "";
+            _text.text = Emphasis(line.Text ?? "");
             _line.RemoveFromClassList("dlg-hidden");
         }
 
@@ -92,6 +182,7 @@ namespace Wolf.UI
         public void ShowChoices(string prompt, IReadOnlyList<ChoiceView> options, bool key, bool timed)
         {
             if (_choices == null) return;
+            if (_sequence=="dlg_ch03_leave") ShowDate("ch03_spring_tide");
             _options.Clear();
             _rows.Clear();
             _locked.Clear();
@@ -137,6 +228,7 @@ namespace Wolf.UI
             _focus = -1;
             MoveFocus(1);
             _choices.RemoveFromClassList("dlg-hidden");
+            if (Services.TryGet(out GameModeService modes)) modes.ChoiceMenuOpen = true;
         }
 
         public void SetTimer(float share)
@@ -147,6 +239,7 @@ namespace Wolf.UI
         public void HideChoices()
         {
             _choices?.AddToClassList("dlg-hidden");
+            if (Services.TryGet(out GameModeService modes)) modes.ChoiceMenuOpen = false;
             _rows.Clear();
             _locked.Clear();
             _focus = -1;
@@ -179,18 +272,36 @@ namespace Wolf.UI
 
         // ---- ICaptionView (placeholder cutscenes) ----
 
+        static string Emphasis(string text)
+        {
+            if (!text.Contains("*")) return text;
+            return System.Text.RegularExpressions.Regex.Replace(text, @"\*([^*]+)\*", "<i>$1</i>");
+        }
+
         public void ShowCaption(string text)
         {
             if (_caption == null) return;
-            _captionText.text = text;
+            _captionText.text = Emphasis(text);
             _caption.RemoveFromClassList("dlg-hidden");
         }
 
         public void HideCaption() => _caption?.AddToClassList("dlg-hidden");
 
-        public void SetFade(float black)
+        public void SetFade(string fade)
         {
-            if (_fade != null) _fade.style.opacity = Mathf.Clamp01(black);
+            if (_fade == null) return;
+            // A gentle wash leaves faces visible behind the captions.
+            if (fade == "white" || fade == "red")
+            {
+                _fade.style.backgroundColor = fade == "white" ? new Color(.98f,.94f,.84f) : new Color(.42f,.035f,.017f);
+                _fade.style.opacity = .42f;
+            }
+            else if (fade == "black" || fade == "out")
+            {
+                _fade.style.backgroundColor = Color.black;
+                _fade.style.opacity = 1f;
+            }
+            else _fade.style.opacity = 0f;
         }
 
         public void SetSkipProgress(float share)

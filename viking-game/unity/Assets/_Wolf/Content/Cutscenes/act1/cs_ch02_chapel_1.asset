@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch02_chapel_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch02_chapel_1
+  Sequence: dlg_ch02_chapel
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Ulfr puts his boot to the church door. The bar inside was never meant for this. It splits with a crack like a bone, and the door swings in.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_chapel
+    Camera: zoomIn
+    Ambient: 
+    Sfx: door
+    Fx: dust
+    Fade: black
+  - Caption: Cold. Quiet. The smell of beeswax and old stone. Light falls through three narrow windows in long grey bars, full of turning dust.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_chapel
+    Camera: drift
+    Ambient: fire
+    Sfx: 
+    Fx: dust
+    Fade: 
+  - Caption: Painted saints look down from the walls with flat gold eyes. The bell has stopped. The only sound is the fire outside, and the crows.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_chapel
+    Camera: panRight
+    Ambient: 
+    Sfx: 
+    Fx: dust
+    Fade: 
+  - Caption: And at the altar, alone, stands a young monk with a fresh tonsure and a brown habit, holding a great bronze candlestick the way a man holds a club.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: sword
+    Fx: 
+    Fade: 
+  - Caption: "Come on, then. I warn you, I\u2019ve been fasting. I\u2019m very irritable."
+    Speaker: wynstan
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

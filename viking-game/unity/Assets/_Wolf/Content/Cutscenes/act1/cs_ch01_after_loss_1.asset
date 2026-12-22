@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: You never see it coming. His axe-beard catches the rim of your shield and drags it down, and the blade comes over the top.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: holmgang_dawn
     Camera: shake
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: snow
     Fade: red
   - Caption: Then you are on your back on the oxhide, staring at a white sky, with blood running hot down your arm and into the frost.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: holmgang_dawn
     Camera: static
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: First blood! FIRST BLOOD! Did you see it? Did you all see it?
+    Speaker: bjarki
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

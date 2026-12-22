@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch05_battle_morning_2
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch05_battle_morning_2
+  Sequence: dlg_ch05_battle_morning
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "Arnbjorn\u2019s horn. One long note. The Danish wall steps off the bank and into the river."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: zoomIn
+    Ambient: 
+    Sfx: horn
+    Fx: dust
+    Fade: 
+  - Caption: The water is cold. Knee-deep, then thigh-deep, dragging at your mail. Gravel sliding under your boots. The banging of the shields goes on, slower now, step by step.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: shake
+    Ambient: 
+    Sfx: splash
+    Fx: fog
+    Fade: 
+  - Caption: Arrows from the ridge. They come down out of the mist like rain, and men go down in the river and do not get up, and the line closes over them without breaking step.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: shake
+    Ambient: 
+    Sfx: arrow
+    Fx: dust
+    Fade: 
+  - Caption: "Then the Saxon wall comes down off the ridge to meet you at the water\u2019s edge, five deep, roaring, with Beornoth\u2019s red bull above it."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: shake
+    Ambient: 
+    Sfx: horn
+    Fx: dust
+    Fade: 
+  - Caption: The walls meet.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: shake
+    Ambient: 
+    Sfx: shield_hit
+    Fx: sparks
+    Fade: 

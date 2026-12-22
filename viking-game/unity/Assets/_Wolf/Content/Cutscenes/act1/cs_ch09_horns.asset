@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch09_horns
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch09_horns
+  Sequence: dlg_ch09_horns
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: The council has heard enough.
+    Speaker: eadric
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: A horn on the east wall.
+    Speaker: 
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: The beacon at Eorlsdun
+    Speaker: 
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Bring up the horses!
+    Speaker: beornoth
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Osric offers his wrists.
+    Speaker: 
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: The verdict will wait for Twelfth Night.
+    Speaker: eadric
+    MinimumSeconds: 5.2000003
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: At the edge of the steading, Hrolf's crew ride out for Jorvik, singing. Bjarki rides at their head with a stolen Yule-wreath on his helmet.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: steading_winter
     Camera: zoomOut
     Ambient: wind
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: snow
     Fade: black
   - Caption: Did you see his face, Uncle? Did you see it? The Saxon on his knees!
+    Speaker: bjarki
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: I saw. I saw more than you did, nephew.
+    Speaker: hrolf
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Hrolf looks back once at Sigtrygg's hall. He is not smiling.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

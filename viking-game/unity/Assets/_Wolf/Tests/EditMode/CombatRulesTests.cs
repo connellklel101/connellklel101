@@ -125,9 +125,10 @@ namespace Wolf.Tests
             var s = new StaminaModel { ArmourModifier = 1.15f };
             s.Spend(CombatTables.CostHeavy);
             Assert.AreEqual(100 - 25 * 1.15f, s.Current, 1e-4);
-            s.Tick(0.5f, false);
-            Assert.AreEqual(100 - 25 * 1.15f, s.Current, 1e-4, "no regen inside 0.6 s");
-            s.Tick(0.5f, false);
+            s.Tick(3f, false, true);
+            s.Tick(1.9f, false);
+            Assert.AreEqual(100 - 25 * 1.15f, s.Current, 1e-4, "wait two seconds after exertion");
+            s.Tick(.6f, false);
             Assert.AreEqual(100 - 25 * 1.15f + 10f, s.Current, 1e-3);
             s.Tick(1f, true);
             Assert.AreEqual(100 - 25 * 1.15f + 20f, s.Current, 1e-3, "half regen while blocking");
@@ -144,10 +145,13 @@ namespace Wolf.Tests
         {
             var t = new AttackTokens(Difficulty.Warrior);
             Assert.IsTrue(t.Request(1));
-            Assert.IsTrue(t.Request(2));
+            Assert.IsFalse(t.Request(2));
             Assert.IsFalse(t.Request(3));
             Assert.IsFalse(t.Request(4));
             t.Release(1);
+            Assert.IsTrue(t.Request(2));
+            Assert.AreEqual(1,t.HolderCount);
+            t.Release(2);
             Assert.IsFalse(t.Request(4), "3 asked first");
             Assert.IsTrue(t.Request(3));
             Assert.AreEqual(1, new AttackTokens(Difficulty.Skald).Max);

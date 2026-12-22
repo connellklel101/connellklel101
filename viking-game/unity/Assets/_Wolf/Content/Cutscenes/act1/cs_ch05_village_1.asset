@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch05_village_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch05_village_1
+  Sequence: dlg_ch05_village
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "Eleven houses and a church, in a ring around a green. Hrolf\u2019s outriders came through at dawn. Now there are eleven black squares and the stump of a tower."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: border_village
+    Camera: zoomIn
+    Ambient: 
+    Sfx: fire_whoosh
+    Fx: smoke
+    Fade: 
+  - Caption: "Dead pigs in the lane. A cart on its side. A child\u2019s wooden horse, on its back, in the middle of the green, as if somebody had put it down for a moment and meant to come back."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: border_village
+    Camera: panLeft
+    Ambient: 
+    Sfx: 
+    Fx: ash
+    Fade: 
+  - Caption: The Army flows round the village like a river round a rock, and does not look at it, and goes on.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: border_village
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: ash
+    Fade: 

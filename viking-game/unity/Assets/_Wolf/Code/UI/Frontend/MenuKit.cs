@@ -36,6 +36,29 @@ namespace Wolf.UI
                 .Every(50).Until(() => tries >= 20 || (tries > 0 && e.focusController?.focusedElement == e));
         }
 
+        internal static bool ReducedMotion => Services.TryGet(out SettingsService s) && s.Current.Accessibility.ReduceMenuMotion;
+
+        // Schedule against panel time so opening a paused menu never depends on the simulation clock.
+        internal static void Enter(VisualElement panel, VisualElement rows = null)
+        {
+            bool still = ReducedMotion;
+            panel.EnableInClassList("wolf-still", still);
+            void Reveal(VisualElement item, int delay)
+            {
+                item.EnableInClassList("wolf-enter", !still);
+                if (!still) item.schedule.Execute(() => item.RemoveFromClassList("wolf-enter")).StartingIn(delay);
+            }
+            Reveal(panel, 36);
+            if (rows == null) return;
+            int ms = 52;
+            foreach (var row in rows.Children())
+            {
+                if (row.ClassListContains("wolf-hidden")) continue;
+                Reveal(row, ms);
+                ms += 26;
+            }
+        }
+
         public static void Show(VisualElement e, bool on) => e.EnableInClassList("wolf-hidden", !on);
     }
 }

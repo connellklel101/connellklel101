@@ -29,6 +29,20 @@ namespace Wolf.Story
         public readonly Dictionary<string, Value> Flags = new Dictionary<string, Value>();
         public readonly Dictionary<string, int> Items = new Dictionary<string, int>();
         public readonly List<string> Codex = new List<string>();
+        public bool Replay;
+        public StoryState ReturnTo;
+        public string HomeHub, SavedPose;
+        public float SecondsPlayed;
+        public readonly List<string> Transcript = new List<string>();
+        public readonly List<string> Completed = new List<string>();
+        public readonly List<string> Discovered = new List<string>();
+        public void RecordLine(string speaker,string text)
+        {
+            if(string.IsNullOrWhiteSpace(text))return;
+            if(Transcript.Count>=300)Transcript.RemoveAt(0);
+            Transcript.Add(string.IsNullOrEmpty(speaker)?text:speaker+"  •  "+text);
+        }
+
         public readonly List<string> Thoughts = new List<string>();
         public readonly List<string> Wounds = new List<string>();
         public readonly HashSet<string> Skills = new HashSet<string>();

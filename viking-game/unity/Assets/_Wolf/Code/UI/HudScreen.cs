@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using Wolf.Core;
+using Wolf.Combat;
 using Wolf.Stealth;
 using Wolf.World;
 
@@ -14,7 +15,7 @@ namespace Wolf.UI
     /// moving (Explore or Stealth). Labels change only when their text does.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class HudScreen : MonoBehaviour
+    public sealed partial class HudScreen : MonoBehaviour
     {
         public MissionDirector Director;
         public InteractionSystem Interaction;
@@ -23,6 +24,18 @@ namespace Wolf.UI
         [Tooltip("The marker hides once the player is this close to it.")] public float MarkerNear = 3f;
 
         VisualElement _root, _objectiveBox, _marker, _prompt, _stealth, _eye, _pupil, _stroke, _meter, _meterFill, _arrows, _fade;
+        VisualElement _vitals, _health, _stamina, _healthFill, _staminaFill;
+        VisualElement _objectiveTrack, _objectiveFill;
+        VisualElement _bearing;
+        Label _metres;
+        int _lastMetres;
+        Transform _tracked;
+        Combatant _fighter;
+        Wolf.Player.TraversalController _travel;
+        VisualElement _defence, _timing;
+        Label _cue;
+        string _lastCue;
+        bool _cuePad;
         Label _objective, _note, _promptKey, _promptText, _saved, _ask, _fadeText;
         readonly VisualElement[] _arrow = new VisualElement[4];
         IDisposable _noteSub, _savedSub, _fadeSub;
@@ -32,10 +45,23 @@ namespace Wolf.UI
         void OnEnable()
         {
             _root = GetComponent<UIDocument>().rootVisualElement;
+            _defence = _root.Q("defence");
+            _timing = _root.Q("defence-time");
+            _cue = _root.Q<Label>("defence-label");
+            _vitals = _root.Q("vitals");
+            _health = _root.Q("health");
+            _stamina = _root.Q("stamina");
+            _healthFill = _root.Q("health-fill");
+            _staminaFill = _root.Q("stamina-fill");
             _objectiveBox = _root.Q("objective-box");
+            _objectiveTrack = _root.Q("objective-track");
+            _objectiveFill = _root.Q("objective-fill");
             _objective = _root.Q<Label>("objective");
             _note = _root.Q<Label>("note");
             _marker = _root.Q("marker");
+            _bearing = _root.Q("bearing");
+            _metres = _root.Q<Label>("metres");
+            _lastMetres = -1;
             _prompt = _root.Q("prompt");
             _promptKey = _root.Q<Label>("prompt-key");
             _promptText = _root.Q<Label>("prompt-text");
@@ -70,6 +96,8 @@ namespace Wolf.UI
 
         void OnDisable()
         {
+            if(listening)listening.Hit-=OnBlow;
+            listening=null;
             _noteSub?.Dispose();
             _savedSub?.Dispose();
             _fadeSub?.Dispose();
@@ -93,15 +121,36 @@ namespace Wolf.UI
             Show(_saved, _savedLeft > 0f); // a save is worth knowing about even in a cutscene
 
             bool playing = Services.TryGet(out GameModeService modes) && !modes.Has(GameMode.Loading)
-                && (modes.Current == GameMode.Explore || modes.Current == GameMode.Stealth);
+                && (modes.Current == GameMode.Explore || modes.Current == GameMode.Stealth || modes.Current == GameMode.Combat || modes.Current == GameMode.ShieldWall);
+            Vitals(playing);
+            Defence(playing);
             var cam = Camera.main;
             var live = playing && Director != null ? Director.Current : null;
             if (playing) _noteLeft -= dt; // a note raised as the beat ends waits out the caption that follows
 
-            if (live != null) Set(_objective, live.Objective);
+            float progress=0;
+            if(live!=null)
+            {
+                string text=live.Objective;
+                progress=live.Progress;
+                if(live.Play is HideAndRun run && run.Running && run.InPocket)
+                {
+                    progress=run.CoverProgress;
+                    text=progress<1 ? "Stay hidden until the raiders pass." : "They’ve passed. Run for the hall!";
+                }
+                Set(_objective,text);
+            }
             Show(_objective, live != null);
+            Show(_objectiveTrack, progress>0);
+            if (progress>0 && _objectiveFill!=null) Fill(_objectiveFill,progress,1);
             Show(_objectiveBox, (live != null && !string.IsNullOrEmpty(live.Objective)) || (playing && _noteLeft > 0f));
-            Show(_note, playing && _noteLeft > 0f);
+            var watch=playing && Services.TryGet(out StealthDirector s) && s.Running ? s : null;
+            string hint=live?.Hint;
+            if(watch && watch.ShowsMeter && !watch.CarryingBack)
+                hint=watch.InSight?"In view • Break the line of sight":watch.Audible?"Footsteps heard • Slow down":
+                    watch.Hidden?"Hidden in cover":watch.Peak>0?"Out of sight • Wait for the search to pass":"Unseen";
+            if(_noteLeft<=0 && !string.IsNullOrEmpty(hint))Set(_note,hint);
+            Show(_note, playing && (_noteLeft > 0f || !string.IsNullOrEmpty(hint)));
 
             var focus = playing && Interaction != null ? Interaction.Focus : null;
             bool prompt = focus != null && cam != null && Place(_prompt, focus.PromptPoint, cam, false);
@@ -113,14 +162,106 @@ namespace Wolf.UI
             }
 
             var target = live != null && Director != null ? Director.MarkerPoint : null;
-            bool marker = target.HasValue && cam != null && focus == null
-                && (Interaction == null || (target.Value - Interaction.transform.position).sqrMagnitude > MarkerNear * MarkerNear)
+            bool marker = target.HasValue && cam != null && !prompt
+                && (live.Goal == BeatGoal.FindAll || !Director.Player || (target.Value - Director.Player.position).sqrMagnitude > MarkerNear * MarkerNear)
                 && Place(_marker, target.Value + Vector3.up * 0.4f, cam, true);
             Show(_marker, marker);
 
             _fadeAt = Mathf.MoveTowards(_fadeAt, _fadeTo, _fadeRate * dt);
             if (_fade != null) _fade.style.opacity = _fadeAt; // animated, so a runtime style
-            Stealth(playing && Services.TryGet(out StealthDirector s) && s.Running ? s : null, cam);
+            Stealth(watch,cam);
+            UpdateGuide(playing,cam,focus,target);
+        }
+
+        void Defence(bool playing)
+        {
+            if (_defence == null) return;
+            string message = null, action = null;
+            float time = 0;
+            if (playing && _fighter && !_fighter.IsDead && _fighter.CanAct)
+            {
+                if (_fighter.CanCounter || _fighter.RiposteOpen)
+                {
+                    action = "Attack";
+                    message = _fighter.CanCounter ? "PARRY & STRIKE" : "RIPOSTE";
+                    time = _fighter.CanCounter ? _fighter.CounterShare : _fighter.RiposteLeft / CombatTables.RiposteSeconds;
+                }
+                else if (Services.TryGet(out CombatRoster roster))
+                {
+                    float soonest = float.MaxValue;
+                    foreach (var foe in roster.All)
+                    {
+                        if (!foe || !foe.IsHostileTo(_fighter) || foe.TimeToActive<=0 || foe.TimeToActive>=soonest) continue;
+                        var attack = foe.CurrentAttack;
+                        if (!attack || (foe.AimAt && foe.AimAt!=_tracked)) continue;
+                        var incoming = foe.transform.position-_tracked.position;
+                        if (incoming.magnitude>attack.Reach+1.1f) continue;
+                        soonest = foe.TimeToActive;
+                        bool evade = attack.Unblockable || attack.Kind==AttackKind.Bash || _fighter.ShieldHooked ||
+                            (!_fighter.ShieldUp && !CombatTables.Weapon(_fighter.Weapon).TwoHanded) ||
+                            Vector3.Angle(_tracked.forward,incoming)>CombatTables.BlockArcDegrees*.5f;
+                        action = evade ? "Dodge" : "Block";
+                        time = soonest / Mathf.Max(.01f,foe.Machine.Duration);
+                        if (_fighter.Stamina.Winded && _fighter.Stamina.Current<1) { message="MOVE CLEAR"; action=null; }
+                        else if (evade) message = soonest<=.25f ? "DODGE NOW" : "GET READY TO DODGE";
+                        else
+                        {
+                            float window=CombatTables.ParryWindow(_fighter.Difficulty)*CombatTables.Weapon(_fighter.Weapon).ParryBonus;
+                            message=soonest<=window?"PARRY NOW":soonest<=.32f?"BLOCK NOW":"PREPARE TO BLOCK";
+                        }
+                    }
+                }
+            }
+            Show(_defence,message!=null);
+            bool pad=UsingPad();
+            if (message!=_lastCue || pad!=_cuePad)
+            {
+                _lastCue=message;
+                _cuePad=pad;
+                var binding = action!=null && Actions ? Actions.FindAction("Gameplay/"+action) : null;
+                string key = binding?.GetBindingDisplayString(InputBinding.MaskByGroup(pad?"Gamepad":"Keyboard&Mouse"));
+                Set(_cue,string.IsNullOrEmpty(key) ? message : key+"    "+message);
+                _defence.EnableInClassList("hud-defence--evade",action=="Dodge");
+                _defence.EnableInClassList("hud-defence--counter",action=="Attack");
+            }
+            if (message!=null) Fill(_timing,time,1);
+        }
+
+        void Vitals(bool playing)
+        {
+            if (_vitals == null) return;
+            var player = Director != null ? Director.Player : null;
+            if (player != _tracked)
+            {
+                _tracked = player;
+                _travel = player ? player.GetComponent<Wolf.Player.TraversalController>() : null;
+                _fighter = player ? player.GetComponent<Combatant>() : null;
+            }
+            var options = Services.TryGet(out SettingsService settings) ? settings.Current.Gameplay : null;
+            bool health = playing && player && (options?.ShowHealth ?? true);
+            bool stamina = playing && player && (_fighter || _travel) && (options?.ShowStamina ?? true);
+            Show(_vitals, health || stamina);
+            Show(_health, health);
+            Show(_stamina, stamina);
+            if (!health && !stamina) return;
+            _vitals.style.opacity = (options?.HudOpacity ?? 100) * .01f;
+            if (health)
+            {
+                if (_fighter) Fill(_healthFill, _fighter.Health, CombatTables.MaxHealth);
+                else
+                {
+                    var state = Services.Get<StoryService>().State;
+                    Fill(_healthFill, state.Hp, state.MaxHp);
+                }
+            }
+            if (stamina) Fill(_staminaFill, _fighter ? _fighter.Stamina.Share : _travel.SprintShare, 1);
+        }
+
+        static void Fill(VisualElement line, float current, float maximum)
+        {
+            float percent = maximum > 0 ? 100f * Mathf.Clamp01(current / maximum) : 0;
+            if (line.style.width.keyword != StyleKeyword.Undefined || line.style.width.value.value != percent)
+                line.style.width = Length.Percent(percent);
         }
 
         void Stealth(StealthDirector s, Camera cam)
@@ -176,12 +317,50 @@ namespace Wolf.UI
             Vector3 view = cam.WorldToViewportPoint(world);
             bool behind = view.z < 0f;
             if (!clamp && (behind || view.x < 0f || view.x > 1f || view.y < 0f || view.y > 1f)) return false;
-            if (behind) { view.x = 1f - view.x; view.y = 0f; } // behind: point along the bottom edge, mirrored
-            const float edge = 0.04f;
-            view.x = Mathf.Clamp(view.x, edge, 1f - edge);
-            view.y = Mathf.Clamp(view.y, edge, 1f - edge);
+            if(clamp)
+            {
+                bool outside=behind || view.x<.05f || view.x>.95f || view.y<.10f || view.y>.90f;
+                if(outside)
+                {
+                    // Viewport coordinates flip as a target crosses the camera plane.
+                    var local=cam.transform.InverseTransformPoint(world);
+                    var ray=behind?new Vector2(local.x,Mathf.Min(local.z,-.01f)):new Vector2(local.x,local.y);
+                    if(ray.sqrMagnitude<.0001f)ray=Vector2.down;
+                    var edge=new Vector2(ray.x/cam.aspect,ray.y);
+                    edge/=Mathf.Max(Mathf.Abs(edge.x)/.45f,Mathf.Abs(edge.y)/.40f);
+                    view.x=.5f+edge.x;
+                    view.y=.5f+edge.y;
+                    _bearing.style.rotate=new Rotate(45f+Mathf.Atan2(ray.x,ray.y)*Mathf.Rad2Deg);
+                }
+                else _bearing.style.rotate=new Rotate(45f);
+                _bearing.EnableInClassList("hud-bearing--edge",outside);
+                // WinterRoads already gives the remaining route length, including turns.
+                bool distance=Director.Player && !(Director.Current.Play is WinterRoads);
+                Show(_metres,distance);
+                if(distance)
+                {
+                    Vector3 delta=world-Director.Player.position;
+                    int metres=Mathf.RoundToInt(new Vector2(delta.x,delta.z).magnitude);
+                    if(metres!=_lastMetres)
+                    {
+                        _metres.text=metres+" m";
+                        _lastMetres=metres;
+                    }
+                }
+                _metres.EnableInClassList("hud-metres--below",view.y>.7f);
+            }
+            const float margin = 0.04f;
+            view.x = Mathf.Clamp(view.x, margin, 1f - margin);
+            view.y = Mathf.Clamp(view.y, margin, 1f - margin);
             Vector2 screen = new Vector2(view.x * Screen.width, (1f - view.y) * Screen.height);
             Vector2 p = RuntimePanelUtils.ScreenToPanel(panel, screen);
+            if(clamp)
+            {
+                if(p.x<_objectiveBox.worldBound.xMax+44 && p.y<_objectiveBox.worldBound.yMax+20)
+                    p.y=_objectiveBox.worldBound.yMax+20;
+                if(p.x<_vitals.worldBound.xMax+44 && p.y>_vitals.worldBound.yMin-20)
+                    p.y=_vitals.worldBound.yMin-20;
+            }
             e.style.left = p.x; // a camera-driven place, so a runtime style (tech 5.15)
             e.style.top = p.y;
             return true;

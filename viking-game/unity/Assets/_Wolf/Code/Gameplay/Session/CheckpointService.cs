@@ -29,8 +29,51 @@ namespace Wolf.Session
 
         void OnDestroy() => _sub?.Dispose();
 
+        string preview;
+        public void AddPreview(SaveGame save)
+        {
+            if(!string.IsNullOrEmpty(preview))save.Other["preview"]=preview;
+        }
+
+        void Update()
+        {
+            if(!AudioListener.pause && !SessionFlow.Loading && Services.TryGet(out StoryService story))
+                story.State.SecondsPlayed+=Time.unscaledDeltaTime;
+        }
+
+        // Keep the last clear gameplay frame so saves from a menu never show the pause panel.
+        System.Collections.IEnumerator Start()
+        {
+            if(Application.isBatchMode)yield break;
+            var end=new WaitForEndOfFrame();
+            while(true)
+            {
+                yield return end;
+                if(!AudioListener.pause && !SessionFlow.Replaying && Screen.width>0 && Screen.height>0 &&
+                    Services.Get<GameModeService>().Current==GameMode.Explore)
+                {
+                    var rt=RenderTexture.GetTemporary(Screen.width,Screen.height,0);
+                    int h=Mathf.Clamp(Mathf.RoundToInt(200f*Screen.height/Screen.width),70,200);
+                    var small=RenderTexture.GetTemporary(200,h,0);
+                    var tex=new Texture2D(200,h,TextureFormat.RGB24,false);
+                    var old=RenderTexture.active;
+                    try
+                    {
+                        ScreenCapture.CaptureScreenshotIntoRenderTexture(rt);
+                        Graphics.Blit(rt,small);
+                        RenderTexture.active=small;
+                        tex.ReadPixels(new Rect(0,0,200,h),0,0);
+                        preview=Convert.ToBase64String(tex.EncodeToJPG(78));
+                    }
+                    finally{RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);RenderTexture.ReleaseTemporary(small);Destroy(tex);}
+                    yield return new WaitForSecondsRealtime(10);
+                }
+            }
+        }
+
         void OnCheckpoint(in CheckpointReached e)
         {
+            if(SessionFlow.Replaying || SessionFlow.Visiting)return;
             string sequence = Runner != null ? Runner.CheckpointSequence ?? Runner.CurrentSequence : null;
             if (string.IsNullOrEmpty(sequence) || !Services.TryGet(out SaveService saves) || !Services.TryGet(out StoryService story)) return;
             try
@@ -47,6 +90,7 @@ namespace Wolf.Session
                 save.Resume.Sequence = sequence;
                 save.Resume.Scene = SceneManager.GetActiveScene().name;
                 if (story.State.Context.TryGetValue("difficulty", out var d)) save.Other["difficulty"] = d;
+                AddPreview(save);
                 saves.Write(save);
                 _lastId = e.Id;
                 _lastSlot = slot;

@@ -17,7 +17,16 @@ namespace Wolf.Core
         /// <summary>The accessibility camera-shake slider (0..1, tech 5.17); impulse sources scale by it.</summary>
         public float ShakeScale = 1f;
 
-        float _pending, _left;
+        float _pending, _left, _impact;
+        // Hold the accent through contact and let it settle over the next 140 ms.
+        public float Impact
+        {
+            get
+            {
+                float t = Math.Max(_impact, _pending / GlobalMax);
+                return t * t * (3f - 2f * t);
+            }
+        }
 
         public bool Stopped => _left > 0f;
         public float SecondsLeft => _left;
@@ -41,13 +50,15 @@ namespace Wolf.Core
         public void Tick(float unscaledDt)
         {
             if (_left > 0f) _left = Math.Max(0f, _left - unscaledDt);
+            if (_left <= 0f) _impact = Math.Max(0f, _impact - unscaledDt / .14f);
             if (_pending > 0f)
             {
                 if (_pending > _left) _left = _pending;
+                _impact = Math.Max(_impact, _pending / GlobalMax);
                 _pending = 0f;
             }
         }
 
-        public void Cancel() => _left = _pending = 0f;
+        public void Cancel() => _impact = _left = _pending = 0f;
     }
 }

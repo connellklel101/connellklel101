@@ -5,8 +5,8 @@ namespace Wolf.Cinematics
     {
         void ShowCaption(string text);
         void HideCaption();
-        /// <summary>0 clear, 1 black.</summary>
-        void SetFade(float black);
+        /// <summary>Shot transition, cleared when leaving the cutscene.</summary>
+        void SetFade(string fade);
         /// <summary>The hold-to-skip ring, 0..1; negative hides it.</summary>
         void SetSkipProgress(float share);
     }

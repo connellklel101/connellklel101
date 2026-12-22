@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch04_thing_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch04_thing_1
+  Sequence: dlg_ch04_thing
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Sunset. The horn for the Thing sounds three times from the old west gate, and the whole meadow rises and walks up the slope toward the Thing-field, eight thousand men with their spears on their shoulders.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: zoomOut
+    Ambient: 
+    Sfx: horn
+    Fx: smoke
+    Fade: black
+  - Caption: 'The field is ringed with hazel poles and a rope of twisted hide: the peace-bands. Inside the ring no man may draw a blade. Outside it, a man may do as he likes.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: panRight
+    Ambient: 
+    Sfx: 
+    Fx: dust
+    Fade: 
+  - Caption: At the centre stands a single grey stone, as tall as a man, older than the Romans. The speaking-stone. Every free man of the Army has the right to stand beside it, once, and be heard.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: zoomIn
+    Ambient: 
+    Sfx: drum
+    Fx: embers
+    Fade: 
+  - Caption: I hallow this Thing in the name of Thor who keeps the law, and of Tyr who gave his hand for an oath. Let no man break the peace of the bands. Let no man speak false at the stone.
+    Speaker: dane_warrior
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: embers
+    Fade: 
+  - Caption: "Ottar the Law-Speaker, who carries every law of the Danelaw in his head because none of it is written down, dips a bundle of twigs in an ox\u2019s blood and shakes it over the stone, and over the front ranks."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: drum
+    Fx: 
+    Fade: 
+  - Caption: "Then Jarl Arnbjorn climbs onto the step beside the stone, slowly, one hand on a thrall\u2019s shoulder. His arms clink with gold to the elbow. He waits until there is no sound at all on the field but the wind."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Free men of the Army. The war-arrow has gone round. You have come. Now we decide what it was for.
+    Speaker: arnbjorn
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

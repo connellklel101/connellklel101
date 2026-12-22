@@ -44,15 +44,18 @@ namespace Wolf.UI
         void BuildGraphics()
         {
             Heading("Display");
-            Pick("Display mode", "Exclusive fullscreen is the fastest; borderless switches windows quickly." + NeedsApply,
+            _output = new Label();
+            _output.AddToClassList("wolf-note");
+            _body.Add(_output);
+            Choice("Output monitor", "Select a screen, then choose Apply and Keep to use it at startup.", MonitorNames,
+                MonitorIndex, SelectMonitor);
+            Pick("Display mode", "Borderless fills the screen. Windowed lets you move and resize the game." + NeedsApply,
                 DisplayModes, () => Gx.Display, v => Gx.Display = v);
-            Choice("Monitor", "Which screen the game shows on." + NeedsApply, MonitorNames,
-                () => Gx.Monitor, i => { Gx.Monitor = i; Gx.Width = Gx.Height = 0; Gx.RefreshHz = 0f; });
             Choice("Resolution", "Desktop uses the monitor's own size." + NeedsApply, ResolutionNames, ResolutionIndex, SetResolution);
             Choice("Refresh rate", "How often the screen redraws at this resolution." + NeedsApply, RefreshNames, RefreshIndex,
-                i => Gx.RefreshHz = i == 0 ? 0f : (float)Rates()[i - 1]);
+                i => { var rates = Rates(); Gx.RefreshHz = i == 0 || i > rates.Count ? 0f : (float)rates[i - 1]; });
             OnOff("V-sync", "Waits for the screen to redraw: no tearing, a little more input delay.", () => Gx.VSync, v => Gx.VSync = v);
-            Choice("Frame-rate cap", "The most frames a second the game draws. Turn V-sync off to use a cap.", CapNames,
+            Choice("Frame-rate cap", "Turn V-sync off to use the selected frame limit.", CapNames,
                 () => Array.IndexOf(G.FrameCaps, Gx.FrameCap), i => Gx.FrameCap = G.FrameCaps[i]);
 
             Heading("Quality");
@@ -143,6 +146,15 @@ namespace Wolf.UI
             OnOff("Health", "Shows the health bar.", () => Px.ShowHealth, v => Px.ShowHealth = v);
             OnOff("Stamina", "Shows the stamina bar.", () => Px.ShowStamina, v => Px.ShowStamina = v);
             OnOff("Valour", "Shows the Valour meter.", () => Px.ShowValour, v => Px.ShowValour = v);
+            OnOff("Simple combat", "Tap attack for a light blow. Hold it to repeat. Hold guard for assisted parries.", () => Px.SimpleCombat, v => Px.SimpleCombat = v);
+            OnOff("Damage direction", "Show where a blow came from.", () => Px.DamageDirection, v => Px.DamageDirection = v);
+            OnOff("Minimap", "Shows nearby paths, people and objectives.", () => Px.Minimap, v => Px.Minimap = v);
+            Range("Map size", "Width in screen pixels at 1080p.",120,260,10,()=>Px.MapSize,v=>Px.MapSize=v,v=>v.ToString());
+            Range("Map opacity", "Map background strength.",20,100,5,()=>Px.MapOpacity,v=>Px.MapOpacity=v,Percent);
+            OnOff("Highlight objects","Mark nearby interactions in view.",()=>Px.Highlights,v=>Px.Highlights=v);
+            OnOff("Fade idle HUD","Dim the HUD while travelling safely.",()=>Px.FadeHud,v=>Px.FadeHud=v);
+            OnOff("Cinematic bars","Show letterbox bars during films.",()=>Px.Letterbox,v=>Px.Letterbox=v);
+            OnOff("Speaker colours","Give each speaker a consistent subtitle colour.",()=>Px.SpeakerColours,v=>Px.SpeakerColours=v);
             OnOff("Compass", "Shows the compass ribbon.", () => Px.ShowCompass, v => Px.ShowCompass = v);
             OnOff("Button prompts", "Shows what a button does near things you can use.", () => Px.ShowPrompts, v => Px.ShowPrompts = v);
             OnOff("Notices", "Shows short notices: items found, the journal updated.", () => Px.ShowToasts, v => Px.ShowToasts = v);
@@ -167,6 +179,8 @@ namespace Wolf.UI
 
             Heading("Motion and light");
             OnOff("Reduce flicker", "Calms flickering fire, lightning and flashes.", () => Xx.ReduceFlicker, v => Xx.ReduceFlicker = v);
+            OnOff("Impact frames", "Brief contrast and colour separation on heavy blows and parries. Reduce flicker overrides this.", () => Xx.ImpactFrames, v => Xx.ImpactFrames = v);
+            OnOff("Reduce menu motion", "Skip moving menus and title drift.", () => Xx.ReduceMenuMotion, v => Xx.ReduceMenuMotion = v);
             Range("Camera shake", "How much hits and impacts shake the camera.", 0, 100, 5, () => Xx.CameraShake, v => Xx.CameraShake = v, Percent);
 
             Heading("Interface");
@@ -188,27 +202,66 @@ namespace Wolf.UI
 
         // ---- display lists (Screen.resolutions is the current monitor's: a new monitor's modes show once applied) ----
 
-        static string[] CapNames()
+        string[] CapNames()
         {
             var n = new string[G.FrameCaps.Length];
             for (int i = 0; i < n.Length; i++) n[i] = G.FrameCaps[i] > 0 ? G.FrameCaps[i].ToString() : "Unlimited";
+            if (Gx.VSync) n[Array.IndexOf(G.FrameCaps, Gx.FrameCap)] += " (V-sync overrides)";
             return n;
         }
 
-        static string[] MonitorNames()
+        Label _output;
+        readonly List<DisplayInfo> _displays = new List<DisplayInfo>();
+
+        int MonitorIndex() => SettingsApplier.MonitorIndex(Gx,_displays);
+
+        string[] MonitorNames()
         {
-            var displays = new List<DisplayInfo>();
-            Screen.GetDisplayLayout(displays);
-            if (displays.Count == 0) return new[] { "Main" };
-            var n = new string[displays.Count];
-            for (int i = 0; i < n.Length; i++) n[i] = (i + 1) + ": " + displays[i].name;
-            return n;
+            if (_displays.Count == 0) return new[] { "Current screen" };
+            var names = new string[_displays.Count];
+            for (int i=0; i<names.Length; i++)
+            {
+                var d = _displays[i];
+                names[i] = $"{i+1}   {d.name}   {d.width} x {d.height}";
+            }
+            return names;
         }
 
-        static ScreenSize Desktop() => new ScreenSize(Screen.mainWindowDisplayInfo.width, Screen.mainWindowDisplayInfo.height);
+        void SelectMonitor(int i)
+        {
+            if (i < 0 || i >= _displays.Count) return;
+            Gx.Monitor = i;
+            Gx.MonitorName = _displays[i].name;
+            Gx.Width = Gx.Height = 0;
+            Gx.RefreshHz = 0;
+        }
+
+        DisplayInfo TargetScreen()
+        {
+            int i = MonitorIndex();
+            return i < 0 ? Screen.mainWindowDisplayInfo : _displays[i];
+        }
+
+        ScreenSize Desktop()
+        {
+            var display = TargetScreen();
+            return new ScreenSize(display.width,display.height);
+        }
+
+        void RefreshOutput()
+        {
+            var d = TargetScreen();
+            int w = Gx.Width > 0 ? Gx.Width : d.width;
+            int h = Gx.Height > 0 ? Gx.Height : d.height;
+            string state = DisplayPending() ? "Apply to preview" : "Saved";
+            if (MonitorIndex()<0) state = "Saved screen unavailable";
+            _output.text = $"{state}    •    {d.name}    {d.width} x {d.height} at {d.refreshRate.value:0.##} Hz" +
+                $"    •    3D render   {Mathf.RoundToInt(w * Gx.RenderScale / 100f)} x {Mathf.RoundToInt(h * Gx.RenderScale / 100f)}";
+        }
 
         List<ScreenSize> Sizes()
         {
+            if (!TargetScreen().Equals(Screen.mainWindowDisplayInfo)) return new List<ScreenSize>();
             var modes = new List<ScreenSize>();
             foreach (var r in Screen.resolutions) modes.Add(new ScreenSize(r.width, r.height));
             return SettingsRules.Resolutions(modes, new ScreenSize(Gx.Width, Gx.Height));
@@ -227,7 +280,9 @@ namespace Wolf.UI
 
         void SetResolution(int i)
         {
-            var size = i == 0 ? default : Sizes()[i - 1];
+            var sizes = Sizes();
+            if (i > sizes.Count) return;
+            var size = i == 0 ? default : sizes[i - 1];
             Gx.Width = size.Width;
             Gx.Height = size.Height;
             if (RefreshIndex() == 0) Gx.RefreshHz = 0f; // that rate isn't offered at the new size
@@ -236,6 +291,7 @@ namespace Wolf.UI
         List<double> Rates()
         {
             var size = Gx.Width > 0 ? new ScreenSize(Gx.Width, Gx.Height) : Desktop();
+            if (!TargetScreen().Equals(Screen.mainWindowDisplayInfo)) return new List<double>();
             var modes = new List<(ScreenSize, double)>();
             foreach (var r in Screen.resolutions) modes.Add((new ScreenSize(r.width, r.height), r.refreshRateRatio.value));
             return SettingsRules.RefreshRates(modes, size);
@@ -245,7 +301,7 @@ namespace Wolf.UI
         {
             var rates = Rates();
             var n = new string[rates.Count + 1];
-            n[0] = "Highest";
+            n[0] = TargetScreen().Equals(Screen.mainWindowDisplayInfo) ? "Highest" : "Apply monitor first";
             for (int i = 0; i < rates.Count; i++) n[i + 1] = rates[i].ToString("0.##") + " Hz";
             return n;
         }
@@ -385,7 +441,7 @@ namespace Wolf.UI
             {
                 var n = names();
                 int i = get();
-                value.text = i >= 0 && i < n.Length ? n[i] : "";
+                value.text = i >= 0 && i < n.Length ? n[i] : "Unavailable";
             };
             prev.RegisterCallback<ClickEvent>(e => { e.StopPropagation(); row.Step(-1); });
             next.RegisterCallback<ClickEvent>(e => { e.StopPropagation(); row.Step(1); });

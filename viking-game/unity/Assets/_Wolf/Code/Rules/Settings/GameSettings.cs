@@ -35,6 +35,7 @@ namespace Wolf.Settings
         {
             public DisplayMode Display = DisplayMode.BorderlessFullscreen;
             public int Monitor;
+            public string MonitorName = "";
             public int Width, Height;          // 0 = the monitor's current size
             public float RefreshHz;            // 0 = the highest the size offers
             public bool VSync = true;
@@ -94,6 +95,8 @@ namespace Wolf.Settings
             public Signposting Signposting = Signposting.Standard;
             public bool Tutorials = true;
             public bool ShowHealth = true, ShowStamina = true, ShowValour = true, ShowCompass = true, ShowPrompts = true, ShowToasts = true;
+            public bool Minimap = true, Highlights = true, SimpleCombat, FadeHud = true, Letterbox, SpeakerColours = true, DamageDirection = true;
+            public int MapSize = 170, MapOpacity = 82;
             public int HudOpacity = 100;       // 20-100
         }
 
@@ -110,7 +113,8 @@ namespace Wolf.Settings
             public int SubtitleBackground = 60;
             public bool DyslexiaFont;
             public ColourBlind ColourBlind = ColourBlind.Off;
-            public bool HighContrastPrompts, ReduceFlicker;
+            public bool HighContrastPrompts, ReduceFlicker, ReduceMenuMotion;
+            public bool ImpactFrames = true;
             public int CameraShake = 100;
             public int UiScale = 100;          // 80-120
         }
@@ -184,6 +188,8 @@ namespace Wolf.Settings
             p.MouseSensX = Range(p.MouseSensX, 0.1f, 5f, 1f); p.MouseSensY = Range(p.MouseSensY, 0.1f, 5f, 1f);
             p.StickSensX = Range(p.StickSensX, 0.1f, 5f, 1f); p.StickSensY = Range(p.StickSensY, 0.1f, 5f, 1f);
             p.VibrationStrength = Range(p.VibrationStrength, 0, 100);
+            p.MapSize = Range(p.MapSize,120,260);
+            p.MapOpacity = Range(p.MapOpacity,20,100);
             p.HudOpacity = Range(p.HudOpacity, 20, 100);
 
             Controls.Bindings ??= "";

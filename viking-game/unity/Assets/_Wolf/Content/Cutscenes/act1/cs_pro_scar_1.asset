@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: 'You lunge for it. Not the hilt: the blade, where it shows bright above the scabbard''s mouth.'
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_hall_feast
     Camera: zoomIn
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: embers
     Fade: 
   - Caption: The edge opens your palm like a letter. For a moment there is no pain at all. Then there is a great deal of it.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: 
     Fade: red
   - Caption: Blood runs down your wrist. You gasp. You do not cry. You will not cry, not in front of Cenwulf, not in your father's hall.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Christ's bones, boy! Give it here. Give it *here*.
+    Speaker: cenwulf
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

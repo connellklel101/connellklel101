@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: Northumbria. Deep winter, in the Year of Our Lord 882, though nobody on this steading counts the years that way.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: steading_winter
     Camera: drift
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: snow
     Fade: in
   - Caption: Fifteen winters since Haldwick burned. The Danes no longer raid this country. They plough it, and marry into it, and argue about its boundary-stones like any Saxon.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: steading_winter
     Camera: panRight
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: Six miles off, the smoke of Jorvik hangs over the river, a Danish city now, with a Danish king who answers to the Great Army.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: army_march
     Camera: panLeft
     Ambient: wind
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: Here, in the fields beside the frozen river, Jarl Sigtrygg the Grey has built a hall that fifty men can feast in, with three longships drawn up beside it under turf for the winter.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: steading_winter
     Camera: zoomIn
     Ambient: 
@@ -47,6 +55,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: Tonight is Yule. Thralls drag the great log across the snow on ropes. The god-posts by the door have been painted fresh, red and white. Every fire on the steading is lit.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: steading_winter
     Camera: drift
     Ambient: 
@@ -54,6 +64,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: Out of the white woods to the north, a rider comes home at a slow walk with a stag across the saddle-bow.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: forest_winter_hunt
     Camera: panRight
     Ambient: 
@@ -61,6 +73,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: Ulfr Sigtryggsson. Twenty-three winters. Mail under a wolf-pelt mantle, dark-blond hair tied back, frost in his short beard.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -68,6 +82,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Eleven shield-walls. One Pictish chief. One white scar across the palm of his right hand, older than all of them.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -75,6 +91,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: From the hall door a horn blows for the feast. Light spills across the snow like spilled mead.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: steading_winter
     Camera: zoomIn
     Ambient: 
@@ -82,6 +100,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: Born Aldric of Haldwick. Raised Ulfr of the Danes. Tonight, he is only late for supper.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

@@ -42,6 +42,7 @@ namespace Wolf.Player
         public bool KickPressed => _kick != null && _kick.WasPressedThisFrame();
         public bool LockOnPressed => Edge(_lockOn, LockOn);
         public Vector2 SwitchTarget => _switch != null ? _switch.ReadValue<Vector2>() : Vector2.zero;
+        public bool InteractHeld => _interact != null && _interact.IsPressed();
         public bool InteractPressed => _interact != null && _interact.WasPressedThisFrame();
 
         /// <summary>Bots and PlayMode tests drive the player through this instead of devices.</summary>
@@ -79,7 +80,7 @@ namespace Wolf.Player
         /// <summary>The game mode decides the input map (tech 3.6): the body is the player's only in these modes.</summary>
         void Apply(GameMode mode)
         {
-            bool on = mode == GameMode.Explore || mode == GameMode.Combat || mode == GameMode.Stealth;
+            bool on = mode == GameMode.Explore || mode == GameMode.Combat || mode == GameMode.Stealth || mode == GameMode.ShieldWall;
             if (on) _map.Enable();
             else { _map.Disable(); _blockOn = _sprintOn = false; }
         }

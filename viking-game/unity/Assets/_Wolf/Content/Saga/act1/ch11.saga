@@ -1,0 +1,355 @@
+=== dlg_ch10_wounded
+checkpoint bank_wounded
+{ quest last_punt active "The Last Punt • Find dry linen for the wounded." }
+beat ch11_blanket type=E minutes=1 systems=traversal
+beornoth(lang=english): Three men left to move. Two can walk. This one has lost too much blood for the cold. #ln:ch11_0001
+beat ch11_linen type=E minutes=1 systems=traversal
+player(lang=english): Sailcloth. Dry inside the folds. Enough for a sling or a windbreak. #ln:ch11_0002
+beat ch11_return type=E minutes=1 systems=traversal
+choice "The last strip of dry cloth.":
+    -> "Bind his shoulder. I’ll carry him." #ln:ch11_0003
+        { set bank_sling; folk +3 }
+        beornoth(lang=english): Put his good arm round your neck. That’s it. He can curse us both when he wakes. #ln:ch11_0004
+    -> "Rig a shelter over the boat." #ln:ch11_0005
+        { set bank_shelter; crown +2 }
+        beornoth(lang=english): Keep the wind off all three. I’ll hold the dressing myself. #ln:ch11_0006
+{ set bank_wounded_done; xp +15; quest last_punt done "The wounded reached the last punt." }
+goto dlg_ch10_bank
+
+=== dlg_ch10_roll
+checkpoint bank_names
+{ quest bank_roll active "The Missing Oar • Match the tally to the men on the jetty." }
+beat ch11_roll type=E minutes=1 systems=traversal
+wynstan(lang=english): Twelve men on my list. Eleven oars at the landing. If I leave one behind his mother will read the name in my hand. #ln:ch11_0007
+beat ch11_find type=E minutes=1 systems=traversal
+saebald(lang=english): The twelfth was a Dane. He took his oar to lever a child out of a cart. I gave him my seat. #ln:ch11_0008
+beat ch11_report type=E minutes=1 systems=traversal
+choice "What belongs in the register?":
+    -> "Write his name beside the child’s." #ln:ch11_0009
+        { set bank_named; kin +3 }
+        wynstan(lang=english): Ketil and little Wulf. I shall leave room for the rest of their lives. #ln:ch11_0010
+    -> "Write that all twelve reached the boats." #ln:ch11_0011
+        { oath +1 }
+        wynstan(lang=english): A short line. For once, a good one. #ln:ch11_0012
+{ set bank_roll_done; xp +15; quest bank_roll done "All twelve were accounted for." }
+goto dlg_ch10_bank
+
+=== dlg_ch11_punt
+checkpoint fen_flight
+chapter ch11 "The Fen Kingdom" place=fens year=884
+{ quest fen_kingdom active "The Fen Kingdom • Reach Hartsey with the survivors." }
+cutscene cs_ch11_reeds
+if bank_sling:
+    beornoth(lang=english): Your man woke up. Called me a fat ox. A fair sign. #ln:ch11_0013
+elif bank_shelter:
+    beornoth(lang=english): The sail held through the night. Even the youngest one slept. #ln:ch11_0014
+if a2_saved_leofrun:
+    leofrun(lang=english): The horse in the ice. It still has a saddle. #ln:ch11_0015
+elif a2_saved_king:
+    eadric(lang=english): Three counties used to answer when I called. Now I can hear the man behind me breathing. #ln:ch11_0016
+else:
+    wynstan(lang=english): Push against the mud, not the ice. It takes a man longer to drown in his mail than you’d think. #ln:ch11_0017
+encounter minigame ch11_punt:
+    win:
+        { set fen_punt_done }
+beornoth(lang=english): Ottersey families. Saxons and Danes together. Hrolf burnt them out. The king says no more mouths in the fen. #ln:ch11_0018
+if bank_named:
+    beornoth(lang=english): That’s Ketil in the first boat. He still has the little lad. #ln:ch11_0019
+choice "Three punts wait among the reeds.":
+    -> "Hide them at Sedgeholt. I’ll answer to Eadric." #ln:ch11_0020
+        { set a3_refugees_hidden; crown -20; folk +10 }
+        player(lang=english): Break the ice behind them. Leave no straight wake. #ln:ch11_0021
+    -> "Turn them back." #ln:ch11_0022
+        { set a3_refugees_turned_away; folk -5 }
+        wynstan(lang=english): Don’t look away. It’s the least we owe them. #ln:ch11_0023
+encounter minigame ch11_landing:
+    win:
+        { set fen_landing_done }
+goto dlg_ch11_council
+
+=== dlg_ch11_council
+checkpoint fen_council
+cutscene cs_ch11_hartsey
+beat ch11_council type=E minutes=1 systems=traversal
+eadric(lang=english): Here is my kingdom. A fowler’s hut, a broken anvil and a church without a bell. #ln:ch11_0024
+if a3_refugees_hidden:
+    mildgyth(lang=english): You hid my cousins from your own king. Sit down. You can have my place. #ln:ch11_0025
+else:
+    mildgyth(lang=english): My cousins were in those boats. Don’t ask me to smile at you. #ln:ch11_0026
+aethelhard(lang=english): Can we hold a road across the marsh? #ln:ch11_0027
+mildgyth(lang=english): If you can tell a road from a river. He can’t. #ln:ch11_0028
+choice "How do we fight this winter?":
+    -> "Like the fen folk. Learn the water before we fight." #ln:ch11_0029
+        { set a3_war_way = "fen"; folk +5 }
+        mildgyth(lang=english): Start by taking those boots off. I can hear the nails from here. #ln:ch11_0030
+    -> "Like Danes. Raid their stores and keep moving." #ln:ch11_0031
+        { set a3_war_way = "raid"; name -1; army +2 }
+        beornoth(lang=english): Light packs. A torch and a blade apiece. #ln:ch11_0032
+    -> "Like Saxons. Raise a burh and drill the levy." #ln:ch11_0033
+        { set a3_war_way = "burh"; name +1; crown +5 }
+        eadric(lang=english): Cut stakes from the alder beds. I’ll take a watch myself. #ln:ch11_0034
+beat ch11_face type=E minutes=1 systems=traversal
+if a2_saved_leofrun:
+    leofrun(lang=english): I know what he did at Cyneburh. Tell me what he did at home. #ln:ch11_0035
+    choice "Tell her about Osric?":
+        -> "He opened Haldwick for silver. He did it again." #ln:ch11_0036
+            if ( bond.leofrun >= 3 || sq_letters_told_truth ):
+                { set a3_told_leofrun_truth; bond.leofrun +1 }
+                leofrun(lang=english): I kept the purse he gave me. I think it’s time I gave it back. #ln:ch11_0037
+            else:
+                { set a3_told_leofrun_disbelieved; bond.leofrun -1 }
+                leofrun(lang=english): You were a child. I need more than a child’s memory. #ln:ch11_0038
+        -> "When we’re warm, I’ll tell you everything." #ln:ch11_0039
+            { set a3_truth_delayed }
+        -> "He saved his own skin." #ln:ch11_0040
+            { bond.leofrun -1 }
+elif ( cenwulf_freed || cenwulf_bought ):
+    cenwulf_old(lang=english): I came back for a change of horse. The north road is full of men carrying Osric’s silver. #ln:ch11_0041
+elif ch5_spared_scout:
+    cuthwine(lang=english): The man you spared at Ashby has found you a bed. It leaks at one end. #ln:ch11_0042
+elif sq_hostages_protected:
+    tosti(lang=norse): Bersi and I patched the red punt. She still leaks, but much more slowly. #ln:ch11_0043
+else:
+    wynstan(lang=english): You can’t keep the names dry in this place. I’ve started sewing them into my sleeves. #ln:ch11_0044
+goto dlg_ch11_skates
+
+=== dlg_ch11_skates
+checkpoint fen_skates
+mildgyth(lang=english): Follow the willow stakes to the ice. Keep your pole low when the heron rises. #ln:ch11_0045
+encounter minigame ch11_lode_punt:
+    win:
+        { set fen_lode_punt_done }
+mildgyth(lang=english): Horse shin bones. Tie them under your feet. Blue ice sings before it breaks. Follow the pale reeds. #ln:ch11_0046
+encounter minigame ch11_skates:
+    win:
+        { set fen_skates_done }
+beat ch11_store type=E minutes=1 systems=traversal
+mildgyth(lang=english): Hogni Salt-Eye. Eight men behind him. If they take the winter stores there’s nothing left for the children. #ln:ch11_0047
+choice "Set two traps at the eel house.":
+    -> "Cut the ice and set a snare." #ln:ch11_0048
+        { set fen_cut; set fen_snare }
+    -> "Cut the ice and light a decoy fire." #ln:ch11_0049
+        { set fen_cut; set fen_decoy }
+    -> "Set the snare and light a decoy fire." #ln:ch11_0050
+        { set fen_snare; set fen_decoy }
+encounter minigame ch11_traps:
+    win:
+        { set fen_traps_done }
+goto dlg_ch11_foragers
+
+=== dlg_ch11_foragers
+checkpoint fen_ambush
+encounter combat enc_ch11_ice:
+    win:
+        mildgyth(lang=english): More at the fish racks. Keep them away from the roof! #ln:ch11_0051
+encounter combat enc_ch11_stores:
+    win:
+        hogni(lang=norse): Enough. We came for eels. Look in my purse if you think Hrolf feeds us. #ln:ch11_0052
+player(lang=norse): New pennies. My uncle’s boar. Who put those in your hand? #ln:ch11_0053
+hogni(lang=norse): Same man who paid us to stand still at Ashby. #ln:ch11_0054
+choice "The survivors lay down their weapons.":
+    -> "Go home. Tell Hrolf the fens bite." #ln:ch11_0055
+        { set a3_foragers_fate = "spared"; folk +2; army -2 }
+    -> "Keep Hogni for questioning." #ln:ch11_0056
+        { set a3_foragers_fate = "kept"; crown +3 }
+    -> "Give no quarter." #ln:ch11_0057
+        { set a3_foragers_fate = "killed"; army +3; folk -3 }
+goto dlg_ch11_eels
+
+=== dlg_ch11_eels
+checkpoint fen_eels
+{ quest fen_kingdom active "Supply Hartsey with eels, iron and boats." }
+mildgyth(lang=english): A spring under the ice will steam. Cut just outside the plume. Set the mouths of the baskets upstream. #ln:ch11_0058
+encounter minigame ch11_eels:
+    win:
+        { set fen_eels_done }
+choice "Who will pay for the eel rights?":
+    -> "Promise freedom from the levy." #ln:ch11_0059
+        { set a3_eel_payment = "promise"; folk +10; crown -5 }
+    -> "Pay twenty silver." requires silver >= 20 "Needs 20 silver" #ln:ch11_0060
+        { silver -20; set a3_eel_payment = "silver"; folk +5 }
+    -> "Seize the catch for Eadric." #ln:ch11_0061
+        { set a3_eel_payment = "seized"; crown +5 }
+        if crown >= 15:
+            { folk -10 }
+        else:
+            { folk -15 }
+goto dlg_ch11_mere
+
+=== dlg_ch11_mere
+checkpoint fen_mere
+cudda(lang=english): First to the watch-willow gets the first hot eel. Stay in my tracks! #ln:ch11_0062
+encounter minigame ch11_mere:
+    win:
+        { set fen_mere_done }
+beat ch11_willow type=E minutes=1 systems=traversal
+cutscene cs_ch11_willow
+player(lang=english): Smoke on the northern bank. A line of sledges, and something black beneath the ice. #ln:ch11_0063
+mildgyth(lang=english): The autumn wain. Sound the ice. Tie the rope to the tripod before we lift. #ln:ch11_0064
+encounter minigame ch11_wain:
+    win:
+        { set fen_wain_done }
+beat ch11_bell type=E minutes=1 systems=traversal
+wynstan(lang=english): St Botwine’s bell. The children at Sedgeholt used to count the hours by it. #ln:ch11_0065
+choice "Ecgbald needs metal.":
+    -> "Return the bell. Forge spears." #ln:ch11_0066
+        { set a3_bell_returned; set a3_forge = "spears"; church +10; folk +3 }
+    -> "Return the bell. Forge axes." #ln:ch11_0067
+        { set a3_bell_returned; set a3_forge = "axes"; church +10; folk +3 }
+    -> "Melt it all. Make both." #ln:ch11_0068
+        { set a3_bell_melted; set a3_forge = "both"; church -10; army +2 }
+goto dlg_ch11_boats
+
+=== dlg_ch11_boats
+checkpoint fen_boats
+beat ch11_lode type=E minutes=1 systems=traversal
+mildgyth(lang=english): Twelve punts. Two barges. A punt can take a narrow cut. The barges need two lanes touching all the way out. #ln:ch11_0069
+encounter minigame ch11_channel:
+    win:
+        { set fen_channel_done }
+choice "The owners wait on the bank.":
+    -> "Borrow them on my oath. Every boat comes back." #ln:ch11_0070
+        { set a3_boats_how = "oath"; folk +10 }
+    -> "Pay forty silver." requires silver >= 40 "Needs 40 silver" #ln:ch11_0071
+        { silver -40; set a3_boats_how = "paid"; folk +5 }
+    -> "Take them by royal order." #ln:ch11_0072
+        { set a3_boats_how = "seized"; crown +5 }
+        if crown >= 15:
+            { folk -10 }
+        else:
+            { folk -15 }
+if folk >= 40:
+    goto dlg_ch11_scouts
+if folk <= -40:
+    goto dlg_ch11_raid
+goto dlg_ch11_informer
+
+=== dlg_ch11_scouts
+checkpoint fen_scouts
+{ set a3_fen_scouts }
+mildgyth(lang=english): Every landing owes you a favour. Tonight you can spend them all. Hrolf has a road of woven hurdles across Gull Reach. #ln:ch11_0073
+if sq_hostages_ignored:
+    bersi(lang=norse): I lit one lamp for them. Just one. They said they’d take me home. #ln:ch11_0074
+    choice "Bersi gave away the fires.":
+        -> "Send him back." #ln:ch11_0075
+            { set a3_bersi_fate = "sent_back"; kin +2 }
+        -> "Put him under guard." #ln:ch11_0076
+            { set a3_bersi_fate = "guarded" }
+        -> "Have him flogged." #ln:ch11_0077
+            { set a3_bersi_fate = "flogged"; army -5; church -3 }
+beat ch11_road type=E minutes=1 systems=traversal
+encounter combat enc_ch11_hurdles:
+    win:
+        cudda(lang=english): The wind’s turned. Light the far end first! #ln:ch11_0078
+encounter minigame ch11_torches:
+    win:
+        { set fen_torches_done }
+cutscene cs_ch11_hurdle_fire
+goto dlg_ch11_truce
+
+=== dlg_ch11_informer
+checkpoint fen_tally
+if sq_hostages_ignored:
+    { set a3_informer = "bersi" }
+else:
+    { set a3_informer = "beonna" }
+mildgyth(lang=english): Someone counts our fires and tells the Danes. Three people took the night ferry. Find out who came back dry. #ln:ch11_0079
+beat ch11_tracks type=E minutes=1 systems=traversal
+wilburh(lang=english): I hauled Ceolwine out when he slipped. Follow the mud. Two sets of boots, all the way to my door. #ln:ch11_0080
+beat ch11_purse type=E minutes=1 systems=traversal
+player(lang=english): A new penny under the scale and a blue thread caught in the hinge. #ln:ch11_0081
+beat ch11_watch type=E minutes=1 systems=traversal
+if sq_hostages_ignored:
+    ceolwine(lang=english): The boy Bersi wanted a needle for his blue cuff. His boots were dry as tinder. #ln:ch11_0082
+else:
+    ceolwine(lang=english): Beonna took a blue coat from the peg before the crossing. It was the only dry thing left. #ln:ch11_0083
+choice "Who sold the watch?":
+    -> "Wilburh." #ln:ch11_0084
+        { set a3_wrong_accused = "wilburh"; folk -10 }
+        goto dlg_ch11_raid
+    -> "Ceolwine." #ln:ch11_0085
+        { set a3_wrong_accused = "ceolwine"; folk -10 }
+        goto dlg_ch11_raid
+    -> "Bersi." if sq_hostages_ignored #ln:ch11_0086
+        { set a3_informer_caught }
+    -> "Beonna." if !sq_hostages_ignored #ln:ch11_0087
+        { set a3_informer_caught }
+{ folk +5 }
+cutscene cs_ch11_informer
+choice "What becomes of the informer?":
+    -> "Let Mildgyth judge." #ln:ch11_0088
+        { set a3_informer_fate = "mildgyth"; folk +5 }
+        mildgyth(lang=english): A loaf, a pole and the east bank. Come back and you get none of the three. #ln:ch11_0089
+    -> "Take the informer to Eadric." #ln:ch11_0090
+        { set a3_informer_fate = "king"; crown +5 }
+    -> "Death on the ice." #ln:ch11_0091
+        { set a3_informer_fate = "killed"; folk -5 }
+        if sq_hostages_ignored:
+            { kin -5 }
+        else:
+            { army +2 }
+goto dlg_ch11_truce
+
+=== dlg_ch11_raid
+checkpoint fen_betrayal
+{ set a3_camp_betrayed }
+cutscene cs_ch11_night_raid
+if a3_wrong_accused:
+    mildgyth(lang=english): While you questioned the wrong person somebody lit a lantern on the bank. #ln:ch11_0092
+else:
+    mildgyth(lang=english): People remember who took their food. No one came to warn you. #ln:ch11_0093
+encounter combat enc_ch11_raid:
+    win:
+        beornoth(lang=english): We held the causeway. Two boats lost and the rest full of holes. #ln:ch11_0094
+goto dlg_ch11_truce
+
+=== dlg_ch11_truce
+checkpoint fen_truce
+beat ch11_truce type=E minutes=1 systems=traversal
+eadric(lang=english): My scouts say a northern fleet rides at anchor. You want me to let you talk to the men who burned my hall? #ln:ch11_0095
+choice "Ask for a truce.":
+    -> "Twenty ships. I want to know which way they’ll turn." #ln:ch11_0096
+        { set a3_count_ships }
+    -> "I’ve waited sixteen years for an answer." #ln:ch11_0097
+        { set a3_demand_answer }
+    -> "I need to know." #ln:ch11_0098
+        { set a3_need_to_know }
+if sq_hostages_protected:
+    { set a3_truce_messenger = "tosti" }
+    tosti(lang=norse): Give me a white arrow. I know the men on the first ship. #ln:ch11_0099
+elif a3_foragers_fate == "spared":
+    { set a3_truce_messenger = "forager" }
+    mildgyth(lang=english): One of the men you let go has come back. He’ll carry it. #ln:ch11_0100
+elif a3_foragers_fate == "kept":
+    { set a3_truce_messenger = "hogni" }
+    hogni(lang=norse): Cut the rope. I’ll take your arrow and bring back their word. #ln:ch11_0101
+else:
+    { set a3_truce_messenger = "fenwoman" }
+    mildgyth(lang=english): My aunt knows the channel. She’ll take it after dark. #ln:ch11_0102
+eadric(lang=english): One arrow. No promises in my name. If they send it back broken, come home. #ln:ch11_0103
+{ set a3_truce_requested; set ch11_complete; xp +100; quest fen_kingdom done "Hartsey stands. A white arrow has gone north to ask for a truce." }
+goto dlg_ch11_camp
+
+=== dlg_ch11_camp
+checkpoint fen_camp
+beat ch11_roam type=E minutes=1 systems=traversal
+choice "Hartsey • Candlemas Eve":
+    -> "Visit the peat fire." #ln:ch11_0104
+        beat ch11_fire type=E minutes=1 systems=traversal
+        if a3_fen_scouts:
+            cudda(lang=english): You can still see the sparks from Gull Reach. Tomorrow they’ll need boats. #ln:ch11_0105
+        elif a3_camp_betrayed:
+            beornoth(lang=english): I’ve moved the watch. The new men go in pairs. #ln:ch11_0106
+        else:
+            mildgyth(lang=english): We left a false count by the ferry. Let them wonder where the other fires went. #ln:ch11_0107
+    -> "Review the winter preparations." #ln:ch11_0108
+        beat ch11_flag type=E minutes=1 systems=traversal
+        if a3_war_way == "raid":
+            beornoth(lang=english): Every torch wrapped in oilcloth. We can be gone before the frost lifts. #ln:ch11_0109
+        elif a3_war_way == "burh":
+            beornoth(lang=english): Double stakes on the north bank. Even a good horse will turn aside. #ln:ch11_0110
+        else:
+            mildgyth(lang=english): Eel racks above the water. Dry beds below the wind. You’re learning. #ln:ch11_0111
+    -> "Keep exploring Hartsey." #ln:ch11_0112
+        goto dlg_ch11_camp
+goto dlg_ch11_camp

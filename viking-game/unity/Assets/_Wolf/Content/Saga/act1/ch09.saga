@@ -1,0 +1,427 @@
+=== dlg_ch09_jobs
+choice "The king’s seal • October to December":
+    -> "The Border Court • Thornford" if !sq_border_done #ln:ch09_0001
+        goto dlg_ch09_border
+    -> "Wulfhild’s byre • Somerset" if !a2_farm_raid_1 #ln:ch09_0002
+        goto dlg_ch09_byre
+    -> "The mill on the Parrett" if !a2_farm_raid_2 #ln:ch09_0003
+        goto dlg_ch09_mill
+    -> "The king’s private prayer" if !a2_prayer #ln:ch09_0004
+        goto dlg_ch09_prayer
+    -> "Leofrun in the herb garth" if ( a2_met_leofrun && !a2_garth ) #ln:ch09_0005
+        goto dlg_ch09_garth
+    -> "Eydis in the hostages’ house" if ( a2_eydis_captured && !a2_cell_two ) #ln:ch09_0006
+        goto dlg_ch09_cell
+    -> "Back to the court" #ln:ch09_0007
+        goto dlg_ch07_roam
+goto dlg_ch07_roam
+
+=== dlg_ch09_border
+checkpoint border_oak
+{ quest sq_border active "Hear both claims and find the bounds of Thornford." }
+eadric(lang=english): Two men want the same strip of winter wheat. Take my seal. Bring back two neighbours. #ln:ch09_0008
+beat ch09_border_oak type=E minutes=1 systems=traversal
+cutscene cs_ch09_thorn
+ceolmund(lang=english): My father sowed it the year I was born. Gunnar came with the peace and a mouth full of promises. #ln:ch09_0009
+choice "Give Ceolmund’s claim in Norse.":
+    -> "His father sowed here before the peace." #ln:ch09_0010
+        { set border_true_one }
+    -> "He wants enough seed for winter." #ln:ch09_0011
+        { set border_kind }
+    -> "He calls you a thief." #ln:ch09_0012
+        { set border_hard }
+gunnar(lang=norse): I dug the ditch. Ask him who pulled his lambs out when the river rose. The king gave me all the dry land east of the stone. #ln:ch09_0013
+choice "Translate for Ceolmund.":
+    -> "He claims the land east of the stone by the king’s gift." #ln:ch09_0014
+        { set border_true_two }
+    -> "He asks for a share for his labour." #ln:ch09_0015
+        { set border_kind }
+    -> "He says your father’s work is worth nothing." #ln:ch09_0016
+        { set border_hard }
+if border_hard:
+    ceolmund(lang=english): Best keep your men between us then. #ln:ch09_0017
+elif border_kind:
+    gunnar(lang=norse): I heard the word for share. I never said share. #ln:ch09_0018
+else:
+    wynstan(lang=english): Good. They can quarrel over their own words now. #ln:ch09_0019
+beat ch09_border_stone type=E minutes=1 systems=traversal
+player(lang=english): Red clay under a stone standing on black peat. A groove in the grass runs back twenty paces. #ln:ch09_0020
+beat ch09_border_shepherd type=E minutes=1 systems=traversal
+shepherd(lang=english): I was asleep. So was every honest soul here. #ln:ch09_0021
+choice "The shepherd’s boots are red.":
+    -> "Who lent the oxen to move the stone?" #ln:ch09_0022
+        shepherd(lang=english): Gunnar asked for them at dusk. I led them. He paid me in salt. #ln:ch09_0023
+        { set border_oxen }
+    -> "Leave him out of it." #ln:ch09_0024
+        { set border_silent }
+beat ch09_border_clerk type=E minutes=1 systems=traversal
+clerk(lang=english): Ceolmund paid the tax. There’s the tally on the barrel. #ln:ch09_0025
+choice "A silver penny lies in his ink dish.":
+    -> "And what did he pay you?" #ln:ch09_0026
+        clerk(lang=english): A penny for each notch. I thought he only wanted to impress his wife. #ln:ch09_0027
+        { set border_penny }
+    -> "I’ll read the wood myself." #ln:ch09_0028
+        { set border_silent }
+beat ch09_border_tally type=E minutes=1 systems=traversal
+wynstan(lang=english): Four cuts are grey. The last two are white and cross the old split. The other half in the minster bears four. #ln:ch09_0029
+beat ch09_border_thorn type=E minutes=1 systems=traversal
+wynstan(lang=english): From the old thorn to the ford, each man to clear half the ditch. Here are the roots, still taking water. #ln:ch09_0030
+choice "Who changed the evidence?":
+    -> "Gunnar moved the stone. Ceolmund had the tally recut." #ln:ch09_0031
+        { set border_cheats }
+    -> "Only the clerk lied." #ln:ch09_0032
+        { set border_doubt }
+choice "What marks the old division?":
+    -> "The line from the roots to the ford." #ln:ch09_0033
+        { set border_bounds }
+    -> "The present stone." #ln:ch09_0034
+        { set border_doubt }
+beat ch09_border_judge type=E minutes=1 systems=traversal
+choice "The judgement of Thornford":
+    -> "Restore the old halves. Both men clear the ditch." requires ( border_cheats && border_bounds ) "Prove both frauds and the old bounds" #ln:ch09_0035
+        { set sq_border_split; folk +10 }
+        gunnar(lang=norse): Give him the east half. It floods first. #ln:ch09_0036
+        ceolmund(lang=english): I understood that much. Give me a shovel. #ln:ch09_0037
+    -> "For Ceolmund. The Saxon holds the strip." #ln:ch09_0038
+        { set sq_border_saxon; crown +10; army -10 }
+        gunnar(lang=norse): Tell your king he can dig his own ditches. #ln:ch09_0039
+    -> "For Gunnar. Honour the grant to the Dane." #ln:ch09_0040
+        { set sq_border_dane; army +10; crown -10 }
+        ceolmund(lang=english): Then let him feed my father’s widow. #ln:ch09_0041
+if ( border_oxen && border_penny ):
+    { oath +1 }
+{ set sq_border_done; xp +30; quest sq_border done "I judged the strip under the thorn." }
+goto dlg_ch07_roam
+
+=== dlg_ch09_byre
+checkpoint byre_start
+{ quest farm_byre active "Drive the raiders from Wulfhild’s farm." }
+beat ch09_byre type=E minutes=1 systems=traversal
+wulfhild(lang=english): The children are in the loft. If they fire the thatch I can’t get them down. #ln:ch09_0042
+if a2_eydis_captured:
+    raider(lang=norse): The man who chained his sister. Keep him off the ladder! #ln:ch09_0043
+else:
+    raider(lang=norse): Eydis spoke for you once. She isn’t here now. #ln:ch09_0044
+encounter combat enc_ch09_byre:
+    win:
+        wulfhild(lang=english): Hear that? The little one’s crying. Never thought I’d be so glad of the noise. #ln:ch09_0045
+{ set a2_farm_raid_1; folk +2; xp +20; quest farm_byre done "Wulfhild’s family came down alive." }
+goto dlg_ch07_roam
+
+=== dlg_ch09_mill
+checkpoint mill_start
+{ quest farm_mill active "Recover the miller’s grain at the landing." }
+beat ch09_mill type=E minutes=1 systems=traversal
+miller(lang=english): The grain in those sacks is next spring’s seed. Leave them the flour if you must. #ln:ch09_0046
+encounter combat enc_ch09_mill:
+    win:
+        raider(lang=norse): Ulfr? I held your oar when you bound your hand. I was twelve. #ln:ch09_0047
+choice "The youngest throws down his axe.":
+    -> "Carry a message to Eydis. Tell her the river is watched." #ln:ch09_0048
+        { set a2_farm_raider_message; kin +2 }
+    -> "The reeve will hear you out." #ln:ch09_0049
+        { crown +2 }
+{ set a2_farm_raid_2; folk +2; xp +20; quest farm_mill done "The miller has his seed grain." }
+goto dlg_ch07_roam
+
+=== dlg_ch09_prayer
+beat ch09_prayer type=E minutes=1 systems=traversal
+cutscene cs_ch09_prayer
+eadric(lang=english): Did I ask for safe passage or a good price for a pig? #ln:ch09_0050
+player(lang=english): Safe passage. For a pig. #ln:ch09_0051
+eadric(lang=english): Then teach me the word for a child. The hostages ought to hear it in their own tongue. #ln:ch09_0052
+{ set a2_prayer; crown +3 }
+goto dlg_ch07_roam
+
+=== dlg_ch09_garth
+beat ch09_garth type=E minutes=1 systems=traversal
+leofrun(lang=english): Wilfrith sent a hawk. A beautiful bird. Both wings clipped. #ln:ch09_0053
+choice "Do you want the marriage?":
+    -> "I could speak to Eadric." #ln:ch09_0054
+        leofrun(lang=english): Stand beside me when I speak. That would be better. #ln:ch09_0055
+    -> "What did you send back?" #ln:ch09_0056
+        leofrun(lang=english): The jesses. I’m keeping the hawk until she can fly. #ln:ch09_0057
+{ set a2_garth; bond.leofrun +1 }
+goto dlg_ch07_roam
+
+=== dlg_ch09_cell
+beat ch09_cell type=E minutes=1 systems=traversal
+if a2_cell_one:
+    if bond.eydis >= 3:
+        eydis(lang=norse): Did Father know what Hrolf meant to do? #ln:ch09_0058
+        player(lang=norse): If he had known, he would have stood between us and the spears. #ln:ch09_0059
+        { bond.eydis +1 }
+    else:
+        player(lang=norse): I’ll leave the lamp. You always hated the dark. #ln:ch09_0060
+    { set a2_cell_two }
+else:
+    player(lang=norse): I brought your comb. I’ll put it here by the door. #ln:ch09_0061
+    beornoth(lang=english): She heard you. Give her time. #ln:ch09_0062
+    { set a2_cell_one }
+goto dlg_ch07_roam
+
+=== dlg_ch09_board
+checkpoint proof_day_one
+chapter ch09 "Proof" place=cyneburh year=883
+{ quest proof active "Proof • Find a witness, recover the ring and secure the charter." }
+beat ch09_seal type=E minutes=1 systems=traversal
+wynstan(lang=english): Three days until the Witan. Here is your father’s grant of 864. Feel the wax. The boar has two tusks. #ln:ch09_0063
+if has(charter):
+    wynstan(lang=english): Your charter shows one. Keep it out of sight until the vigil. #ln:ch09_0064
+else:
+    wynstan(lang=english): Osric keeps the disputed charter in his guest chamber. I have only a tracing. #ln:ch09_0065
+choice "Compare the seals in the lamplight.":
+    -> "The tusk is missing, but the wax beneath it is smooth." #ln:ch09_0066
+        wynstan(lang=english): Yes. The fault is in the die. Find the ring and we’ll know whose hand made it. #ln:ch09_0067
+        { set proof_die }
+    -> "A piece broke off under the cord." #ln:ch09_0068
+        wynstan(lang=english): A break leaves a rough edge. Look again when you have the ring. #ln:ch09_0069
+goto dlg_ch09_witness
+
+=== dlg_ch09_witness
+choice "One voice may stand beside you.":
+    -> "I’ll speak for myself." #ln:ch09_0070
+        { set a2_witness = "self" }
+        player(lang=english): I saw the hand on the postern. Let him call me a liar to my face. #ln:ch09_0071
+    -> "Cenwulf • My father’s shield-man" if ( cenwulf_freed || cenwulf_bought || ch4_cenwulf_tells_wessex ) #ln:ch09_0072
+        beat ch09_cenwulf type=E minutes=1 systems=traversal
+        cenwulf_old(lang=english): Your father sent me for help. For eleven years I’ve been trying to get back in time. #ln:ch09_0073
+        player(lang=english): Come tomorrow. Tell them who had the watch. #ln:ch09_0074
+        { set a2_witness = "cenwulf"; set proof_voice; set proof_gate }
+    -> "Ealhstan • The hand that wrote the deed" if sq_hermit_done #ln:ch09_0075
+        beat ch09_hermit type=E minutes=1 systems=traversal
+        if sq_hermit_sobered:
+            ealhstan(lang=english): I’ve practised saying it sober. I forged the grant. Osric dictated it. #ln:ch09_0076
+            { set proof_scribe }
+        else:
+            ealhstan(lang=english): I’ll speak. But if he asks about your knife I shall tell him that too. #ln:ch09_0077
+        { set a2_witness = "ealhstan"; set proof_voice }
+    -> "Eydis • The retreat at Ashby" if ( a2_eydis_witness || a2_eydis_captured ) #ln:ch09_0078
+        beat ch09_sister type=E minutes=1 systems=traversal
+        if a2_farm_raider_message:
+            eydis(lang=norse): Your message came. The boy still smells of flour. #ln:ch09_0079
+        eydis(lang=norse): I know what Hrolf did. I will say no more and no less. Translate every word. #ln:ch09_0080
+        { set a2_witness = "eydis"; set proof_voice; set proof_ashby }
+goto dlg_ch09_ring
+
+=== dlg_ch09_ring
+checkpoint proof_day_two
+wynstan(lang=english): Tomorrow at this hour his ring will be back on his hand. We need one clear impression. #ln:ch09_0081
+choice "Take a cast of Osric’s seal.":
+    -> "Challenge Osric at the feast." #ln:ch09_0082
+        goto dlg_ch09_feast
+    -> "Receive the kiss of peace at Mass." if !a2_baptism_refused #ln:ch09_0083
+        beat ch09_mass type=E minutes=1 systems=traversal
+        wynstan(lang=english): He will put his hand on the peace tablet. Wait for the choir to breathe. #ln:ch09_0084
+        choice "The choir rises. Osric stretches out his hand.":
+            -> "Wait for silence, then press the wax." #ln:ch09_0085
+                { set a2_ring_how = "pax"; set proof_clean }
+            -> "Catch his wrist now." #ln:ch09_0086
+                { church -3; set a2_ring_how = "pax" }
+                osric(lang=english): Such devotion. The bishop will be touched. #ln:ch09_0087
+    -> "Pay the household for a cast." requires ( silver >= 5 || sq_wager_won ) "Five silver or Beornoth’s loan" #ln:ch09_0088
+        beat ch09_bribe type=E minutes=1 systems=traversal
+        if silver >= 5:
+            { silver -5 }
+        else:
+            beornoth(lang=english): My purse. Next time let me win the race. #ln:ch09_0089
+            { set a2_loan }
+        if a2_bassa_dead:
+            tidwine(lang=english): Bassa’s bed is mine now. So are his keys. #ln:ch09_0090
+        else:
+            bassa(lang=english): Give me a brass ring for the stand. It buys me a minute. #ln:ch09_0091
+        choice "Leave a brass copy?":
+            -> "Yes. He’ll reach for it at the hearing." #ln:ch09_0092
+                { set proof_decoy }
+            -> "No. Replace the ring before he wakes." #ln:ch09_0093
+                { set proof_clean }
+        { set a2_ring_how = "bribe" }
+goto dlg_ch09_cast
+
+=== dlg_ch09_feast
+osric(lang=english): My ring against your word that you will never trouble this hall again? #ln:ch09_0094
+player(lang=english): Against my word I’ll sing if I lose. You remember my singing. #ln:ch09_0095
+encounter minigame sq_horn:
+    win:
+        { set proof_clean; set a2_ring_how = "drink" }
+        osric(lang=english): One impression. Then give it back. #ln:ch09_0096
+    lose:
+        { set a2_ring_how = "drink"; crown -2 }
+        beornoth(lang=english): While you murdered that hymn he stamped my receipt. Take it. #ln:ch09_0097
+goto dlg_ch09_cast
+
+=== dlg_ch09_cast
+beat ch09_cast type=E minutes=1 systems=traversal
+wynstan(lang=english): OSRIC MEC AH. Osric owns me. The boar has only the left tusk. #ln:ch09_0098
+choice "Set the impression beside the disputed grant.":
+    -> "The same missing tusk. Osric sealed the charter." #ln:ch09_0099
+        { set proof_link }
+    -> "The letters prove he wrote it himself." #ln:ch09_0100
+        wynstan(lang=english): They name the owner, not the scribe. #ln:ch09_0101
+goto dlg_ch09_vigil
+
+=== dlg_ch09_vigil
+checkpoint proof_vigil
+if sq_letters_agent:
+    leofrun(lang=english): I shortened the watch. Go when the lantern turns. #ln:ch09_0102
+if has(charter):
+    wynstan(lang=english): Two men followed me from the minster. Get behind them and move the deed before they reach the chest. #ln:ch09_0103
+    encounter stealth ch09_guard:
+        win:
+            choice "The thief falls to his knees.":
+                -> "Give me a name and walk away." #ln:ch09_0104
+                    raider(lang=english): Cynewald. He gave me the lantern and half a penny. #ln:ch09_0105
+                    { set proof_confession }
+                -> "Strike him down." #ln:ch09_0106
+                    { set a2_theft_bloody; oath -1 }
+else:
+    wynstan(lang=english): His clerk left the shutter unbarred. Pass the watch, take the deed and leave the silver. #ln:ch09_0107
+    encounter stealth ch09_theft:
+        win:
+            { give charter; set proof_lantern }
+            player(lang=english): Cynewald’s lamp. The wick is still warm. #ln:ch09_0108
+{ set proof_ready; quest proof active "Take the three proofs to the Witan. Finish outstanding court business first." }
+goto dlg_ch09_door
+
+=== dlg_ch09_door
+checkpoint proof_door
+if a2_witness == "cenwulf":
+    cenwulf_old(lang=english): Take the short steps, boy. Don’t let me limp in front of him. #ln:ch09_0900
+elif a2_witness == "eydis":
+    eydis(lang=norse): If they stare, I’ll stare back. I’m better at it. #ln:ch09_0901
+elif a2_witness == "ealhstan":
+    ealhstan(lang=english): I thought the road to confession would be longer. #ln:ch09_0902
+beat ch09_door type=E minutes=1 systems=traversal
+beornoth(lang=english): Once that door closes, the villages must see to their own affairs. Is your business finished? #ln:ch09_0109
+if !sq_relic_done:
+    wynstan(lang=english): The bishop will call off the search for his relic. #ln:ch09_0903
+if !sq_hostages_done:
+    wynstan(lang=english): Tosti and Bersi are still waiting for an answer about the steward. #ln:ch09_0904
+if !sq_wager_done:
+    beornoth(lang=english): Last chance to settle our wager. #ln:ch09_0905
+if !sq_hermit_done:
+    wynstan(lang=english): Ealhstan is still in Selwood. No one will fetch him after we enter. #ln:ch09_0906
+if !sq_border_done:
+    wynstan(lang=english): Thornford is waiting for a judgement. #ln:ch09_0907
+if ( !a2_farm_raid_1 || !a2_farm_raid_2 ):
+    beornoth(lang=english): Somerset still needs swords. The roads close at dusk. #ln:ch09_0908
+choice "Enter the Witan and close the autumn errands?":
+    -> "Enter with the proofs." #ln:ch09_0110
+        if !sq_hostages_done:
+            { set sq_hostages_ignored }
+        { set proof_entered }
+        goto dlg_ch09_witan
+    -> "Return to the court first." #ln:ch09_0111
+        goto dlg_ch07_roam
+goto dlg_ch07_roam
+
+=== dlg_ch09_witan
+checkpoint proof_witan
+cutscene cs_ch09_witan_opens
+eadric(lang=english): Lay it before us. A man can answer a charge. He cannot answer eleven years of whispering. #ln:ch09_0112
+choice "Lay out the evidence.":
+    -> "Charter, ring, then witness." #ln:ch09_0113
+        { set proof_order }
+        wynstan(lang=english): See the white wax beside the red. The same tooth missing in each. #ln:ch09_0114
+    -> "Witness, charter, then ring." #ln:ch09_0115
+        if proof_voice:
+            { set proof_order }
+        player(lang=english): Listen first. Then pass the grant along the benches. #ln:ch09_0116
+    -> "Ring, witness, then charter." #ln:ch09_0117
+        osric(lang=english): A ring. Shall I show you my boots as well? #ln:ch09_0118
+if a2_witness == "cenwulf":
+    cenwulf_old(lang=english): You changed the watch before the fire. At the burial you stood at the back. You threw no earth. #ln:ch09_0119
+elif a2_witness == "ealhstan":
+    ealhstan(lang=english): I wrote the deed after Eadwulf died. I dated it before. My hand, his words. #ln:ch09_0120
+elif a2_witness == "eydis":
+    eydis(lang=norse): At Ashby the wing went back together. No horn. Hrolf had orders before we marched. #ln:ch09_0121
+    player(lang=english): She says the retreat was agreed before the battle. #ln:ch09_0122
+else:
+    player(lang=english): I was eight. The bar rose from its brackets. I saw the ring in the light of the burning roof. #ln:ch09_0123
+osric(lang=english): A deed in Danish keeping. How many times was it copied? #ln:ch09_0124
+choice "Answer the charge of forgery.":
+    -> "Compare Eadwulf’s whole boar of 864 with this broken tusk." #ln:ch09_0125
+        { set proof_r1 }
+    -> "Trust my word alone." #ln:ch09_0126
+        { set proof_weak }
+osric(lang=english): Any man might borrow a ring. You borrowed it yourself. #ln:ch09_0127
+choice "Whose seal closed the charter?":
+    -> "The owner’s name and the matching fault in the die." if proof_link #ln:ch09_0128
+        { set proof_r2 }
+    -> "Call the man who saw the watch changed." if ( proof_gate || sq_watch_protected ) #ln:ch09_0129
+        { set proof_r2 }
+    -> "The inscription reads OSRIC MEC AH." #ln:ch09_0130
+        if !a2_poison_accused_early:
+            { set proof_r2 }
+osric(lang=english): Hrolf raised this creature against his own people. Why should he stop now? #ln:ch09_0131
+choice "Who can answer for Ashby?":
+    -> "Beornoth held the line beside me." if ( crown >= 10 || sq_wager_won ) #ln:ch09_0132
+        beornoth(lang=english): They left him to die. An odd way to look after a favourite. #ln:ch09_0133
+        { set proof_r3 }
+    -> "Hear Eydis, the scout or the thief." if ( proof_ashby || ch5_spared_scout || proof_confession ) #ln:ch09_0134
+        { set proof_r3 }
+    -> "I survived. Ask Hrolf why." #ln:ch09_0135
+        { set proof_weak }
+if a2_poison_trail == "steward":
+    choice "One last word.":
+        -> "Ask Cynewald who bought the wolfsbane." #ln:ch09_0136
+            { set proof_poison }
+            if ( proof_confession || proof_lantern ):
+                { set a2_cynewald_hanged }
+                eadric(lang=english): Take his steward away. Let the reeve record the sentence. #ln:ch09_0137
+        -> "Leave the cup out of it." #ln:ch09_0138
+            { set proof_mercy }
+if proof_decoy:
+    osric(lang=english): I will show you my own seal. What is this brass thing? #ln:ch09_0139
+if count(proof_die,proof_voice,proof_clean,proof_link,proof_order,proof_r1,proof_r2,proof_r3,proof_poison,proof_decoy,proof_scribe) >= 8:
+    { set a2_case_strength = 3; crown +10 }
+    eadric(lang=english): Even Wighelm has turned his bench away from you, Osric. #ln:ch09_0140
+elif count(proof_die,proof_voice,proof_clean,proof_link,proof_order,proof_r1,proof_r2,proof_r3,proof_poison,proof_decoy,proof_scribe) >= 6:
+    { set a2_case_strength = 2; crown +6 }
+    eadric(lang=english): Only Wighelm speaks for you now. #ln:ch09_0141
+elif count(proof_die,proof_voice,proof_clean,proof_link,proof_order,proof_r1,proof_r2,proof_r3,proof_poison,proof_decoy,proof_scribe) >= 4:
+    { set a2_case_strength = 1; crown +3 }
+    eadric(lang=english): Most here believe the charge. Sigeweard still has doubts. #ln:ch09_0142
+else:
+    { set a2_case_strength = 0 }
+    eadric(lang=english): The benches are split. #ln:ch09_0143
+osric(lang=english): Then let my champion answer. I claim the judgement of God. #ln:ch09_0144
+goto dlg_ch09_lists
+
+=== dlg_ch09_lists
+checkpoint proof_lists
+if a2_baptism_refused:
+    wynstan(lang=english): The bishop won’t bless your blade. Give it here. I shall pray for the hand that holds it. #ln:ch09_0145
+else:
+    aethelhard(lang=english): May no false oath survive the snow. #ln:ch09_0146
+cutscene cs_ch09_judgment_of_god
+encounter combat enc_ch09_waldric:
+    win:
+        waldric(lang=english): The shield is split. Now see if you can stand without it. #ln:ch09_0147
+encounter combat enc_ch09_frank:
+    win:
+        waldric(lang=english): Enough. I yield. My oath bought him my sword, not my soul. #ln:ch09_0148
+choice "The Frank offers his throat.":
+    -> "Spare him. You heard him yield." #ln:ch09_0149
+        { set a2_waldric_spared; oath +1 }
+        waldric(lang=english): You’ll have a friend at the door when you need one. #ln:ch09_0150
+    -> "Finish him." #ln:ch09_0151
+        { set a2_waldric_dead; oath -1 }
+goto dlg_ch09_horns
+
+=== dlg_ch09_horns
+checkpoint proof_horns
+cutscene cs_ch09_horns
+eadric(lang=english): I ride to Eorlsdun. Osric stays here under guard. #ln:ch09_0152
+osric(lang=english): My hands, lord. Tie them well. #ln:ch09_0153
+choice "What did you hear?":
+    -> "A single horn. Where is the answer?" #ln:ch09_0154
+        beornoth(lang=english): That’s what I’m afraid of. Come count the riders. #ln:ch09_0155
+    -> "I’ll ride with you." #ln:ch09_0156
+        eadric(lang=english): Stay. I need one man here who won’t bow to your uncle. #ln:ch09_0157
+beat ch09_wall type=E minutes=1 systems=traversal
+ceolberht(lang=english): Forty out. None back. And his lamp has been burning since before the horn. #ln:ch09_0158
+cutscene cs_ch09_too_calm
+{ quest vigil_letter active "A note under the door • Read Leofrun’s message before Twelfth Night." }
+{ set ch9_complete; xp +80; quest proof done "Waldric fell. The judgement waits until Twelfth Night." }
+goto dlg_ch07_roam

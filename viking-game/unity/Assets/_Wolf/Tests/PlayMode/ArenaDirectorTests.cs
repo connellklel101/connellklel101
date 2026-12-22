@@ -70,7 +70,7 @@ namespace Wolf.Tests
         }
 
         /// <summary>The test hook: unblockable head blows through the real damage path until the man is down.</summary>
-        static void Kill(Combatant victim, Combatant by)
+        internal static void Kill(Combatant victim, Combatant by)
         {
             var blow = new AttackSnapshot { Weapon = WeaponKind.DaneAxe, Heavy = true, Unblockable = true, Zone = HitZone.Head, DamageScale = 5f };
             for (int i = 0; i < 20 && !victim.IsDead; i++) victim.TakeHit(blow, by);

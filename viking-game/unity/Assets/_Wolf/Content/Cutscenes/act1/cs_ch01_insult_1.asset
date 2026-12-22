@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: Bjarki is on his feet. Swaying a little. A drinking horn in one hand, and the other hand on the head of the axe in his belt.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: sigtrygg_hall_yule
     Camera: zoomIn
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: embers
     Fade: 
   - Caption: Your son?
+    Speaker: bjarki
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Your *thrall*, you mean. Dress a Saxon dog in mail and it still lifts its leg on the church door.
+    Speaker: bjarki
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Silence. Real silence, this time. A dog under a table whines and goes quiet.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: sigtrygg_hall_yule
     Camera: static
     Ambient: 
@@ -47,6 +55,8 @@ MonoBehaviour:
     Fx: embers
     Fade: 
   - Caption: Hrolf sits back against his post, and smiles. He doesn't stop his nephew. He doesn't say a single word.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

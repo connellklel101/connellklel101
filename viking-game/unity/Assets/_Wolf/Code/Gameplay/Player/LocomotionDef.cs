@@ -28,11 +28,11 @@ namespace Wolf.Player
         public float Gravity = -20f;
         public float Height = 1.8f, CrouchHeight = 1.2f, Radius = 0.35f;
 
-        /// <summary>Child Aldric in the Prologue: walk 1.2, crouch 0.9, run 4.0, no sprint limit, cannot fight.</summary>
+        /// <summary>Child Aldric in the Prologue: walk 1.2, crouch 0.9, jog 2.5, run 4.0, cannot fight.</summary>
         public static LocomotionDef Child()
         {
             var d = CreateInstance<LocomotionDef>();
-            d.Walk = 1.2f; d.Jog = 4f; d.Sprint = 4f; d.Crouch = 0.9f; d.SprintLimited = false;
+            d.Walk = 1.2f; d.Jog = 2.5f; d.Sprint = 4f; d.Crouch = 0.9f;
             d.Height = 1.3f; d.CrouchHeight = 0.9f; d.Radius = 0.25f;
             return d;
         }

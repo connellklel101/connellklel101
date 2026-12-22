@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch02_freed_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch02_freed_1
+  Sequence: dlg_ch02_freed
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "The back door of St. Cuthred\u2019s opens on a little square garden of herbs and gravestones, still wet with dew."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_dawn
+    Camera: panLeft
+    Ambient: 
+    Sfx: door
+    Fx: smoke
+    Fade: black
+  - Caption: "Eleven old men come out of it into the smoke. Slowly. Too slowly. Holding each other\u2019s sleeves like children crossing a river."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_dawn
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: smoke
+    Fade: 
+  - Caption: "Two hundred paces of open grass to the gap in the wall. Ulfr stands at the corner of the church with his shield up and watches the yard, where Hrolf\u2019s men are busy with the lead."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_dawn
+    Camera: zoomIn
+    Ambient: 
+    Sfx: footstep
+    Fx: smoke
+    Fade: 
+  - Caption: Nobody looks round. Nobody sees. One by one, the brown habits reach the wall, and climb through the gap, and are gone into the green dark of the trees.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_dawn
+    Camera: panRight
+    Ambient: 
+    Sfx: 
+    Fx: smoke
+    Fade: 
+  - Caption: The last of them, the ancient one they call Hereric, stops at the gap. He turns his blind white eyes toward the church. He makes the sign of the cross, slowly, in the direction of the stranger at the corner.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch03_pen_3
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch03_pen_3
+  Sequence: dlg_ch03_pen
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Smoke and torchlight. Rushes on the floor. A quiet corner by the doors of a great hall.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: memory_flash
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: white
+  - Caption: 'A boy of eight lunges for a sword in a red leather scabbard. Not the hilt: the blade.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: haldwick_hall_feast
+    Camera: zoomIn
+    Ambient: 
+    Sfx: 
+    Fx: embers
+    Fade: 
+  - Caption: The edge opens his palm like a letter. For a moment there is no pain at all.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: sword
+    Fx: 
+    Fade: red
+  - Caption: A grey-streaked shield-man on his knees in the rushes, tearing a strip from his own sleeve with his teeth. Binding the hand, tight and quick.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: memory_flash
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: 'First lesson of the sword, and the only one that matters: the sharp end belongs to the other fellow.'
+    Speaker: cenwulf
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "You\u2019ll carry that mark all your life. Every time you see it, think of old Cenwulf telling you so."
+    Speaker: cenwulf
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: A gap-toothed grin. A laugh like a barrel rolling. Fifteen years gone.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: memory_flash
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: white
+  - Caption: The same eyes. The same grin, with fewer teeth. The beard gone grey and long, the face gone to bone. The same man.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: white

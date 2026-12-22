@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch04_follow_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch04_follow_1
+  Sequence: dlg_ch04_follow
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: The ruins. Moonlight on old stone. Nettles to the waist. Somewhere an owl.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_night_ruins
+    Camera: drift
+    Ambient: night
+    Sfx: 
+    Fx: fog
+    Fade: black
+  - Caption: 'Ahead, the old bathhouse: four walls and no roof, and a lantern burning inside, throwing a yellow square of light onto the broken plaster. Two voices. Low.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_night_ruins
+    Camera: zoomIn
+    Ambient: 
+    Sfx: 
+    Fx: fog
+    Fade: 
+  - Caption: 'And between you and the light, moving slowly among the columns: the two hearth-men, with their hands on their axes, walking the ruins like dogs walking a fence.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_night_ruins
+    Camera: panRight
+    Ambient: 
+    Sfx: footstep
+    Fx: fog
+    Fade: 

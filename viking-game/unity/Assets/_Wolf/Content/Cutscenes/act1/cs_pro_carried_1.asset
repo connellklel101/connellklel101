@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: Over the grey Dane's shoulder, upside down, you watch your father's hall burn.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_hall_burning
     Camera: panLeft
     Ambient: fire
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: embers
     Fade: black
   - Caption: The blue hanging with its golden boars and ships goes up in one sheet of flame. The wolf-armed chair stands alone in the smoke, empty.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_hall_burning
     Camera: drift
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: embers
     Fade: 
   - Caption: The yard is full of the dead. Danes are carrying out chests, cloaks, the bishop's silver. Nobody is fighting any more.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: panRight
     Ambient: 
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: smoke
     Fade: 
   - Caption: The postern stands wide open. Somebody has propped it with a rock so it won't swing shut.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: zoomIn
     Ambient: 
@@ -47,6 +55,8 @@ MonoBehaviour:
     Fx: embers
     Fade: 
   - Caption: Down the steep path. The strand. A long black ship with a carved head, men wading out to her, throwing plunder over the side.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: longship_sea_night
     Camera: drift
     Ambient: sea
@@ -54,6 +64,8 @@ MonoBehaviour:
     Fx: fog
     Fade: 
   - Caption: From the sea, Haldwick is a torch on a black rock. Three hundred winters, and it burns in one night.
+    Speaker: 
+    MinimumSeconds: 5
     Backdrop: haldwick_exterior_burning
     Camera: zoomOut
     Ambient: 
@@ -61,6 +73,8 @@ MonoBehaviour:
     Fx: embers
     Fade: black
   - Caption: And over the water, over the oars and the roar of the fire, very small and very far away, you hear a child crying. Crying your name.
+    Speaker: 
+    MinimumSeconds: 5.2000003
     Backdrop: haldwick_exterior_burning
     Camera: drift
     Ambient: 
@@ -68,6 +82,8 @@ MonoBehaviour:
     Fx: ash
     Fade: 
   - Caption: Leofrun.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

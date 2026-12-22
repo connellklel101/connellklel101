@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch04_partial_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch04_partial_1
+  Sequence: dlg_ch04_partial
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Inside the bathhouse, the hooded man whirls toward the noise, and his hood catches on the corner of the broken column and is dragged back off his head.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_night_ruins
+    Camera: shake
+    Ambient: 
+    Sfx: scream
+    Fx: fog
+    Fade: 
+  - Caption: One heartbeat. Lantern light, through the crack, on a face you have not seen in fifteen years. Handsome. Grey at the temples. Frightened.
+    Speaker: 
+    MinimumSeconds: 3.6000001
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 
+  - Caption: "His hand flies up to drag the hood back. On it, a silver ring. A boar\u2019s head."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 
+  - Caption: The postern. Moonlight on the same hand. The bar lifting.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: memory_flash
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: white
+  - Caption: Then you are running.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_night_ruins
+    Camera: shake
+    Ambient: 
+    Sfx: footstep
+    Fx: fog
+    Fade: black

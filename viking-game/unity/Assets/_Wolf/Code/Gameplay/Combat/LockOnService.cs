@@ -62,6 +62,11 @@ namespace Wolf.Combat
                 else Lock(Soft != null ? Soft : Pick(look, 180f, Range));
             }
 
+            if(Hard && Input.Live)
+            {
+                if(Input.Actions.FindAction("Gameplay/PreviousTarget")?.WasPressedThisFrame()==true)Switch(-1,look);
+                else if(Input.Actions.FindAction("Gameplay/NextTarget")?.WasPressedThisFrame()==true)Switch(1,look);
+            }
             Vector2 flick = Input.SwitchTarget;
             float v = Mathf.Abs(flick.x) >= Mathf.Abs(flick.y) ? flick.x : -flick.y; // the wheel: up is left, down is right
             if (_switchArmed && Mathf.Abs(v) > 0.5f)

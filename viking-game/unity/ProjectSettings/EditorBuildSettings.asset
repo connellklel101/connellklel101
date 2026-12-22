@@ -26,5 +26,35 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Wolf/Scenes/Levels/act1/L_haldwick_867.unity
     guid: 483c4cf8710178141bdfa1e0f355c93a
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Levels/act1/L_steading_871.unity
+    guid: f1f3c7cba9ddc164c88b667f666a1ca7
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Levels/act1/L_stream_875.unity
+    guid: 7ea745b8aea35b84badc2efc04e5f410
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Levels/act1/L_first_raid_farmstead.unity
+    guid: d6526a51e657e0042be7793ba974f132
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Levels/act1/L_longship_875.unity
+    guid: dc8288881ebf9ac44b2089deb9a7feac
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Levels/act1/L_sigtrygg_steading.unity
+    guid: d342f0729f2fceb429ceb2bfd47e0e0d
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Levels/act1/L_st_cuthred.unity
+    guid: 2e381fbd88de53648af217b0fb9c8823
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Levels/act1/L_spring_883.unity
+    guid: 941002d4b26ffaf49af603d78861794e
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Levels/act1/L_jorvik_883.unity
+    guid: 48bea10069ef11a4e851b591613fc641
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Levels/act1/L_ashby_883.unity
+    guid: 823137004eff4c94f8a9e265ce68dfb5
+  - enabled: 1
+    path: Assets/_Wolf/Scenes/Levels/act1/L_cyneburh_883.unity
+    guid: 9e633b4a1c5053d4daa0b2dc02a0330d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

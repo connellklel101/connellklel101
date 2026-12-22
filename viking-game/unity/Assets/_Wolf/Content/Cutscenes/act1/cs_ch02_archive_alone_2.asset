@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch02_archive_alone_2
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch02_archive_alone_2
+  Sequence: dlg_ch02_archive_alone
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: A ship, with a boar standing above it, tusks lowered. The seal of Haldwick.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 
+  - Caption: "Father\u2019s hall. Father\u2019s table. Father\u2019s big hand pressing a silver seal-matrix into a puddle of hot red wax..."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: memory_flash
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: white
+  - Caption: "There. That\u2019s Haldwick\u2019s word, Aldric. A boar on a ship. When you see that, you know the lord of Haldwick has promised something."
+    Speaker: eadwulf
+    MinimumSeconds: 0
+    Backdrop: memory_flash
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "The archive comes back. The dust. The smoke drifting in through the slit window. The seal in Ulfr\u2019s hand."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_archive
+    Camera: zoomIn
+    Ambient: 
+    Sfx: 
+    Fx: dust
+    Fade: white

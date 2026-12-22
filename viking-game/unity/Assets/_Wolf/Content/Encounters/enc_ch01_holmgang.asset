@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfe4e469ab08584cbc6082bac9a6e7a, type: 3}
+  m_Name: enc_ch01_holmgang
+  m_EditorClassIdentifier: Wolf.AI::Wolf.Combat.EncounterDef
+  Id: enc_ch01_holmgang
+  Kind: 1
+  Waves:
+  - Enemies:
+    - {fileID: 11400000, guid: a77008b9e6990b5448a359d1b7badb33, type: 2}
+    SpawnPoints:
+    - BjarkiSpawn
+  Win: 0
+  SurviveSeconds: 60
+  WaveDelay: 3
+  Morale: 0
+  SpareEffects: folk +2
+  KillSurrenderedEffects: army +1
+  SpareSeconds: 10

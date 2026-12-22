@@ -260,7 +260,7 @@ namespace Wolf.Combat
 
             var leaders = new bool[w.Enemies.Length];
             for (int i = 0; i < leaders.Length; i++) leaders[i] = w.Enemies[i] != null && w.Enemies[i].Leader;
-            var roster = EncounterRules.WaveRoster(leaders, Difficulty);
+            var roster = EncounterRules.WaveRoster(leaders, Current.Kind == EncounterKind.Holmgang ? Difficulty.Warrior : Difficulty);
             for (int k = 0; k < roster.Count; k++)
             {
                 var a = w.Enemies[roster[k]];
@@ -277,6 +277,8 @@ namespace Wolf.Combat
                 _holder.gameObject.SetActive(false); // nothing wakes until it is armed
             }
             var go = a.Prefab != null ? Instantiate(a.Prefab, _holder) : PlaceholderEnemy.Build(a, _holder);
+            var actor = go.GetComponentInChildren<Wolf.Player.UlfrPose>(true);
+            if (actor) actor.CastSlot = Current.Id + "/" + wave + "/" + k;
             SpawnPose(w, k, out var at, out var facing);
             go.transform.SetPositionAndRotation(at, facing);
 

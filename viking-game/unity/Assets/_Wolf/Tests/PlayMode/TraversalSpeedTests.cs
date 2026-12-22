@@ -51,6 +51,53 @@ namespace Wolf.Tests
         [UnityTest]
         public IEnumerator SprintIsSixMetresASecond() => Run(new Vector2(0f, 1f), true, 6f, Gait.Sprint);
 
+#if UNITY_EDITOR
+        [UnityTest]
+        public IEnumerator ChildShiftDrainsStaminaAndReleasesToJog()
+        {
+            _player=Spawn(Vector3.zero,_view.transform,UnityEditor.AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath));
+            var travel=_player.GetComponent<TraversalController>();
+            travel.Def=UnityEditor.AssetDatabase.LoadAssetAtPath<LocomotionDef>("Assets/_Wolf/Content/Player/LocomotionDef_Child.asset");
+            var keys=InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                _player.GetComponent<PlayerInputReader>().MoveOverride=Vector2.up;
+                yield return PlayWait.Frames(30);
+                Assert.That(travel.Speed,Is.EqualTo(2.5f).Within(.1f));
+                // Change the virtual device directly without requiring Game view focus.
+                InputSystem.EnableDevice(keys);
+                Assert.IsTrue(keys.enabled,"Keyboard disabled");
+                void Shift(float value)
+                {
+                    using (StateEvent.From(keys,out var press))
+                    {
+                        keys.leftShiftKey.WriteValueIntoEvent(value,press);
+                        InputState.Change(keys,press,InputUpdateType.Dynamic);
+                    }
+                }
+                Shift(1f);
+                Assert.IsTrue(keys.leftShiftKey.isPressed);
+                Assert.IsTrue(travel.Input.SprintHeld,"Shift binding");
+                yield return PlayWait.Frames(45);
+                Assert.AreEqual(Gait.Sprint,travel.Gait);
+                Assert.That(travel.Speed,Is.GreaterThan(3.9f));
+                float share=travel.SprintShare;
+                Assert.That(share,Is.InRange(.88f,.95f));
+                Shift(0f);
+                Assert.IsFalse(travel.Input.SprintHeld);
+                yield return PlayWait.Frames(90);
+                Assert.AreEqual(Gait.Jog,travel.Gait);
+                Assert.AreEqual(share,travel.SprintShare,.01f);
+                yield return PlayWait.Frames(60);
+                Assert.Greater(travel.SprintShare,share);
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(keys);
+            }
+        }
+#endif
+
         IEnumerator Run(Vector2 stick, bool sprint, float expected, Gait gait)
         {
             InputActionAsset actions = null;
@@ -79,7 +126,17 @@ namespace Wolf.Tests
             yield return PlayWait.Frames(90);
             float speed = PlayWait.Flat(_player.transform.position - from).magnitude / (Time.time - t0);
 
-            Assert.AreEqual(gait, traversal.Gait);
+            if (sprint)
+            {
+                float spent=traversal.SprintShare;
+                Assert.That(spent,Is.InRange(.69f,.8f));
+                input.MoveOverride=Vector2.zero;
+                yield return PlayWait.Frames(90);
+                Assert.AreEqual(spent,traversal.SprintShare,.01f);
+                yield return PlayWait.Frames(60);
+                Assert.Greater(traversal.SprintShare,spent);
+            }
+            else Assert.AreEqual(gait, traversal.Gait);
             Assert.That(speed, Is.EqualTo(expected).Within(expected * 0.1f), gait + " speed");
         }
 

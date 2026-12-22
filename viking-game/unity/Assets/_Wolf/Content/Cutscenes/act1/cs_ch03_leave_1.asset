@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch03_leave_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch03_leave_1
+  Sequence: dlg_ch03_leave
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "Morning. A fat-bellied Frisian trading ship ties up at Sigtrygg\u2019s landing, low and broad, with a high stern and a red-and-white sail furled on the yard."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: steading_spring
+    Camera: zoomIn
+    Ambient: wind
+    Sfx: horn
+    Fx: fog
+    Fade: black
+  - Caption: Folkmar the Frisian walks the line of captives with Sigtrygg beside him, pinching arms, peering at teeth, arguing every price.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: steading_spring
+    Camera: panRight
+    Ambient: 
+    Sfx: chain
+    Fx: 
+    Fade: 
+  - Caption: The old man from the gate-field is last in the line. Folkmar looks at him and laughs, and says something in Frisian, and Sigtrygg shrugs.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: chain
+    Fx: 
+    Fade: 
+  - Caption: They take him anyway. A thrall thrown into the bargain. He walks up the plank onto the Frisian ship without being pushed.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_day
+    Camera: zoomOut
+    Ambient: 
+    Sfx: splash
+    Fx: 
+    Fade: 
+  - Caption: At the top of the plank he turns and looks back once, at the landing. At the Danes. At one Dane in particular.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Then the oars come out, and the Frisian ship swings out into the current, and goes away down the river toward the sea.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_day
+    Camera: panLeft
+    Ambient: sea
+    Sfx: 
+    Fx: 
+    Fade: out

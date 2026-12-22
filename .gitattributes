@@ -1,0 +1,8 @@
+# Big binaries live in Git LFS. The other Unity assets are text and compress well in plain git.
+viking-game/unity/**/*.png filter=lfs diff=lfs merge=lfs -text
+viking-game/unity/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+viking-game/unity/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+# Over or close to GitHub's 100 MB limit
+viking-game/unity/Assets/_Wolf/Art/Steading/CourtCraft.asset filter=lfs diff=lfs merge=lfs -text
+viking-game/unity/Assets/_Wolf/Art/Steading/CourtLand.asset filter=lfs diff=lfs merge=lfs -text
+viking-game/unity/Assets/_Wolf/Resources/WinterPelt.asset filter=lfs diff=lfs merge=lfs -text

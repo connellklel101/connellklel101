@@ -3,9 +3,7 @@ using UnityEngine;
 namespace Wolf.EditorTools
 {
     /// <summary>
-    /// Greybox people and animals (asset-list 0.2, PRIM): a capsule body, a sphere head with a nose so facing reads,
-    /// box hands, scaled to the character's height, in their colours, with one signature prop each. Shared materials
-    /// only. The body keeps its collider, so nobody walks through them.
+    /// Scaled figures with a shared costume mesh, a body collider and separate props.
     /// </summary>
     public static class PlaceholderFigures
     {
@@ -27,17 +25,18 @@ namespace Wolf.EditorTools
         public static Material Flame => SandboxKit.Mat("M_Flame", new Color(1f, 0.62f, 0.25f), 0.8f);
 
         /// <summary>A person <paramref name="height"/> metres tall at <paramref name="at"/>, facing <paramref name="yaw"/> degrees.</summary>
-        public static GameObject Person(string name, Transform parent, Vector3 at, float yaw, float height, Material body)
+        public static GameObject Person(string name, Transform parent, Vector3 at, float yaw, float height, Material bodyMaterial)
         {
             float s = height / 1.8f;
             var root = SandboxKit.Group(name, parent);
             root.localPosition = at;
             root.localRotation = Quaternion.Euler(0f, yaw, 0f);
-            SandboxKit.Block(PrimitiveType.Capsule, "Body", root, new Vector3(0f, 0.9f * s, 0f), new Vector3(0.62f, 0.9f, 0.62f) * s, body);
-            SandboxKit.Block(PrimitiveType.Sphere, "Head", root, new Vector3(0f, 1.62f * s, 0f), Vector3.one * 0.3f * s, Skin, false);
-            SandboxKit.Block(PrimitiveType.Cube, "Nose", root, new Vector3(0f, 1.62f * s, 0.16f * s), new Vector3(0.07f, 0.07f, 0.12f) * s, Skin, false);
-            SandboxKit.Block(PrimitiveType.Cube, "Hand_L", root, new Vector3(-0.38f * s, 0.95f * s, 0.08f * s), Vector3.one * 0.11f * s, Skin, false);
-            SandboxKit.Block(PrimitiveType.Cube, "Hand_R", root, new Vector3(0.38f * s, 0.95f * s, 0.08f * s), Vector3.one * 0.11f * s, Skin, false);
+            var body = SandboxKit.Group("Body",root).gameObject.AddComponent<CapsuleCollider>();
+            body.center = Vector3.up * .9f*s;
+            body.height = 1.8f*s;
+            body.radius = .31f*s;
+            if(Wardrobe.Armoured(root,bodyMaterial,s)) return root.gameObject;
+            Folk.Dress(root,s);
             return root.gameObject;
         }
 
@@ -57,7 +56,8 @@ namespace Wolf.EditorTools
         public static void Lantern(GameObject figure, float height)
         {
             float s = height / 1.8f;
-            var lamp = Prop(figure, PrimitiveType.Cube, "Lantern", new Vector3(0.42f * s, 0.75f * s, 0.25f * s), new Vector3(0.16f, 0.22f, 0.16f), Flame);
+            var lamp = SandboxKit.Group("Lantern",figure.transform).gameObject;
+            lamp.transform.localPosition=new Vector3(.42f,.75f,.25f)*s;
             var light = lamp.AddComponent<Light>();
             light.type = LightType.Point;
             light.color = new Color(1f, 0.7f, 0.4f);
@@ -76,6 +76,17 @@ namespace Wolf.EditorTools
             SandboxKit.Block(PrimitiveType.Capsule, "Body", root, new Vector3(0f, y, 0f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.36f, 0.5f, 0.36f), HoundCoat);
             SandboxKit.Block(PrimitiveType.Sphere, "Head", root, new Vector3(0f, y + 0.15f, 0.55f), Vector3.one * 0.26f, HoundCoat, false);
             SandboxKit.Block(PrimitiveType.Cube, "Snout", root, new Vector3(0f, y + 0.1f, 0.72f), new Vector3(0.12f, 0.1f, 0.18f), HoundCoat, false);
+            var dog = new Carving();
+            foreach(int s in new[]{-1,1})
+            {
+                dog.Tube(HoundCoat,new Vector3(.083f*s,y+.232f,.49f),new Vector3(.102f*s,y+.394f,.453f),.071f,0,7);
+                dog.Box(Raider,new Vector3(.076f*s,y+.182f,.652f),.027f,.027f,.021f);
+                if(lying) dog.Beam(HoundCoat,new Vector3(.113f*s,.124f,.23f),new Vector3(.134f*s,.085f,.71f),.115f);
+            }
+            dog.Box(Raider,new Vector3(0,y+.113f,.819f),.087f,.066f,.052f);
+            dog.Tube(HoundCoat,new Vector3(0,y,-.398f),new Vector3(.214f,y-.123f,-.809f),.081f,.022f);
+            dog.Tube(PropModels.Rawhide,new Vector3(0,y+.06f,.399f),new Vector3(0,y+.084f,.452f),.154f,.144f);
+            dog.Save(lying?"HoundRest":"HoundWatch",root);
             if (!lying)
                 foreach (var x in new[] { -0.12f, 0.12f })
                 foreach (var z in new[] { -0.3f, 0.3f })

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch03_end_2
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch03_end_2
+  Sequence: dlg_ch03_end
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Up on the rise behind the shore, at the corner of the byre, a broad grey figure stands in the mist with his arms folded.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: steading_spring
+    Camera: zoomOut
+    Ambient: 
+    Sfx: footstep
+    Fx: fog
+    Fade: 
+  - Caption: Sigtrygg the Grey. He has been standing there a long time. He does not come down. He does not call out.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: He watches his son look north. And there is something in his face that nobody on the steading has ever seen there. It might be fear.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Then he turns, and goes back up to the hall, and when Ulfr looks round, there is nobody there at all.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: steading_spring
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: fog
+    Fade: out

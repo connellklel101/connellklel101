@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: Bjarki doesn't beg. Give him that. He lifts his chin and looks you in the eye.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: holmgang_dawn
     Camera: zoomIn
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: "Valhalla, Saxon. Save me a seat. Oh\u2014 you won't be going, will you?"
+    Speaker: bjarki
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: One blow.
+    Speaker: 
+    MinimumSeconds: 2.6000001
     Backdrop: holmgang_dawn
     Camera: shake
     Ambient: 
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: snow
     Fade: red
   - Caption: For a long moment the whole river-meadow is silent. Then the roar, from a thousand throats, half triumph and half something else.
+    Speaker: 
+    MinimumSeconds: 4.5
     Backdrop: holmgang_dawn
     Camera: static
     Ambient: wind

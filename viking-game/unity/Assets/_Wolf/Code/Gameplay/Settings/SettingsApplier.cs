@@ -40,6 +40,8 @@ namespace Wolf.Settings.Unity
         ScriptableRendererFeature _ssao;
         bool _ssaoWasActive;
         VolumeProfile _profile;
+        ChromaticAberration _fringe;
+        ColorAdjustments _grade;
         Bloom _bloom; MotionBlur _motionBlur; DepthOfField _dof; FilmGrain _grain; Vignette _vignette; LiftGammaGain _gamma; ShadowsVolumeOverride _shadows;
         readonly Dictionary<CinemachineCamera, float> _authoredFov = new Dictionary<CinemachineCamera, float>();
         string _displayApplied;
@@ -62,6 +64,17 @@ namespace Wolf.Settings.Unity
             if (_upscalerAt < 0 || Time.frameCount < _upscalerAt) return;
             _upscalerAt = -1;
             (RenderPipelineManager.currentPipeline as UniversalRenderPipeline)?.SetUpscaler(UpscalerId(S.Graphics.Upscaler));
+        }
+
+        void LateUpdate()
+        {
+            if (!_grade) return;
+            var x = S.Accessibility;
+            float impact = x.ImpactFrames && !x.ReduceFlicker && Time.timeScale > 0 &&
+                Services.TryGet(out HitStopService stop) ? stop.Impact : 0f;
+            _fringe.intensity.Override(.075f * impact);
+            _grade.contrast.Override(12f * impact);
+            _grade.saturation.Override(-26f * impact);
         }
 
         void OnEnable()
@@ -115,7 +128,7 @@ namespace Wolf.Settings.Unity
                 case G.AudioKey: ApplyAudio(); break;
                 case G.GameplayKey: ApplyGameplay(); break;
                 case G.ControlsKey: ApplyControls(); break;
-                case G.AccessibilityKey: ApplyAccessibility(); break;
+                case G.AccessibilityKey: ApplyAccessibility(); ApplyVolume(S.Graphics); break;
             }
         }
 
@@ -145,21 +158,44 @@ namespace Wolf.Settings.Unity
             ApplyCameras();
         }
 
-        void ApplyDisplay(G.GraphicsSection g)
-        {
-            string key = g.Display + "|" + g.Monitor + "|" + g.Width + "x" + g.Height + "@" + g.RefreshHz;
-            if (key == _displayApplied) return; // setting the same mode again makes the screen blink
-            _displayApplied = key;
+        AsyncOperation _moving;
+        G.GraphicsSection _requested;
 
+        public static int MonitorIndex(G.GraphicsSection g, List<DisplayInfo> screens) =>
+            SettingsRules.MonitorIndex(g, screens.ConvertAll(d => d.name));
+
+        public bool Moving => _moving != null;
+
+        // The last request wins, including a revert while Windows is still moving the window.
+        public void ApplyDisplay(G.GraphicsSection g)
+        {
+            _requested = g;
+            if (Moving) return;
             var displays = new List<DisplayInfo>();
             Screen.GetDisplayLayout(displays);
-            if (g.Monitor < displays.Count && !displays[g.Monitor].Equals(Screen.mainWindowDisplayInfo))
+            int index = MonitorIndex(g, displays);
+            var current = Screen.mainWindowDisplayInfo;
+            var target = index < 0 ? current : displays[index];
+            string key = g.Display + "|" + target.name + "|" + index + "|" + g.Width + "x" + g.Height + "@" + g.RefreshHz;
+            if (key == _displayApplied && target.Equals(current)) return;
+            if (!target.Equals(current))
             {
-                var move = Screen.MoveMainWindowTo(displays[g.Monitor], Vector2Int.zero);
-                move.completed += _ => SetResolution(g); // the size has to be picked on the new monitor
+                _moving = Screen.MoveMainWindowTo(target, Vector2Int.zero);
+                _moving.completed += _ =>
+                {
+                    _moving = null;
+                    if (!this) return;
+                    if (_requested != g) { ApplyDisplay(_requested); return; }
+                    if (!target.Equals(Screen.mainWindowDisplayInfo)) return;
+                    _displayApplied = key;
+                    SetResolution(g);
+                };
                 return;
             }
-            SetResolution(g);
+            _displayApplied = key;
+            // A disconnected display's exclusive mode may be invalid on the remaining screen.
+            if (index < 0) Screen.SetResolution(current.width,current.height,FullScreenMode.FullScreenWindow);
+            else SetResolution(g);
         }
 
         static void SetResolution(G.GraphicsSection g)
@@ -243,6 +279,8 @@ namespace Wolf.Settings.Unity
                 _bloom = _profile.Add<Bloom>(); _motionBlur = _profile.Add<MotionBlur>(); _dof = _profile.Add<DepthOfField>();
                 _grain = _profile.Add<FilmGrain>(); _vignette = _profile.Add<Vignette>(); _gamma = _profile.Add<LiftGammaGain>();
                 _shadows = _profile.Add<ShadowsVolumeOverride>();
+                _fringe = _profile.Add<ChromaticAberration>();
+                _grade = _profile.Add<ColorAdjustments>();
                 var go = new GameObject("Settings Volume");
                 go.transform.SetParent(transform, false);
                 var volume = go.AddComponent<Volume>();
@@ -250,11 +288,14 @@ namespace Wolf.Settings.Unity
                 volume.priority = 1000f; // over every scene volume
                 volume.sharedProfile = _profile;
             }
-            // "on" leaves a scene's authored effect alone; "off" forces it off
-            ForceOff(_bloom.intensity, !g.Bloom, 0f);
+            _bloom.intensity.Override(g.Bloom ? .19f : 0f);
+            _bloom.threshold.Override(1.08f);
+            _bloom.scatter.Override(.54f);
             ForceOff(_dof.mode, !g.DepthOfField, DepthOfFieldMode.Off);
-            ForceOff(_grain.intensity, !g.FilmGrain, 0f);
-            ForceOff(_vignette.intensity, !g.Vignette, 0f);
+            _grain.intensity.Override(g.FilmGrain && !S.Accessibility.ReduceFlicker ? .105f : 0f);
+            _grain.response.Override(.84f);
+            _vignette.intensity.Override(g.Vignette ? .155f : 0f);
+            _vignette.smoothness.Override(.42f);
             _motionBlur.intensity.Override(g.MotionBlur ? MotionBlurOn : 0f);
             ForceOff(_gamma.gamma, g.Brightness != 0, new Vector4(1f, 1f, 1f, g.Brightness / 100f));
 
@@ -296,7 +337,9 @@ namespace Wolf.Settings.Unity
                 cam.farClipPlane = far;
                 cam.allowHDR = g.Hdr;
                 cam.allowMSAA = true;
-                cam.GetUniversalAdditionalCameraData().antialiasing = aa;
+                var data = cam.GetUniversalAdditionalCameraData();
+                data.antialiasing = aa;
+                if (cam.CompareTag("MainCamera")) data.renderPostProcessing = true;
             }
             // the asset's soft-shadow switch is editor-only; the per-light one is public
             foreach (var light in FindObjectsByType<Light>(FindObjectsInactive.Include))

@@ -1,0 +1,358 @@
+=== dlg_ch10_letter
+checkpoint tenth_note
+beat ch10_note type=E minutes=1 systems=traversal
+if sq_letters_agent:
+    leofrun(lang=english): I watched you fight. I don’t know what I believe any more. L. #ln:ch10_0001
+elif sq_letters_betrayed:
+    wynstan(lang=english): Someone cut the thread on this letter. The seal is your uncle’s. #ln:ch10_0002
+else:
+    leofrun(lang=english): The first bell after supper. Bring the little dog if you still have it. #ln:ch10_0003
+beat ch10_note_reply type=E minutes=1 systems=traversal
+choice "What will you send back?":
+    -> "A drawing of the two of us at Haldwick." #ln:ch10_0004
+        { set a2_note_home; bond.leofrun +1 }
+        wynstan(lang=english): Two small figures and one enormous dog. I think she’ll know the hand. #ln:ch10_0005
+    -> "A warning about Osric’s servants." #ln:ch10_0006
+        { set a2_note_watch }
+        wynstan(lang=english): Fold it twice. I’ll hide it under the lining of the basket. #ln:ch10_0007
+{ set a2_note_read; quest vigil_letter done "Wynstan took my reply to Leofrun." }
+goto dlg_ch07_roam
+
+=== dlg_ch10_feast
+checkpoint tenth_feast
+if !a2_note_read:
+    { quest vigil_letter failed "The note remained under my door when the hall burned." }
+chapter ch10 "Twelfth Night" place=cyneburh year=884
+{ quest twelfth active "Twelfth Night • Hear the king’s verdict." }
+if !sq_hostages_done:
+    { set sq_hostages_ignored }
+eadric(lang=english): We rode to Eorlsdun and found a burnt-out fire and hoofprints going east. Whoever called us there wanted us away from here. #ln:ch10_0008
+beat ch10_cake type=E minutes=1 systems=traversal
+wilfrith(lang=english): The boy found the bean. He’s king until midnight and he’s ordered me to feed the dogs. #ln:ch10_0009
+player(lang=english): At last, a king who understands his duties. #ln:ch10_0010
+beat ch10_office type=E minutes=1 systems=traversal
+wynstan(lang=english): When the hymn ends, listen for the little bell. Three strokes mean the vestry is open. The choir boys always forget. #ln:ch10_0011
+beat ch10_friend type=E minutes=1 systems=traversal
+if sq_wager_won:
+    beornoth(lang=english): I’ve been saving my right hand for you. Tonight I’d rather use it for a cup. #ln:ch10_0012
+else:
+    beornoth(lang=english): My men have been sent to the east gate. I gave no such order. #ln:ch10_0013
+if a2_waldric_spared:
+    waldric(lang=english): You paid me with my life. It was a good price. Tonight I stand at your door. #ln:ch10_0014
+beat ch10_hearth type=E minutes=1 systems=traversal
+if a2_note_home:
+    leofrun(lang=english): You drew his ears wrong. One always hung down. #ln:ch10_0015
+elif a2_note_watch:
+    leofrun(lang=english): The men with the pitchers aren’t ours. I’ve seen those hands at sword drill. #ln:ch10_0016
+else:
+    leofrun(lang=english): When the king speaks, everyone will look at Osric. Will you look at me? #ln:ch10_0017
+choice "One last moment by the hearth.":
+    -> "Tell her what you remember of the postern." #ln:ch10_0018
+        player(lang=english): I saw a man lift the bar. I never saw his face. I won’t make a certainty of that for you. #ln:ch10_0019
+        leofrun(lang=english): All these years I thought you remembered everything. I was afraid to ask. #ln:ch10_0020
+        { set a2_hearth_truth; bond.leofrun +1 }
+        if !sq_letters_done:
+            { set sq_letters_done; set sq_letters_told_truth; quest sq_letters done "We spoke openly by the last fire." }
+    -> "Ask her to wait by the side door." #ln:ch10_0021
+        { set a2_hearth_door }
+        if !sq_letters_done:
+            { quest sq_letters failed "We parted before I could tell her the truth." }
+        leofrun(lang=english): That’s where Uncle told me to wait. #ln:ch10_0022
+beat ch10_verdict type=E minutes=1 systems=traversal
+if a2_case_strength >= 2:
+    eadric(lang=english): Osric of Haldwick. The Witan has examined the wax and heard your champion yield. You will surrender the keys of Haldwick. #ln:ch10_0023
+else:
+    eadric(lang=english): Osric of Haldwick. The benches are divided. Until the spring council your lands will be held in my keeping. #ln:ch10_0024
+cutscene cs_ch10_verdict
+goto dlg_ch10_gate
+
+=== dlg_ch10_gate
+checkpoint tenth_breach
+cutscene cs_ch10_gates
+goto dlg_ch10_hold
+
+=== dlg_ch10_hold
+beornoth(lang=english): Get the servants through the buttery. Keep your shoulder against mine! #ln:ch10_0025
+encounter shieldwall enc_ch10_door:
+    win:
+        { set a2_door_held }
+        beornoth(lang=english): Last one’s through. Out, now! #ln:ch10_0026
+    lose:
+        beornoth(lang=english): Back to the table! Lock them tight this time! #ln:ch10_0027
+        goto dlg_ch10_hold
+goto dlg_ch10_fires
+
+=== dlg_ch10_fires
+checkpoint tenth_fires
+cutscene cs_ch10_three_fires
+beornoth(lang=english): The king’s cut off. Osric has your sister at the boats. The monks are barred in. You’ll only reach one. #ln:ch10_0028
+choice "Three fires • The other two roads will close.":
+    -> "The bower. Save Eadric." #ln:ch10_0029
+        { set tenth_king }
+        goto dlg_ch10_k_run
+    -> "The water gate. Bring Leofrun home." #ln:ch10_0030
+        { set tenth_leofrun }
+        goto dlg_ch10_l_run
+    -> "The minster. Save Wynstan and the monks." #ln:ch10_0031
+        { set tenth_wynstan }
+        goto dlg_ch10_w_run
+goto dlg_ch10_fires
+
+=== dlg_ch10_k_run
+checkpoint tenth_k_road
+{ quest twelfth active "Fight through the buttery and the cellar to reach the bower stair." }
+beornoth(lang=english): With me, through the buttery. #ln:ch10_0032
+if sq_hostages_protected:
+    tosti(lang=norse): Here! Through the gap. Only two of them have seen us. #ln:ch10_0033
+elif sq_hostages_ignored:
+    bersi(lang=norse): There! The one who left us to the steward! #ln:ch10_0034
+encounter combat enc_ch10_k_first:
+    win:
+        { set tenth_first }
+if a2_eydis_captured:
+    eydis(lang=norse): Leave your sword where it is. Not tonight. #ln:ch10_0035
+    choice "Eydis stands in the breach.":
+        -> "Let her go." #ln:ch10_0036
+            { kin +5 }
+        -> "Ask her to stay." #ln:ch10_0037
+            player(lang=norse): We could still fight on the same side. #ln:ch10_0038
+            eydis(lang=norse): I need to know which side that is. #ln:ch10_0039
+    { set a2_eydis_escaped }
+beat ch10_k_second type=E minutes=1 systems=traversal
+encounter combat enc_ch10_k_second:
+    win:
+        { set tenth_second }
+goto dlg_ch10_k_cross
+
+=== dlg_ch10_k_cross
+checkpoint tenth_k_cross
+beornoth(lang=english): That beam’s holding the whole landing. Take the weight off it or find a way around. #ln:ch10_0040
+choice "The cellar stair":
+    -> "Roll the ale tun. Clear three barrels first." #ln:ch10_0041
+        encounter minigame ch10_casks:
+            win:
+                { set tenth_casks }
+    -> "Fetch the buttery rope and haul the beam sideways." #ln:ch10_0042
+        encounter minigame ch10_rope:
+            win:
+                { set tenth_rope }
+    -> "Lift it together." requires a2_yard_test_won "Win the yard test" #ln:ch10_0043
+        encounter minigame ch10_lift:
+            win:
+                { set tenth_lift }
+beornoth(lang=english): On three. Saxon three, mind you. You always go on two. #ln:ch10_0044
+beat ch10_k_third type=E minutes=1 systems=traversal
+encounter combat enc_ch10_k_third:
+    win:
+        { set tenth_third }
+goto dlg_ch10_k_end
+
+=== dlg_ch10_k_end
+checkpoint tenth_k_end
+beat ch10_k_last type=E minutes=1 systems=traversal
+if !a2_skuli_dead:
+    skuli(lang=norse): I saw the chain on your sister. How well will you guard this king? #ln:ch10_0045
+else:
+    beornoth(lang=english): The man in the red cloak commands them. Break his guard. #ln:ch10_0046
+encounter combat enc_ch10_k_final:
+    win:
+        { set a2_knows_gate_leak }
+cutscene cs_ch10_rescue_king
+{ set a2_saved_king; crown +15; bond.leofrun -1; trust.wynstan -1; church -5; set a2_monks_died }
+eadric(lang=english): The watch at the south gate was changed in my name. I never ordered it. The order bore my seal. #ln:ch10_0047
+player(lang=english): My father’s gate opened from inside too. #ln:ch10_0048
+goto dlg_ch10_dawn
+
+=== dlg_ch10_l_run
+checkpoint tenth_l_road
+{ quest twelfth active "Fight through the guest yard and the guest hall to reach the jetty." }
+if sq_wager_won:
+    beornoth(lang=english): Saebald has the king. You have me. #ln:ch10_0049
+else:
+    beornoth(lang=english): Go. I’ll tell them I sent you. #ln:ch10_0050
+if sq_hostages_protected:
+    tosti(lang=norse): Here! Through the gap. Only two of them have seen us. #ln:ch10_0051
+elif sq_hostages_ignored:
+    bersi(lang=norse): There! The one who left us to the steward! #ln:ch10_0052
+encounter combat enc_ch10_l_first:
+    win:
+        { set tenth_first }
+if a2_eydis_captured:
+    eydis(lang=norse): Leave your sword where it is. Not tonight. #ln:ch10_0053
+    choice "Eydis stands in the breach.":
+        -> "Let her go." #ln:ch10_0054
+            { kin +5 }
+        -> "Ask her to stay." #ln:ch10_0055
+            player(lang=norse): We could still fight on the same side. #ln:ch10_0056
+            eydis(lang=norse): I need to know which side that is. #ln:ch10_0057
+    { set a2_eydis_escaped }
+beat ch10_l_second type=E minutes=1 systems=traversal
+encounter combat enc_ch10_l_second:
+    win:
+        { set tenth_second }
+goto dlg_ch10_l_cross
+
+=== dlg_ch10_l_cross
+checkpoint tenth_l_cross
+if folk >= 10:
+    player(lang=english): The tanner left the back way open. I can reach the sluice. #ln:ch10_0058
+choice "Fire has crossed the lane.":
+    -> "Break the ice and open the sluice." #ln:ch10_0059
+        encounter minigame ch10_sluice:
+            win:
+                { set tenth_sluice }
+    -> "Cut the drying frame loose to bridge the coals." #ln:ch10_0060
+        encounter minigame ch10_hide:
+            win:
+                { set tenth_hide }
+player(lang=english): There’s the boat. She’s still aboard. #ln:ch10_0061
+beat ch10_l_third type=E minutes=1 systems=traversal
+encounter combat enc_ch10_l_third:
+    win:
+        { set tenth_third }
+goto dlg_ch10_l_end
+
+=== dlg_ch10_l_end
+checkpoint tenth_l_end
+beat ch10_l_last type=E minutes=1 systems=traversal
+if a2_cynewald_hanged:
+    leofrun(lang=english): My uncle took the steward’s keys. He opened the gate himself! #ln:ch10_0062
+elif a2_theft_bloody:
+    raider(lang=english): Wulfric had children. You left him in the yard. #ln:ch10_0063
+else:
+    osric(lang=english): Leave the chests, Cynewald. Cast off! #ln:ch10_0064
+encounter combat enc_ch10_l_final:
+    win:
+        { set a2_knows_gate_leak }
+cutscene cs_ch10_rescue_leofrun
+{ set a2_saved_leofrun; bond.leofrun +2; crown -5; trust.wynstan -1; church -5; set a2_monks_died }
+leofrun(lang=english): I carried a purse to the gate captain at Michaelmas. Uncle said it was for horses. #ln:ch10_0065
+if sq_letters_told_truth:
+    leofrun(lang=english): You told me the truth in a letter. I’ve read it nine times. #ln:ch10_0066
+goto dlg_ch10_dawn
+
+=== dlg_ch10_w_run
+checkpoint tenth_w_road
+{ quest twelfth active "Fight through the close and the minster gate to reach the chapel doors." }
+if sq_wager_won:
+    beornoth(lang=english): Saebald has the king. You have me. #ln:ch10_0067
+else:
+    beornoth(lang=english): Go. I’ll tell them I sent you. #ln:ch10_0068
+if sq_hostages_protected:
+    tosti(lang=norse): Here! Through the gap. Only two of them have seen us. #ln:ch10_0069
+elif sq_hostages_ignored:
+    bersi(lang=norse): There! The one who left us to the steward! #ln:ch10_0070
+encounter combat enc_ch10_w_first:
+    win:
+        { set tenth_first }
+if a2_eydis_captured:
+    eydis(lang=norse): Leave your sword where it is. Not tonight. #ln:ch10_0071
+    choice "Eydis stands in the breach.":
+        -> "Let her go." #ln:ch10_0072
+            { kin +5 }
+        -> "Ask her to stay." #ln:ch10_0073
+            player(lang=norse): We could still fight on the same side. #ln:ch10_0074
+            eydis(lang=norse): I need to know which side that is. #ln:ch10_0075
+    { set a2_eydis_escaped }
+beat ch10_w_second type=E minutes=1 systems=traversal
+encounter combat enc_ch10_w_second:
+    win:
+        { set tenth_second }
+goto dlg_ch10_w_cross
+
+=== dlg_ch10_w_cross
+checkpoint tenth_w_cross
+wynstan(lang=english): The straw’s alight! The bar is jammed on our side! #ln:ch10_0076
+choice "Open a way into the vestry.":
+    -> "Cut the tower rope and lower it to the choir." #ln:ch10_0077
+        encounter minigame ch10_bellrope:
+            win:
+                { set tenth_bellrope }
+    -> "Clear the herb garden drain." requires ( a2_minster_drain || folk >= 10 ) "Remember the drain or earn 10 Folk" #ln:ch10_0078
+        encounter minigame ch10_drain:
+            win:
+                { set tenth_drain }
+    -> "Give Wynstan’s signal. Three strokes." requires church >= 10 "Needs 10 Church" #ln:ch10_0079
+        encounter minigame ch10_signal:
+            win:
+                { set tenth_signal }
+wynstan(lang=english): I’ve got them in pairs. Hold the doors until I call! #ln:ch10_0080
+beat ch10_w_third type=E minutes=1 systems=traversal
+encounter combat enc_ch10_w_third:
+    win:
+        { set tenth_third }
+goto dlg_ch10_w_end
+
+=== dlg_ch10_w_end
+checkpoint tenth_w_end
+beat ch10_w_last type=E minutes=1 systems=traversal
+raider(lang=norse): Our orders were to burn the books first. Who pays silver for a dead book? #ln:ch10_0081
+encounter combat enc_ch10_w_final:
+    win:
+        { set a2_knows_gate_leak }
+cutscene cs_ch10_rescue_wynstan
+{ set a2_saved_wynstan; church +25; folk +10; crown -5; bond.leofrun -1 }
+player(lang=norse): Who told you the gate would be open? #ln:ch10_0082
+raider(lang=norse): A man with a tally between his teeth. He called us in like cattle. #ln:ch10_0083
+wynstan(lang=english): Ceolberht. He needs both hands for the ladder. He carries his tally in his mouth. #ln:ch10_0084
+goto dlg_ch10_dawn
+
+=== dlg_ch10_dawn
+checkpoint tenth_dawn
+cutscene cs_ch10_dawn
+if a2_saved_king:
+    eadric(lang=english): I remember every face on that stair. Yours was the only one coming up. #ln:ch10_0085
+elif a2_saved_leofrun:
+    eadric(lang=english): You chose your sister. I would have chosen mine. I will remember it all the same. #ln:ch10_0086
+else:
+    eadric(lang=english): The boys are alive. My guard paid dearly for the minutes you gave them. #ln:ch10_0087
+if a2_monks_died:
+    wynstan(lang=english): Seven places empty at prayers. I kept calling the names long after I knew. #ln:ch10_0088
+else:
+    wynstan(lang=english): I saved the register. Give me a dry corner and I can tell you who signed for the watch. #ln:ch10_0089
+if !a2_saved_leofrun:
+    player(lang=english): That green cloak by the stern. She’s going north with him. #ln:ch10_0090
+if a2_eydis_escaped:
+    beornoth(lang=english): I saw a woman take a horse at the ford. I decided it was none of my business. #ln:ch10_0091
+choice "What do you tell the king?":
+    -> "The watch was bought. Find the purse before the gatekeeper." #ln:ch10_0092
+        { set a2_follow_silver }
+        eadric(lang=english): Then find me a clerk who remembers a payment nobody made. #ln:ch10_0093
+    -> "The keeper had help inside the hall." #ln:ch10_0094
+        { set a2_follow_household }
+        beornoth(lang=english): I’ll start with the men who carried wine and never poured it. #ln:ch10_0095
+eadric(lang=english): We go west. The Fens will hold when walls do not. Bring every boat that floats. #ln:ch10_0096
+if ( cenwulf_freed || cenwulf_bought || ch4_cenwulf_tells_wessex ):
+    cenwulf_old(lang=english): I’ll take the north road. Someone ought to be waiting when you come home. #ln:ch10_0097
+choice "At the last punt":
+    -> "Help Beornoth carry the wounded." #ln:ch10_0098
+        { folk +2; set a2_last_boat }
+    -> "Give Wynstan your dry cloak." #ln:ch10_0099
+        { trust.wynstan +1; set a2_dry_cloak }
+{ set ch10_complete; xp +100; quest twelfth done "Cyneburh fell from within. We go west into the Fens." }
+goto dlg_ch10_bank
+
+=== dlg_ch10_bank
+checkpoint tenth_bank
+beat ch10_bank type=E minutes=1 systems=traversal
+choice "Act III • The Broken Winter":
+    -> "Chapter 11 • The Fen Kingdom" #ln:ch10_1100
+        goto dlg_ch11_punt
+    -> "The Last Punt • Help the wounded" if !bank_wounded_done #ln:ch10_1101
+        goto dlg_ch10_wounded
+    -> "The Missing Oar • Check the survivors" if !bank_roll_done #ln:ch10_1102
+        goto dlg_ch10_roll
+    -> "Read the last entry in Wynstan’s tablet." #ln:ch10_0100
+        if a2_saved_king:
+            wynstan(lang=english): Eadric lives by Ulfr’s hand. Leofrun sails north. Seven brothers rest in Cyneburh. #ln:ch10_0101
+        elif a2_saved_leofrun:
+            wynstan(lang=english): Leofrun chose her brother. Eadric lives, but his guard is broken. Seven monks did not reach the boats. #ln:ch10_0102
+        else:
+            wynstan(lang=english): All the choir reached the boats. The king escaped with his guard. Osric took Leofrun north. #ln:ch10_0103
+        if sq_border_split:
+            wynstan(lang=english): Two marks below the entry. Gunnar and Ceolmund offer the grain of Thornford together. #ln:ch10_0104
+        if a2_waldric_spared:
+            wynstan(lang=english): A Frank sits at the oars. He has asked for no silver. #ln:ch10_0105
+    -> "Stay on the riverbank." #ln:ch10_0106
+        goto dlg_ch10_bank
+goto dlg_ch10_bank

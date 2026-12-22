@@ -5,9 +5,33 @@
     <ui:VisualElement name="root" class="hud-root" picking-mode="Ignore">
         <ui:VisualElement name="objective-box" class="hud-objective wolf-hidden" picking-mode="Ignore">
             <ui:Label name="objective" class="hud-objective__text" picking-mode="Ignore" />
+            <ui:VisualElement name="objective-track" class="hud-objective__track wolf-hidden" picking-mode="Ignore">
+                <ui:VisualElement name="objective-fill" class="hud-objective__fill" picking-mode="Ignore" />
+            </ui:VisualElement>
             <ui:Label name="note" class="hud-note wolf-hidden" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement name="marker" class="hud-marker wolf-hidden" picking-mode="Ignore" />
+        <ui:VisualElement name="defence" class="hud-defence wolf-hidden" picking-mode="Ignore">
+            <ui:Label name="defence-label" class="hud-defence__label" picking-mode="Ignore" />
+            <ui:VisualElement name="defence-time" class="hud-defence__time" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="vitals" class="hud-vitals wolf-hidden" picking-mode="Ignore">
+            <ui:VisualElement name="health" class="hud-vital" picking-mode="Ignore">
+                <ui:Label text="Health" class="hud-vital__label" picking-mode="Ignore" />
+                <ui:VisualElement class="hud-track" picking-mode="Ignore">
+                    <ui:VisualElement name="health-fill" class="hud-track__line hud-track__health" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="stamina" class="hud-vital" picking-mode="Ignore">
+                <ui:Label text="Stamina" class="hud-vital__label" picking-mode="Ignore" />
+                <ui:VisualElement class="hud-track" picking-mode="Ignore">
+                    <ui:VisualElement name="stamina-fill" class="hud-track__line hud-track__stamina" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="marker" class="hud-marker wolf-hidden" picking-mode="Ignore">
+            <ui:VisualElement name="bearing" class="hud-bearing" picking-mode="Ignore" />
+            <ui:Label name="metres" class="hud-metres" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="prompt" class="hud-prompt wolf-hidden" picking-mode="Ignore">
             <ui:Label name="prompt-key" class="hud-prompt__key" picking-mode="Ignore" />
             <ui:Label name="prompt-text" class="hud-prompt__text" picking-mode="Ignore" />

@@ -19,6 +19,7 @@ namespace Wolf.Combat
     public sealed class Combatant : MonoBehaviour
     {
         public Team Team = Team.Enemy;
+        public bool Practice;
         public WeaponKind Weapon = WeaponKind.Sword;
         public ArmourKind Armour = ArmourKind.Wool;
         public HelmetKind Helmet = HelmetKind.None;
@@ -52,6 +53,12 @@ namespace Wolf.Combat
         public bool Guarding => Machine.Guarding;
         public bool ShieldUp => HasShield && ShieldIntegrity > 0f;
         public bool ShieldHooked => _hookLeft > 0f;
+        const float CounterSeconds = .45f;
+        Combatant _blocked;
+        float _counterLeft;
+        public bool CanCounter => _counterLeft>0 && _blocked && !_blocked.IsDead && _blocked.isActiveAndEnabled &&
+            Machine.Free && !Stamina.Winded && (_blocked.transform.position-transform.position).sqrMagnitude < 9;
+        public float CounterShare => _counterLeft / CounterSeconds;
         public bool RiposteOpen => _riposteLeft > 0f;
         public float RiposteLeft => _riposteLeft;
         /// <summary>Seconds until the current swing can land (0 when not winding up): the AI's cue to parry.</summary>
@@ -126,6 +133,20 @@ namespace Wolf.Combat
         public bool IsHostileTo(Combatant other) => other != null && other != this && (Team == Team.Enemy) != (other.Team == Team.Enemy);
 
         // ---- Requests (input and AI) ----
+
+        // A late parry keeps the block's stamina and shield cost. A perfectly timed guard still refunds stamina.
+        public bool TryCounter()
+        {
+            if (!CanCounter || !Stamina.CanAfford(Light.StaminaCost)) return false;
+            var target = _blocked;
+            _counterLeft = 0;
+            target.Stagger(.55f);
+            AimAt = target.transform;
+            Machine.ClearBuffer();
+            StartAttack(Light,true);
+            Parried?.Invoke(target);
+            return true;
+        }
 
         public void RequestLight() => Machine.Buffer(ActionRequest.Light);
         public void RequestHeavy() => Machine.Buffer(ActionRequest.Heavy);
@@ -207,7 +228,8 @@ namespace Wolf.Combat
             float dt = Time.deltaTime;
             if (IsDead) return;
 
-            Stamina.Tick(dt, Machine.Guarding);
+            Stamina.Tick(dt, Machine.Guarding, Machine.Attacking || State==ActionState.Dodging);
+            if (_counterLeft > 0) _counterLeft -= dt;
             if (_hookLeft > 0f) _hookLeft -= dt;
             if (_riposteLeft > 0f) _riposteLeft -= dt;
             if (_swapLeft > 0f && (_swapLeft -= dt) <= 0f)
@@ -270,6 +292,7 @@ namespace Wolf.Combat
                 case ActionRequest.Dodge:
                     int cost = CombatTables.CostDodge * (Wounds.Contains(Wound.LameLeg) ? 2 : 1);
                     if (!Stamina.CanAfford(cost)) return;
+                    _counterLeft = 0;
                     Stamina.Spend(cost);
                     _dodgeDir = Flat(_bufferedDodge);
                     if (_dodgeDir.sqrMagnitude < 0.01f) _dodgeDir = -transform.forward;
@@ -281,6 +304,7 @@ namespace Wolf.Combat
         void StartAttack(AttackDef def, bool riposte)
         {
             if (def == null || !Stamina.CanAfford(def.StaminaCost)) return;
+            _counterLeft = 0;
             Stamina.Spend(def.StaminaCost);
             CurrentAttack = def;
             CurrentIsRiposte = riposte;
@@ -289,7 +313,7 @@ namespace Wolf.Combat
                 _riposteLeft = 0f;
                 Machine.Enter(ActionState.Riposte, def.Windup * 0.5f);
             }
-            else Machine.Enter(ActionState.Windup, def.Windup);
+            else Machine.Enter(ActionState.Windup, Team==Team.Enemy ? Mathf.Max(.48f,def.Windup) : def.Windup);
         }
 
         void PickFreeState(float dt)
@@ -360,18 +384,28 @@ namespace Wolf.Combat
             var d = new DefenceSnapshot
             {
                 Blocking = Machine.Guarding,
-                BlockHeldFor = Machine.Guarding && !float.IsNegativeInfinity(_guardUpAt) ? Time.time - _guardUpAt : -1f,
+                BlockHeldFor = Machine.Guarding && Team==Team.Player && Wolf.Core.Services.TryGet(out Wolf.Core.SettingsService cfg) && (cfg.Current.Gameplay.SimpleCombat || cfg.Current.Gameplay.HoldToParry) ? 0f : Machine.Guarding && !float.IsNegativeInfinity(_guardUpAt) ? Time.time - _guardUpAt : -1f,
                 HasShield = ShieldUp,
                 ShieldIntegrity = ShieldIntegrity,
                 Weapon = Weapon, Armour = Armour, Helmet = Helmet,
                 Stamina = Stamina.Current,
                 Winded = Stamina.Winded,
+                PlayerStep = Team == Team.Player && attacker != null,
                 Dodging = Machine.State == ActionState.Dodging, // the whole step is the 0.25 s of i-frames
                 ShieldHooked = _hookLeft > 0f,
                 BrokenShieldArm = Wounds.Contains(Wound.BrokenShieldArm),
             };
             var r = DamageResolver.Resolve(a, d, Difficulty, (float)_dice.NextDouble());
 
+            // Wooden weapons still test timing, guard and stamina, but leave no lasting damage.
+            if (Practice && attacker != null && attacker.Practice)
+            {
+                r.Damage = 0;
+                r.Wound = Wound.None;
+                r.ShieldDamage = 0;
+                r.ShieldShattered = r.FirstBlood = false;
+                r.AttackerValour = r.DefenderValour = 0;
+            }
             if (r.DefenderStamina != 0f) Stamina.SpendRaw(r.DefenderStamina);
             if (r.ShieldDamage > 0f) ShieldIntegrity = Mathf.Max(0f, ShieldIntegrity - r.ShieldDamage);
             if (r.ShieldShattered)
@@ -386,6 +420,11 @@ namespace Wolf.Combat
                 Wounds.Add(r.Wound);
                 if (r.Wound == Wound.CrackedRibs) Stamina.CrackedRibs = true;
             }
+            if (Team == Team.Player && r.Outcome != HitOutcome.Dodged)
+            {
+                _blocked = r.Outcome == HitOutcome.Blocked && !r.ShieldShattered ? attacker : null;
+                _counterLeft = _blocked ? CounterSeconds : 0;
+            }
             if (r.RiposteOpen) _riposteLeft = CombatTables.RiposteSeconds;
             AddValour(r.DefenderValour);
             if (attacker != null)
@@ -395,6 +434,7 @@ namespace Wolf.Combat
             }
             Health = Mathf.Max(0, Health - r.Damage);
             bool killed = Health <= 0;
+            if (r.Damage > 0 && !Practice) Blood(a.Zone,attacker,killed);
             if (!killed && r.DefenderStaggered) Stagger(swing != null ? swing.Stagger : 0.6f);
 
             Hit?.Invoke(attacker, r);
@@ -429,7 +469,50 @@ namespace Wolf.Combat
             Impact(0.3f, shove.Impulse, attacker);
         }
 
-        /// <summary>Breaks off any action and staggers (a heavy hit, a riposte, a parried blow).</summary>
+        ParticleSystem _blood;
+        void Blood(HitZone zone, Combatant by, bool lethal)
+        {
+            if (!_blood)
+            {
+                var go = new GameObject("Blood impact");
+                go.transform.SetParent(transform,false);
+                _blood = go.AddComponent<ParticleSystem>();
+                _blood.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+                var main = _blood.main;
+                main.loop = false;
+                main.playOnAwake = false;
+                main.maxParticles = 64;
+                main.simulationSpace = ParticleSystemSimulationSpace.World;
+                main.gravityModifier = 1;
+                main.startSize = new ParticleSystem.MinMaxCurve(.018f,.065f);
+                main.startLifetime = new ParticleSystem.MinMaxCurve(.16f,.36f);
+                var emission = _blood.emission;
+                emission.enabled = false;
+                var shape = _blood.shape;
+                shape.enabled = false;
+                var size = _blood.sizeOverLifetime;
+                size.enabled = true;
+                size.size = new ParticleSystem.MinMaxCurve(1,AnimationCurve.Linear(0,1,1,.08f));
+                var renderer = go.GetComponent<ParticleSystemRenderer>();
+                renderer.sharedMaterial = Resources.Load<Material>("HitDroplet");
+                renderer.renderMode = ParticleSystemRenderMode.Stretch;
+                renderer.velocityScale = .022f;
+                renderer.lengthScale = 1.25f;
+            }
+            var normal = by ? Flat(by.transform.position-transform.position) : transform.forward;
+            var at = LockPoint.position + normal*.25f + Vector3.up*(zone==HitZone.Head?.31f:zone==HitZone.Legs?-.74f:-.14f);
+            var side = Vector3.Cross(Vector3.up,normal);
+            for(int i=0;i<(lethal?26:11);i++)
+            {
+                float a = i*2.4f;
+                _blood.Emit(new ParticleSystem.EmitParams {
+                    position = at,
+                    velocity = (normal*(.67f+.4f*Mathf.Cos(a)) + side*Mathf.Sin(a) + Vector3.up*(.48f+.6f*Mathf.Sin(3*a)))*(lethal?2.15f:1.35f),
+                    startColor = new Color(.52f+.2f*Mathf.Sin(a),.018f,.024f,.96f)
+                },1);
+            }
+        }
+
         public void Stagger(float seconds)
         {
             if (IsDead) return;
@@ -439,6 +522,7 @@ namespace Wolf.Combat
 
         void Interrupt()
         {
+            _counterLeft = 0;
             _detector.End();
             CurrentAttack = null;
             Machine.ClearBuffer();

@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: He puts it into your scarred palm and closes your fingers over it with both his hands.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Iron, still warm from his skin. The weight of it is nothing. The weight of it is everything.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

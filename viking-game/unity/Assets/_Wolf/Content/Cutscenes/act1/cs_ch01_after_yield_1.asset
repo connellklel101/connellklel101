@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: You lower your shield. You kneel on the oxhide. You say the word.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: holmgang_dawn
     Camera: zoomIn
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: He YIELDS! You heard him! The Saxon dog yields!
+    Speaker: bjarki
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Hrolf's men roar. Hrolf himself only smiles, and nods, very slightly, as though a sum has come out the way he expected.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Sigtrygg turns his back on the cloak and walks away through the crowd. He does not say a word.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch04_thing_2
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch04_thing_2
+  Sequence: dlg_ch04_thing
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "The roar comes up off the field like a wave breaking. Spears hammer on shield-rims. Hrolf\u2019s raven-men howl like dogs."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: shake
+    Ambient: 
+    Sfx: cheer
+    Fx: dust
+    Fade: 
+  - Caption: "WESSEX! I\u2019ve got three sons and one farm! I want two more farms before I die! WESSEX!"
+    Speaker: dane_warrior
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: panLeft
+    Ambient: 
+    Sfx: 
+    Fx: dust
+    Fade: 

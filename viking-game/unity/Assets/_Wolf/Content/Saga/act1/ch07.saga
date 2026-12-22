@@ -1,0 +1,348 @@
+=== dlg_ch07_start
+checkpoint ch07_cp_ships
+chapter ch07 "The Ealdorman's Welcome" place=cyneburh year=883
+{ quest ch7_cup active "The Ealdorman's Welcome • Meet Osric and his ward." }
+cutscene cs_ch07_arrival
+if pro_took_osric_penny:
+    osric(lang=english): You always liked them new. Open your hand. #ln:ch07_0001
+elif pro_refused_osric_penny:
+    osric(lang=english): You wouldn't take my penny the last time. I remember everything about that night. Do you? #ln:ch07_0002
+else:
+    osric(lang=english): Sixteen years, nephew. I buried an empty shirt. #ln:ch07_0003
+choice "His hand closes on your shoulder.":
+    -> "Embrace him. Let the court see a happy family." { crown +5; set a2_played_along } #ln:ch07_0004
+        osric(lang=english): My brother's boy. Come home at last. #ln:ch07_0005
+    -> "Push him away. Don't touch me." { crown -10; set a2_pushed_osric } #ln:ch07_0006
+        osric(lang=english): Forgive me. To you I must be a stranger. #ln:ch07_0007
+    -> "Whisper, I saw the ring." if ( knows_osric_traitor || ch4_saw_ring_only ) #ln:ch07_0008
+        { set a2_osric_warned }
+        osric(lang=english): Then you have good eyes. Mind what you put before them. #ln:ch07_0009
+goto dlg_ch07_leofrun
+
+=== dlg_ch07_leofrun
+osric(lang=english): My ward, promised to Wilfrith. Come, child. There is someone here you should know. #ln:ch07_0010
+if knows_leofrun_alive:
+    player(lang=english): I heard you lived. Hearing it was nothing like this. #ln:ch07_0011
+else:
+    player(lang=english): Leofrun? I thought you burned with the hall. #ln:ch07_0012
+leofrun(lang=english): They told me I had a brother. Every winter I asked them what he looked like. Nobody would tell me. #ln:ch07_0013
+player(lang=english): You had a white dog. #ln:ch07_0014
+leofrun(lang=english): A white dog. With a black ear. #ln:ch07_0015
+player(lang=english): Hwita stole a fish off the bishop's plate. You hid us both under his table. #ln:ch07_0016
+leofrun(lang=english): You ate half of it. The dog took the blame. #ln:ch07_0017
+osric(lang=english): Wilfrith is waiting, my dear. #ln:ch07_0018
+{ set a2_met_leofrun; bond.leofrun +1; quest sq_letters active "Letters for Leofrun • Meet your sister in the garden after the inquiry." }
+choice "She holds the curtain open a moment longer.":
+    -> "Goodnight, wolf-queen." if pro_promised_leofrun #ln:ch07_0019
+        { bond.leofrun +1; set a2_leofrun_promise_kept }
+        leofrun(lang=english): You promised to guard my castle. I thought I had made that up. #ln:ch07_0020
+    -> "We'll talk, sister." #ln:ch07_0021
+        leofrun(lang=english): Where there are fewer ears. #ln:ch07_0022
+    -> "Let her go without a word." { set a2_silent_parting } #ln:ch07_0023
+        think: She looks back once. #ln:ch07_0024
+cutscene cs_ch07_lookback
+goto dlg_ch07_feast
+
+=== dlg_ch07_feast
+checkpoint ch07_cp_feast
+encounter minigame enc_ch07_feast:
+    prince:
+        wilfrith(lang=english): She asked me whether a married woman might keep a hound. I said she might keep a hundred. #ln:ch07_0025
+        choice "The prince keeps watching the door.":
+            -> "Do you love her?" #ln:ch07_0026
+                wilfrith(lang=english): I have known her an hour. I should like a second. #ln:ch07_0027
+            -> "Be good to her." { set a2_warned_prince } #ln:ch07_0028
+                wilfrith(lang=english): I know what an uncle can do to a child. I have one too. #ln:ch07_0029
+            -> "Who chose you?" #ln:ch07_0030
+                wilfrith(lang=english): The man buying my uncle a fleet. #ln:ch07_0031
+        { set a2_prince }
+    captain:
+        if a2_yard_test_won:
+            beornoth(lang=english): Three touches and you won my yard. Can you count the men on those two boats? #ln:ch07_0032
+        else:
+            beornoth(lang=english): Remember how I drew you out in the yard? Watch your uncle's empty hand. #ln:ch07_0033
+        if a2_pushed_osric:
+            beornoth(lang=english): The whole hall saw you shove him. Keep your back to a wall tonight. #ln:ch07_0034
+        elif a2_played_along:
+            beornoth(lang=english): You hugged him like a son. Even I nearly believed it. #ln:ch07_0035
+        beornoth(lang=english): Forty spears for a wedding. My wife brought a goose. #ln:ch07_0036
+        { set a2_captain }
+    keys:
+        wynstan(lang=english): See the grey coat by the door? Cynewald keeps Osric's keys. Ceolberht keeps the king's gate. #ln:ch07_0037
+        player(lang=english): Old friends? #ln:ch07_0038
+        wynstan(lang=english): They arrived separately. Each laughed before the other had finished his joke. #ln:ch07_0039
+        { set a2_gate_keys; codex steward_gate }
+if a2_osric_warned:
+    osric(lang=english): Nephew! Drink with me before the meat gets cold. #ln:ch07_0040
+    goto dlg_ch07_cup
+if count(a2_prince,a2_captain,a2_gate_keys) >= 3:
+    goto dlg_ch07_cup
+goto dlg_ch07_feast
+
+=== dlg_ch07_cup
+checkpoint ch07_cp_cup
+cutscene cs_ch07_cup
+beat ch07_stagger type=E minutes=1 systems=traversal
+cutscene cs_ch07_fall
+goto dlg_ch07_infirmary
+
+=== dlg_ch07_infirmary
+checkpoint ch07_cp_bed
+hereswith(lang=english): Wolfsbane. Fresh this month. Enough to kill a horse. Fortunately you're a very large horse. #ln:ch07_0041
+player(lang=english): Where is the cup? #ln:ch07_0042
+wynstan(lang=english): Washed. The boy who poured it is called Bassa. You kept saying his name in your sleep. #ln:ch07_0043
+if a2_baptism_refused:
+    wynstan(lang=english): You refused the river. I told the bishop I wouldn't put water on your head while you couldn't answer. #ln:ch07_0044
+elif a2_baptized_false:
+    wynstan(lang=english): You kept your eyes open in the river. I have spent two nights asking God to let me see them open again. #ln:ch07_0045
+else:
+    wynstan(lang=english): At the river you went under and came straight back up. This took longer. #ln:ch07_0046
+player(lang=english): Have you slept? #ln:ch07_0047
+wynstan(lang=english): Certainly. I forget when. #ln:ch07_0048
+choice "A blade scrapes against the threshold.":
+    -> "Open the door." #ln:ch07_0049
+        beornoth(lang=english): I was sharpening it. All night, yes. Very dull sword. #ln:ch07_0050
+        if ch5_spared_scout:
+            beornoth(lang=english): Cuthwine took the other watch. The scout you spared at Ashby remembers a debt. #ln:ch07_0051
+        { set a2_night_watch }
+    -> "Take the tablet." #ln:ch07_0052
+        wynstan(lang=english): I cut the first two marks for you. #ln:ch07_0053
+{ quest ch7_cup active "Who poisoned the cup? Question four of six witnesses and search the buttery." }
+goto dlg_ch07_witnesses
+
+=== dlg_ch07_witnesses
+checkpoint ch07_cp_witness
+encounter minigame enc_ch07_witness:
+    wife:
+        saethryth(lang=english): Bassa took the high jug himself. That jug is for the king's table. #ln:ch07_0054
+        choice "Saethryth • The high jug":
+            -> "Press with wolfsbane." #ln:ch07_0055
+                saethryth(lang=english): He wouldn't let me pour. Said a man's own people ought to serve his kin. #ln:ch07_0056
+            -> "Thank her." #ln:ch07_0057
+                saethryth(lang=english): You'll find the jug on the board. #ln:ch07_0058
+        { set a2_wife }
+    boy:
+        ecgi(lang=english): I didn't see anything. Can I turn the spit now? #ln:ch07_0059
+        choice "Ecgi • A frightened witness":
+            -> "Show him the mark for Bassa." #ln:ch07_0060
+                ecgi(lang=english): He shook his sleeve over your cup. Like salt. I thought it was salt. #ln:ch07_0061
+                { set a2_sleeve }
+            -> "Give him a honey cake." #ln:ch07_0062
+                if pro_confessed_cake:
+                    player(lang=english): I once stole one of these. I told the truth in the end. #ln:ch07_0063
+                ecgi(lang=english): He tipped something out of his left sleeve. Please don't tell him I said. #ln:ch07_0064
+                { set a2_sleeve }
+        { set a2_boy }
+    maid:
+        alfdis(lang=norse): You speak my tongue? Then listen. A man in grey let Bassa into the cellar. Keys enough to weigh down his belt. #ln:ch07_0065
+        if a2_gate_keys:
+            player(lang=norse): The man who laughed with the gate captain? #ln:ch07_0066
+            alfdis(lang=norse): Yes. His mouth laughed. His eyes counted the doors. #ln:ch07_0067
+        { set a2_maid }
+    guard:
+        if ch5_spared_scout:
+            cuthwine(lang=english): You let me walk away at Ashby. Let me do one thing for you. Bassa left early, towards the guest hall. #ln:ch07_0068
+        else:
+            saebald(lang=english): I had the door. Bassa ran out before the second course, holding his sleeve like it was full of bees. #ln:ch07_0069
+        { set a2_guard }
+    groom:
+        wilfrith(lang=english): Your cup came separately. I noticed because I wanted more and didn't get it. #ln:ch07_0070
+        if a2_wife:
+            player(lang=english): Who had the high jug? #ln:ch07_0071
+            wilfrith(lang=english): My uncle-to-be's cupbearer. Oh. Dear God. #ln:ch07_0072
+        { set a2_groom }
+    monk:
+        oswig(lang=english): The ealdorman left to pray. I watched him kneel for the whole of the third course. #ln:ch07_0073
+        { set a2_monk }
+if count(a2_wife,a2_boy,a2_maid,a2_guard,a2_groom,a2_monk) >= 4:
+    if count(a2_jug,a2_cloth,a2_lock) >= 3:
+        goto dlg_ch07_link
+    goto dlg_ch07_search
+goto dlg_ch07_witnesses
+
+=== dlg_ch07_search
+checkpoint ch07_cp_buttery
+encounter minigame enc_ch07_search:
+    jug:
+        think: I run my nail round the lip. Nothing but the smell of apples. The high jug is clean. #ln:ch07_0074
+        { set a2_jug }
+    cloth:
+        think: Blue cloth under the bench. Purple dust caught in the fold. Woad on my fingers. #ln:ch07_0075
+        { set a2_cloth; give wolfsbane_twist }
+    lock:
+        think: Fresh wax round the keyhole. No cuts on the iron. Someone opened this with a key. #ln:ch07_0076
+        { set a2_lock }
+if count(a2_jug,a2_cloth,a2_lock) >= 3:
+    goto dlg_ch07_link
+goto dlg_ch07_search
+
+=== dlg_ch07_link
+choice "Wax tablet • Match a witness to a trace":
+    -> "The clean jug and Osric's visit to chapel." #ln:ch07_0077
+        wynstan(lang=english): That puts him in a chapel. It puts nothing in your cup. #ln:ch07_0078
+    -> "Alfdis's man with keys and the untouched lock." if ( a2_maid && !a2_keys_link ) #ln:ch07_0079
+        { set a2_keys_link }
+        wynstan(lang=english): The grey man admitted Bassa. I'll keep that beside the mark for Cynewald. #ln:ch07_0080
+    -> "Bassa's pour and the powder in the cloth." #ln:ch07_0081
+        wynstan(lang=english): The sleeve. He never needed to foul the jug. We'll follow him tonight. #ln:ch07_0082
+        { set a2_poison_sleeve }
+        goto dlg_ch07_tail
+    -> "Question another witness." if count(a2_wife,a2_boy,a2_maid,a2_guard,a2_groom,a2_monk) < 6 #ln:ch07_0083
+        goto dlg_ch07_witnesses
+goto dlg_ch07_link
+
+=== dlg_ch07_tail
+checkpoint ch07_cp_tail
+[stage: Midnight • The guest hall]
+wynstan(lang=english): Stay out of the light when he turns. A quiet foot is worth a sharp blade tonight. #ln:ch07_0084
+encounter stealth tail_ch07_bassa:
+    win:
+        bassa(lang=english): You said there'd be silver. Why have you got knives? #ln:ch07_0085
+goto dlg_ch07_tannery
+
+=== dlg_ch07_tannery
+checkpoint ch07_cp_tannery
+encounter combat enc_ch07_tannery:
+    win:
+        { set a2_bassa_alive }
+        bassa(lang=english): They were going to kill me. They told me to come for the rest of the silver. #ln:ch07_0086
+        player(lang=english): Who sent you to my cup? #ln:ch07_0087
+        bassa(lang=english): Cynewald. He bought the twist after dark. The woman said not to lick my fingers. He said the ealdorman wanted it done. #ln:ch07_0088
+        bassa(lang=english): No. He said HE wanted it done. He never says the ealdorman. Please. I have a mother in Haldwick. #ln:ch07_0089
+        choice "Wynstan has written down every word.":
+            -> "Go home to her tonight." { folk +3; set a2_bassa_fled } #ln:ch07_0090
+                bassa(lang=english): I'll keep off the roads. #ln:ch07_0091
+            -> "You'll say it again before the king." { set a2_bassa_stays } #ln:ch07_0092
+                bassa(lang=english): Then let me sleep in the minster. #ln:ch07_0093
+    lost:
+        { set a2_bassa_dead }
+        wynstan(lang=english): He's gone. We still have the cloth and the flower dust. Find the woman who sold it. #ln:ch07_0094
+goto dlg_ch07_market
+
+=== dlg_ch07_market
+checkpoint ch07_cp_dawn
+[stage: Morning • Two independent links will support an accusation.]
+if a2_bassa_alive:
+    wynstan(lang=english): We have Bassa's word. Find a seller of fresh monkshood who trades after dark. #ln:ch07_0095
+else:
+    wynstan(lang=english): We have no confession. Look for fresh flowers and woad-blue cloth. #ln:ch07_0096
+if a2_keys_link:
+    wynstan(lang=english): Alfdis and the lock put a man with keys in the cellar. I marked that link in the wax. #ln:ch07_0097
+beat ch07_hunig type=E minutes=1 systems=traversal
+hunig(lang=english): Mine's last year's stock. Rub it. See how brown it goes? There's plain linen by the yard if you want a parcel. #ln:ch07_0098
+beat ch07_breguswith type=E minutes=1 systems=traversal
+breguswith(lang=english): Every root I dig goes straight to Hereswith. Red madder for poison. Even a child knows to leave the red packets alone. #ln:ch07_0099
+beat ch07_tette type=E minutes=1 systems=traversal
+tette(lang=english): Come back after sunset. The monkshood's still drying. Take your hand off that blue cloth. It stains. #ln:ch07_0100
+choice "Fresh dust • Blue woad • Who sold the poison?":
+    -> "Mother Hunig, who sells last year's stock." #ln:ch07_0101
+        wynstan(lang=english): Dried brown. We needed fresh. Word has reached the other sellers already. #ln:ch07_0102
+        { folk -3 }
+    -> "Breguswith, the infirmary supplier." #ln:ch07_0103
+        wynstan(lang=english): We just accused the king's own supplier on the strength of a red rag. #ln:ch07_0104
+        { folk -3 }
+    -> "Tette, the dyer's neighbour." #ln:ch07_0105
+        { set a2_tette_found }
+        tette(lang=english): A man came after dark. Grey tunic. Keys like a gaoler. New pennies with a boar on them. Nobody pays in Haldwick silver here. #ln:ch07_0106
+        tette(lang=english): He said it was for wolves. I suppose it was. #ln:ch07_0107
+        saebald(lang=english): Poison sold in the king's burh. The reeve says she hangs at Michaelmas. #ln:ch07_0108
+        choice "Tette looks at you.":
+            -> "Bar the door. She sold herbs. Find the man who bought them." { crown -15; folk +5; set a2_tette_shielded } #ln:ch07_0109
+                tette(lang=english): If you ever need to hide a man, my vats are deep. #ln:ch07_0110
+            -> "Step aside." { crown +3; folk -5; set a2_tette_given_up } #ln:ch07_0111
+                tette(lang=english): You have your name. They have my neck. #ln:ch07_0112
+if count(a2_keys_link,a2_bassa_alive,a2_tette_found) >= 2:
+    { set a2_poison_trail = "steward" }
+    wynstan(lang=english): Two witnesses to the same hand. We can name the steward. #ln:ch07_0113
+else:
+    { set a2_poison_trail = "cold" }
+    wynstan(lang=english): A single thread won't hold in front of the king. We can still hear what he says. #ln:ch07_0114
+goto dlg_ch07_cynewald
+
+=== dlg_ch07_cynewald
+checkpoint ch07_cp_steward
+beat ch07_steward type=E minutes=1 systems=traversal
+player(lang=english): Do you carry the key to every cellar your master drinks from? #ln:ch07_0115
+cynewald(lang=english): Only those that hold his silver. #ln:ch07_0116
+if a2_bassa_alive:
+    player(lang=english): Bassa named you. #ln:ch07_0117
+    cynewald(lang=english): A cupbearer would name his mother to keep his neck. #ln:ch07_0118
+if a2_tette_found:
+    player(lang=english): A woman sold you wolfsbane for Haldwick pennies. #ln:ch07_0119
+    cynewald(lang=english): There are wolves in Northumbria. #ln:ch07_0120
+osric(lang=english): My steward has served my house for thirty years. If you have a charge, nephew, bring it where men can hear it. #ln:ch07_0121
+choice "Osric holds the gate for you.":
+    -> "Accuse Cynewald before the king now." #ln:ch07_0122
+        { set a2_poison_accused_early }
+        if a2_poison_trail == "steward":
+            { crown +3 }
+            beornoth(lang=english): Eadric will set men on his door. No one leaves without my word. #ln:ch07_0123
+        else:
+            { crown -5 }
+            beornoth(lang=english): The king calls it slander. Next time bring him more than a suspicion. #ln:ch07_0124
+    -> "Keep the evidence for the Witan." #ln:ch07_0125
+        { set a2_held_evidence }
+        wynstan(lang=english): I'll seal the tablet. When he hears his name in council, watch his face. #ln:ch07_0126
+{ set ch7_complete; quest ch7_cup done "The inquiry is over. Cynewald serves Osric. The next hearing belongs to the Witan." }
+goto dlg_ch07_roam
+
+=== dlg_ch07_roam
+checkpoint ch07_cp_court
+beat ch07_roam type=E minutes=1 systems=traversal
+choice "After the feast • Cyneburh":
+    -> "Chapter 10 • Twelfth Night" if ( ch9_complete && !ch10_complete ) #ln:ch07_1000
+        goto dlg_ch10_feast
+    -> "A note under the door • Leofrun" if ( ch9_complete && !a2_note_read ) #ln:ch07_1001
+        goto dlg_ch10_letter
+    -> "Chapter 9 • Proof" if ( ch8_complete && !proof_ready && !ch9_complete ) #ln:ch07_0901
+        goto dlg_ch09_board
+    -> "The Witan • Present your case" if ( proof_ready && !ch9_complete ) #ln:ch07_0902
+        goto dlg_ch09_door
+    -> "Autumn errands • Thornford, farms and court" if ( ch8_complete && !proof_entered ) #ln:ch07_0903
+        goto dlg_ch09_jobs
+    -> "Chapter 8 • The King's Errand" if !ch8_complete #ln:ch07_0200
+        goto dlg_ch08_test
+    -> "The Thegn's Wager" if ( !sq_wager_done && !proof_entered ) #ln:ch07_0201
+        goto dlg_sq_wager
+    -> "Letters for Leofrun • Four meetings" if ( a2_first_letter && !sq_letters_done ) #ln:ch07_0202
+        goto dlg_sq_letters
+    -> "The Hermit Priest" if ( !sq_hermit_done && !proof_entered ) #ln:ch07_0203
+        goto dlg_sq_hermit
+    -> "Tafl with Eadric" if ( !a2_tafl_2 && !proof_entered ) #ln:ch07_0204
+        goto dlg_sq_tafl
+    -> "A letter from Leofrun • Infirmary garden" if !a2_first_letter #ln:ch07_0127
+        beat ch07_letter type=E minutes=1 systems=traversal
+        if a2_leofrun_promise_kept:
+            leofrun(lang=english): Wolf-queen. Only one boy ever called me that. You came back after all. #ln:ch07_0128
+        elif a2_silent_parting:
+            leofrun(lang=english): When you said nothing I thought you were ashamed of me. #ln:ch07_0129
+        else:
+            leofrun(lang=english): You said we would talk. I chose a place without curtains for my uncle to stand behind. #ln:ch07_0130
+        leofrun(lang=english): Father Ealhstan taught me my letters. He left in the night, but I kept his book. Look for the little bird he draws by his name. #ln:ch07_0131
+        { set a2_first_letter; quest sq_letters active "Meet Leofrun with a basket from Hunig." }
+        goto dlg_sq_letters
+    -> "Check on Beornoth at the yard." #ln:ch07_0132
+        beat ch07_friend type=E minutes=1 systems=traversal
+        if a2_tette_shielded:
+            beornoth(lang=english): You stood up to the reeve. His men have been asking where you sleep. I told them I snore too loudly to know. #ln:ch07_0133
+        elif a2_tette_given_up:
+            beornoth(lang=english): I saw the dyer's door boarded up. A hard price for a name. #ln:ch07_0134
+        elif a2_night_watch:
+            beornoth(lang=english): My sword's sharp enough now. You can stop worrying. #ln:ch07_0135
+        else:
+            beornoth(lang=english): Next feast, drink from my cup. #ln:ch07_0136
+    -> "Read Wynstan's account." #ln:ch07_0137
+        beat ch07_record type=E minutes=1 systems=traversal
+        if a2_bassa_fled:
+            wynstan(lang=english): I left his mother's village out of the record. You gave him a road home. I won't draw them a map. #ln:ch07_0138
+        elif a2_bassa_dead:
+            wynstan(lang=english): I sent word to his mother. I told her we were there at the end. #ln:ch07_0139
+        else:
+            wynstan(lang=english): He still sleeps beside the font. He made me promise you would come for him yourself. #ln:ch07_0140
+        if a2_held_evidence:
+            wynstan(lang=english): Your seal is unbroken. No one has read the charge. #ln:ch07_0141
+    -> "Court visits, memories and earlier side quests." if !proof_entered #ln:ch07_0142
+        goto dlg_ch06_roam
+    -> "Keep exploring." #ln:ch07_0143
+        goto dlg_ch07_roam
+goto dlg_ch07_roam

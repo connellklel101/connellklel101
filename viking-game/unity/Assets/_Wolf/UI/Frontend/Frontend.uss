@@ -1,26 +1,27 @@
-/* Title screen (tech 5.15). Widgets come from Controls.uss; this file lays out the pages. No gap, z-index,
-   box-shadow or inline styles: spacing is margins, stacking is document order. */
+/* Title screen (tech 5.15). Widgets come from Controls.uss; this file lays out the pages. */
 
 .fe-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--iron); }
 
 /* The backdrop drifts slowly: FrontendScreen flips fe-root--far every 24 s and the transitions do the rest. */
 .fe-backdrop {
     position: absolute; left: -3%; top: -3%; right: -3%; bottom: -3%;
-    background-image: url("title_backdrop.png"); -unity-background-scale-mode: scale-and-crop;
+    background-image: url("SeaWolfTitle.png"); -unity-background-scale-mode: scale-and-crop;
     transition-property: scale, translate; transition-duration: 24s, 24s; transition-timing-function: ease-in-out, ease-in-out;
 }
-.fe-root--far .fe-backdrop { scale: 1.05 1.05; translate: -1% 0.5%; }
+.fe-root--far .fe-backdrop { scale: 1.035 1.035; translate: -1.2% 0.5%; }
+.fe-shade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(6,13,21,0.07); transition-property: background-color; transition-duration: 240ms; }
+.fe-inner .fe-shade { background-color: rgba(6,13,21,0.65); }
 
 /* Pages start at the same height, so headings and Back don't jump between them; only the title page is centred. */
 .fe-page { position: absolute; left: 10%; top: 0; bottom: 0; right: 10%; justify-content: flex-start; padding-top: 200px; }
-#page-title { justify-content: center; padding-top: 0; }
+#page-title { left: 8%; justify-content: center; padding-top: 0; }
 #page-credits { padding-top: 0; padding-bottom: 60px; }
 
-.fe-name { color: var(--parchment); font-size: 76px; -unity-font-style: bold; letter-spacing: 2px; }
-.fe-subtitle { color: var(--ember); font-size: 26px; -unity-font-style: italic; margin-top: 4px; margin-bottom: 48px; }
+.fe-name { color: var(--parchment); font-size: 82px; white-space: normal; text-shadow: 0 4px 8px rgba(0,0,0,.85); -unity-font-style: bold; letter-spacing: 2px; }
+.fe-subtitle { color: var(--ember); font-size: 26px; -unity-font-style: italic; margin-top: 4px; margin-bottom: 28px; text-shadow: 0 2px 4px rgba(0,0,0,.95); }
 
-.fe-menu { align-items: flex-start; }
-.fe-item { width: 320px; margin: 0 0 10px 0; -unity-text-align: middle-left; }
+.fe-menu { width: 390px; padding: 18px 18px 8px 18px; align-items: stretch; }
+.fe-item { height: 51px; font-size: 25px; margin: 0 0 10px 0; -unity-text-align: middle-left; }
 
 .fe-sheet { width: 1000px; max-width: 100%; padding: 12px; }
 .fe-note { margin-top: 12px; width: 1000px; max-width: 100%; font-size: 24px; }

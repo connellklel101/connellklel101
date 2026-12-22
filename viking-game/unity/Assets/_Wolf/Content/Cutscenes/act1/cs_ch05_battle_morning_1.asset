@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch05_battle_morning_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch05_battle_morning_1
+  Sequence: dlg_ch05_battle_morning
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Dawn at Ashby ford. Mist on the river, thick as wool. The sun a white coin behind it.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: zoomOut
+    Ambient: wind
+    Sfx: 
+    Fx: fog
+    Fade: in
+  - Caption: Horns from the ridge. Saxon horns, high and harsh. Then the mist begins to lift, and the Saxon wall is there.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: panRight
+    Ambient: 
+    Sfx: horn
+    Fx: fog
+    Fade: 
+  - Caption: A line of shields along the whole crest of the ridge, rim to rim, five deep, half a mile long. Round shields, painted, bossed with iron. Spear-points above them like a hedge of thorns.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: zoomIn
+    Ambient: 
+    Sfx: drum
+    Fx: dust
+    Fade: 
+  - Caption: 'Banners over the wall: the golden dragon of Wessex in the centre; the saints of a dozen churches; and on the right of their line, facing the Danish right, a great red bull on a field of white.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: panLeft
+    Ambient: 
+    Sfx: bell
+    Fx: dust
+    Fade: 
+  - Caption: Under the bull, a big man in a spangenhelm with a brown beard spread over his mail like a bib, walking the front of his line and slapping his men on the back of the helmet as he passes. Beornoth.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: horn
+    Fx: 
+    Fade: 
+  - Caption: Priests walk the Saxon line with crosses and holy water. Along the whole ridge, a thousand men go down on one knee in the wet grass and pray.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: drift
+    Ambient: 
+    Sfx: bell
+    Fx: fog
+    Fade: 
+  - Caption: "On the near bank, the Great Army forms its wall. Arnbjorn\u2019s white horse in the centre. Sigtrygg\u2019s grey wolf on the left, by the willows. Hrolf\u2019s ravens on the right, where the ridge comes down to the water."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: panRight
+    Ambient: battle
+    Sfx: shield_hit
+    Fx: dust
+    Fade: 
+  - Caption: 'Two shields down the line from Ulfr, on his left: a painted serpent eating its own tail, and above it, a sharp grin under a helmet.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "And on Ulfr\u2019s right, at the end of the Danish line, shoulder to shoulder with him: Hrolf\u2019s ravens. Grim is the man beside him. Grim does not look at him at all."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

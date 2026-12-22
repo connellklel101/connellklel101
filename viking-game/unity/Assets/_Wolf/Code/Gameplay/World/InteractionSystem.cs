@@ -15,6 +15,7 @@ namespace Wolf.World
         Interactable[] _all = new Interactable[0];
         float[] _scores = new float[0];
 
+        public System.Collections.Generic.IReadOnlyList<Interactable> Nearby => _all;
         public Interactable Focus { get; private set; }
 
         void Start() => Refresh();
@@ -24,6 +25,14 @@ namespace Wolf.World
         {
             _all = FindObjectsByType<Interactable>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             _scores = new float[_all.Length];
+            var player = GetComponentInChildren<UlfrPose>();
+            foreach (var person in _all)
+            {
+                // Watching Osric and stealing a cake both depend on going unnoticed.
+                if (person.Kind != InteractKind.Talk || person.Sequence is "dlg_pro_hall_osric" or "dlg_pro_hall_bishop") continue;
+                var actor = person.GetComponentInChildren<UlfrPose>();
+                if (actor && actor != player) actor.Listener = player;
+            }
         }
 
         void Update()

@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch04_end_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch04_end_1
+  Sequence: dlg_ch04_end
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: The days until the new moon go by in a roar of preparation. Smiths beat out spear-heads from dawn to dark. Carts creak up from every farm in Northumbria with flour, salt fish, ale.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: zoomOut
+    Ambient: 
+    Sfx: drum
+    Fx: smoke
+    Fade: 
+  - Caption: Horses are bought and stolen and bought again. Shields are painted. Boys who have never been in a wall boast about the walls they will break.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: panRight
+    Ambient: 
+    Sfx: horn
+    Fx: dust
+    Fade: 
+  - Caption: 'Hrolf is everywhere: at every fire, at every forge, with a word and a ring for everyone. The Army loves him the way a fire loves wind.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Sigtrygg checks the rivets on his shield-boss every night, one by one, the way some men tell their beads.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: And Ulfr watches Hrolf, all the time, from the corner of his eye. And sometimes, when he turns, he finds Hrolf watching him.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "On the night of the new moon, the horns blow from every jarl\u2019s tent at once, and the Great Army goes south."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: army_march
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: dust
+    Fade: out

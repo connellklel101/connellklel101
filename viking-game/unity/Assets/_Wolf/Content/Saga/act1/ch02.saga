@@ -1,0 +1,948 @@
+// act1/ch02.saga: converted from the prototype by Tools/saga-export/convert.mjs. After the first conversion this file is the source (tech 6.2).
+
+=== dlg_ch02_start
+// Act I: The Wolf · The monk who wouldn’t run
+chapter ch02 "The Monastery Raid" place=st_cuthreds year=883
+{ playerAge adult; playerName Ulfr }
+[music: tension]
+[amb: sea]
+cutscene cs_ch02_start_1
+// quest ch2_raid: The Monastery Raid
+{ quest ch2_raid active "Sigtrygg’s three ships sail with Hrolf’s eight to raid the monastery of St. Cuthred’s. Hrolf leads the raid. His word is the word." }
+goto dlg_ch02_oars
+
+=== dlg_ch02_oars
+if winter_beacon_done:
+    eydis(mood=smile): That sail astern? The brothers you guided home through the snow. They’ve come to watch your back. #ln:ch02_0441
+if winter_forge_done:
+    eydis(mood=smile): I set those shield rivets with the hammer you found. Make them work for their keep. #ln:ch02_0442
+if winter_gift_done:
+    think: Three silver coins under the snow. I wonder who will leave mine. #ln:ch02_0443
+[stage: place=longship_sea_day, fx=fog, cam=drift]
+[amb: sea]
+[music: tension]
+[stage: The *Sea-Wolf* creaks and talks to herself the way a good ship does. Forty oars bite the water together. Salt spray comes over the side in sheets, and the crew curse it in time with the stroke.]
+[stage: Eydis has the forward oar on the steerboard side, where the work is hardest, because somebody told her once that it was no place for a girl. She has rowed it every season since.]
+eydis(mood=smile): You’re doing the thing with your jaw. #ln:ch02_0001
+player: What thing? #ln:ch02_0002
+eydis(mood=smile): The thing where you clench it like you’re chewing a bone. You did it before the holmgang. You did it the first time Father let you hold a real sword. You’re doing it now. #ln:ch02_0003
+if bjarki_dead:
+    [stage: She jerks her chin at the *Corpse-Gull*. At the steering-oar of Hrolf’s ship stand three big men with blue lines tattooed down their arms. They have not taken their eyes off you since the river-mouth.]
+    eydis(mood=angry): Bjarki’s brothers are on the *Gull*. All three. If one of them so much as sneezes in your direction today, I’m putting a spear through him and saying it was the wind. #ln:ch02_0004
+    player: Hrolf would love that. #ln:ch02_0005
+    eydis(mood=angry): Hrolf can kiss a troll’s backside. #ln:ch02_0006
+if bjarki_spared:
+    [stage: She jerks her chin at the *Corpse-Gull*. Bjarki sits at an oar on Hrolf’s ship, one arm still stiff in its strapping, rowing badly. Every few strokes he looks across at you and his lip curls.]
+    eydis(mood=smile): Look at Bjarki, rowing with one arm like a crab. He’s going to spend all day trying to find a way to make you sorry you let him live. #ln:ch02_0007
+    player: Let him try. #ln:ch02_0008
+    eydis(mood=neutral): Oh, he will. That’s the trouble with mercy, brother. The man you give it to never forgives you for it. #ln:ch02_0009
+if lost_to_bjarki:
+    [stage: She jerks her chin at the *Corpse-Gull*. Bjarki is standing on the rowing-bench of Hrolf’s ship, waving at you with both arms and shouting something the wind mostly steals.]
+    bjarki(mood=smile, lang=norse): Saxon! Hoy, Saxon! Try not to *trip* today! Your sister might not be there to pick you up! #ln:ch02_0010
+    eydis(mood=angry): I am going to drown him. Not today. But one day, when nobody is looking, I am going to drown him in a bucket. #ln:ch02_0011
+    if yielded_to_bjarki:
+        eydis(mood=neutral): You could stop him, you know. One word. You could tell everyone what you did on that cloak, and why. #ln:ch02_0012
+        player: And start the blood-feud I gave up my pride to avoid? #ln:ch02_0013
+        eydis(mood=neutral): ...I still hate it. I’m just saying. I hate it. #ln:ch02_0014
+choice "Eydis pulls her oar and waits for an answer.":
+    -> "“I’m thinking about the monks.”" { name +1 } #ln:ch02_0015
+        eydis(mood=neutral): The monks. Of course you are. #ln:ch02_0016
+        eydis(mood=neutral): Listen. Father says they don’t fight. They don’t carry swords. They live behind a wall built for sheep and they sing to a god who died on a tree and didn’t even take anybody with him. #ln:ch02_0017
+        eydis(mood=sad): Nobody’s asking you to like it. Take the silver. Don’t look at their faces. That’s what I do. #ln:ch02_0018
+        think: *Don’t look at their faces.* Fifteen years among Danes and nobody ever told me how to do that. I always look. I can’t help it. #ln:ch02_0019
+    -> "“I’m thinking about the silver.”" { name -1 } #ln:ch02_0020
+        eydis(mood=smile): Ha! Now *that* is a Dane talking. Sigtrygg’s son, steering Sigtrygg’s ship, thinking about Sigtrygg’s cut. #ln:ch02_0021
+        eydis(mood=smile): They say the altar-cross is as tall as a boy and made of solid gold. If it is, I’m having one arm of it made into a brooch. #ln:ch02_0022
+    -> "“Do you know any of their prayers? In case I need one.”" { bond.eydis +1; set ch2_eydis_prayer_joke } #ln:ch02_0023
+        eydis(mood=smile): Their prayers? Thor’s *goats*, Ulfr, you know more of their prayers than any man on this ship. You mutter them in your sleep. #ln:ch02_0024
+        player: I do not. #ln:ch02_0025
+        eydis(mood=smile): “Pater noster, kwee ess in sheelis...” Every winter. When you have the bad dreams. I used to sit up and listen. #ln:ch02_0026
+        [stage: She says it lightly. But she does not look at you while she says it, and her stroke goes a little out of time.]
+        think: I didn’t know that. Fifteen winters, and I never knew that. #ln:ch02_0027
+if eydis_romance:
+    [stage: Between strokes, when the crew are busy cursing a wave, she reaches back without looking and squeezes your knee, once, hard enough to hurt.]
+    eydis(mood=smile): Come back from this one. I haven’t finished being annoyed with you. #ln:ch02_0028
+elif sq_boar_done:
+    eydis(mood=smile): And stay alive. I’m not hunting another boar with anybody else. You’re the only one who doesn’t scream. #ln:ch02_0029
+[stage: Behind you, old Asgeir sits by the mast with his bad leg stretched out on a sea-chest and a whetstone in his hand. He has been sharpening the same axe since the river-mouth. It could shave a mouse by now.]
+asgeir(mood=neutral): Saxon. A word from an old man who’s done this twenty times. #ln:ch02_0030
+asgeir(mood=neutral): Monks run. Let them run. The village men won’t. They’ll come at you with hay-forks and their fathers’ spears and they’ll die well, because they’re standing in front of their own houses. Kill those quick. It’s a kindness. #ln:ch02_0031
+asgeir(mood=neutral): And watch the old ones. An old man with a spear is an old man who’s already lived through every fight he ever had. #ln:ch02_0032
+[stage: On the bench in front of Asgeir sits Kolbeinn, fifteen winters old, Asgeir’s sister’s grandson. It is his first raid. He has been sick over the side three times and he is pretending he hasn’t.]
+kolbeinn(mood=hurt): I’m not afraid. I’m *not*. I just ate a bad herring. #ln:ch02_0033
+choice "Kolbeinn is gripping his spear so hard his knuckles are white.":
+    -> "“Stay behind me and Eydis. Do what we do.”" { kin +2 } #ln:ch02_0034
+        kolbeinn(mood=angry): Behind *you*? I’m a man, I should be in front, I’m... #ln:ch02_0035
+        eydis(mood=smile): You’re a boy with a bad herring. Stay behind him, Kolbeinn, or I’ll sit on you. #ln:ch02_0036
+        [stage: Kolbeinn subsides. But his grip on the spear loosens, a little, and Asgeir looks at you over the boy’s head and nods, once.]
+    -> "“Everyone’s afraid on their first raid. I was.”" { bond.eydis +1 } #ln:ch02_0037
+        kolbeinn(mood=shock): You were? *You?* #ln:ch02_0038
+        player: I was sixteen. A farm boy pointed a pitchfork at me and I nearly wet my breeches. #ln:ch02_0039
+        if spared_saxon_boy:
+            think: And then he begged me in English, and I let him live, and Sigtrygg told me mercy was a luxury. I still don’t know if he was right. #ln:ch02_0040
+        else:
+            think: And then he begged me in English, and I killed him, and Hrolf said the Saxon pup had teeth. I still see his face some nights. #ln:ch02_0041
+        eydis(mood=smile): *Nearly?* #ln:ch02_0042
+        player: Nearly. Row, sister. #ln:ch02_0043
+    -> "“Then be afraid quietly. Row.”" { army +2 } #ln:ch02_0044
+        kolbeinn(mood=sad): Yes, steersman. #ln:ch02_0045
+        asgeir(mood=neutral): Good. Hard. That’s how my father did it to me. Hated him for it till I was thirty. #ln:ch02_0046
+[sfx: horn]
+[stage: A horn blares from the *Corpse-Gull*. Hrolf’s ship heels toward you until the oars almost clash, and the big man at her prow raises his voice, without seeming to shout, across the narrowing water.]
+{ codex hrolf }
+hrolf(mood=smile, lang=norse): Sigtrygg’s son. You have the *Sea-Wolf* today. A fine ship. I hope you don’t scratch her. #ln:ch02_0047
+hrolf(mood=neutral, lang=norse): Hear me, all of you. When we land, the White Christ’s house burns. The monks are cattle. Take the young ones for the Frisians, put the old ones to the sword. Nothing in that place stands by noon. That’s the word. #ln:ch02_0048
+hrolf(mood=smile, lang=norse): Ulfr. You speak their tongue. If any of them beg, you can tell them what I said. #ln:ch02_0049
+[stage: Some of Hrolf’s crew laugh. On the *Corpse-Gull*’s rowing benches you see Orm Ale-Belly, grinning with all his teeth.]
+if ch1_defended_gytha:
+    orm_ale_belly(mood=smile, lang=norse): Oy! Thrall-lover! Maybe you can find another Saxon girl to cry over! #ln:ch02_0050
+choice "Hrolf is waiting. Every oar on both ships is listening.":
+    -> "“The *Sea-Wolf* will be first on the beach, Hrolf. Try to keep up.”" { army +3; set ch2_hrolf_answered } #ln:ch02_0051
+        [stage: A roar goes up from your own benches. Even a few of Hrolf’s crew bang their oar-looms. Hrolf smiles, slow and wide, the way a man smiles at a dog that has learned a new trick.]
+        hrolf(mood=smile, lang=norse): First on the beach. Good. The first man on the beach catches the first spear. #ln:ch02_0052
+    -> "“I’ll tell them. In my own words.”" { set ch2_hrolf_mocked; name +1 } #ln:ch02_0053
+        [stage: The smile stays on Hrolf’s face. Nothing else in it moves at all.]
+        hrolf(mood=neutral, lang=norse): Your own words. Yes. I’d expect nothing less from you. #ln:ch02_0054
+        [stage: The *Corpse-Gull* sheers off. Eydis lets out a long breath through her teeth.]
+        eydis(mood=neutral): One day you’re going to say something clever to that man and he’s going to take your tongue out to keep it. #ln:ch02_0055
+    -> "(Say nothing. Hold his eye until he looks away.)" { kin +2 } #ln:ch02_0056
+        [stage: You hold his gaze across the water. One stroke. Two. Five.]
+        [stage: Hrolf does not look away. He never looks away. But at last he laughs, as if at a joke only he heard, and turns to face the shore.]
+        think: Fifteen years and I still can’t look at him without seeing the high table. The rushes. Father’s boots. #ln:ch02_0057
+[stage: Across the water, on the deck of the *Grey Mare*, Jarl Sigtrygg stands at his own steering-oar with his grey braids lifting in the wind. He saw all of that. He says nothing. He only raises a hand to you: *steady*.]
+{ codex sigtrygg }
+[sfx: bell]
+[stage: The bell again. Nearer now. You can see the headland clearly: the stone church with its grey lead roof, the little huts of the brothers, a tower of a gatehouse, smoke rising from somebody’s breakfast fire.]
+if pro_saw_bishop:
+    think: *In two winters you’re to go to the brothers at St. Cuthred’s to learn your letters.* Bishop Wigmund said that, with honey on his fingers, at the last feast in my father’s hall. #ln:ch02_0058
+    think: Fifteen years late, Aldric of Haldwick is coming to St. Cuthred’s. Only he’s coming by sea, with forty Danes and an axe. #ln:ch02_0059
+else:
+    think: St. Cuthred’s. I heard the name in English, when I was small. I can’t remember who said it. It feels like the name of a place I was supposed to go. #ln:ch02_0060
+think: In an hour I’m going to walk into a church. Aldric would have knelt in it. Ulfr is going to rob it. I wonder which of them will be doing the looking. #ln:ch02_0061
+eydis(mood=smile): Shields up! Beach in a hundred strokes! Ulfr, if you run her onto a rock I am *never* letting you forget it! #ln:ch02_0062
+goto dlg_ch02_landing
+
+=== dlg_ch02_landing
+checkpoint ch02_cp_shore
+[music: battle]
+[amb: battle]
+cutscene cs_ch02_landing_1
+// St. Cuthred’s: the Gate-Field
+// enemies: fyrdman "Village Fyrdman", fyrdman "Shepherd with a Spear", saxon_spearman "The Reeve’s Spearman"
+encounter combat enc_ch02_shore mode=gauntlet enemies=fyrdman,fyrdman,saxon_spearman allies=eydis lose=retry bg=monastery_dawn:
+    win:
+        [sfx: cheer]
+        { xp +25 }
+goto dlg_ch02_gatefield
+
+=== dlg_ch02_gatefield
+checkpoint ch02_cp_gate
+[stage: place=st_cuthreds, look=monastery_dawn, fx=smoke, cam=drift]
+[amb: battle]
+[music: tension]
+[stage: The last of the village men goes down. It was not a fight, not really. Farmers with farm tools against men who have done nothing but this for half their lives. The gate-field is churned to red mud.]
+[stage: Eydis stands beside you, breathing hard, a cut on her cheek she hasn’t noticed yet. She wipes her blade on the grass and spits.]
+eydis(mood=sad): Brave. Stupid, but brave. Their skalds should sing about them. They won’t, but they should. #ln:ch02_0063
+[stage: Off to your left, a last knot of fighting. An old man in the plain grey tunic of a lay-brother, bald on top and long-bearded, has put his back to the gatepost with a hay-fork in his hands. Three of Sigtrygg’s men are trying to get at him. They are not managing it.]
+[stage: He fights like no farmer. Short jabs. Feet planted. His elbow tucked tight to his side. When Asgeir comes at him with a shield, the old man catches the rim on his fork-tines and turns it, and Asgeir stumbles on his bad leg and goes down on one knee in the mud.]
+asgeir(mood=shock, lang=norse): Odin’s *eye*! That’s no monk! He fights like a hearth-man! #ln:ch02_0064
+think: Elbow in. *A sword-arm is a gate: you keep it shut till you want something through it.* Somebody said that to me once. A long time ago. Somebody who stood exactly like that. #ln:ch02_0065
+[stage: The old man’s face is a mask of blood from a scalp-cut. You cannot see it. Then one of the Danes gets behind him with a spear-butt, and he goes down hard, and Asgeir is up again with his axe raised high.]
+choice "Asgeir’s axe is in the air over the old man’s head.":
+    -> "“Asgeir, hold! Take him alive. A fighting thrall is worth three monks.”" { set ch2_saved_old_man; folk +2 } #ln:ch02_0066
+        player(mood=neutral, lang=norse): Hold! Alive, Asgeir! Look at him. The Frisians will pay double for a thrall who can fight. #ln:ch02_0067
+        [stage: The axe hangs. Asgeir glares at you, then down at the old man, then laughs and lowers it.]
+        asgeir(mood=smile, lang=norse): Double. Ha! Fine. He nearly broke my other leg; he can row for it. Bind him. Jarl’s share. #ln:ch02_0068
+        [stage: They drag the old man down toward the *Grey Mare* with his wrists roped behind him. He does not struggle. He turns his bloody head once, as he goes, and looks back at the field.]
+        think: Why did I do that? Because he stood like someone I knew. That’s not a reason. That’s a ghost. #ln:ch02_0069
+    -> "(Say nothing. It’s Asgeir’s fight.)" { set ch2_old_man_left } #ln:ch02_0070
+        [stage: You say nothing. But Sigtrygg says something: you hear his voice bellow across the field from the *Grey Mare*’s landing.]
+        sigtrygg(mood=angry, lang=norse): Asgeir! Don’t waste him! Rope him, he’s worth silver! #ln:ch02_0071
+        [stage: Asgeir swears and drops the axe to his side. They drag the old man down toward the *Grey Mare* with his wrists roped behind him. He does not struggle.]
+        think: He stood like someone I knew. That’s all. Half the old fighters in Northumbria stand like that. #ln:ch02_0072
+[sfx: fire_whoosh]
+[stage: place=st_cuthreds, look=monastery_dawn, fx=embers, cam=pan_right]
+[stage: Hrolf’s crews are over the wall now. Smoke is already rising from the first thatched roofs: the bakehouse, the brewhouse, a long low building with a cross over the door that must be where the brothers keep their sick.]
+[stage: You see a Dane from the *Corpse-Gull* standing at the door of that building with a torch, laughing, while someone inside screams in English for him to stop, for the love of God, there are men in here who cannot walk.]
+[stage: He throws the torch onto the thatch anyway. Then he walks away to look for silver.]
+think: *Don’t look at their faces.* Eydis can do it. I wish to every god in both worlds that I could. #ln:ch02_0073
+[stage: And then, through the smoke, running straight toward you down the path from the cells: a monk. A fat, middle-aged monk, red-faced, his habit hitched up to his knees. In his arms he is carrying a little girl of five or six, wrapped in a blanket. She is not crying. She is too frightened to cry.]
+[stage: He sees you. He sees your axe. He stops dead.]
+eanbald(mood=shock, lang=english): Please. Please. She is the miller’s daughter. She is nobody’s. She has nothing. In Christ’s name, let her go... #ln:ch02_0074
+[stage: Kolbeinn has seen him too. The boy comes running up behind you with his spear, eyes huge, flushed with his first fight and looking for a second.]
+kolbeinn(mood=angry, lang=norse): A monk! I’ll take him! Steersman, I’ll take him, he’s mine! #ln:ch02_0075
+choice "The monk clutches the child. Kolbeinn levels his spear. You have a heartbeat." timer=15:
+    -> "(In English:) “The path by the well, into the trees. Go. *Now.*”" { set ch2_let_child_go; folk +5; name +1 } #ln:ch02_0076
+        player(mood=neutral, lang=english): Behind the well. The path into the trees. Go now, and don’t stop till you can’t hear the bell. #ln:ch02_0077
+        [stage: The monk stares at you, at your Danish mail and your Danish axe and your Northumbrian voice. His mouth opens. Nothing comes out. Then he runs, with the little girl bouncing on his hip, toward the well and the green dark of the trees.]
+        [stage: You step into Kolbeinn’s path with your shield.]
+        kolbeinn(mood=angry, lang=norse): He’s getting away! Steersman, he... #ln:ch02_0078
+        player(mood=neutral, lang=norse): He’s fat and slow and carrying a child, Kolbeinn. There’s no glory in it. The silver’s in the church. Come on. #ln:ch02_0079
+        [stage: Kolbeinn looks after the running monk, then at you, then back. Something in his face settles. It might be relief.]
+        think: He’ll tell Asgeir. Asgeir will tell Sigtrygg. Sigtrygg will say nothing, and look at me a long time. Let him. #ln:ch02_0080
+    -> "“Leave him, Kolbeinn. A fat monk and a little girl? Your first kill should be a man.”" { set ch2_stopped_kolbeinn; folk +2; kin +2 } #ln:ch02_0081
+        player(mood=smile, lang=norse): Leave him. A fat monk with a baby? Is that what you want them singing about at the Thing, that Kolbeinn’s first kill was somebody’s nursemaid? #ln:ch02_0082
+        [stage: Kolbeinn goes red to his ears. Asgeir, limping up behind him, barks a laugh.]
+        asgeir(mood=smile, lang=norse): Listen to the steersman, boy. Glory or silver. That monk’s got neither. #ln:ch02_0083
+        [stage: The monk does not understand a word of it. He only sees the spear drop. He runs. You watch him all the way to the trees.]
+    -> "“Take them both. The girl will fetch something in Jorvik.”" { army +5; set ch2_child_taken; folk -10; name -1 } #ln:ch02_0084
+        player(mood=neutral, lang=norse): Take them. Both. Rope them with the others. #ln:ch02_0085
+        [stage: Kolbeinn whoops and runs. The monk does not fight. He goes down on his knees and wraps himself around the little girl like a shell around a nut, and Kolbeinn and another man from the *Sea-Wolf* have to pry his arms apart to get her.]
+        [stage: She cries now. She cries all the way to the ships. You can hear her over the bell.]
+        think: That is what Ulfr does. That is what we all do. That is the trade, and I’ve been in it for eight summers. #ln:ch02_0086
+        think: So why does my hand hurt. #ln:ch02_0087
+    -> "(Hesitate.)" { set ch2_child_taken; folk -5 } default #ln:ch02_0088
+        [stage: You hesitate. One heartbeat too long. Kolbeinn does not.]
+        [stage: He is past you before you can move, whooping, spear levelled. The monk does not fight. He goes down on his knees and wraps himself around the little girl like a shell around a nut, and it takes Kolbeinn and another man from the *Sea-Wolf* to pry his arms apart.]
+        kolbeinn(mood=smile, lang=norse): Mine! Steersman, did you see? My first captives! Two of them! #ln:ch02_0089
+        [stage: The girl cries now. She cries all the way to the ships. You can hear her over the bell.]
+        think: I didn’t choose that. I didn’t choose anything. Somehow that’s worse. #ln:ch02_0090
+[sfx: door]
+[stage: Ahead of you rises the church of St. Cuthred: grey stone, older than anything on Sigtrygg’s land, its lead roof dull in the early light. The great door is shut. Through it, faintly, you can hear someone moving about inside.]
+eydis(mood=smile): The gold’s in there. You take the church, I’ll clear the cells before Hrolf’s pigs get to them. Shout if you need me. #ln:ch02_0091
+eydis(mood=smile): And Ulfr? Whatever’s in there, don’t stand around praying at it. #ln:ch02_0092
+beat ch02_gate type=E minutes=0.5 systems=traversal
+goto dlg_ch02_close
+
+=== dlg_ch02_close
+checkpoint ch02_cp_close
+encounter combat enc_ch02_close lose=retry place=st_cuthreds:
+    win:
+        [stage: The cloister bell falls silent.]
+beat ch02_chapel type=E minutes=0.5 systems=traversal
+goto dlg_ch02_chapel
+
+=== dlg_ch02_chapel
+checkpoint ch02_cp_chapel
+[amb: fire]
+[music: none]
+cutscene cs_ch02_chapel_1
+[stage: place=st_cuthreds, look=monastery_chapel, fx=dust, cam=drift]
+{ codex wynstan }
+[stage: He is perhaps twenty-five. Thin as a rake, with ink on his fingers and a face built for sarcasm. The candlestick is nearly as tall as he is. He holds it in both hands, and it does not shake. Much.]
+player(mood=neutral, lang=english): Put it down, monk. #ln:ch02_0093
+[stage: He freezes. He squints at you through the dusty light, head tilted, like a man trying to place a tune.]
+wynstan(mood=shock, lang=english): That’s not a Danish accent. That’s *Northumbrian*. #ln:ch02_0094
+[stage: He looks at your face. Really looks: at the cut of your jaw, the colour of your eyes, the way you are standing.]
+wynstan(mood=shock, lang=english): Saints preserve us. You’re a *Saxon*. A Saxon wearing a Dane’s skin. #ln:ch02_0095
+player(mood=angry, lang=english): I’m a Dane. #ln:ch02_0096
+wynstan(mood=neutral, lang=english): You’re a Dane the way I’m a bishop. Who taught you English? Your mother? #ln:ch02_0097
+choice "The monk waits, candlestick raised.":
+    -> "“My mother is dead. My people are Danes.”" { set ch2_wynstan_dead_mother; name -1 } #ln:ch02_0098
+        player(mood=angry, lang=english): My mother is dead. My people are Danes. #ln:ch02_0099
+        wynstan(mood=neutral, lang=english): Your people are whoever you decide to bleed for. That’s free advice. The candlestick isn’t. #ln:ch02_0100
+        think: My mother died when Leofrun was born. I was four. I remember her hands and a song about a swan. I said it like it was nothing. I said it in English. #ln:ch02_0101
+    -> "“...I don’t remember.”" { set ch2_wynstan_dont_remember; name +1 } #ln:ch02_0102
+        player(mood=sad, lang=english): ...I don’t remember. #ln:ch02_0103
+        wynstan(mood=sad, lang=english): No. I don’t suppose they let you. #ln:ch02_0104
+        [stage: He says it softly, and for the first time the candlestick dips an inch.]
+        think: That isn’t true. I remember. I remember all of it. I’ve just spent fifteen years making sure nobody ever asked. #ln:ch02_0105
+    -> "(Knock the candlestick out of his hand.)" { set ch2_wynstan_disarmed } #ln:ch02_0106
+        [sfx: shield_hit]
+        [stage: Two steps and a flick of the axe-haft. The candlestick rings off the altar-step and rolls away under a bench, clanging like a second bell.]
+        wynstan(mood=hurt, lang=english): Yes. Fair. That was always going to happen. #ln:ch02_0107
+        [stage: He clutches his wrist and glares at you with enormous dignity, as if you had committed a grammatical error.]
+[stage: Behind the altar, through a low arched doorway, you hear something: a cough, quickly smothered. A whisper. The shuffle of a lot of feet trying very hard not to shuffle.]
+choice "The monk sees you look at the doorway.":
+    -> "“Who’s back there?”" #ln:ch02_0108
+        wynstan(mood=neutral, lang=english): Nobody. Mice. Very devout mice. We’ve been meaning to get a cat. #ln:ch02_0109
+        [stage: You look at him. He looks at you. He sighs, like a man setting down something heavy.]
+        wynstan(mood=sad, lang=english): Eleven brothers. In the sacristy. The old ones, the ones who couldn’t run for the woods. Brother Hereric is eighty-one and can’t see his own feet. Brother Tidfrith has the falling sickness. #ln:ch02_0110
+        wynstan(mood=neutral, lang=english): Somebody had to stand in front of the door. I’m the youngest, and I’m the worst at singing. It seemed like the obvious choice. #ln:ch02_0111
+    -> "“Where’s the gold cross? The one as tall as a boy.”" { set ch2_cross_secret } #ln:ch02_0112
+        wynstan(mood=neutral, lang=english): Ah. The famous cross. Yes. #ln:ch02_0113
+        [stage: He points with his chin. Above the altar hangs a great cross, as tall as a boy, its arms flaring, gleaming dully in the grey light.]
+        wynstan(mood=neutral, lang=english): Gilded ash wood. Brother Cellarer sold the real one in Lent to pay for the roof. The lead roof. The one your friends are about to steal. #ln:ch02_0114
+        wynstan(mood=neutral, lang=english): So, you see, in a sense, you’re robbing us twice. I hope you’re enjoying it, because the brothers who are hiding behind that door really aren’t. #ln:ch02_0115
+        think: Behind that door. He told me without meaning to. Or he meant to. I can’t tell with this one. #ln:ch02_0116
+        think: Hrolf’s going to find out the cross is wood. And when he does, someone is going to pay for his disappointment. #ln:ch02_0117
+    -> "“Why didn’t you run?”" { trust.wynstan +1 } #ln:ch02_0118
+        wynstan(mood=neutral, lang=english): I did consider it. I’m very fast. I was the fastest novice in the house; it’s how I avoided most of my chores. #ln:ch02_0119
+        wynstan(mood=neutral, lang=english): But there are eleven old men in the sacristy behind me who can’t run, and somebody had to stand in front of the door with a candlestick and look fierce. #ln:ch02_0120
+        wynstan(mood=smile, lang=english): How am I doing? Be honest. Am I fierce? #ln:ch02_0121
+        player(mood=smile, lang=english): You’re terrifying. #ln:ch02_0122
+        wynstan(mood=smile, lang=english): I knew it. Fasting. #ln:ch02_0123
+[sfx: fire_whoosh]
+[stage: Outside, a roar of fire, and men cheering it on. Then a voice you would know anywhere, in any dark, in any dream: huge and unhurried and carrying easily over everything else.]
+hrolf(mood=angry, lang=norse): Burn it! Burn it all! #ln:ch02_0124
+wynstan(mood=neutral, lang=english): I don’t speak Danish. But I think I caught the gist. #ln:ch02_0125
+[stage: He looks past you, at the north wall of the church. There is a second, smaller door there, iron-bound, half-hidden behind a hanging.]
+wynstan(mood=sad, lang=english): Whatever you’re going to do with us, will you at least let me carry out the books? The armarium is through there. Two hundred years of charters. Land-grants, wills, writs, every hall from the Tees to the Tweed sends its parchments to St. Cuthred’s for safekeeping. #ln:ch02_0126
+wynstan(mood=neutral, lang=english): It’s all just *paper* to your friends. It burns beautifully, I’m told. #ln:ch02_0127
+think: *Every hall from the Tees to the Tweed.* Haldwick is between the Tees and the Tweed. Father had a chest of parchments in the hall, under the wolf-chair. Some of them went away to the monks. I remember the bishop’s man taking them. #ln:ch02_0128
+think: Hrolf is outside. Maybe a hundred heartbeats before his men come through that door. Maybe less. #ln:ch02_0129
+choice "The north door. The sacristy. Hrolf’s voice outside. What do you do with the time you have?":
+    // hint: Takes time. Hrolf is coming.
+    -> "Search the archive, and bring the monk. He can read." #ln:ch02_0130
+        goto dlg_ch02_archive_with
+    // hint: Faster. But you never learned your letters.
+    -> "Search the archive yourself. Leave the monk where he is." #ln:ch02_0131
+        goto dlg_ch02_archive_alone
+    -> "No time for parchment. Decide what happens to the monks." #ln:ch02_0132
+goto dlg_ch02_decision
+
+=== dlg_ch02_archive_with
+player(mood=neutral, lang=english): Show me. Quickly. #ln:ch02_0133
+wynstan(mood=shock, lang=english): ...You want to see the *archive*? Now? With the building on fire? #ln:ch02_0134
+wynstan(mood=neutral, lang=english): You are the strangest Dane I have ever met, and I’ve met three. This way. #ln:ch02_0135
+beat ch02_archive type=E minutes=0.5 systems=traversal
+cutscene cs_ch02_archive_with_1
+[stage: place=st_cuthreds, look=monastery_archive, fx=dust, cam=drift]
+[stage: You throw open the first chest. Deeds. Lists. Names of fields and the men who own them. You cannot read any of it. The letters swim like minnows.]
+[stage: Second chest. Third. Wynstan hovers behind you, wincing every time you drop a roll on the floor.]
+wynstan(mood=neutral, lang=english): If you told me what you’re looking for, I could probably find it in half the time and with a great deal less *violence*. #ln:ch02_0136
+[stage: And then, in the fourth chest, near the top, as if it had not been there long: a roll of good white calfskin, tied with blue cord. And hanging from the cord, a disc of red wax.]
+cutscene cs_ch02_archive_with_2
+player(mood=neutral, lang=english): This. What does it say? #ln:ch02_0137
+[stage: Wynstan takes it. He unrolls it carefully, the way a man handles a sleeping animal, and tilts it to the light from the window. His lips move. Then they stop moving.]
+wynstan(mood=neutral, lang=english): “...grant to Osric, brother of Eadwulf, the lands and hall of Haldwick, should Ealdorman Eadwulf die without heir...” #ln:ch02_0138
+wynstan(mood=neutral, lang=english): It’s dated the feast of St. Michael, in the year... #ln:ch02_0139
+[stage: He stops.]
+wynstan(mood=shock, lang=english): A week. One week before Haldwick fell. Whoever wrote this knew Haldwick would fall. #ln:ch02_0140
+[stage: He looks up from the parchment. He looks at your face.]
+wynstan(mood=sad, lang=english): That’s your family, isn’t it. #ln:ch02_0141
+{ set ch2_charter_read; set searched_archive; give charter }
+think: *Should Ealdorman Eadwulf die without heir.* I was the heir. I was eight years old and asleep upstairs with a dog on my feet. Whoever wrote this expected me to burn. #ln:ch02_0142
+think: *Our friend paid for the whole litter.* Hrolf said that, standing over Father’s body. I was under the table. I heard him. I have heard him every night for fifteen years. #ln:ch02_0143
+choice "The monk is waiting. He is holding your father’s seal.":
+    -> "“Yes. My father was Eadwulf of Haldwick.”" { name +1; trust.wynstan +1 } #ln:ch02_0144
+        player(mood=sad, lang=english): Yes. Eadwulf of Haldwick was my father. Osric is my uncle. #ln:ch02_0145
+        [stage: It is the first time you have said it aloud in fifteen years. The words are rusty in your mouth, and too big, like a borrowed helmet.]
+        wynstan(mood=sad, lang=english): Then you’re Eadwulf’s boy. The one who burned with the hall. We sang a mass for you, you know. Every Winterfylleth. I sang it myself, the last seven years. #ln:ch02_0146
+        wynstan(mood=neutral, lang=english): I’m going to want that mass back. #ln:ch02_0147
+    -> "“It’s nothing. Give it here.”" #ln:ch02_0148
+        player(mood=neutral, lang=english): It’s nothing. Give it to me. #ln:ch02_0149
+        [stage: He gives it. He does not argue. But the look on his face says very clearly that he has never in his life seen anyone hold *nothing* that tightly.]
+        wynstan(mood=neutral, lang=english): Of course. Nothing. I’ll forget all about it. Monks are famous for their forgetting. #ln:ch02_0150
+    -> "“Say one word about this to anyone and I’ll cut out your tongue.”" { name -1; trust.wynstan -1 } #ln:ch02_0151
+        player(mood=angry, lang=english): Say one word about this to anyone, monk, and I’ll cut out your tongue. #ln:ch02_0152
+        wynstan(mood=neutral, lang=english): Ah. Threats. I wondered when we’d get to the threats. I was starting to think you’d forgotten your lines. #ln:ch02_0153
+        [stage: But his eyes go to your hand. To the white scar across your palm, where you are gripping the charter. He says nothing more.]
+[sfx: door]
+[stage: Boots in the church. Voices in Norse. Hrolf’s voice, very close now, and the scrape of something heavy being dragged.]
+hrolf(mood=neutral, lang=norse): Ulfr! Where has the Saxon whelp got to? Sigtrygg’s son, are you saying your prayers in there? #ln:ch02_0154
+wynstan(mood=neutral, lang=english): Is that him? The one who wants to burn everything? He sounds like a bear that’s learned to talk and regrets it. #ln:ch02_0155
+choice "The charter is in your hand. Hrolf is a dozen steps away.":
+    -> "Shove it inside your mail, against your chest." #ln:ch02_0156
+        [stage: You fold the parchment twice and push it down inside your mail-shirt, against the padded jerkin underneath. The seal presses into your ribs like a cold coin.]
+        think: Hrolf can’t read either. But Hrolf knows what the Haldwick seal looks like. He sat at Father’s table under it. He watched it burn. #ln:ch02_0157
+    -> "Hand it back to the monk. “Hide it.”" { set ch2_charter_hidden_wynstan; trust.wynstan +1 } #ln:ch02_0158
+        [stage: You push the parchment back at him. He understands at once. It vanishes into the front of his habit as smoothly as a fox into a hedge.]
+        wynstan(mood=neutral, lang=english): Monks have very roomy sleeves. It’s one of the great secrets of the religious life. #ln:ch02_0159
+        think: I’ve just trusted a monk I met a quarter of an hour ago with the only proof I have ever had. Either I’m a good judge of men, or I’m a fool. We’ll see. #ln:ch02_0160
+// quest ch2_charter: The Haldwick Charter
+{ quest ch2_charter active "In the archive at St. Cuthred’s you found a charter under the Haldwick seal, granting Haldwick to your uncle Osric “should Ealdorman Eadwulf die without heir”. It is dated one week before Haldwick fell." }
+goto dlg_ch02_decision
+
+=== dlg_ch02_archive_alone
+player(mood=neutral, lang=english): Stay here. Don’t move. #ln:ch02_0161
+wynstan(mood=neutral, lang=english): Where would I go? Your friends are outside with torches. I’m a monk, not a salamander. #ln:ch02_0162
+beat ch02_archive type=E minutes=0.5 systems=traversal
+cutscene cs_ch02_archive_alone_1
+[stage: place=st_cuthreds, look=monastery_archive, fx=dust, cam=drift]
+[stage: You throw open the chests one after another. Deeds. Lists. Rolls and rolls of black marks marching across the calfskin in rows like an army. You cannot read a single one. The letters swim like minnows.]
+think: Bishop Wigmund’s men were going to teach me this. Two winters more and I’d have been sitting in a room like this with a wax tablet and a stylus. Instead, I learned to read runes on a dead man’s axe-haft. #ln:ch02_0163
+[stage: You are about to give up when, in the fourth chest, near the top, you see a roll of good white calfskin tied with blue cord. And hanging from it, a disc of red wax.]
+cutscene cs_ch02_archive_alone_2
+[stage: You unroll it. Lines of neat, small, black writing. Some of the letters you almost know: the shapes that look like runes, the ones that do not. A word near the top, written larger, with a capital like a coiled snake. Another, further down, that might be a name.]
+[stage: It means nothing. It is a locked door, and you are standing outside it with your father’s seal in your hand.]
+think: My father promised something. Somebody kept the promise here, safe, with the monks. And I can’t read a word of it. #ln:ch02_0164
+think: The monk can. The monk in the next room with the candlestick and the clever mouth. Whatever this says, he’ll know it before I do. That’s a strange thing to owe a Christian. #ln:ch02_0165
+{ set searched_archive; give charter }
+[sfx: door]
+[stage: Boots in the church. Hrolf’s voice, very close now, in Norse.]
+hrolf(mood=neutral, lang=norse): Ulfr! Where has the Saxon whelp got to? Sigtrygg’s son, are you saying your prayers in there? #ln:ch02_0166
+[stage: You fold the parchment twice and shove it down inside your mail, against the padded jerkin underneath. The seal presses into your ribs like a cold coin. Then you walk back out into the church.]
+// quest ch2_charter: The Haldwick Charter
+{ quest ch2_charter active "In the archive at St. Cuthred’s you found a parchment hanging with the Haldwick seal, your father’s seal. You cannot read it. Somebody who can read Latin could tell you what it says." }
+goto dlg_ch02_decision
+
+=== dlg_ch02_decision
+checkpoint ch02_cp_fate
+[stage: place=st_cuthreds, look=monastery_chapel, fx=smoke, cam=zoom_in]
+[amb: fire]
+[music: tension]
+[stage: Smoke is coming in under the great door now, low and grey along the flagstones. Outside, men are laughing. Someone is hammering at the lead on the roof. Somewhere a cow is bellowing in a burning byre.]
+[stage: In the sacristy behind the altar, eleven old men are praying very quietly in Latin. You can hear them. You could count their voices.]
+if ch2_charter_read:
+    wynstan(mood=neutral, lang=english): Whatever you’re going to do, Eadwulf’s son, do it quickly. There are eleven men back there who would very much like to live, and one standing here who’d settle for it. #ln:ch02_0167
+else:
+    wynstan(mood=neutral, lang=english): Whatever you’re going to do, Dane, do it quickly. There are eleven men back there who would very much like to live, and one standing here who’d settle for it. #ln:ch02_0168
+[stage: Beyond the sacristy, Wynstan told you, there is a back door into the cloister garth, and beyond the garth a gap in the sheep-wall, and beyond the wall, the woods. Two hundred paces of open ground. Old men are slow.]
+[stage: And outside the great door, Hrolf Bone-Breaker is waiting for his fire.]
+think: Ulfr Sigtryggsson does what the war-leader says. He always has. That’s how he’s still alive. #ln:ch02_0169
+think: Aldric of Haldwick would have learned his letters in this church. Would have sung in it. Would have been one of the boys hiding in that sacristy right now. #ln:ch02_0170
+think: I can’t be both of them. Not in the next hundred heartbeats. #ln:ch02_0171
+choice "The monks of St. Cuthred’s.":
+    -> "Open the back door and let the monks flee into the woods." { army -10; church +15; set monks_freed; set wynstan_joined; folk +5; trust.wynstan +2 } #ln:ch02_0172
+        goto dlg_ch02_freed
+    -> "Burn it as ordered." { army +15; church -25; set monastery_burned; set wynstan_joined; trust.wynstan -2 } #ln:ch02_0173
+        goto dlg_ch02_burned
+    -> "Claim the monk as your thrall, to keep him away from Hrolf." { set wynstan_joined; set wynstan_thrall } #ln:ch02_0174
+goto dlg_ch02_thrall
+
+=== dlg_ch02_freed
+[stage: place=st_cuthreds, look=monastery_chapel, fx=smoke, cam=drift]
+[stage: You cross the church in five strides and haul open the sacristy door.]
+[stage: Eleven old men in brown habits look up at you from the floor of a room full of vestments and candle-ends. One of them is so old that he is being held upright by two others. One has wet himself. All of them are holding wooden crosses, and every cross is shaking.]
+player(mood=neutral, lang=english): The back door. Into the garth, through the gap in the wall, into the woods. Don’t stop. Don’t look back. Go. #ln:ch02_0175
+[stage: Nobody moves. They are staring at your mail, your axe, your Danish braids. They cannot make the voice fit the man.]
+wynstan(mood=neutral, lang=english): You heard him, brothers! Up! Up, Hereric, there’s a good fellow, lean on Tidfrith. God has sent us a very confusing angel and I don’t think He’ll send another. #ln:ch02_0176
+cutscene cs_ch02_freed_1
+[stage: place=st_cuthreds, look=monastery_chapel, fx=smoke, cam=drift]
+[stage: Wynstan has not gone. He is standing in the back doorway with one hand on the frame, watching his brothers disappear. Then he looks at you.]
+wynstan(mood=neutral, lang=english): Why? #ln:ch02_0177
+player(mood=neutral, lang=english): Go, before I change my mind. #ln:ch02_0178
+wynstan(mood=smile, lang=english): I’ll pray for you, Saxon. #ln:ch02_0179
+[stage: He does not go.]
+wynstan(mood=smile, lang=english): Actually, no. I’m staying. Someone has to teach you to read, and I think it might be God’s idea of a joke. #ln:ch02_0180
+choice "The monk is standing in the doorway with his arms folded, as if daring you to throw him out.":
+    -> "“You’re mad. They’ll sell you to the Frisians.”" #ln:ch02_0181
+        wynstan(mood=neutral, lang=english): Not if I’m with you, I suspect. You have the look of a man people don’t sell things out from under. #ln:ch02_0182
+        wynstan(mood=smile, lang=english): Besides, look at it from my side. I’ve spent eight years copying the deeds of saints. Here’s one walking about in a mail-shirt. A man would be a fool not to take notes. #ln:ch02_0183
+    -> "“Then stay close, and keep your mouth shut.”" { trust.wynstan +1 } #ln:ch02_0184
+        wynstan(mood=smile, lang=english): Close, yes. Mouth shut, I can promise nothing. It’s a known weakness. The Abbot wrote to the bishop about it twice. #ln:ch02_0185
+    -> "“I don’t want a monk. Go with your brothers.”" { trust.wynstan -1 } #ln:ch02_0186
+        wynstan(mood=neutral, lang=english): Nobody ever wants a monk. That’s rather the point of us. We turn up anyway, like rain. #ln:ch02_0187
+        [stage: He plants himself more firmly in the doorway. You realise that short of carrying him to the woods yourself, he is not going anywhere.]
+[sfx: door]
+cutscene cs_ch02_freed_2
+[stage: place=st_cuthreds, look=monastery_chapel, fx=smoke, cam=zoom_in]
+hrolf(mood=neutral, lang=norse): Wood. #ln:ch02_0188
+[stage: He says it very quietly. His men go quiet too. Then he walks past you, close enough that his bearskin brushes your arm, and looks into the empty sacristy. At the candle-ends. At the open back door. At the gap in the wall, and the trees beyond.]
+hrolf(mood=neutral, lang=norse): And where are my monks, Sigtrygg’s son? #ln:ch02_0189
+choice "Hrolf turns. He is smiling. It is the worst thing you have ever seen him do.":
+    -> "“Gone before I got here. They must have run when they heard the bell.”" { set ch2_lied_to_hrolf } #ln:ch02_0190
+        player(mood=neutral, lang=norse): Gone when I got here. They must have run at the first bell. Ask your own men; they were busy with the roof. #ln:ch02_0191
+        hrolf(mood=neutral, lang=norse): Must they. #ln:ch02_0192
+        [stage: He looks at the floor of the sacristy, where the dust shows the marks of a great many feet, all of them very recent. He looks back at you.]
+        hrolf(mood=smile, lang=norse): Old men are fast this morning. It must be the sea air. #ln:ch02_0193
+        think: He knows. He doesn’t care whether I lie, as long as I know he knows. #ln:ch02_0194
+    -> "“I let them go. Old men aren’t worth the rope.”" { set ch2_defied_hrolf; kin +3 } #ln:ch02_0195
+        player(mood=neutral, lang=norse): I let them go. Eleven old men who can’t walk without holding hands. The Frisians wouldn’t give you a sack of nails for the lot. #ln:ch02_0196
+        [stage: One of Hrolf’s men laughs, and stops laughing very quickly.]
+        hrolf(mood=neutral, lang=norse): You let them go. #ln:ch02_0197
+        hrolf(mood=neutral, lang=norse): I gave a word on the ship. You heard it. Every man on eleven ships heard it. And you *let them go*. #ln:ch02_0198
+        [stage: He steps closer. You can smell him: smoke and wet bear-fur and old blood. You do not step back.]
+        hrolf(mood=smile, lang=norse): Your father will hear of this. Your *Danish* father. #ln:ch02_0199
+        if bjarki_dead:
+            hrolf(mood=neutral, lang=norse): I am keeping a tally, Ulfr. On a stick, like a farmer. My nephew’s blood. My monks. It is getting to be a long stick. #ln:ch02_0200
+    -> "(Let Eydis speak.)" { bond.eydis +1; set ch2_eydis_covered } requires bond.eydis >= 2 "Needs a strong bond with Eydis" #ln:ch02_0201
+        [stage: Before you can open your mouth, Eydis shoulders through Hrolf’s crew with a dead man’s purse in one hand and her spear in the other.]
+        eydis(mood=angry, lang=norse): Gone! All gone. I chased four of them into the trees myself, and they ran like hares. You should have seen them, Hrolf, holding up their skirts. The cells are empty too. Some *bell*. #ln:ch02_0202
+        eydis(mood=angry, lang=norse): If your crews had come over the wall instead of stopping to piss on the bakehouse, we’d have had them all. #ln:ch02_0203
+        [stage: Hrolf looks at her for a long moment. Then at you. Then he laughs, short and ugly.]
+        hrolf(mood=smile, lang=norse): Sigtrygg’s children. Always standing in front of each other. It’s very sweet. #ln:ch02_0204
+        think: She didn’t chase anybody. She’d have been in the cells the whole time. She walked in here and lied to Hrolf’s face without blinking, for me. #ln:ch02_0205
+[stage: Hrolf’s eyes slide past you to Wynstan, who is standing by the altar with his hands folded in his sleeves, trying very hard to look like a piece of furniture.]
+hrolf(mood=neutral, lang=norse): And this one? He didn’t run. #ln:ch02_0206
+player(mood=neutral, lang=norse): He’s mine. He followed me. He reads. #ln:ch02_0207
+hrolf(mood=neutral, lang=norse): A monk that follows Sigtrygg’s son like a dog. Interesting. Very interesting. #ln:ch02_0208
+wynstan(mood=neutral, lang=english): (I have no idea what he just said about me, but I didn’t care for his tone.) #ln:ch02_0209
+[stage: Hrolf takes a torch from the nearest of his men and turns it over in his hand. Then, without any change of expression, he tosses it onto the altar cloth.]
+[sfx: fire_whoosh]
+hrolf(mood=neutral, lang=norse): The word was: nothing stands by noon. The church burns, at least. Take your monk and get out, before I forget whose son you are. #ln:ch02_0210
+cutscene cs_ch02_freed_3
+if searched_archive:
+    goto dlg_ch02_departure
+goto dlg_ch02_archive_late
+
+=== dlg_ch02_thrall
+[stage: place=st_cuthreds, look=monastery_chapel, fx=smoke, cam=drift]
+[stage: You take the monk by the front of his habit and drag him down the altar-steps. He yelps. You take a length of rope from your belt and loop it round his wrists, not tight, and keep hold of the end.]
+wynstan(mood=angry, lang=english): What are you...? Oh. *Oh.* I see. Yes. How very Danish of you. #ln:ch02_0211
+player(mood=neutral, lang=english): Be quiet. If you’re mine, Hrolf can’t have you. Do you understand? #ln:ch02_0212
+[stage: He stops pulling. He looks at the rope. At you. Something changes in his face; he understands.]
+wynstan(mood=neutral, lang=english): I understand that this is the strangest kindness anybody has ever done me. Fine. Lead on, master. I shall try to look owned. #ln:ch02_0213
+[sfx: door]
+cutscene cs_ch02_thrall_1
+[stage: place=st_cuthreds, look=monastery_chapel, fx=smoke, cam=zoom_in]
+hrolf(mood=smile, lang=norse): A monk? What will you do with him, learn to pray? #ln:ch02_0214
+[stage: His crew laugh. Hrolf’s smile stays exactly where it is.]
+player(mood=neutral, lang=norse): He reads. A man who reads can tell us which churches are rich. #ln:ch02_0215
+wynstan(mood=neutral, lang=english): Oh, *wonderful*. I’m a treasure map. #ln:ch02_0216
+[stage: He says it under his breath, in English. Nobody else in the church understands a word of it. You have to bite the inside of your cheek.]
+hrolf(mood=neutral, lang=norse): Which churches are rich. #ln:ch02_0217
+[stage: Hrolf reaches up with his axe and hooks down the great cross from above the altar. It hits the flagstones, and the gold cracks off one arm in a long curl like bark. Pale ash wood underneath.]
+hrolf(mood=angry, lang=norse): Ask your monk why *this* one isn’t. #ln:ch02_0218
+if ch2_cross_secret:
+    player(mood=neutral, lang=norse): The cellarer sold the real one. In the spring. To pay for the roof. #ln:ch02_0219
+    hrolf(mood=neutral, lang=norse): Then we’ll take the roof. #ln:ch02_0220
+else:
+    player(mood=neutral, lang=english): Why is the cross wood, monk? #ln:ch02_0221
+    wynstan(mood=neutral, lang=english): Brother Cellarer sold the gold one in Lent. For the roof. Please tell him gently; he looks like the kind of man who breaks things when he’s sad. #ln:ch02_0222
+    player(mood=neutral, lang=norse): They sold it. For the lead on the roof. #ln:ch02_0223
+    hrolf(mood=neutral, lang=norse): Then we’ll take the roof. #ln:ch02_0224
+[stage: His men find the sacristy. You hear the old monks cry out as they are dragged into the church: eleven of them, blinking in the smoke, holding each other’s sleeves. One is so old he has to be carried.]
+hrolf(mood=neutral, lang=norse): Old. Useless. The Frisians won’t pay a bent penny for them. #ln:ch02_0225
+hrolf(mood=neutral, lang=norse): Put them to the sword in the yard. Quick, now. I want the roof off by noon. #ln:ch02_0226
+[stage: Wynstan does not understand the words. He understands the tone. You feel the rope go rigid in your hand.]
+wynstan(mood=shock, lang=english): What did he say? What did he say to them? *Tell me.* #ln:ch02_0227
+choice "Hrolf’s men are pushing the old monks toward the door.":
+    -> "“I’ll buy them. A penny a head. Call it my share of the bad luck.”" { church +5; set ch2_bought_old_monks; folk +5; silver -5; trust.wynstan +2 } requires silver >= 5 "Needs 5 silver" #ln:ch02_0228
+        player(mood=neutral, lang=norse): Wait. I’ll buy them. #ln:ch02_0229
+        [stage: Hrolf turns his head slowly.]
+        player(mood=neutral, lang=norse): A penny a head. Here. Killing old priests is bad luck at sea; ask any steersman. I’ll take the bad luck off your hands for eleven pennies. #ln:ch02_0230
+        [stage: You hold out a fistful of hack-silver. For a long moment Hrolf only looks at it, as if it were something a dog had brought him.]
+        hrolf(mood=smile, lang=norse): You buy old monks like a farmwife buys hens. Sigtrygg raised you very strangely. #ln:ch02_0231
+        [stage: But he takes the silver. He weighs it in his palm, and laughs, and tosses it to Orm Ale-Belly.]
+        hrolf(mood=neutral, lang=norse): Done. They’re yours. You can carry them to the woods yourself, and when the next church we come to is poorer than your monk promised, I’ll know who to blame. #ln:ch02_0232
+        [stage: You walk the old men to the gap in the wall and let them go. Wynstan walks beside you on his rope, saying nothing, which you are beginning to understand is the most remarkable thing he could do.]
+        wynstan(mood=sad, lang=english): Thank you. #ln:ch02_0233
+        wynstan(mood=neutral, lang=english): I’ll deny I said that, of course. To anyone who asks. #ln:ch02_0234
+    -> "“Hrolf. Old priests are bad luck to kill. Let them walk into the woods and starve.”" { army -3; church +3; set ch2_begged_for_monks } #ln:ch02_0235
+        player(mood=neutral, lang=norse): Leave them, Hrolf. Old priests are bad luck to kill; every steersman knows it. Let them walk into the woods and starve there. Let it be their god’s problem. #ln:ch02_0236
+        [stage: Hrolf considers it. You watch him consider it. It is like watching weather.]
+        hrolf(mood=neutral, lang=norse): Bad luck. Hm. #ln:ch02_0237
+        hrolf(mood=smile, lang=norse): You’ve gone very soft on luck, Sigtrygg’s son. Fine. Kick them out of the gate. If they’re still in sight when we sail, my archers can practise. #ln:ch02_0238
+        [stage: The old men are pushed out into the yard and herded toward the gate, stumbling, holding each other up. You watch until they reach the trees. Nobody shoots. Today.]
+        wynstan(mood=shock, lang=english): Did you... did you just talk them out of it? What did you *say?* #ln:ch02_0239
+        player(mood=neutral, lang=english): That killing priests is bad luck. #ln:ch02_0240
+        wynstan(mood=neutral, lang=english): ...Well. For once, I find myself in total agreement with the pagans. #ln:ch02_0241
+    -> "(Say nothing.)" { church -5; set ch2_old_monks_died; folk -5; trust.wynstan -2 } #ln:ch02_0242
+        [stage: You say nothing. You stand with the rope in your hand and look at the wall, at the painted saints, at anything else.]
+        [stage: Hrolf’s men push the old monks out through the great door into the yard. The door swings shut behind them.]
+        [stage: It is not long. It is not loud. Old men do not shout much.]
+        [stage: Wynstan makes a sound you will remember for a long time. Then he makes no sound at all.]
+        think: Eleven. I counted their voices through the door. I could have... I don’t know what I could have done. Something. Anything. I didn’t. #ln:ch02_0243
+        think: Ulfr didn’t. Ulfr kept his head down and his mouth shut, and Ulfr is still alive. That’s how Ulfr has always done it. #ln:ch02_0244
+[sfx: fire_whoosh]
+[stage: Hrolf takes a torch from the nearest of his men and tosses it onto the altar cloth as he goes, the way another man might drop a coin to a beggar.]
+cutscene cs_ch02_thrall_2
+if searched_archive:
+    goto dlg_ch02_departure
+goto dlg_ch02_archive_late
+
+=== dlg_ch02_archive_late
+[stage: place=st_cuthreds, look=monastery_chapel, fx=embers, cam=drift]
+[amb: fire]
+[stage: You are halfway to the great door when Wynstan stops dead and plants his feet. You nearly pull him over.]
+if wynstan_thrall:
+    wynstan(mood=neutral, lang=english): Master. *Master.* Since I’m a treasure map now, may your map make a suggestion? The armarium. The book-room. Through the north door. #ln:ch02_0245
+else:
+    wynstan(mood=neutral, lang=english): Wait. Wait! The armarium. The book-room, through the north door. If the whole church is going to burn, at least let me save something. #ln:ch02_0246
+wynstan(mood=sad, lang=english): Two hundred years of charters. Every hall between the Tees and the Tweed sends its parchments here. The roof over it is stone, but the shelves aren’t, and it’ll go up like a hayrick once the church does. #ln:ch02_0247
+think: *Every hall between the Tees and the Tweed.* Haldwick is between the Tees and the Tweed. Father had a chest of parchments under the wolf-chair. Some of them went away to the monks. #ln:ch02_0248
+choice "Smoke is rolling along the ceiling. You have a little time. Not much.":
+    -> "“Show me. Quickly.”" #ln:ch02_0249
+        beat ch02_archive type=E minutes=0.5 systems=traversal
+        cutscene cs_ch02_archive_late_1
+        [stage: place=st_cuthreds, look=monastery_archive, fx=smoke, cam=drift]
+        [stage: Deeds. Lists. Lines of black marks that swim like minnows. And then, in the fourth chest, near the top, as if it had not been there long: a roll of good white calfskin tied with blue cord, and hanging from the cord, a disc of red wax.]
+        cutscene cs_ch02_archive_late_2
+        player(mood=neutral, lang=english): This. What does it say? #ln:ch02_0250
+        [stage: Wynstan dumps his armful of rolls into a chest, takes the parchment, and tilts it to the light from the window. His lips move. Then they stop moving.]
+        wynstan(mood=neutral, lang=english): “...grant to Osric, brother of Eadwulf, the lands and hall of Haldwick, should Ealdorman Eadwulf die without heir...” #ln:ch02_0251
+        wynstan(mood=neutral, lang=english): It’s dated the feast of St. Michael, in the year... #ln:ch02_0252
+        [stage: He stops.]
+        wynstan(mood=shock, lang=english): A week. One week before Haldwick fell. Whoever wrote this knew Haldwick would fall. #ln:ch02_0253
+        [stage: He looks up from the parchment. He looks at your face, lit red by the fire through the doorway.]
+        wynstan(mood=sad, lang=english): That’s your family, isn’t it. #ln:ch02_0254
+        { set ch2_charter_read; set searched_archive; give charter }
+        think: *Should Ealdorman Eadwulf die without heir.* I was the heir. I was eight years old and asleep with a dog on my feet. Whoever wrote this expected me to burn. #ln:ch02_0255
+        think: *Our friend paid for the whole litter.* Hrolf said that, standing over Father’s body. I was under the table. I heard him. #ln:ch02_0256
+        choice "The monk is waiting, the parchment in his ink-stained hands.":
+            -> "“Yes. My father was Eadwulf of Haldwick.”" { name +1; trust.wynstan +1 } #ln:ch02_0257
+                player(mood=sad, lang=english): Yes. Eadwulf of Haldwick was my father. Osric is my uncle. #ln:ch02_0258
+                [stage: It is the first time you have said it aloud in fifteen years. The words are rusty in your mouth, and too big, like a borrowed helmet.]
+                wynstan(mood=sad, lang=english): Eadwulf’s boy. The one who burned with the hall. We sang a mass for you every Winterfylleth, you know. I sang it myself, these seven years. #ln:ch02_0259
+                wynstan(mood=neutral, lang=english): I’m going to want that mass back. #ln:ch02_0260
+            -> "“It’s nothing. Give it here.”" #ln:ch02_0261
+                [stage: He gives it. He does not argue. But the look on his face says very clearly that he has never in his life seen anyone hold *nothing* that tightly.]
+        [stage: You fold the charter into your mail. Wynstan grabs as many rolls as he can carry, and you drag him out of the armarium as the first rafter in the church comes down in a storm of sparks.]
+        // quest ch2_charter: The Haldwick Charter
+        { quest ch2_charter active "In the archive at St. Cuthred’s you found a charter under the Haldwick seal, granting Haldwick to your uncle Osric “should Ealdorman Eadwulf die without heir”. It is dated one week before Haldwick fell." }
+    -> "“Leave it. Parchment isn’t worth burning for.”" { set ch2_archive_left; trust.wynstan -1 } #ln:ch02_0262
+        player(mood=neutral, lang=english): Leave it. Nothing in there is worth burning for. #ln:ch02_0263
+        wynstan(mood=sad, lang=english): Two hundred years. Two hundred years of men’s names, and what they owned, and who they gave it to... #ln:ch02_0264
+        [stage: But he lets you pull him out of the church. Behind you, the fire finds the north door.]
+        cutscene cs_ch02_archive_late_3
+        { set ch2_charter_burned }
+goto dlg_ch02_departure
+
+=== dlg_ch02_burned
+[stage: place=st_cuthreds, look=monastery_chapel, fx=smoke, cam=drift]
+[stage: You take a candle from the altar. You hold it to the altar cloth.]
+[stage: For a moment the linen only browns and smokes, as if it did not believe you. Then it catches.]
+[sfx: fire_whoosh]
+wynstan(mood=shock, lang=english): No... #ln:ch02_0265
+[stage: He comes at you with his bare hands. You knock him down without thinking about it; fifteen years of Sigtrygg’s training do the thinking for you. He lies on the altar-step and does not get up.]
+[sfx: door]
+cutscene cs_ch02_burned_1
+[stage: place=st_cuthreds, look=monastery_chapel, fx=embers, cam=zoom_in]
+[amb: fire]
+[stage: Hrolf’s men find the sacristy. You hear the old monks cry out as they are dragged out into the church: eleven of them, blinking in the smoke, holding each other’s sleeves. One of them is so old he has to be carried.]
+hrolf(mood=neutral, lang=norse): Old. Useless. The Frisians won’t pay a bent penny for them. You know the word. Yard. #ln:ch02_0266
+[stage: Hrolf’s men push them out through the great door into the yard. It is not long. It is not loud. Old men do not shout much.]
+[stage: Wynstan, on the altar-step, has put both hands over his face.]
+if killed_saxon_boy:
+    hrolf(mood=smile, lang=norse): I said it on the day you killed your first Saxon, and I’ll say it again: the pup has teeth. #ln:ch02_0267
+else:
+    hrolf(mood=smile, lang=norse): I always said Sigtrygg kept you on too short a leash. Look at you, off it. #ln:ch02_0268
+[stage: Hrolf reaches up with his axe and hooks the great cross down from above the altar. It hits the flagstones and the gold cracks off one arm in a long curl. Wood. Pale ash wood underneath. He laughs, actually laughs, and kicks it into the fire.]
+hrolf(mood=neutral, lang=norse): Christ-men. Liars even in their gold. Burn the rest. All of it. The north room too. #ln:ch02_0269
+[stage: He looks down at Wynstan on the step.]
+hrolf(mood=neutral, lang=norse): This one’s young. Frisians pay for young. #ln:ch02_0270
+player(mood=neutral, lang=norse): He’s mine. My share. #ln:ch02_0271
+hrolf(mood=smile, lang=norse): Yours? Hm. Take him. You’ve earned a monk today. Have him teach you to pray; you’ll need it in the end. #ln:ch02_0272
+if searched_archive:
+    if ch2_charter_hidden_wynstan:
+        [stage: You walk to the north door with a torch. The armarium is a stone cell, shelves to the ceiling, chests along the walls: everything you have already turned over and thrown on the floor. The charter is not here. It is in a monk’s sleeve, and the monk is lying on the altar-step with his hands over his face.]
+    else:
+        [stage: You walk to the north door with a torch. The armarium is a stone cell, shelves to the ceiling, chests along the walls: everything you have already turned over and thrown on the floor. The charter is folded inside your mail, its seal pressing into your ribs.]
+    [stage: You touch the torch to the nearest pile of rolls. The parchment curls and blackens. Two hundred years of men’s names go up the chimney of the sky.]
+    think: Whatever else burned in there, I have the one that mattered. I hope. #ln:ch02_0273
+    [sfx: fire_whoosh]
+else:
+    [stage: You walk to the north door with a torch. Behind it, a stone cell, shelves to the ceiling, chests along the walls, parchment everywhere. Just parchment. Just marks you cannot read.]
+    [stage: You touch the torch to the nearest shelf and walk away.]
+    [sfx: fire_whoosh]
+    cutscene cs_ch02_burned_2
+    { set ch2_charter_burned }
+cutscene cs_ch02_burned_3
+[stage: place=st_cuthreds, look=monastery_dawn, fx=ash, cam=drift]
+[stage: At last, without turning his head, the monk speaks. His voice is perfectly calm.]
+wynstan(mood=neutral, lang=english): I’ll remember this, you know. Monks are terrible at forgetting. It’s most of the job. #ln:ch02_0274
+choice "He still does not look at you.":
+    -> "“Remember it, then. You’re alive to remember.”" #ln:ch02_0275
+        wynstan(mood=neutral, lang=english): Yes. I noticed that. I’m trying to work out whether to thank you for it. Give me a year or two. #ln:ch02_0276
+    -> "“I had my orders.”" { trust.wynstan -1 } #ln:ch02_0277
+        wynstan(mood=neutral, lang=english): Ah. Orders. The great comfort of soldiers and the great excuse of everyone else. #ln:ch02_0278
+        wynstan(mood=angry, lang=english): I’m sure Brother Hereric is resting much easier knowing you had your orders. #ln:ch02_0279
+    -> "(Say nothing.)" #ln:ch02_0280
+        [stage: You say nothing. He says nothing. Behind you the church burns, and the crows come down out of the sky to see what has been left for them.]
+        think: I could tell him it was this or Hrolf. I could tell him I’m sorry. I don’t think either of us would believe it. #ln:ch02_0281
+if ch2_charter_hidden_wynstan:
+    [stage: Then, without looking at you, he shifts his bound hands behind his back. Something stiff rustles in the sleeve of his habit.]
+    think: He still has it. My father’s charter. I burned his home and he kept it for me anyway. #ln:ch02_0282
+    think: Or he kept it for himself. For the truth. A monk with a secret is still a monk with a secret. #ln:ch02_0283
+goto dlg_ch02_departure
+
+=== dlg_ch02_departure
+[stage: place=st_cuthreds, look=monastery_dawn, fx=smoke, cam=zoom_out]
+[amb: sea]
+[music: sorrow]
+if monastery_burned:
+    cutscene cs_ch02_departure_1
+else:
+    cutscene cs_ch02_departure_2
+cutscene cs_ch02_departure_3
+[stage: place=st_cuthreds, look=monastery_dawn, fx=smoke, cam=drift]
+[stage: Sigtrygg finds you at the *Sea-Wolf*’s bow, where Asgeir is cursing the crew into loading the lead without dropping it on anybody’s foot. The jarl looks old in daylight. He has blood on his sleeve that is not his.]
+[stage: He looks at Wynstan. Wynstan looks back at him with the polite interest of a man inspecting a slightly unusual cow.]
+if monks_freed:
+    sigtrygg(mood=neutral, lang=norse): Hrolf says you lost him eleven monks. #ln:ch02_0284
+    player(mood=neutral, lang=norse): Hrolf can count, then. I wondered. #ln:ch02_0285
+    [stage: Something moves in Sigtrygg’s beard that in a younger man might have been a smile.]
+    sigtrygg(mood=neutral, lang=norse): You’ll pay for it. Not to me; to him. He’s docked your crew’s share, and he’ll take the rest out of you some other way, some other day. Hrolf never forgets a debt, even one he’s made up. #ln:ch02_0286
+    sigtrygg(mood=smile, lang=norse): As for me, my eyes are old. I didn’t see a thing. I was busy with the cows. #ln:ch02_0287
+    sigtrygg(mood=sad, lang=norse): ...Mercy is a luxury, boy. I told you that once. I’d have liked to be wrong about it. Maybe I was. #ln:ch02_0288
+if monastery_burned:
+    sigtrygg(mood=neutral, lang=norse): Hrolf is singing your praises to every crew on the beach. #ln:ch02_0289
+    player(mood=neutral, lang=norse): I did what he ordered. #ln:ch02_0290
+    sigtrygg(mood=neutral, lang=norse): Aye. You did. #ln:ch02_0291
+    if thor_hammer_given:
+        [stage: He looks at the black pillar of smoke for a long time. His face does not change. But his hand goes to his chest, to where his father’s hammer hung for forty years before he gave it to you, and finds nothing there, and stays.]
+    else:
+        [stage: He looks at the black pillar of smoke for a long time. His face does not change. But his hand goes to the hammer at his chest and closes round it, and stays.]
+    sigtrygg(mood=sad, lang=norse): I’ve never liked the tune Hrolf sings. Not when it’s about me, and less when it’s about you. #ln:ch02_0292
+    sigtrygg(mood=neutral, lang=norse): Go on. Get your ship off the beach. You did well. I’m proud of you. #ln:ch02_0293
+    think: He said proud. He didn’t sound it. I’ve known that man fifteen years and I have never once heard him lie that badly. #ln:ch02_0294
+if wynstan_thrall:
+    sigtrygg(mood=neutral, lang=norse): Another Saxon stray on a rope. My house is turning into a monastery. #ln:ch02_0295
+    player(mood=neutral, lang=norse): He reads. Hrolf wanted him for the Frisians. #ln:ch02_0296
+    sigtrygg(mood=smile, lang=norse): Hrolf wants everything for the Frisians. One day he’ll sell the Frisians to the Frisians. #ln:ch02_0297
+    sigtrygg(mood=smile, lang=norse): Ragnhild would have laughed herself sick. A monk. In *my* house. Keep him out of the mead and away from Thorvald; the godi will want to see if his blood’s any holier than ours. #ln:ch02_0298
+if ch2_let_child_go:
+    sigtrygg(mood=neutral, lang=norse): Kolbeinn says you let a fat monk run off with a child. #ln:ch02_0299
+    sigtrygg(mood=smile, lang=norse): Kolbeinn also says he killed a Saxon twice his size this morning. I’ve decided not to believe either of them. #ln:ch02_0300
+if ch2_child_taken:
+    [stage: Down the beach, Kolbeinn is showing off his captives to the crew of the *Grey Mare*. The little girl has stopped crying. She sits on the shingle beside the fat monk and stares at nothing at all.]
+    think: Sigtrygg sees me looking. He doesn’t say anything. He doesn’t have to. #ln:ch02_0301
+{ codex wynstan }
+if monastery_burned:
+    // quest ch2_raid: The Monastery Raid
+    { quest ch2_raid done "St. Cuthred’s is ash. You burned it as Hrolf ordered, and Hrolf praised you for it before every crew. The young monk Wynstan is your captive and your share of the plunder."; silver +15 }
+    [stage: Hrolf’s steward counts your crew’s share into your hands himself, in hack-silver and a broken chalice. It is a generous share. It is meant to be seen.]
+if monks_freed:
+    // quest ch2_raid: The Monastery Raid
+    { quest ch2_raid done "At St. Cuthred’s you opened the back door and let the old monks escape into the woods. Hrolf found the sacristy empty and the gold cross made of wood. Brother Wynstan, who would not run, has chosen to follow you."; silver +6 }
+    [stage: Hrolf’s steward counts your crew’s share into your hands. It is thin. The men of the *Sea-Wolf* look at the silver, and look at you, and say nothing very loudly.]
+if wynstan_thrall:
+    // quest ch2_raid: The Monastery Raid
+    { quest ch2_raid done "At St. Cuthred’s you claimed the young monk Wynstan as your thrall to keep him out of Hrolf’s hands. He reads, you told Hrolf. Hrolf laughed. Wynstan called himself a treasure map."; silver +10 }
+    [stage: Hrolf’s steward counts your crew’s share into your hands. A fair share, no more. Hrolf is not a man to be generous to anyone who amuses him.]
+[sfx: horn]
+eydis(mood=smile, lang=norse): Off the beach! Push! Push, you sons of trolls, the tide won’t wait for your mothers! #ln:ch02_0302
+goto dlg_ch02_embark
+
+=== dlg_ch02_embark
+checkpoint ch02_cp_embark
+beat ch02_embark type=E minutes=1 systems=traversal
+goto dlg_ch02_voyage
+
+=== dlg_ch02_voyage
+checkpoint ch02_cp_sea
+[stage: place=longship_sea_day, fx=none, cam=drift]
+[amb: sea]
+[music: title]
+cutscene cs_ch02_voyage_1
+[stage: place=longship_sea_day, fx=none, cam=drift]
+if monastery_burned:
+    [stage: Wynstan sits where you put him, his wrists still roped, staring at the planks between his feet. He has not spoken since the beach. When the ship rolls, he is quietly sick over the side, and wipes his mouth with his sleeve, and goes back to staring.]
+    [stage: The crew leave him alone. Even Kolbeinn. There is something about the monk’s silence that makes men walk around it, the way they walk around a grave.]
+else:
+    [stage: Wynstan has been sick over the side four times. Between bouts, he has been talking. To you, to the mast, to the sea, to God, and once, at length, to a gull.]
+    wynstan(mood=hurt, lang=english): I was born in Lindsey. Do you know Lindsey? It’s flat. It’s dry. It’s *wonderful*. It does not *move*. #ln:ch02_0303
+    wynstan(mood=hurt, lang=english): If God had meant men to sail, He’d have given us... I don’t know. Fins. Some sort of stomach. #ln:ch02_0304
+[stage: Eydis comes aft along the rowing benches, stepping over oars and sleeping men. She stops in front of the monk and looks down at him, hands on hips, the way she looks at a horse she is thinking of buying and does not think much of.]
+{ codex eydis }
+eydis(mood=neutral, lang=norse): Ulfr. Why is there a monk on my bench? #ln:ch02_0305
+player(mood=neutral, lang=norse): He’s not on your bench. He’s on a sea-chest. #ln:ch02_0306
+eydis(mood=angry, lang=norse): It’s my sea-chest. He’s been sick on it. That makes it my bench. #ln:ch02_0307
+[stage: Wynstan looks up at her. Then at you.]
+wynstan(mood=neutral, lang=english): Who’s the terrifying woman? Is she yours? She’s looking at me like I’m a pudding she didn’t order. #ln:ch02_0308
+eydis(mood=neutral, lang=norse): What did the monk say? He said something about me. I heard my name in his face. #ln:ch02_0309
+choice "Eydis wants to know what the monk said. The monk wants to know what Eydis said. You are the only man on the ship who speaks both.":
+    -> "Translate it honestly." { bond.eydis +1; set ch2_translated_true } #ln:ch02_0310
+        player(mood=smile, lang=norse): He asked who the terrifying woman is. He says you’re looking at him like a pudding you didn’t order. #ln:ch02_0311
+        [stage: Eydis stares at the monk. The monk stares at Eydis. Then she throws back her head and laughs so loudly that half the rowers turn round.]
+        eydis(mood=smile, lang=norse): A pudding! Ha! Tell him he’s right. Tell him I’ve had better puddings out of a pig’s trough. #ln:ch02_0312
+        player(mood=smile, lang=english): She says you’re right, and that she’s had better puddings out of a pig’s trough. #ln:ch02_0313
+        wynstan(mood=smile, lang=english): Oh, I *like* her. Tell her I said so. No, don’t. She’ll take it as a challenge. #ln:ch02_0314
+    -> "Translate it kindly." { set ch2_translated_kind; trust.wynstan +1 } #ln:ch02_0315
+        player(mood=neutral, lang=norse): He says thank you for the use of your chest, and he’s sorry about the mess. #ln:ch02_0316
+        eydis(mood=neutral, lang=norse): Hm. Manners. Well. Tell him if he’s sick on it again, I’ll throw him in after it. #ln:ch02_0317
+        player(mood=neutral, lang=english): She says you’re welcome, and to aim for the sea next time. #ln:ch02_0318
+        wynstan(mood=neutral, lang=english): That was a great deal shorter than what she said. I can count syllables, you know. I’m a monk. It’s all we do. #ln:ch02_0319
+        wynstan(mood=smile, lang=english): ...But thank you. #ln:ch02_0320
+    -> "Translate it... creatively." { bond.eydis +1; set ch2_translated_wicked; trust.wynstan -1 } #ln:ch02_0321
+        player(mood=smile, lang=norse): He says you have the face of a valkyrie and the arms of an ox, and he would like to know if you are married. #ln:ch02_0322
+        [stage: Eydis’s eyebrows climb into her hair. She looks at the monk, green-faced and tonsured and wedged between two sea-chests, for a long, long moment.]
+        eydis(mood=smile, lang=norse): Tell him I’m flattered. Tell him the last man who asked me that is still looking for three of his teeth. #ln:ch02_0323
+        player(mood=smile, lang=english): She says she’s flattered, and would you like to see her collection of teeth. #ln:ch02_0324
+        wynstan(mood=shock, lang=english): Her *what?* What did you tell her? Why is she smiling at me like that? *Saxon*, what did you *say?* #ln:ch02_0325
+        [stage: You keep your face very still. Eydis keeps smiling at the monk, all the way back to her oar.]
+        wynstan(mood=angry, lang=english): I’m going to learn Danish. As fast as humanly possible. And then you and I are going to have a very long conversation. #ln:ch02_0326
+if monastery_burned:
+    [stage: Eydis looks at the monk a moment longer. Then she unhooks the waterskin from her belt and drops it in his lap, and goes back to her oar without another word.]
+    eydis(mood=sad, lang=norse): He watched his house burn. I know the look. Give him water. Leave him be. #ln:ch02_0327
+if ch2_eydis_covered:
+    [stage: As she goes, she leans close enough to speak into your ear.]
+    eydis(mood=smile, lang=norse): You owe me for the cells. I lied to Hrolf’s face for you. I want something for it, and I haven’t decided what. Something expensive. #ln:ch02_0328
+goto dlg_ch02_letters
+
+=== dlg_ch02_letters
+[stage: place=longship_sea_day, fx=none, cam=drift]
+[stage: The afternoon wears on. The coast slides by on your left hand: cliffs, then dunes, then the long flat mouth of a river. Asgeir has the steering-oar. You sit on the thwart beside the monk with nothing to do but watch the sea.]
+if monastery_burned:
+    [stage: It is nearly dusk before Wynstan speaks. When he does, he is looking at the sea, not at you.]
+    wynstan(mood=neutral, lang=english): You can’t read. Can you. #ln:ch02_0329
+    player(mood=neutral, lang=english): Runes. A little. #ln:ch02_0330
+    wynstan(mood=neutral, lang=english): Runes. “Thorkel cut this.” “Here lies Gunni.” Charming, I’m sure. #ln:ch02_0331
+    wynstan(mood=angry, lang=english): You burned two hundred years of words this morning without knowing what any of them said. Doesn’t that bother you? Not the sin. The *waste*. #ln:ch02_0332
+    wynstan(mood=neutral, lang=english): Here is the only revenge I can think of that God would approve of. I am going to teach you to read. Every word you learn, you’ll know what you burned. That seems fair to me. #ln:ch02_0333
+elif wynstan_thrall:
+    wynstan(mood=neutral, lang=english): So. Master. What exactly does a treasure map *do* in Denmark? Do I have duties? Do I sit in a chest? Should I be rolled up at night? #ln:ch02_0334
+    player(mood=neutral, lang=english): It isn’t Denmark. It’s a steading near Jorvik. #ln:ch02_0335
+    wynstan(mood=neutral, lang=english): Ah, well, that’s a great comfort. Danish Northumbria. Like regular Northumbria, but with more axes. #ln:ch02_0336
+    wynstan(mood=neutral, lang=english): I’ve been thinking. If I’m going to be useful to you, and I gather that being useful is how a thrall stays out of the slave market, you should know that I’m a very good teacher. Of letters, I mean. #ln:ch02_0337
+else:
+    wynstan(mood=neutral, lang=english): So. Saxon. Dane. Whatever you are. I’ve been thinking. #ln:ch02_0338
+    wynstan(mood=smile, lang=english): I told you I was staying to teach you to read. I meant it. It wasn’t just a clever thing to say in a doorway. Though it was also that. #ln:ch02_0339
+    wynstan(mood=smile, lang=english): I taught the novices at St. Cuthred’s for three years. Little boys with jam on their fingers and no attention at all. You can’t possibly be worse. Probably. #ln:ch02_0340
+choice "The monk is offering to teach you your letters.":
+    -> "“Teach me.”" { set ch2_letters_yes; name +1; trust.wynstan +1 } #ln:ch02_0341
+        player(mood=neutral, lang=english): Teach me. #ln:ch02_0342
+        if monastery_burned:
+            [stage: He looks at you sidelong, as though he had expected a sneer and does not quite know what to do without one.]
+            wynstan(mood=neutral, lang=english): Well. Good. That’s... good. We’ll start tomorrow. You’ll hate it. #ln:ch02_0343
+        else:
+            wynstan(mood=smile, lang=english): Excellent! We’ll start with your name. Every boy starts with his own name; it’s the only word they’re all interested in. #ln:ch02_0344
+            wynstan(mood=neutral, lang=english): Which brings us to an awkward question, which I’ve been too polite to ask. Which name? #ln:ch02_0345
+        [stage: He wets his finger, and on the salt-white planking of the thwart between you, he draws a shape. A tall stroke, a crossbar, a peak like a roof.]
+        wynstan(mood=neutral, lang=english): A. That’s the first letter of everything worth saying. *Abbot. Angel. Alleluia.* #ln:ch02_0346
+        if ch2_charter_read:
+            wynstan(mood=smile, lang=english): And, I suspect, *Aldric*. #ln:ch02_0347
+            think: Aldric. Starts with A. He drew my name before I’d even told him I wanted it. #ln:ch02_0348
+        else:
+            think: A. Like a little hall with a roof-beam across it. I like it. I don’t know why I like it. #ln:ch02_0349
+    -> "“Teach me the Latin curses first.”" { set ch2_letters_curses; trust.wynstan +1 } #ln:ch02_0350
+        wynstan(mood=shock, lang=english): The *curses?* Do you think the Church has curses? We’re a house of God! #ln:ch02_0351
+        wynstan(mood=smile, lang=english): ...We have *excellent* curses. Anathema, maranatha. Three pages of them at the end of every charter, for anybody who steals the land. “May he be cast into the outer darkness with Judas the betrayer” and so on. I’ll write you some. #ln:ch02_0352
+        wynstan(mood=neutral, lang=english): Mind you, half the men who signed those charters stole the land themselves. God has a long list of people to get round to. #ln:ch02_0353
+    -> "“Danes don’t need letters.”" { set ch2_letters_no; name -1; trust.wynstan -1 } #ln:ch02_0354
+        player(mood=neutral, lang=english): Danes don’t need letters. We have skalds. A man’s deeds live in a song, not on a calf’s skin. #ln:ch02_0355
+        wynstan(mood=neutral, lang=english): Mm. And when the skald dies, or gets drunk, or is paid by someone else to sing it differently? #ln:ch02_0356
+        wynstan(mood=neutral, lang=english): Songs are lovely. Songs change. Parchment is stubborn. That’s rather the point. But as you like. The offer stands. Monks are patient. It’s the other half of the job. #ln:ch02_0357
+if ( has(charter) && !ch2_charter_read ):
+    [stage: Your hand goes to your chest, where the parchment from the archive is still folded inside your mail. The seal has pressed a round red mark into your skin through the jerkin.]
+    if ch2_charter_hidden_wynstan:
+        [stage: Or rather: the monk’s hand goes to his sleeve. He draws out the folded parchment and holds it out to you without a word.]
+        wynstan(mood=neutral, lang=english): Yours, I think. I didn’t read it. I wanted to. That’s a sin, but not one of the big ones. #ln:ch02_0358
+    choice "The charter. The monk can read it.":
+        -> "Give it to him. “What does it say?”" { set ch2_charter_read } #ln:ch02_0359
+            [stage: You draw out the parchment and hand it to him. He takes it carefully, the way a man handles a sleeping animal, and unrolls it across his knees. He sees the seal. His eyebrows go up.]
+            player(mood=neutral, lang=english): This. What does it say? #ln:ch02_0360
+            [stage: His lips move. Then they stop moving.]
+            wynstan(mood=neutral, lang=english): “...grant to Osric, brother of Eadwulf, the lands and hall of Haldwick, should Ealdorman Eadwulf die without heir...” #ln:ch02_0361
+            wynstan(mood=neutral, lang=english): It’s dated the feast of St. Michael, in the year... #ln:ch02_0362
+            [stage: He stops.]
+            wynstan(mood=shock, lang=english): A week. One week before Haldwick fell. Whoever wrote this knew Haldwick would fall. #ln:ch02_0363
+            [stage: He looks up from the parchment. He looks at your face, and something in his own changes, as though a door he had been leaning on has swung open.]
+            wynstan(mood=sad, lang=english): That’s your family, isn’t it. #ln:ch02_0364
+            think: *Should Ealdorman Eadwulf die without heir.* I was the heir. Whoever wrote this expected me to burn too. #ln:ch02_0365
+            think: *Our friend paid for the whole litter.* Hrolf said that, over Father’s body. Our friend. Osric. My uncle. Who gave me a silver penny at the feast and told me to grow tall. #ln:ch02_0366
+            choice "The monk is holding your father’s charter, and waiting.":
+                -> "“Yes. My father was Eadwulf of Haldwick.”" { name +1; trust.wynstan +1 } #ln:ch02_0367
+                    player(mood=sad, lang=english): Yes. Eadwulf of Haldwick was my father. Osric is my uncle. #ln:ch02_0368
+                    [stage: It is the first time you have said it aloud in fifteen years. The words are rusty in your mouth.]
+                    if monastery_burned:
+                        wynstan(mood=sad, lang=english): Eadwulf’s son. We sang a mass for you every year. And this morning you burned the church we sang it in. #ln:ch02_0369
+                        wynstan(mood=neutral, lang=english): God has a very strange sense of humour. I’ve always said so. Nobody ever believes me. #ln:ch02_0370
+                    else:
+                        wynstan(mood=smile, lang=english): Eadwulf’s boy. The one who burned with the hall. We sang a mass for you every Winterfylleth. I’m going to want that mass back. #ln:ch02_0371
+                -> "“Keep your voice down. Not here.”" #ln:ch02_0372
+                    [stage: He rolls it up at once and hands it back, and glances along the rowing benches. None of the Danes are listening; none of them could understand if they were. But he lowers his voice anyway.]
+                    wynstan(mood=neutral, lang=english): Not here. Of course. Somewhere with fewer axes. #ln:ch02_0373
+            // quest ch2_charter: The Haldwick Charter
+            { quest ch2_charter active "Wynstan read you the charter from St. Cuthred’s archive. Under the Haldwick seal it grants Haldwick to your uncle Osric “should Ealdorman Eadwulf die without heir”. It is dated one week before Haldwick fell." }
+        -> "Not yet. Keep it hidden." #ln:ch02_0374
+            [stage: You leave it where it is. The seal presses into your ribs like a cold coin.]
+            think: Not here, with forty Danes in earshot and Hrolf’s ship on the horizon. Not yet. It’s waited fifteen years. It can wait a little longer. #ln:ch02_0375
+if ch2_charter_burned:
+    think: A stone room full of parchment. Two hundred years of halls between the Tees and the Tweed. I put a torch to it and walked away. #ln:ch02_0376
+    think: Father sent his parchments to the monks. Some of them must have been in there. I’ll never know what they said. I’ll never even know if it mattered. #ln:ch02_0377
+goto dlg_ch02_camp
+
+=== dlg_ch02_camp
+checkpoint ch02_cp_camp
+cutscene cs_ch02_camp_1
+[stage: place=longship_sea_night, fx=embers, cam=zoom_in]
+[amb: fire]
+[stage: Hrolf takes a cup from the nearest of your crew without asking and drinks it. Around the fire, the men of the *Sea-Wolf* go quiet in the way that men go quiet when a bear walks into a hall. Wynstan, by the boat, has gone very still.]
+hrolf(mood=neutral, lang=norse): Good day’s work. Lead. Wine. A few heads for the Frisians. And a monk for Sigtrygg’s son. #ln:ch02_0378
+[stage: He looks past you at Wynstan. Not for long. Just long enough.]
+hrolf(mood=neutral, lang=norse): You talked with that one a long time in the church. In their tongue. Longer than it takes to ask where the silver is. #ln:ch02_0379
+hrolf(mood=neutral, lang=norse): What did he tell you, Ulfr? #ln:ch02_0380
+think: He’s not asking about silver. He’s asking what I *know*. Fifteen years, and he’s still watching me for it. The boy under the table. #ln:ch02_0381
+choice "Hrolf waits, turning the cup in his huge scarred hands.":
+    -> "“Which churches are rich. That’s what monks are for.”" { army +3; set ch2_hrolf_suspicion_lie } #ln:ch02_0382
+        player(mood=neutral, lang=norse): Which churches are rich. Which ones have their gold hidden in the walls. That’s what a monk who reads is for. #ln:ch02_0383
+        hrolf(mood=smile, lang=norse): Is it. Good. Then next spring he’ll lead us to one that isn’t made of wood. #ln:ch02_0384
+        hrolf(mood=neutral, lang=norse): And if he can’t, I’ll have him. A man should get the full price for a treasure map. #ln:ch02_0385
+        if wynstan_thrall:
+            think: Wynstan didn’t understand a word of that. I’m glad. He’d have made a joke about it, and Hrolf doesn’t like jokes he can’t understand. #ln:ch02_0386
+    -> "“He asked who taught me English. I told him nobody. I was born with it.”" { set ch2_hrolf_suspicion_truth; name +1 } #ln:ch02_0387
+        player(mood=neutral, lang=norse): He asked who taught me English. I told him nobody did. I was born speaking it. You know that better than anyone, Hrolf. #ln:ch02_0388
+        [stage: Silence. Somewhere down the beach, a man is singing badly about a girl in Hedeby.]
+        hrolf(mood=neutral, lang=norse): Born speaking it. Yes. #ln:ch02_0389
+        hrolf(mood=smile, lang=norse): I was there when you stopped speaking it, too. Do you remember that? No. You were very small. #ln:ch02_0390
+        [stage: He says it lightly. Pleasantly. As if discussing the weather. And all around the fire, nobody breathes.]
+        think: *I remember, Hrolf. I remember the rushes. I remember your boots. I remember everything you said.* #ln:ch02_0391
+        think: And now he’s wondering whether I do. #ln:ch02_0392
+    -> "“Ask him yourself.”" { army -3; set ch2_hrolf_suspicion_defy; kin +3 } #ln:ch02_0393
+        player(mood=neutral, lang=norse): Ask him yourself. #ln:ch02_0394
+        [stage: Hrolf looks at you. Slowly, he smiles.]
+        hrolf(mood=neutral, lang=norse): I don’t speak to monks. Monks are cattle. And I don’t speak English, Ulfr. Not well. Not like you. #ln:ch02_0395
+        hrolf(mood=smile, lang=norse): That’s why I keep you close. Every army needs a Saxon. To tell us what the Saxons are saying. #ln:ch02_0396
+        think: *Not well.* He said he doesn’t speak it well. Which means he speaks it. A little. Enough. I never knew that. #ln:ch02_0397
+sigtrygg(mood=neutral, lang=norse): Hrolf. #ln:ch02_0398
+[stage: Sigtrygg has come out of the dark from the *Grey Mare*’s fire. He does not raise his voice. He does not have a weapon in his hand. He simply stands at the edge of the light.]
+sigtrygg(mood=neutral, lang=norse): My fire. My crews. My son. If you’re thirsty, there’s wine at your end of the beach. #ln:ch02_0399
+[stage: For three heartbeats, the two old wolves look at each other across the flames. Then Hrolf drains the cup and sets it down, very gently, on the sand.]
+hrolf(mood=smile, lang=norse): Your son is a credit to you, Sigtrygg. Everyone says so. I hear it everywhere. #ln:ch02_0400
+hrolf(mood=neutral, lang=norse): Sleep well, Ulfr. A man who remembers too much sleeps badly. I’d hate that for you. #ln:ch02_0401
+[stage: He walks back along the tide-line into the dark. Nobody speaks until his shape has gone.]
+sigtrygg(mood=neutral, lang=norse): Don’t ever talk to that man alone. Not at night. Not by the sea. Promise me. #ln:ch02_0402
+choice "Sigtrygg is still looking down the beach where Hrolf went.":
+    -> "“I promise.”" { bond.sigtrygg +1; kin +3 } #ln:ch02_0403
+        sigtrygg(mood=neutral, lang=norse): Good. Good lad. #ln:ch02_0404
+        [stage: He puts his hand on your shoulder for a moment, and squeezes, and you feel that the big scarred hand is not quite steady.]
+    -> "“What does he mean, a man who remembers too much?”" { name +1 } #ln:ch02_0405
+        [stage: Sigtrygg does not answer at once. He bends, picks up the cup Hrolf left on the sand, and throws it into the fire.]
+        sigtrygg(mood=neutral, lang=norse): Hrolf means a great many things, and most of them are wind. #ln:ch02_0406
+        sigtrygg(mood=neutral, lang=norse): Go to sleep, Ulfr. Long day tomorrow. #ln:ch02_0407
+        think: Children dream. Let the dead sleep. Go to sleep, Ulfr. Every time I get near it, he tells me to sleep. #ln:ch02_0408
+    -> "“I don’t need you to stand in front of me, Father.”" { kin -2 } #ln:ch02_0409
+        sigtrygg(mood=neutral, lang=norse): No. You don’t. You’re a man grown, and a better fighter than I ever was at your age. #ln:ch02_0410
+        sigtrygg(mood=smile, lang=norse): I’ll do it anyway. It’s what fathers are for. Ask your monk; I’m sure their god says something about it. #ln:ch02_0411
+[stage: Sigtrygg goes back to his own fire. After a while the men of the *Sea-Wolf* start talking again, and then singing, and then snoring.]
+goto dlg_ch02_night
+
+=== dlg_ch02_night
+checkpoint ch02_cp_night
+[stage: place=longship_sea_night, fx=none, cam=drift]
+[amb: sea]
+[music: sorrow]
+[stage: Late. The fire has burned down to embers. You sit with your back against the *Sea-Wolf*’s hull, listening to the sea come in and go out across the sand, the way it has done every night of your life, wherever you were.]
+[stage: Eydis drops down onto the sand beside you with a blanket round her shoulders and a skin of wine she has certainly stolen from Hrolf’s end of the beach.]
+eydis(mood=smile, lang=norse): You’re not asleep. You never sleep after a raid. You lie there with your eyes open like a dead fish. #ln:ch02_0412
+if monastery_burned:
+    eydis(mood=neutral, lang=norse): Hrolf’s crews are toasting you down the beach. “Ulfr Fire-Bringer.” Somebody’s making up a verse. It’s terrible. It rhymes “church” with “lurch”. #ln:ch02_0413
+    eydis(mood=sad, lang=norse): You don’t look like a man being toasted. #ln:ch02_0414
+if monks_freed:
+    eydis(mood=smile, lang=norse): Hrolf’s crews are calling you “the Monk-Herder” down the beach. They think it’s very funny. #ln:ch02_0415
+    eydis(mood=smile, lang=norse): I hit one of them. It was also very funny. #ln:ch02_0416
+if wynstan_thrall:
+    eydis(mood=smile, lang=norse): Your monk’s asleep in the bilge with his mouth open. He snores in Latin. I didn’t know you could do that. #ln:ch02_0417
+if eydis_romance:
+    [stage: She leans against you, not pretending to do anything else, and pulls half the blanket across your shoulders. Her hair smells of smoke and salt.]
+    eydis(mood=sad, lang=norse): I was frightened today. Not of the fyrd. Of you. In the church. You were in there so long, and when you came out you had a face like I’d never seen. #ln:ch02_0418
+else:
+    eydis(mood=neutral, lang=norse): You were in that church a long time. When you came out, you had a face like I’d never seen. Like someone had shown you a ghost. #ln:ch02_0419
+if has(charter):
+    choice "Eydis is watching you. The charter is a stiff square against your chest.":
+        -> "Tell her what you found." { bond.eydis +1; set ch2_told_eydis_charter } #ln:ch02_0420
+            player(mood=neutral, lang=norse): I found something. In the church. A parchment with my father’s seal on it. #ln:ch02_0421
+            if ch2_charter_read:
+                player(mood=angry, lang=norse): It gives Haldwick to my uncle Osric if my father dies without an heir. It was written a week before the raid. A *week*, Eydis. #ln:ch02_0422
+            else:
+                player(mood=neutral, lang=norse): I can’t read it. But it’s Haldwick’s seal. My father’s. In a chest in a monastery on the other side of Northumbria, waiting for someone. I don’t know who. #ln:ch02_0423
+            [stage: Eydis is quiet for a long time. She takes a long pull of the stolen wine and passes it to you.]
+            if ch2_charter_read:
+                eydis(mood=neutral, lang=norse): A week before. So somebody knew. Your uncle knew. #ln:ch02_0424
+                eydis(mood=angry, lang=norse): Then if it’s true, brother, I’ll hold him down while you cut his throat. That’s what sisters are for. #ln:ch02_0425
+            else:
+                eydis(mood=angry, lang=norse): Then get your monk to read it. And if it says what your face says it says, I’ll hold whoever it is down while you cut his throat. That’s what sisters are for. #ln:ch02_0426
+            eydis(mood=neutral, lang=norse): ...Does Father know? #ln:ch02_0427
+            player(mood=neutral, lang=norse): No. #ln:ch02_0428
+            [stage: She looks up the beach at the *Grey Mare*’s fire, where Sigtrygg sits alone, as he always does, with a cup he is not drinking.]
+            eydis(mood=sad, lang=norse): Maybe don’t tell him yet. He gets... strange. About that night. He always has. #ln:ch02_0429
+            think: She’s noticed it too. All these years I thought it was only me. #ln:ch02_0430
+        -> "Keep it to yourself." #ln:ch02_0431
+            player(mood=neutral, lang=norse): It was a church. Everything in there looks like a ghost. #ln:ch02_0432
+            eydis(mood=smile, lang=norse): Liar. #ln:ch02_0433
+            [stage: But she does not push. She never pushes, with this. She just sits beside you, shoulder to shoulder, as she has sat beside you since you were both too small to hold a spear.]
+            think: One day I’ll tell her. When I know what it means. When I know what I’m going to do about it. #ln:ch02_0434
+else:
+    player(mood=neutral, lang=norse): Maybe they did. Old churches are full of ghosts. #ln:ch02_0435
+    eydis(mood=smile, lang=norse): Hm. Christian ghosts. They must be very boring. All that singing. #ln:ch02_0436
+    [stage: She sits beside you, shoulder to shoulder, as she has sat beside you since you were both too small to hold a spear.]
+[stage: After a while her head drops onto your shoulder, and her breathing slows. You don’t move. You watch the sea.]
+think: Fifteen years I’ve been Ulfr. Sigtrygg’s son. Eydis’s brother. The Saxon in the Danish ship. I thought that was a thing I’d settled. #ln:ch02_0437
+think: Today a monk heard Northumbria in my voice in three words. And Hrolf sat by my fire and asked me what I remember. #ln:ch02_0438
+if has(charter):
+    think: And there is a piece of calfskin against my heart with my father’s seal on it, saying something somebody wanted kept safe. Something somebody planned. #ln:ch02_0439
+think: I don’t know what I am any more. Maybe I never did. Maybe I was just never asked. #ln:ch02_0440
+goto dlg_ch02_end
+
+=== dlg_ch02_end
+cutscene cs_ch02_end_1
+if wynstan_joined:
+    // quest ch2_wynstan: The Monk Who Wouldn’t Run
+    { quest ch2_wynstan active "Brother Wynstan of St. Cuthred’s is travelling with you. He reads, he writes, he has opinions about everything, and he heard Northumbria in your voice in three words." }
+goto dlg_ch02_complete
+
+=== dlg_ch02_complete
+checkpoint ch02_cp_complete
+[stage: Chapter 2 complete. Camp on the Northumbrian coast.]
+beat ch02_sail_home type=E minutes=0.5 systems=traversal
+goto dlg_ch03_start
+
+// Saves made in the first landing release.
+=== dlg_ch02_wynstan
+goto dlg_ch02_chapel
+
+=== dlg_ch02_return
+goto dlg_ch02_voyage

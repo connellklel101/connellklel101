@@ -18,77 +18,99 @@ MonoBehaviour:
   - Name: a
     Timeline: {fileID: 0}
   Shots:
-  - Caption: Northumbria. The Year of Our Lord 867.
+  - Caption: Northumbria. The year of our Lord, eight hundred and sixty-seven.
+    Speaker:
+    MinimumSeconds: 0
     Backdrop: title
     Camera: drift
     Ambient: 
     Sfx: 
     Fx: fog
     Fade: in
-  - Caption: Two summers ago a Great Army of Danes came over the whale-road. Last winter they took Jorvik, and set a frightened Saxon on its throne to collect their silver.
+  - Caption: Two summers ago, the Danes came over the whale-road. Last winter, they took Jorvik.
+    Speaker:
+    MinimumSeconds: 0
     Backdrop: title
     Camera: panRight
     Ambient: 
     Sfx: 
     Fx: fog
     Fade: 
-  - Caption: Their ships go wherever the rivers go. Men say the Danes do not sleep in winter. Men say a great many things, and lock their doors.
+  - Caption: They row by night. By the time you hear the horn, they’re already ashore.
+    Speaker:
+    MinimumSeconds: 0
     Backdrop: longship_sea_night
     Camera: panLeft
     Ambient: sea
     Sfx: horn
     Fx: fog
     Fade: 
-  - Caption: Haldwick stands on a fist of black rock above the sea. Its walls have never fallen. Not to Picts. Not to Mercians. Not to anyone.
+  - Caption: But Haldwick stands on a fist of black rock. No army has ever taken it.
+    Speaker:
+    MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: zoomIn
     Ambient: wind
     Sfx: 
     Fx: fog
     Fade: black
-  - Caption: On the seaward side there is a small gate, the postern, barred with oak. At dusk each night an old shield-man named Cenwulf tests the bar with both hands.
+  - Caption: One small gate faces the sea. Every night, Cenwulf puts both hands to the oak bar.
+    Speaker:
+    MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: panLeft
     Ambient: 
     Sfx: 
     Fx: fog
     Fade: 
-  - Caption: He has done it for twenty years. Tonight he did it too. The bar was sound.
+  - Caption: Twenty winters he’s done it. Tonight, too. The bar held.
+    Speaker:
+    MinimumSeconds: 0
     Backdrop: haldwick_yard_night
     Camera: drift
     Ambient: 
     Sfx: 
     Fx: 
     Fade: 
-  - Caption: Tonight is the Winterfylleth feast, the first full moon of winter. Ealdorman Eadwulf has opened his hall to every thegn, priest and fisherman in his lands.
+  - Caption: Inside, the first full moon of winter brings every household to Eadwulf’s fire.
+    Speaker:
+    MinimumSeconds: 0
     Backdrop: haldwick_hall_feast
     Camera: zoomIn
     Ambient: crowd
     Sfx: cheer
     Fx: embers
     Fade: black
-  - Caption: Eat! Drink! The harvest is in, the walls are high, and the Danes are a long way south. Haldwick toasts its own!
+  - Caption: Eat! Drink! Our walls are high, and the Danes are a long way south. To Haldwick!
+    Speaker: eadwulf
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
     Sfx: 
     Fx: 
     Fade: 
-  - Caption: At his right hand sits his younger brother Osric, who smiles at every guest and remembers every name.
+  - Caption: That’s Osric, his younger brother. He knows the name of every man in this hall.
+    Speaker:
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
     Sfx: 
     Fx: 
     Fade: 
-  - Caption: Under the high table, his daughter Leofrun, four years old, is feeding the hall dog things she should not.
+  - Caption: Beneath the table, little Leofrun is sharing her supper with the dog.
+    Speaker:
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
     Sfx: 
     Fx: 
     Fade: 
-  - Caption: And his son Aldric, eight winters old, is about to learn the first lesson of the sword.
+  - Caption: And this is Aldric. Eight winters old. Tonight, he’ll learn his first lesson with a sword.
+    Speaker:
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

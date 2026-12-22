@@ -14,10 +14,14 @@ namespace Wolf.Player
         public float ShoulderHeight = 1.55f;
         public float YawRate = 8f;
 
+        TraversalController _walk;
+        float _lower;
         void LateUpdate()
         {
             if (Player == null) return;
-            transform.position = Player.position + Vector3.up * ShoulderHeight;
+            if (!_walk) _walk=Player.GetComponent<TraversalController>();
+            _lower=Mathf.MoveTowards(_lower,_walk && _walk.Crouched ? .34f : 0, Time.deltaTime*1.7f);
+            transform.position = Player.position + Vector3.up * (ShoulderHeight-_lower);
             float yaw = Mathf.LerpAngle(transform.eulerAngles.y, Player.eulerAngles.y, 1f - Mathf.Exp(-YawRate * Time.deltaTime));
             transform.rotation = Quaternion.Euler(0f, yaw, 0f);
         }

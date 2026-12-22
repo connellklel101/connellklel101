@@ -32,7 +32,7 @@ namespace Wolf.Combat
         public const int MaxHealth = 100, MaxStamina = 100, MaxValour = 100;
         public const int CostLight = 10, CostHeavy = 25, CostBlockLight = 8, CostBlockHeavy = 20, CostDodge = 15, CostBash = 15;
         public const int ParryRefund = 10;
-        public const float Regen = 20f, RegenDelay = 0.6f, WindedSeconds = 2f, WindedSlow = 0.3f;
+        public const float Regen = 20f, RegenDelay = 2f, WindedSeconds = 2f, WindedSlow = 0.3f;
         public const float BlockArcDegrees = 120f, HookSeconds = 1f, RiposteSeconds = 1f, DodgeInvulnerable = 0.25f;
         public const int ValourHit = 5, ValourParry = 15, ValourKill = 20, ValourShieldBreak = 10;
         public const float WoundChanceBody = 0.15f, WoundChanceHead = 0.25f;
@@ -88,7 +88,7 @@ namespace Wolf.Combat
             }
         }
 
-        public static int MaxAttackers(Difficulty d) => d == Difficulty.Skald ? 1 : d == Difficulty.Warrior ? 2 : 3;
+        public static int MaxAttackers(Difficulty d) => 1;
         public static bool WoundsOn(Difficulty d) => d != Difficulty.Skald;
 
         /// <summary>The story's difficulty word (Context "difficulty") to the enum.</summary>

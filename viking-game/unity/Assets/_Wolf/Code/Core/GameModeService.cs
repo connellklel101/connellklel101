@@ -15,6 +15,8 @@ namespace Wolf.Core
         public GameModeService(EventBus bus) { _bus = bus; }
 
         public GameMode Current => _stack[_stack.Count - 1];
+        public bool ChoiceMenuOpen { get; set; }
+        public bool CaptureMouse(bool focused) => focused && !Has(GameMode.Menu) && !ChoiceMenuOpen;
         public int Depth => _stack.Count;
         public bool Has(GameMode mode) => _stack.Contains(mode);
 

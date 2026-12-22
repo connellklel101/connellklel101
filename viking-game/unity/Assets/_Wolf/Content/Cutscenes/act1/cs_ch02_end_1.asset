@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch02_end_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch02_end_1
+  Sequence: dlg_ch02_end
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: The fires on the beach burn down, one by one, until only the stars are left, and the sea, and the black shapes of the ships.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_night
+    Camera: zoomOut
+    Ambient: sea
+    Sfx: 
+    Fx: none
+    Fade: black
+  - Caption: "On the deck of the *Grey Mare*, among the roped captives, one man is still awake. An old man in a lay-brother\u2019s grey tunic, with a scalp-cut crusted black."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_night
+    Camera: panLeft
+    Ambient: 
+    Sfx: chain
+    Fx: 
+    Fade: 
+  - Caption: "He has not slept. He has been watching the *Sea-Wolf*\u2019s fire all night, and the young steersman sitting beside it."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Something about the way that Dane stands. Something about the way he holds his left hand, curled, as though it still hurts him.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Tomorrow, the ships come home.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_night
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: out

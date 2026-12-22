@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch05_collapse_7
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch05_collapse_7
+  Sequence: dlg_ch05_collapse
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: A spear-shaft takes Ulfr across the back of the helmet. The world rings like a bell.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: shake
+    Ambient: 
+    Sfx: shield_hit
+    Fx: dust
+    Fade: 
+  - Caption: He goes down on his knees in the river. The water is red. His shield is gone. He does not remember letting go of it.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: ashby_ford
+    Camera: zoomOut
+    Ambient: 
+    Sfx: splash
+    Fx: fog
+    Fade: 
+  - Caption: The sky. Grey, and very high, and full of ravens.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: black
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 
+  - Caption: His left hand, open in the shallows. The white scar across the palm. The water running over it.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 
+  - Caption: '*The sharp end belongs to the other fellow.*'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: memory_flash
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: white
+  - Caption: Darkness.
+    Speaker: 
+    MinimumSeconds: 4
+    Backdrop: black
+    Camera: drift
+    Ambient: none
+    Sfx: heartbeat
+    Fx: 
+    Fade: black

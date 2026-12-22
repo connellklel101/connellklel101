@@ -17,6 +17,17 @@ namespace Wolf.Settings
     /// <summary>Pure helpers the settings screens and the applier share.</summary>
     public static class SettingsRules
     {
+        // Old profiles only have the index. Prefer the saved name if the OS reordered screens.
+        public static int MonitorIndex(GameSettings.GraphicsSection g, IReadOnlyList<string> names)
+        {
+            bool valid = g.Monitor >= 0 && g.Monitor < names.Count;
+            if (string.IsNullOrEmpty(g.MonitorName)) return valid ? g.Monitor : -1;
+            if (valid && names[g.Monitor] == g.MonitorName) return g.Monitor;
+            for (int i = 0; i < names.Count; i++)
+                if (names[i] == g.MonitorName) return i;
+            return -1;
+        }
+
         public const float SilentDb = -80f;
 
         /// <summary>The screen's modes as one entry per width x height, smallest first; <paramref name="current"/> is

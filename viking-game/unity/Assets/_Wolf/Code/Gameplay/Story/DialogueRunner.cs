@@ -28,6 +28,16 @@ namespace Wolf.Story.Unity
         [Tooltip("The accessibility setting: timed choices wait for ever.")] public bool UntimedChoices;
         public string StartSequence = "";
 
+        internal bool Voiced => !AutoAdvance || ReadingWpm <= 1000;
+        readonly DialogueVoice _voice = new DialogueVoice();
+        void OnDisable() => _voice.Stop();
+        void LateUpdate()
+        {
+            _voice.Tick();
+            if(_wait==Wait.Line && _voice.Speaking && Services.TryGet(out SettingsService cfg) && !cfg.Current.Accessibility.Subtitles)
+                _view?.HideLine();
+        }
+
         SagaProgram _program;
         SagaRunner _runner;
         StoryService _story;
@@ -71,6 +81,8 @@ namespace Wolf.Story.Unity
             return true;
         }
 
+        public string LastLineId { get; private set; }
+        public string LastSpeaker { get; private set; }
         public bool WaitingChoice => _wait == Wait.Choice;
 
         /// <summary>Picks the <paramref name="shownIndex"/>th shown option of the choice on screen, as a click would.</summary>
@@ -89,6 +101,7 @@ namespace Wolf.Story.Unity
         {
             _view = View as IDialogueView;
             if (_view != null) _view.Chosen += OnChosen;
+            if (Timeline != null) Timeline.Dialogue = this;
             if (Timeline != null && View is ICaptionView captions) Timeline.SetCaptions(captions);
             if (Actions != null)
             {
@@ -119,7 +132,9 @@ namespace Wolf.Story.Unity
         /// <summary>Starts a sequence on the session's story state (new game, a checkpoint, a hub's next chapter).</summary>
         public void Begin(string sequence)
         {
+            _voice.Stop();
             _story = Services.Get<StoryService>();
+            LastLineId = LastSpeaker = null;
             _runner = new SagaRunner(Program, _story.State);
             _runner.SequenceEntered += id => Services.Events.Raise(new SequenceStarted(id));
             WaitingBeat = null;
@@ -133,7 +148,7 @@ namespace Wolf.Story.Unity
             {
                 case Wait.Line:
                     _lineLeft -= Time.unscaledDeltaTime;
-                    if (Pressed(_advance) || (AutoAdvance && _lineLeft <= 0f)) { _view?.HideLine(); _wait = Wait.None; }
+                    if (Pressed(_advance) || (AutoAdvance && _lineLeft <= 0f && !_voice.Busy)) { _voice.Stop(); _view?.HideLine(); _wait = Wait.None; }
                     break;
                 case Wait.Choice:
                     UpdateChoice();
@@ -153,21 +168,23 @@ namespace Wolf.Story.Unity
                 case SagaEventKind.Line:
                 {
                     var l = e.Line;
+                    if (l.Speaker == "narrator") break;
+                    LastLineId = l.LineId;
+                    LastSpeaker = l.Speaker;
                     EnterDialogue();
-                    ShowLine(new DialogueLine(SpeakerName(l.Speaker, l.Name), Fill(l.Text), l.Lang, false));
+                    string text = Fill(l.Text);
+                    ShowLine(new DialogueLine(SpeakerName(l.Speaker, l.Name), text, l.Lang, false));
+                    // Accelerated story traversal skips audio as well as reading time.
+                    if (Voiced)
+                    {
+                        var clip = l.LineId!=null && l.LineId.StartsWith("pro_") ? Resources.Load<AudioClip>("Haldwick/" + l.LineId) : null;
+                        _voice.Start(transform,l.Speaker,text,recording:clip);
+                    }
                     break;
                 }
                 case SagaEventKind.Think:
-                    EnterDialogue();
-                    ShowLine(new DialogueLine(null, Fill(e.Think.Text), null, true));
-                    break;
                 case SagaEventKind.Stage:
-                    // Staging hints drive shots, looks and moves once those systems exist; narration staging shows as a caption line.
-                    if (e.Stage.Kind == "stage" && !string.IsNullOrEmpty(e.Stage.Text) && !e.Stage.Text.Contains("="))
-                    {
-                        EnterDialogue();
-                        ShowLine(new DialogueLine(null, Fill(e.Stage.Text), null, false));
-                    }
+                    // Directions and inner narration never interrupt play or enter the transcript.
                     break;
                 case SagaEventKind.EffectsApplied:
                 case SagaEventKind.Quest:
@@ -189,6 +206,7 @@ namespace Wolf.Story.Unity
                     Services.Events.Raise(new CheckpointReached(e.Command.Id));
                     break;
                 case SagaEventKind.Chapter:
+                    Wolf.Session.SessionFlow.ArchiveChapter(e.Command.Id,e.Sequence);
                     Services.Events.Raise(new ChapterStarted(e.Command.Id));
                     break;
                 case SagaEventKind.Beat:
@@ -213,6 +231,7 @@ namespace Wolf.Story.Unity
 
         void ShowLine(in DialogueLine line)
         {
+            _story.State.RecordLine(line.Speaker,line.Text);
             _view?.ShowLine(line);
             int words = CountWords(line.Text);
             _lineLeft = Mathf.Max(MinLineSeconds, words * 60f / ReadingWpm);
@@ -237,7 +256,11 @@ namespace Wolf.Story.Unity
             _choiceTime = _choiceLeft = c.Timer;
             _choiceShownAt = Time.unscaledTime;
             _choiceSequence = e.Sequence ?? "";
-            _view?.ShowChoices(Fill(c.Prompt), _shown, c.Key, timed);
+            bool changesStory=false;
+            foreach(var option in c.Options)
+                if(option.Effects!=null || option.Body.Exists(step=>step is EffectsStatement)){changesStory=true;break;}
+            bool turningPoint=c.Key || changesStory || e.Sequence is "dlg_ch10_fires" or "dlg_ch11_informer" or "dlg_ch11_council" or "dlg_ch11_boats" or "dlg_ch10_bank";
+            _view?.ShowChoices((turningPoint?"Permanent decision  •  ":"")+Fill(c.Prompt), _shown, turningPoint, timed);
             _wait = Wait.Choice;
             if (_view == null) OnChosen(FirstChoosable()); // no screen (a headless run): take the first allowed option
         }
@@ -272,6 +295,7 @@ namespace Wolf.Story.Unity
             if (_wait != Wait.Choice || shownIndex < 0 || shownIndex >= _shownToRunner.Count || _shown[shownIndex].Locked) return;
             int runnerIndex = _shownToRunner[shownIndex];
             var log = _story.State.ChoicesLog;
+            _story.State.RecordLine(_story.State.PlayerName,_shown[shownIndex].Text);
             var results = _runner.Choose(runnerIndex);
             var rec = log[log.Count - 1];
             _view?.HideChoices();
@@ -350,6 +374,7 @@ namespace Wolf.Story.Unity
         {
             if (!_inDialogue) return;
             _inDialogue = false;
+            _voice.Stop();
             _view?.HideLine();
             _view?.HideChoices();
             if (Services.TryGet<GameModeService>(out var modes) && modes.Current == GameMode.Dialogue) modes.Pop(GameMode.Dialogue);

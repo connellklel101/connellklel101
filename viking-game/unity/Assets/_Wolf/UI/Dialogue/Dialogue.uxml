@@ -3,6 +3,10 @@
     <Style src="Dialogue.uss" />
     <ui:VisualElement name="root" class="dlg-root" picking-mode="Ignore">
         <ui:VisualElement name="fade" class="dlg-fade" picking-mode="Ignore" />
+        <ui:VisualElement name="date-card" class="dlg-date dlg-hidden" picking-mode="Ignore">
+            <ui:Label name="date-place" picking-mode="Ignore" />
+            <ui:Label name="date-day" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="caption" class="dlg-caption dlg-hidden" picking-mode="Ignore">
             <ui:Label name="caption-text" class="dlg-caption-text" />
         </ui:VisualElement>

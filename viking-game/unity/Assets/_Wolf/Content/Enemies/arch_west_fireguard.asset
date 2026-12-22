@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa44bceeb985074a971c999b2422a5b, type: 3}
+  m_Name: arch_west_fireguard
+  m_EditorClassIdentifier: Wolf.AI::Wolf.AI.EnemyArchetype
+  Id: fireguard
+  Weapon: 2
+  Armour: 1
+  Helmet: 0
+  HasShield: 1
+  Health: 61
+  Attacks: []
+  Prefab: {fileID: 8423490479727864387, guid: e7c0b44c4fed91b4ebb4f7a7df28b0c2, type: 3}
+  Colour: {r: 0.55, g: 0.25, b: 0.2, a: 1}
+  Aggression: 0.61
+  BreatherMin: 0.8
+  BreatherMax: 2.5
+  BlockChance:
+  - 0.2
+  - 0.35
+  - 0.5
+  - 0.6
+  ParryChance:
+  - 0.05
+  - 0.15
+  - 0.25
+  - 0.35
+  CircleDistance: 4
+  ApproachSpeed: 3.5
+  CircleSpeed: 1.4
+  FleeSpeed: 5
+  Leader: 0
+  MoraleThreshold: 0.5
+  SightRange: 15
+  SightAngle: 120
+  HearingRange: 10

@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: He is huge. He has to stoop under the burning lintel. A black beard, a bearskin on his shoulders, and a scar running down through one eye like a crack in a pot.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_hall_burning
     Camera: zoomIn
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: smoke
     Fade: 
   - Caption: He does not shout. He does not hurry. He looks at the three dead men, and then at your father, as if he were pricing a horse.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: "Aldric. Don't move. Whatever you hear, don't\u2014"
+    Speaker: eadwulf
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: The axe falls.
+    Speaker: 
+    MinimumSeconds: 2.6000001
     Backdrop: haldwick_hall_burning
     Camera: shake
     Ambient: 
@@ -47,6 +55,8 @@ MonoBehaviour:
     Fx: embers
     Fade: red
   - Caption: Your father drops to his knees in front of the table. Then forward, onto his face, an arm's length from you. His eyes are open. His torc is in the rushes.
+    Speaker: 
+    MinimumSeconds: 4.2000003
     Backdrop: haldwick_hall_burning
     Camera: static
     Ambient: 
@@ -54,6 +64,8 @@ MonoBehaviour:
     Fx: ash
     Fade: 
   - Caption: You bite down on your bandaged hand until the cut opens again and you taste your own blood. You do not make a sound. Not one.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

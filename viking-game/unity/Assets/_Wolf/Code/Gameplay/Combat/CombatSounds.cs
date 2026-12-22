@@ -60,7 +60,10 @@ namespace Wolf.Combat
             switch (r.Outcome)
             {
                 case HitOutcome.Hit: Play(kick ? Set.Kick : Set.FleshHit); break;
-                case HitOutcome.Parried: Play(Set.Parry); break;
+                case HitOutcome.Parried:
+                    var ring = Resources.Load<AudioClip>("Haldwick/steel");
+                    Play(ring ? ring : Set.Parry);
+                    break;
                 case HitOutcome.Blocked:
                 case HitOutcome.Hooked:
                 case HitOutcome.GuardBroken: Play(kick ? Set.Kick : _self.HasShield ? Set.ShieldBlock : Set.Clash); break;

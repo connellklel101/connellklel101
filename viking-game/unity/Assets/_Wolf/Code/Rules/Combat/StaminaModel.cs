@@ -3,7 +3,7 @@ using System;
 namespace Wolf.Combat
 {
     /// <summary>
-    /// One combatant's stamina (combat 1.2, tech 5.3): costs scale with armour, regen 20/s after a 0.6 s pause,
+    /// One combatant's stamina (combat 1.2, tech 5.3): costs scale with armour, regen 20/s after a 2 s pause,
     /// half while blocking, -30% with cracked ribs; reaching 0 leaves the fighter Winded for 2 s (slowed, no block).
     /// </summary>
     public sealed class StaminaModel
@@ -43,11 +43,13 @@ namespace Wolf.Combat
 
         public void Restore(float amount) => Current = Math.Min(Max, Current + amount);
 
-        public void Tick(float dt, bool blocking)
+        public void Tick(float dt, bool blocking, bool exerting = false)
         {
             if (WindedLeft > 0f) WindedLeft = Math.Max(0f, WindedLeft - dt);
+            if (exerting) { _sinceAction = 0; return; }
             _sinceAction += dt;
-            if (_sinceAction < CombatTables.RegenDelay) return;
+            dt = Math.Min(dt, _sinceAction - CombatTables.RegenDelay);
+            if (dt <= 0) return;
             float rate = CombatTables.Regen * (blocking ? 0.5f : 1f) * (CrackedRibs ? 0.7f : 1f);
             Restore(rate * dt);
         }

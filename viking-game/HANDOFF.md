@@ -1,7 +1,8 @@
-# Handoff: The Wolf of Two Bloods (cloud session → PC)
+# Handoff: The Wolf of Two Bloods
 
 **Repo:** https://github.com/connellklel101/connellklel101 · **Branch:** `claude/great-babbage-pjzwu4`
-**On the PC:** `C:\Users\conne\Documents\WolfOfTwoBloods` is already a clone on this branch. Run `git pull` to get the latest.
+**On the PC:** `C:\Users\conne\Documents\WolfOfTwoBloods`, on this branch.
+**Updated:** 22 Dec 2026, at version **3.0.93** (live on Box Hub).
 
 ## What the game is
 *The Wolf of Two Bloods* is an original, story-driven Viking action RPG set in 9th-century England. It is inspired by *The Last Kingdom* but takes no names, lines or characters from it.
@@ -20,8 +21,8 @@ The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
   - The user asked for "triple-A in Unity 7". On 19 Dec 2026 the user chose the installed Unity 7 alpha, **7000.0.0a22** (`A:\Unity\7000.0.0a22`), over Unity 6.
   - Installed Editors: 6.6.7f1 and 7.0.0a22. The Unity CLI also lists 6.7.1f1 and 7.0.0b2, but they are not installed. Every Unity run goes through the PC's gate, `A:\HearthvaleRemake\Tools\Dev\unity_gate.py` (memory limits; keeps SteamVR from starting).
   - The Unity CLI is at `C:\Users\conne\AppData\Local\Unity\bin\unity.exe` (version 1.0.1). It is signed in, but its sign-in reads "stale". The Unity Personal license is active.
-- **Distribution:** the game ships and updates through **Box Hub**, the user's launcher (`A:\Hearthvale\Launcher`), as Dead Air does. Box Hub needs an update when the Wolf is released (tech design 1.3.1, roadmap M7-6). Every build writes `version.txt` (proposed `3.0.<build>`).
-- **Art:** placeholders first (simple shapes and free animations), chosen by the user. Every system is built so real art can be swapped in later.
+- **Distribution:** the game ships and updates through **Box Hub**, the user's launcher (`A:\Hearthvale\Launcher`), as Dead Air does. It has been live there since 3.0.26. Every build writes `version.txt` (`3.0.<build>`).
+- **Art:** Blender models only (22 Dec: "use blender models only dont use the tripo"), plus CC0 Poly Haven scans and textures (credited in the build's `ArtCredits.txt`).
 - **Playtime:** the user's hard requirement is **10+ hours**. Targets are about 8 h on the critical path, 11+ h for a typical playthrough and about 15 h for completionists. The hours must come from real content, not padding.
 - **Browser version abandoned:** the user said "don't make it a browser game". `game/` is kept only for its Prologue and Act I scene scripts, which should be ported into Unity data.
 - **Originality rule:** never use Uhtred, Bebbanburg, Ragnar, Brida, Alfred, Ravn, Leofric, Finan, Sihtric, Aethelflaed, "Destiny is all" or "wyrd bið ful āræd".
@@ -48,17 +49,82 @@ The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
 
 **Measured playtime:** 482 min (8.0 h) on the critical path, about 757 min (12.6 h) for a typical playthrough, and 900–941 min (15–15.7 h) for completionists. A 24,000-run faction simulation reached all 6 endings.
 
-**Nothing has been built in Unity yet.**
+## State of the game (22 Dec 2026, 3.0.93)
+
+Claude built the foundation up to commit `66083fb` (20 Dec, 04:45). ChatGPT (Codex) carried on from there to 3.0.93.
+
+Codex's work was committed in one go on 22 Dec, so its history between 3.0.26 and 3.0.93 is only the version log below. PNG, JPG and FBX files and the three biggest `.asset` files are in **Git LFS** (`.gitattributes`): run `git lfs install` before cloning. Any new file over 50 MB needs a line there.
+
+**Playable:** the Prologue and Chapters 1–11, in 11 levels under `Scenes/Levels/act1`.
+
+| Level | Used for |
+|---|---|
+| `L_haldwick_867` | Prologue |
+| `L_steading_871`, `L_stream_875`, `L_first_raid_farmstead`, `L_longship_875` | Sword lesson, shield wall, farm raid, ship at night |
+| `L_sigtrygg_steading` | Ch 1, and winter free roam |
+| `L_st_cuthred` | Ch 2 |
+| `L_spring_883` | Ch 3, and spring free roam |
+| `L_jorvik_883` | Ch 4 |
+| `L_ashby_883` | Ch 5 |
+| `L_cyneburh_883` | Ch 6–11 (the Fens too) |
+
+**Not built:** Ch 12 "Sigtrygg's Truth", Ch 13 "The Whitestone Hill", Ch 14 "The Road North", Ch 15 "The Siege of Haldwick", Ch 16 "Blood Price", and the Epilogue with its endings. Ch 11 ends in free roam at Hartsey camp (`dlg_ch11_camp`). Designs: `design/act3-missions.md` sections 5–6 and `design/act4-missions-and-endings.md`.
+
+**Where things are** (`unity/Assets/_Wolf/`)
+- Story: `Content/Saga/act1/*.saga` (the source; every chapter, despite the folder's name) and `cutscene_stubs.json`.
+- Levels are made by builders in `Code/Editor/Level` (`HaldwickBuilder`, `YuleBuilder`, `JorvikBuilder`, `AshbyBuilder`, `CourtBuilder`, and `LevelDetail.*` for scenery). Change the builder, then rebuild the scene; don't edit scenes by hand.
+- Chapter logic: `Code/Gameplay/World` (`Yule`, `WinterRoads`, `SpringStory`, `Cyneburh.*`) and `Code/Gameplay/Combat` (`AshbyRidge.*`, `ShieldWall`, `SwordLesson`, `Director/*`).
+- Characters: `UlfrPose` (all body motion is procedural: no animation clips), `FingerRig`, `CastModels`, `Wardrobe`, `BackgroundBake`. The user wants **Blender models only, no Tripo**.
+- Voices: `DialogueVoice`. Recordings are in `Audio/Resources/Haldwick` (Prologue only, ElevenLabs). Every later chapter is spoken by offline Windows speech (`WolfSpeech`, source in `Tools/Speech`). It drops bracketed text and fixes St, Jorvik, jarl and hm.
+- Codex's Blender scripts and `.blend` files are outside the repo: `C:\Users\conne\Documents\Codex\2026-12-20\wolf-of-two-bloods\` (`work\Cast92`, `work\Fibre93`, `work\Portrait91`, `work\Forge90`, `outputs\*.blend`). Every local build, preview and report is in its `outputs`.
+
+**Tests:** the last full editor run was 312 of 312 (3.0.92). For 3.0.93 only targeted tests were run: two failed at first (`BackgroundWardrobe`, `DetailedMapsLoadTheirArt`) and both passed on the rerun. Nobody has recorded a full manual playthrough.
+
+**Releasing to Box Hub:** build with `PlayerBuild.BuildBatch -buildnumber N`, then follow Codex's `work\check93.ps1`, `publish93.ps1` and `audit93.ps1` (each release has its own copy with the version, file count and bundle id filled in). They make the manifest, keep the live version as `WolfOfTwoBloods.rollback<N>` and swap the new one in; the running Box Hub then shares it with all friends. Release only when the user says so.
+
+### What the user reported on 21 Dec (against 3.0.88)
+"In code" means the fix was found in the source or Codex's tests; it has not been confirmed by playing.
+
+| Report | State |
+|---|---|
+| Shift drains stamina but he doesn't run; stamina not draining | In code, tested (3.0.89, 3.0.91) |
+| Camera goes through walls indoors; jumps back at the well | In code, tested (3.0.89, 3.0.91) |
+| Farm and longhouse defenders glitch after the first kill | In code, tested (3.0.89) |
+| J in Jorvik and jarl, "St", "hm", brackets read aloud | In code (`DialogueVoice.Spoken`) |
+| Sword and shield in hand in the great hall; no high seat | In code (`UlfrPose` stows them; `YuleBuilder` "High seat") |
+| Archive on the side of the building | Door moved to face the courtyard, tested (3.0.89) |
+| Time skips show nothing | Date cards added (3.0.91) |
+| Remove all narration | Done (3.0.91) |
+| Voices in Old English and Old Norse | **Partly:** short phrases, Prologue recordings only |
+| Good voices past the Prologue | **Open:** Ch 1–11 still use Windows speech |
+| Cinematics look like freeze frames, or he just stands there | **Check by playing** |
+| Unnatural hands when talking; unnatural crouch | **Check by playing** |
+| Teleported outside before Hwita's trail; blocked door looks open | **Check by playing** |
+| Same ship in the background when sailing; beaches look alike | **Check by playing** |
+
+## Version log
+| Version | Released | What changed |
+|---|---|---|
+| 3.0.26 | 20 Dec | Haldwick's fall, 871 sword lesson, 875 shield wall and farm raid, the ship at night, Ch 1, winter free roam with map and waypoints, start of Ch 2 |
+| 3.0.27 | 20 Dec | Ch 2, the monastery raid |
+| 3.0.28 | 20 Dec | Ch 3, spring free roam |
+| 3.0.29 | 20 Dec | Ch 4, Jorvik |
+| 3.0.77 | 20 Dec | Ch 5; health and stamina lines; remodelled cast; detail passes on every map (30–76 were local builds) |
+| 3.0.79 | 20 Dec | New opening, spoken dialogue by distance, finger rigs, parry, dodge, sprint, blood, choice of monitor |
+| 3.0.80 | 20 Dec | Mouse locked to the game |
+| 3.0.81 | 21 Dec | Ch 6; new water |
+| 3.0.82 | 21 Dec | Ch 7; companions remember choices |
+| 3.0.86 | 21 Dec | Ch 8–11 and their side quests (83–85 were local) |
+| 3.0.88 | 21 Dec | Journal, fast travel, chapter replay, quicksave, lock-on, photo mode; opening remade with ElevenLabs voices |
+| 3.0.89 | 21 Dec | Fixes for the user's report; the rest of the Prologue recorded |
+| 3.0.90 | 21 Dec | Blender texture pass on 363 materials; last placeholders replaced |
+| 3.0.91 | 22 Dec | Hair strands, faces that blink and speak, date cards, narration removed, menus redone |
+| 3.0.92 | 22 Dec | All 29 base characters remodelled in Blender |
+| 3.0.93 | 22 Dec | 346 background character shapes, woven clothing, fur coats of real strands |
 
 ## Next steps
-1. `git pull`, then read `design/README.md` and `design/production-roadmap.md`.
-2. ~~Create the Unity project~~ **done (19 Dec 2026):** `viking-game/unity/` is a Unity 7.0.0a22 URP 3D project with Cinemachine, Timeline, Input System and the test framework (tech 1.2).
-3. **Milestone 1, the vertical slice:** the Prologue and Chapter 1 playable with placeholder art. It needs:
-   - a third-person controller with Cinemachine
-   - melee combat
-   - dialogue and choices
-   - faction state and saves
-   - Timeline cutscenes
-   - the prototype's Prologue and Chapter 1 dialogue, ported into Unity
-4. Then the rest of Act I, then Acts II–IV, following the milestones in `design/production-roadmap.md`.
-5. Repo conventions: commit messages end with the Co-Authored-By and Claude-Session trailer lines. Don't open a PR unless the user asks.
+1. Keep committing as you go: nothing should live only on this PC again.
+2. Play from the start and settle the "check by playing" rows above.
+3. Record Ch 1–11 with ElevenLabs, as credits allow.
+4. Build Ch 12, then 13–16 and the Epilogue.
+5. Commit messages end with the Co-Authored-By trailer. Don't open a PR unless the user asks.

@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: Seven more winters.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: longship_sea_day
     Camera: panRight
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: none
     Fade: black
   - Caption: Eleven shield-walls. A Pictish chief on a hill in the north who thought a Danish boy would run.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: army_march
     Camera: zoomIn
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: dust
     Fade: 
   - Caption: The Great Army stops raiding Northumbria and starts farming it. Sigtrygg builds a bigger hall. Eydis grows a temper the size of the hall.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: steading_winter
     Camera: drift
     Ambient: wind
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: snow
     Fade: 
   - Caption: And you grow into a name that was never yours, until it is the only one anybody uses.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

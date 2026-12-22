@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: A second man. Broad as a door, grey-bearded, the grey beard twisted into two braids. Blood on his mail. Old scars on his hands. His grip does not move.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Your friend paid for the father. He said nothing about pups.
+    Speaker: sigtrygg
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

@@ -156,6 +156,10 @@ namespace Wolf.Save
                 ["flags"] = flags,
                 ["items"] = items,
                 ["codex"] = new List<string>(s.Codex),
+                ["secondsPlayed"] = (long)s.SecondsPlayed,
+                ["transcript"] = new List<string>(s.Transcript),
+                ["completedObjectives"] = new List<string>(s.Completed),
+                ["discovered"] = new List<string>(s.Discovered),
                 ["thoughts"] = new List<string>(s.Thoughts),
                 ["wounds"] = new List<string>(s.Wounds),
                 ["skills"] = skills,
@@ -209,6 +213,10 @@ namespace Wolf.Save
             var items = o.Obj("items");
             foreach (var k in items.Keys) if (items.Int(k) > 0) s.Items[k] = items.Int(k);
             foreach (var v in o.List("codex")) if (v is string id) s.Codex.Add(id);
+            s.SecondsPlayed = System.Math.Max(0,o.Int("secondsPlayed"));
+            foreach(var v in o.List("transcript"))if(v is string line)s.RecordLine(null,line);
+            foreach(var v in o.List("completedObjectives"))if(v is string goal)s.Completed.Add(goal);
+            foreach(var v in o.List("discovered"))if(v is string place)s.Discovered.Add(place);
             foreach (var v in o.List("thoughts")) if (v is string id) s.Thoughts.Add(id);
             foreach (var v in o.List("wounds")) if (v is string id) s.Wounds.Add(id);
             foreach (var v in o.List("skills")) if (v is string id) s.Skills.Add(id);

@@ -1,0 +1,447 @@
+=== dlg_ch06_start
+checkpoint ch06_cp_cart
+chapter ch06 "Heathen in a Christian Hall" place=cyneburh year=883
+[amb: wind]
+cutscene cs_ch06_cart
+goto dlg_ch06_walk
+
+=== dlg_ch06_walk
+beornoth(lang=english): The chain is short. Keep pace with me. If you fall I shall have to carry you, and I have carried you quite far enough. #ln:ch06_0001
+beat ch06_child type=E minutes=1 systems=traversal
+child(lang=english): Dane! I have run you through. You have to fall down now. #ln:ch06_0002
+choice "The wooden point catches on a ring of your mail.":
+    -> "Clutch your side and fall." { folk +2; set a2_played_dead } #ln:ch06_0003
+        player(lang=english): A mortal wound. Tell my men I died fighting a giant. #ln:ch06_0004
+        child(lang=english): Mother! I killed the big one! #ln:ch06_0005
+    -> "Show the boy how to guard his thumb." #ln:ch06_0006
+        player(lang=english): Put it behind the crosspiece. You will want it later. #ln:ch06_0007
+beornoth(lang=english): He killed me yesterday. Twice. #ln:ch06_0008
+beat ch06_scout type=E minutes=1 systems=traversal
+if ch5_spared_scout:
+    cuthwine(lang=english): Wait. He had my life at Ashby and gave it back. I want the street to hear me say it. #ln:ch06_0009
+    { crown +5; set a2_cuthwine_vouched }
+    choice "Cuthwine reaches for the chain.":
+        -> "Take his hand." { folk +2 } #ln:ch06_0010
+            player(lang=english): Then do the same, when it comes to you. #ln:ch06_0011
+        -> "Keep walking." #ln:ch06_0012
+            player(lang=english): You owe me nothing. #ln:ch06_0013
+else:
+    saebald(lang=english): Look at his wrists. You tied him as if he were a bride. #ln:ch06_0014
+    beornoth(lang=english): You may have the rope when I am done with it. #ln:ch06_0015
+beat ch06_well type=E minutes=1 systems=traversal
+if ch4_cenwulf_tells_wessex:
+    cenwulf(lang=english): Aldric! Look at me, lad. I told them you would come. You have your father's eyes. #ln:ch06_0016
+    player(lang=english): Cenwulf. You walked all that way on that knee? #ln:ch06_0017
+else:
+    tosti(lang=norse): Are you going home soon? Bersi thinks the king sends us home when we grow a beard. #ln:ch06_0018
+    bersi(lang=norse): I said when he gets his silver. #ln:ch06_0019
+beat ch06_stable type=E minutes=1 systems=traversal
+if horse_sacrificed:
+    beornoth(lang=english): The grey bites. Better manners than most of the men here. #ln:ch06_0020
+else:
+    player(lang=english): Kolfaxi. You came out of the river, then. #ln:ch06_0021
+    beornoth(lang=english): He followed the cart. We tried to drive him off. He took a piece of Saebald. #ln:ch06_0022
+beat ch06_hall type=E minutes=1 systems=traversal
+goto dlg_ch06_king
+
+=== dlg_ch06_king
+checkpoint ch06_cp_hall
+cutscene cs_ch06_hall_entry
+if ch5_named_hrolf:
+    eadric(lang=english): Beornoth has underlined one name three times. Hrolf. A friend of yours? #ln:ch06_0023
+    player(lang=english): Once I thought so. #ln:ch06_0024
+if ch5_held_long:
+    eadric(lang=english): There is a gap in his account. He says he stopped giving orders to watch you hold the ford. #ln:ch06_0025
+if ch5_told_beornoth_aldric:
+    beornoth(lang=english): At the river he gave me the name of a dead man's son. #ln:ch06_0026
+elif ch5_told_beornoth_ulfr:
+    beornoth(lang=english): He called himself Sigtrygg's son at the ford. #ln:ch06_0027
+else:
+    beornoth(lang=english): We brought him south without a name. #ln:ch06_0028
+eadric(lang=english): Beornoth tells me you fought like a devil and cursed like a Northumbrian. Which is it? #ln:ch06_0029
+player(lang=english): Both, lord. #ln:ch06_0030
+eadric(lang=english): Lord. Danes don't usually manage manners. Who are you? #ln:ch06_0031
+choice "Before Eadric, King of Wessex":
+    -> "I am Aldric, son of Ealdorman Eadwulf of Haldwick." { name +1; set a2_claimed_aldric; playerName Aldric } #ln:ch06_0032
+        if has(charter):
+            wynstan(lang=english): Here is the Haldwick seal. Look at the date beside his uncle's name. #ln:ch06_0033
+            eadric(lang=english): A charter proves a grant, not a murder. Osric has been a good friend to this court. #ln:ch06_0300
+        elif ch4_cenwulf_tells_wessex:
+            eadric(lang=english): An old man wore through his shoes to tell me that. #ln:ch06_0034
+        elif ( monks_freed || trust.wynstan >= 2 ):
+            wynstan(lang=english): I swear to it. No Dane taught him the words he uses in his sleep. #ln:ch06_0035
+        if ( has(charter) || monks_freed || trust.wynstan >= 2 || ch4_cenwulf_tells_wessex ):
+            { crown +5; set a2_identity_backed; set a2_lodging = "minster" }
+            eadric(lang=english): The lost heir of Haldwick, in Danish mail. God has a sense of theatre. Give him a bed at the minster. #ln:ch06_0036
+        else:
+            { crown -5; set a2_lodging = "beornoth" }
+            beornoth(lang=english): And I'm the Queen of the Franks. #ln:ch06_0037
+            eadric(lang=english): Then your majesty can give him a bed. Every Dane who loses a battle finds a Saxon grandmother. #ln:ch06_0038
+    -> "I am Ulfr Sigtryggsson, son of Jarl Sigtrygg the Grey." { name -1; army +5; crown -10; set a2_claimed_ulfr; playerName Ulfr; set a2_lodging = "hostages"; quest sq_hostages active "The Danish Hostages" } #ln:ch06_0039
+        eadric(lang=english): Sigtrygg's son. Then you're worth more alive than dead. Give him a blanket at the hostages' house. #ln:ch06_0040
+    -> "I don't know any more, lord." { crown +5; set a2_honest_with_eadric; set a2_lodging = "beornoth" } #ln:ch06_0041
+        if name >= 3:
+            { playerName Aldric }
+        else:
+            { playerName Ulfr }
+        eadric(lang=english): That's the first honest thing a prisoner has said to me in a year. Beornoth, find him a bed under your roof. #ln:ch06_0042
+if wynstan_thrall:
+    eadric(lang=english): Strike the collar off the monk. No man in my hall wears another man's iron but me. #ln:ch06_0043
+    choice "Wynstan looks at you.":
+        -> "He's free. He always was." { trust.wynstan +1; church +3 } #ln:ch06_0044
+            wynstan(lang=english): I am glad we have settled that. #ln:ch06_0045
+        -> "He's mine by right of the sword." { trust.wynstan -1; army +2; crown -3; set a2_objected_to_release } #ln:ch06_0046
+            eadric(lang=english): And whose sword brought you here? #ln:ch06_0047
+        -> "Say nothing." #ln:ch06_0048
+            wynstan(lang=english): Thank you, lord. #ln:ch06_0049
+    { clear wynstan_thrall; set wynstan_joined; set a2_wynstan_freed }
+aethelhard(lang=english): There is one way to make a heathen into a free Saxon, my king. The water and the word. #ln:ch06_0050
+eadric(lang=english): The bishop wants your soul. I only want your sword. Being baptized would make it easier for me to trust you with it. #ln:ch06_0051
+beornoth(lang=english): Tomorrow at first light, in the yard. Leave the irons here. #ln:ch06_0052
+goto dlg_ch06_yard
+
+=== dlg_ch06_yard
+checkpoint ch06_cp_yard
+beat ch06_yard type=E minutes=1 systems=traversal
+if a2_claimed_ulfr:
+    saebald(lang=english): Wolf! Wolf! #ln:ch06_0053
+    beornoth(lang=english): Quiet, Saebald. You had your chance at the river. #ln:ch06_0054
+if ch5_held_long:
+    saebald(lang=english): Shields up for the man who held the gap! #ln:ch06_0055
+beornoth(lang=english): Blunt edges. First to three touches. Catch my cut on your shield and answer before I can draw back. #ln:ch06_0056
+beornoth(lang=english): Hold your guard and strike against mine to bash. If my shoulder rises, get out of the way. #ln:ch06_0057
+encounter combat enc_ch06_yard mode=duel:
+    win:
+        { crown +3; set a2_yard_test_won }
+        beornoth(lang=english): You fight like a Saxon who's been told about Saxons by a Dane. #ln:ch06_0058
+    lose:
+        beornoth(lang=english): You fight like a Dane. All teeth, no patience. We'll fix it. #ln:ch06_0059
+if !a2_lesson:
+    { skillpoints +1; set a2_lesson; codex beornoths_lesson }
+[stage: Beornoth’s lesson • One skill point earned.]
+beornoth(lang=english): You'll stand in a Saxon wall before Yule. Learn the words. Scyldas means lock shields. Stæpe means step. #ln:ch06_0060
+encounter shieldwall enc_ch06_drill mode=drill:
+    win:
+        beornoth(lang=english): Enough! Your neighbour still has his toes. That is a start. #ln:ch06_0061
+goto dlg_ch06_procession
+
+=== dlg_ch06_procession
+checkpoint ch06_cp_minster
+[stage: Cyneburh • 29 August 883]
+beat ch06_minster type=E minutes=1 systems=traversal
+aethelhard(lang=english): Lift the cross high. Let the men on the other bank see it. #ln:ch06_0062
+beat ch06_lane type=E minutes=1 systems=traversal
+child(lang=english): I get to be the bishop! You be the Dane. Hold your nose. #ln:ch06_0063
+wynstan(lang=english): I was baptized in a basin. No one thought to invite half of Wessex. #ln:ch06_0064
+player(lang=english): Have you any advice? #ln:ch06_0065
+wynstan(lang=english): Breathe in before you go under. Leave the rest to God. #ln:ch06_0066
+beat ch06_river type=E minutes=1 systems=traversal
+goto dlg_ch06_baptism
+
+=== dlg_ch06_baptism
+checkpoint ch06_cp_water
+if ch1_prayed_christ:
+    think: At Yule I whispered his name in the dark. Now the whole bank is listening. #ln:ch06_0067
+aethelhard(lang=english): Do you renounce the old gods, their feasts and their promises? #ln:ch06_0068
+if has(thor_hammer):
+    aethelhard(lang=english): The iron at your throat, too. Lay it on the stone. #ln:ch06_0069
+elif ch3_hammer_traded:
+    think: My fingers close on the place where the hammer used to hang. #ln:ch06_0070
+choice "The current pulls at your knees.":
+    -> "Accept, and mean it." { church +20; crown +10; kin -15; army -15; name +1; set a2_baptized_true; give pilgrim_badge } #ln:ch06_0071
+        player(lang=english): My father was a Christian. Maybe it's time I found out why. #ln:ch06_0072
+        if has(thor_hammer):
+            { take thor_hammer; set a2_hammer_on_altar }
+        cutscene cs_ch06_baptism_accept
+    -> "Refuse." { church -15; crown -10; kin +10; army +10; name -1; set a2_baptism_refused } #ln:ch06_0073
+        player(lang=english): I'll fight for you, maybe. But I'll pray to whoever I please. #ln:ch06_0074
+        if a2_honest_with_eadric:
+            eadric(lang=english): Honest, again. It's becoming a bad habit. #ln:ch06_0075
+        else:
+            eadric(lang=english): Honest. I could grow used to it. #ln:ch06_0076
+        cutscene cs_ch06_baptism_refuse
+    -> "Pretend." { church +20; crown +10; set a2_baptized_false; give pilgrim_badge } #ln:ch06_0077
+        player(lang=english): I renounce them. #ln:ch06_0078
+        cutscene cs_ch06_baptism_pretend
+goto dlg_ch06_wynstan
+
+=== dlg_ch06_wynstan
+checkpoint ch06_cp_tablet
+beat ch06_scriptorium type=E minutes=1 systems=traversal
+wynstan(lang=english): Take this. Wax and a stylus. I made the frame out of a broken psalter board. #ln:ch06_0079
+player(lang=english): You know I cannot read. #ln:ch06_0080
+wynstan(lang=english): Yet. Draw a ship for a ship. A ring for a marriage. Two things set beside each other can tell you a third. #ln:ch06_0081
+if a2_hammer_on_altar:
+    { give thor_hammer }
+    wynstan(lang=english): Here. The bishop's boy was going to melt it down. God is not so small that He's jealous of a bit of iron. #ln:ch06_0082
+if ( a2_baptized_false && trust.wynstan >= 2 ):
+    wynstan(lang=english): You didn't mean a word of that, did you? #ln:ch06_0083
+    choice "There is no one else in the room.":
+        -> "No." { trust.wynstan -1 } #ln:ch06_0084
+            wynstan(lang=english): Then I shall pray for you. And keep my mouth shut. #ln:ch06_0085
+        -> "Of course I did." { set a2_lied_to_wynstan } #ln:ch06_0086
+            wynstan(lang=english): Look at me next time you say it. #ln:ch06_0087
+if a2_objected_to_release:
+    wynstan(lang=english): I kept one link of my collar. Sometimes I need reminding. #ln:ch06_0088
+if trust.wynstan >= 2:
+    { give wooden_cross }
+    wynstan(lang=english): I carved this cross for you. It will float if you drop it. #ln:ch06_0089
+{ give wax_tablet }
+beat ch06_infirmary type=E minutes=1 systems=traversal
+goto dlg_ch06_hereswith
+
+=== dlg_ch06_hereswith
+hereswith(lang=english): Sit where the light is. Two ribs, cracked, a week old, and you've been sleeping on them in a cart. #ln:ch06_0090
+player(lang=english): I had a choice of the cart or the road. #ln:ch06_0091
+hereswith(lang=english): Rest heals ribs. The brothers bind wounds for alms. If you want to unlearn a bad habit, bring silver and humility. Most men find the silver easier. #ln:ch06_0092
+hereswith(lang=english): The Ealdorman of Haldwick sent us a silver chalice at Easter. He sends one every Easter. #ln:ch06_0093
+player(lang=english): Osric? #ln:ch06_0094
+hereswith(lang=english): He asks us to pray for a boy who died in a fire. I wonder what I shall tell him this year. #ln:ch06_0095
+{ hp +100; set a2_ribs_bound }
+wynstan(lang=english): Find three tales in the market. Start with the wool merchants and the well. Then bring the marks together on your tablet. #ln:ch06_0096
+goto dlg_ch06_rumours
+
+=== dlg_ch06_rumours
+checkpoint ch06_cp_market
+goto dlg_ch06_listen
+
+=== dlg_ch06_listen
+encounter minigame enc_ch06_listen:
+    cross:
+        woolwife(lang=english): Save the white wool. The king wants it for the feast. #ln:ch06_0097
+        weaver(lang=english): What feast? The king has eaten my winter already. #ln:ch06_0098
+        woolwife(lang=english): Osric of Haldwick is coming before Michaelmas. Two ships and chests of silver. #ln:ch06_0099
+        weaver(lang=english): Two ships for one man? #ln:ch06_0100
+        woolwife(lang=english): The second carries his household. They'll need beds as well. #ln:ch06_0101
+        weaver(lang=english): Then sell the wool by weight. Silver weighs more than promises. #ln:ch06_0102
+        { set a2_cross; codex osric_coming }
+    well:
+        groom(lang=english): They want a white horse at the wedding. #ln:ch06_0103
+        girl(lang=english): Whose wedding? #ln:ch06_0104
+        groom(lang=english): Wilfrith, the king's nephew. A northern girl for his bride. #ln:ch06_0105
+        girl(lang=english): The ealdorman's ward? They say all her people are dead. #ln:ch06_0106
+        groom(lang=english): They sent the measure of her saddle. She is small. #ln:ch06_0107
+        girl(lang=english): Perhaps they should have asked her what she wanted. #ln:ch06_0108
+        { set a2_well; codex northern_ward }
+    smith:
+        smith(lang=english): See the nick in this rim? A blade struck from behind. #ln:ch06_0109
+        thegn(lang=english): I took it off a man at Ashby. #ln:ch06_0110
+        if ( ch5_named_hrolf || ch5_held_long ):
+            smith(lang=english): The Dane at the ford. His own side walked off and left him. #ln:ch06_0111
+            thegn(lang=english): Danes don't do that. Not unless they're paid to. #ln:ch06_0112
+        else:
+            smith(lang=english): Hrolf's wing ran at Ashby. I heard it from the ferryman. #ln:ch06_0113
+            thegn(lang=english): Ran? They walked. In good order. #ln:ch06_0114
+        smith(lang=english): Who gave the word? #ln:ch06_0115
+        thegn(lang=english): Put a new rim on it. Forget I came. #ln:ch06_0116
+        { set a2_smith; codex broken_wall }
+    pilgrim:
+        pilgrim(lang=english): Have you heard what they say in the minster? #ln:ch06_0117
+        carter(lang=english): Only the bells. My ears aren't what they were. #ln:ch06_0118
+        if ch4_cenwulf_tells_wessex:
+            pilgrim(lang=english): The old Northumbrian with the knee says Eadwulf's son lives. #ln:ch06_0119
+            carter(lang=english): Does the boy know who opened the gate? #ln:ch06_0120
+        else:
+            pilgrim(lang=english): The abbess says the Danish prisoner asked for a priest in his sleep. #ln:ch06_0121
+            carter(lang=english): Was the priest awake? #ln:ch06_0122
+        pilgrim(lang=english): Keep your voice down. He is just there. #ln:ch06_0123
+        carter(lang=english): Then he knows as much as I do. #ln:ch06_0124
+        { set a2_pilgrim; codex pilgrim_tale }
+    gate:
+        watchman(lang=english): Ceolberht has new boots. Red leather. Look at the stitching. #ln:ch06_0125
+        porter(lang=english): On a gate captain's pay? #ln:ch06_0126
+        watchman(lang=english): His dice must have turned honest. #ln:ch06_0127
+        porter(lang=english): Or somebody wanted a gate left open. #ln:ch06_0128
+        watchman(lang=english): I never said that. #ln:ch06_0129
+        porter(lang=english): No. Neither did I. #ln:ch06_0130
+        { set a2_heard_gate_boots; codex red_boots }
+if count(a2_cross,a2_well,a2_smith,a2_pilgrim,a2_heard_gate_boots) >= 3:
+    goto dlg_ch06_tablet
+goto dlg_ch06_listen
+
+=== dlg_ch06_tablet
+choice "Wax tablet • Which two marks belong together?":
+    -> "Osric's ships + the northern bride" if ( a2_cross && a2_well ) #ln:ch06_0131
+        goto dlg_ch06_deduction
+    -> "The gate captain's boots + the feast" if ( a2_heard_gate_boots && a2_cross ) #ln:ch06_0132
+        think: I cannot put Osric's silver in Ceolberht's purse. Not yet. #ln:ch06_0133
+    -> "The marriage + the wall" if ( a2_well && a2_smith ) #ln:ch06_0134
+        think: No. Who is bringing the bride south? #ln:ch06_0135
+    -> "Read the marks again." #ln:ch06_0136
+        if a2_cross:
+            [stage: Two ships • Osric of Haldwick is coming to court with his household.]
+        if a2_well:
+            [stage: A ring • The king’s nephew is to marry an ealdorman’s northern ward.]
+        if a2_smith:
+            [stage: A split shield • Hrolf’s men withdrew in good order.]
+        if a2_pilgrim:
+            [stage: A bell • The prisoner is known in the minster.]
+        if a2_heard_gate_boots:
+            [stage: Red boots • Ceolberht spends more than he earns.]
+    -> "Listen for another rumour." if count(a2_cross,a2_well,a2_smith,a2_pilgrim,a2_heard_gate_boots) < 5 #ln:ch06_0137
+        goto dlg_ch06_listen
+goto dlg_ch06_tablet
+
+=== dlg_ch06_deduction
+if knows_leofrun_alive:
+    think: A northern girl. Her people all dead. Leofrun. #ln:ch06_0138
+    [stage: Deduction • Osric is bringing Leofrun to marry into the king’s house.]
+    { set a2_named_ward }
+else:
+    [stage: Deduction • Osric is bringing his ward to marry into the king’s house.]
+{ set a2_deduction; set ch6_complete; codex osric_ward; quest ch6_hall done "Osric is bringing a northern bride to Cyneburh." }
+goto dlg_ch06_roam
+
+=== dlg_ch06_roam
+checkpoint ch06_cp_court
+beat ch06_roam type=E minutes=1 systems=traversal
+choice "Cyneburh • Wax tablet":
+    -> "The Bishop's Relic • Minster" if !sq_relic_done #ln:ch06_0139
+        goto dlg_ch06_relic
+    -> "The Danish Hostages • Hostages' house" if !sq_hostages_done #ln:ch06_0140
+        goto dlg_ch06_hostages
+    -> "Court visits" #ln:ch06_0141
+        goto dlg_ch06_visits
+    -> "Haldwick memories" #ln:ch06_0142
+        goto dlg_ch06_memories
+    -> "Rest at your lodging." #ln:ch06_0143
+        goto dlg_ch06_rest
+    -> "Chapter 7 • The Ealdorman's Welcome" if !ch7_complete #ln:ch06_0901
+        goto dlg_ch07_start
+    -> "After the feast • Companions" if ch7_complete #ln:ch06_0902
+        goto dlg_ch07_roam
+    -> "Put the tablet away." #ln:ch06_0144
+        goto dlg_ch06_roam
+goto dlg_ch06_roam
+
+=== dlg_ch06_rest
+if a2_lodging == "minster":
+    beat ch06_bed_minster type=E minutes=1 systems=traversal
+    think: The first bell wakes me. For a moment I expect to hear my mother singing. #ln:ch06_0145
+elif a2_lodging == "hostages":
+    beat ch06_bed_hostages type=E minutes=1 systems=traversal
+    think: Someone counted us in our sleep. I heard the chalk on the door. #ln:ch06_0146
+else:
+    beat ch06_bed_beornoth type=E minutes=1 systems=traversal
+    think: Beornoth snores in the same key he sings in. #ln:ch06_0147
+{ hp +100 }
+goto dlg_ch06_roam
+
+=== dlg_ch06_relic
+beat ch06_relic type=E minutes=1 systems=traversal
+sacristan(lang=english): They took the finger of Saint Mildred. Left the gold box. What thief does that? #ln:ch06_0148
+player(lang=english): One who needs a miracle. There is blue wool caught in the hinge. #ln:ch06_0149
+sacristan(lang=english): Ketil wore a blue cloak when he came for the poor bread. He sells amber by the cross. #ln:ch06_0150
+{ quest sq_relic active "Follow the blue thread from the minster to the amber seller." }
+beat ch06_amber type=E minutes=1 systems=traversal
+think: A blue thread. A child's shoe beside the brazier. And there goes Ketil with a bowl of water. #ln:ch06_0151
+beat ch06_asa type=E minutes=1 systems=traversal
+ketil(lang=norse): Her name is Asa. She has not spoken for two days. I paid for a candle. I paid for a mass. I have nothing left. #ln:ch06_0152
+player(lang=english): And so you stole a saint. #ln:ch06_0153
+ketil(lang=norse): Borrowed. I only need him until she wakes. #ln:ch06_0154
+choice "The little bundle lies beside the child's pillow.":
+    -> "Return the bone. Name the thief." { church +15; crown +5; set sq_relic_returned } #ln:ch06_0155
+        ketil(lang=norse): Tell her I tried. #ln:ch06_0156
+        [stage: The bone is back in its case by compline. At dawn they hang Ketil.]
+    -> "Give him the night. Return it yourself at dawn." { church +5; folk +15; set sq_relic_prayed } #ln:ch06_0157
+        ketil(lang=norse): Kneel with me. I know the words in Danish. #ln:ch06_0158
+        [stage: Before first light Asa asks for water. You slip the bone back into its case.]
+    -> "Let the Danes judge their own." { army +10; church -15; set sq_relic_danes } #ln:ch06_0159
+        player(lang=english): The men at the landing know your family. Let them hear it. #ln:ch06_0160
+{ set sq_relic_done; quest sq_relic done "The fate of Saint Mildred's relic is settled." }
+goto dlg_ch06_roam
+
+=== dlg_ch06_hostages
+beat ch06_boys type=E minutes=1 systems=traversal
+if a2_baptism_refused:
+    bersi(lang=norse): When you stepped out of the river, he took us instead. Remember? #ln:ch06_0161
+else:
+    tosti(lang=norse): Hide the bread. He counts the crusts. #ln:ch06_0162
+bersi(lang=norse): Heahmund says our fathers pay for two meals a day. We get one. Tosti asked where the rest went. Look at his ear. #ln:ch06_0163
+{ quest sq_hostages active "Find the steward's tally and confront Heahmund." }
+beat ch06_tally type=E minutes=1 systems=traversal
+think: Four loaves marked on the board. Two on the shelf. Two sold to the cook. #ln:ch06_0164
+heahmund(lang=english): They are here so their fathers will behave. I have seen what their fathers do. #ln:ch06_0165
+choice "Heahmund reaches for the rod.":
+    -> "Stand between him and the boys." { kin +15; army +10; crown -10; set sq_hostages_protected } #ln:ch06_0166
+        player(lang=english): Lay it down. If they miss a meal I will come to your table for it. #ln:ch06_0167
+        bersi(lang=norse): There is a gap behind the palisade. If you ever need it, I will show you. #ln:ch06_0168
+    -> "Take the tally to Eadric." { crown +5; kin +5; set sq_hostages_reported } #ln:ch06_0169
+        player(lang=english): The king can count. Let him see your work. #ln:ch06_0170
+        [stage: By supper a new steward brings four loaves. Tosti counts them twice.]
+    -> "Leave it alone." { set sq_hostages_ignored } #ln:ch06_0171
+        bersi(lang=norse): You heard us. Remember that. #ln:ch06_0172
+{ set sq_hostages_done; quest sq_hostages done "You have answered the boys' appeal." }
+goto dlg_ch06_roam
+
+=== dlg_ch06_visits
+choice "Whom will you visit?":
+    -> "Eadric • An evening audience" if !a2_audience #ln:ch06_0173
+        beat ch06_audience type=E minutes=1 systems=traversal
+        eadric(lang=english): One thing I cannot find in Beornoth's account. Why did you come back at Ashby? #ln:ch06_0174
+        choice "The king lays his pen aside.":
+            -> "My friends were still in the water." { crown +2 } #ln:ch06_0175
+                eadric(lang=english): Then I shall take care where I put your friends. #ln:ch06_0176
+            -> "I came to surrender." #ln:ch06_0177
+                eadric(lang=english): With your sword in a man's shield? You must teach me the custom. #ln:ch06_0178
+        { set a2_audience }
+    -> "Wynstan • A reading lesson" if !a2_chronicle #ln:ch06_0179
+        beat ch06_read type=E minutes=1 systems=traversal
+        wynstan(lang=english): That is an A. I have seen better ones scratched by hens. Now, what do I call you in my chronicle? Aldric? Ulfr? The tall one? #ln:ch06_0180
+        choice "Wynstan dips his pen.":
+            -> "You choose." { trust.wynstan +1 } #ln:ch06_0181
+                wynstan(lang=english): I shall leave a space big enough for both. #ln:ch06_0182
+            -> "Write both." #ln:ch06_0183
+                wynstan(lang=english): Twice the ink. You always were expensive. #ln:ch06_0184
+        { set a2_chronicle }
+    -> "The south watch • After the ford" if !a2_watch #ln:ch06_0185
+        beat ch06_watch type=E minutes=1 systems=traversal
+        if ch5_spared_scout:
+            cuthwine(lang=english): I owe you a rope. I put mine under your arms and pulled you up the bank. Saebald said I should have used your neck. #ln:ch06_0186
+        else:
+            saebald(lang=english): Beornoth got his best cloak wet dragging you out. He sent me back for the clasp. #ln:ch06_0187
+        choice "The ash shaft in his hand has three notches.":
+            -> "Who did you lose?" { crown +2 } #ln:ch06_0188
+                player(lang=english): Tell me their names. I will remember. #ln:ch06_0189
+                [stage: Oswin. Ecga. Little Penda, who could sing like a thrush.]
+            -> "Leave him to his watch." #ln:ch06_0190
+                think: I know what it costs to count the dead. #ln:ch06_0191
+        { set a2_watch }
+    -> "Hereswith • The herb garden" if !a2_herbal #ln:ch06_0192
+        beat ch06_garden type=E minutes=1 systems=traversal
+        hereswith(lang=english): At Haldwick our sister house grew this blue flower. Wolfsbane. A little dulls pain. Too much stills the heart. #ln:ch06_0193
+        hereswith(lang=english): Osric once asked me how much was too much. He said his dogs had been at the roots. #ln:ch06_0194
+        { church +2; set a2_herbal; codex hereswith_herbal }
+    -> "Return to town." #ln:ch06_0195
+        goto dlg_ch06_roam
+goto dlg_ch06_roam
+
+=== dlg_ch06_memories
+choice "Six marks beneath the wax":
+    -> "A white dog under a stall" if !a2_memory_7 #ln:ch06_0196
+        beat ch06_memory_7 type=E minutes=1 systems=traversal
+        think: One ear stood up. One fell over. Leofrun slept with her cheek on Hwita's belly, and the dog would not move even for a bone. #ln:ch06_0197
+        { set a2_memory_7; memories +1; codex haldwick_7 }
+    -> "The bell at the minster" if !a2_memory_8 #ln:ch06_0198
+        beat ch06_memory_8 type=E minutes=1 systems=traversal
+        think: Mother sang the hours flat. On purpose, I think. Father used to hide his smile in his sleeve. #ln:ch06_0199
+        { set a2_memory_8; memories +1; codex haldwick_8 }
+    -> "The herb garden drain" if !a2_memory_9 #ln:ch06_0200
+        beat ch06_memory_9 type=E minutes=1 systems=traversal
+        think: Cenwulf's boy and I came through a drain like this to steal honey cakes. The masons have left the same loose stone here. #ln:ch06_0201
+        { set a2_memory_9; memories +1; codex haldwick_9; set a2_minster_drain }
+    -> "The king's tafl board" if !a2_memory_10 #ln:ch06_0202
+        beat ch06_memory_10 type=E minutes=1 systems=traversal
+        think: The king must run for the corner. Never for the middle. Father cheated at tafl. Badly. #ln:ch06_0203
+        { set a2_memory_10; memories +1; codex haldwick_10 }
+    -> "Beornoth's doorpost" if !a2_memory_11 #ln:ch06_0204
+        beat ch06_memory_11 type=E minutes=1 systems=traversal
+        think: Father cut a notch for my height. I stood on my toes. He cut a second notch underneath. #ln:ch06_0205
+        { set a2_memory_11; memories +1; codex haldwick_11 }
+    -> "A boar penny in the mud" if !a2_memory_12 #ln:ch06_0206
+        beat ch06_memory_12 type=E minutes=1 systems=traversal
+        think: Bright as a fish scale. Osric pressed it into my hand. He gives everyone a penny once. #ln:ch06_0207
+        { set a2_memory_12; memories +1; codex haldwick_12 }
+    -> "Back." #ln:ch06_0208
+        goto dlg_ch06_roam
+goto dlg_ch06_roam

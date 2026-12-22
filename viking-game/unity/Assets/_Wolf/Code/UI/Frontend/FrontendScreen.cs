@@ -38,6 +38,7 @@ namespace Wolf.UI
         void OnEnable()
         {
             _root = GetComponent<UIDocument>().rootVisualElement.Q("root");
+            _root.Q("shade").generateVisualContent += DrawShade;
             _title = _root.Q("page-title"); _new = _root.Q("page-new"); _load = _root.Q("page-load"); _credits = _root.Q("page-credits");
             _slots = _root.Q<ScrollView>("slots"); _creditsScroll = _root.Q<ScrollView>("credits-scroll"); _noSaves = _root.Q<Label>("no-saves");
             _continue = _root.Q<Button>("continue"); _newGame = _root.Q<Button>("new-game"); _loadButton = _root.Q<Button>("load");
@@ -65,9 +66,30 @@ namespace Wolf.UI
                 _cancel = menu.FindAction("Cancel", true);
                 menu.Enable();
             }
-            _root.schedule.Execute(() => _root.ToggleInClassList("fe-root--far")).StartingIn(100).Every(DriftMs);
+            _root.schedule.Execute(() => { if (!MenuKit.ReducedMotion) _root.ToggleInClassList("fe-root--far"); }).StartingIn(100).Every(DriftMs);
             RefreshTitle();
             Show(_title, _latest != null ? _continue : _newGame);
+        }
+
+        // Keep the title legible over the sky while leaving the sail and prow in daylight.
+        static void DrawShade(MeshGenerationContext context)
+        {
+            var area = context.visualElement.contentRect;
+            var mesh = context.Allocate(6,12);
+            void Column(float x, byte opacity)
+            {
+                var colour = new Color32(6,14,22,opacity);
+                mesh.SetNextVertex(new Vertex { position = new Vector3(x,0,Vertex.nearZ), tint = colour });
+                mesh.SetNextVertex(new Vertex { position = new Vector3(x,area.height,Vertex.nearZ), tint = colour });
+            }
+            Column(0,238);
+            Column(area.width*.28f,190);
+            Column(area.width*.70f,0);
+            for(ushort i=0;i<=2;i+=2)
+            {
+                mesh.SetNextIndex(i);mesh.SetNextIndex((ushort)(i+2));mesh.SetNextIndex((ushort)(i+1));
+                mesh.SetNextIndex((ushort)(i+1));mesh.SetNextIndex((ushort)(i+2));mesh.SetNextIndex((ushort)(i+3));
+            }
         }
 
         void Start()
@@ -120,6 +142,9 @@ namespace Wolf.UI
         {
             foreach (var p in new[] { _title, _new, _load, _credits }) MenuKit.Show(p, p == page);
             _page = page;
+            _root.EnableInClassList("fe-inner",page != _title);
+            _root.EnableInClassList("wolf-still", MenuKit.ReducedMotion);
+            MenuKit.Enter(page, page == _title ? page.Q(className:"fe-menu") : null);
             MenuKit.FocusSoon(focus);
         }
 
@@ -180,6 +205,22 @@ namespace Wolf.UI
             var row = new VisualElement();
             row.AddToClassList("wolf-row");
             row.AddToClassList("fe-slot");
+            if(!string.IsNullOrEmpty(s.Preview) && s.Preview.Length<150000)
+            {
+                var texture=new Texture2D(2,2);
+                try
+                {
+                    if(texture.LoadImage(Convert.FromBase64String(s.Preview),true))
+                    {
+                        var image=new Image{image=texture,scaleMode=ScaleMode.ScaleToFit};
+                        image.style.width=115;image.style.height=66;image.style.marginRight=12;
+                        image.RegisterCallback<DetachFromPanelEvent>(_=>Destroy(texture));
+                        row.Add(image);
+                    }
+                    else Destroy(texture);
+                }
+                catch(FormatException){Destroy(texture);}
+            }
             var info = new VisualElement();
             info.AddToClassList("fe-slot__info");
             info.Add(Text(SlotName(s.Slot), "fe-slot__name"));
@@ -223,7 +264,8 @@ namespace Wolf.UI
         static string Details(SlotInfo s)
         {
             var parts = new List<string>();
-            if (!string.IsNullOrEmpty(s.Chapter)) parts.Add("Chapter " + s.Chapter);
+            if (!string.IsNullOrEmpty(s.Chapter)) parts.Add(s.Chapter=="pro"?"Prologue":s.Chapter.Replace("ch","Chapter "));
+            if(s.Seconds>0)parts.Add($"{s.Seconds/3600}h {s.Seconds/60%60:00}m");
             if (!string.IsNullOrEmpty(s.LastHub)) parts.Add(s.LastHub);
             if (!string.IsNullOrEmpty(s.Difficulty)) parts.Add(SlotName(s.Difficulty));
             if (s.SavedLocal.HasValue) parts.Add(s.SavedLocal.Value.ToString("g"));

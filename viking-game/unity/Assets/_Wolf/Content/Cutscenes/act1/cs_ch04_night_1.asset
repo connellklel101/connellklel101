@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch04_night_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch04_night_1
+  Sequence: dlg_ch04_night
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Hrolf rises from his place at the fire. He hands his cup to one of his men, and says something, and the man laughs.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: zoomIn
+    Ambient: 
+    Sfx: heartbeat
+    Fx: embers
+    Fade: 
+  - Caption: Then he does something you have never once seen him do in fifteen years. He takes off the bearskin.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Under it, a plain brown cloak, the kind any farmer wears to market. He pulls the hood up. He walks out of the firelight, alone, with no rings on his arms, toward the black shapes of the Roman ruins behind the camp.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_thing
+    Camera: panLeft
+    Ambient: 
+    Sfx: 
+    Fx: smoke
+    Fade: 
+  - Caption: A few heartbeats later, two of his hearth-men get up from the fire, one after the other, casually, and wander off in the same direction. Not with him. After him. Watching his back.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: jorvik_night_ruins
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: fog
+    Fade: 

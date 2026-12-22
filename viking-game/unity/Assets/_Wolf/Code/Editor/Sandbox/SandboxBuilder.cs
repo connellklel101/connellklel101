@@ -149,7 +149,7 @@ namespace Wolf.EditorTools
             return def;
         }
 
-        static EnemyArchetype Archetype(string file, Action<EnemyArchetype> set)
+        internal static EnemyArchetype Archetype(string file, Action<EnemyArchetype> set)
         {
             var a = LoadOrCreate<EnemyArchetype>(EnemyDir + "/" + file + ".asset");
             set(a);
@@ -157,7 +157,7 @@ namespace Wolf.EditorTools
             return a;
         }
 
-        static T LoadOrCreate<T>(string path) where T : ScriptableObject
+        internal static T LoadOrCreate<T>(string path) where T : ScriptableObject
         {
             var asset = AssetDatabase.LoadAssetAtPath<T>(path);
             if (asset != null) return asset;

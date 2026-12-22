@@ -80,6 +80,16 @@ namespace Wolf.EditorTools
             {
                 AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/prologue.saga"),
                 AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch01.saga"),
+                AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch02.saga"),
+                AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch03.saga"),
+                AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch04.saga"),
+                AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch05.saga"),
+                AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch06.saga"),
+                AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch07.saga"),
+                AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch08.saga"),
+                AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch09.saga"),
+                AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch10.saga"),
+                AssetDatabase.LoadAssetAtPath<SagaScriptAsset>(SagaDir + "/ch11.saga"),
             };
             runner.External = new[] { AssetDatabase.LoadAssetAtPath<TextAsset>(SagaDir + "/external.txt") };
             runner.Cutscenes = cutscenes.ToArray();
@@ -148,7 +158,7 @@ namespace Wolf.EditorTools
                     if (caption.Length == 0 && s.Str("text").Length > 0) caption = s.Str("text"); // a spoken shot
                     def.Shots.Add(new CutsceneDef.Shot
                     {
-                        Caption = caption, Backdrop = s.Str("bg"), Camera = s.Str("camera", "drift"),
+                        Caption = caption, Speaker = s.Str("who"), MinimumSeconds = s.Int("duration") * .001f, Backdrop = s.Str("bg"), Camera = s.Str("camera", "drift"),
                         Ambient = s.Str("ambient"), Sfx = s.Str("sfx"), Fx = s.Str("fx"), Fade = s.Str("fade"),
                     });
                 }

@@ -16,7 +16,7 @@ namespace Wolf.Stealth
         public HazardKind Kind;
         public float TriggerAt = 10f, Warn = 1.2f, Burn = 6f;
         [Tooltip("Grows and glows while a fire burns; tips over as a beam falls (it pivots at its foot).")]
-        public Transform Body;
+        public Transform Body, Flame;
         public Light Glow;
 
         enum State { Armed, Warning, Live, Spent }
@@ -57,6 +57,11 @@ namespace Wolf.Stealth
                 Body.localScale = Kind == HazardKind.Fire ? _scale * 0.25f : _scale;
             }
             if (Glow != null) Glow.intensity = Kind == HazardKind.Fire ? _glow * 0.2f : _glow;
+        }
+
+        void LateUpdate()
+        {
+            if(Flame)Flame.rotation=Quaternion.identity;
         }
 
         void Update()

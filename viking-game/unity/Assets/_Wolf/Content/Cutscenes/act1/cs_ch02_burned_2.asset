@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch02_burned_2
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch02_burned_2
+  Sequence: dlg_ch02_burned
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: In the empty armarium, the fire climbs the shelves. The rolls curl and blacken, one by one, like leaves in autumn.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_archive
+    Camera: zoomIn
+    Ambient: 
+    Sfx: fire_whoosh
+    Fx: embers
+    Fade: black
+  - Caption: It reaches the iron-bound chests. It finds the gaps under the lids. It goes inside.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_archive
+    Camera: panRight
+    Ambient: 
+    Sfx: 
+    Fx: embers
+    Fade: 
+  - Caption: 'In the fourth chest, near the top, lies a roll of good white calfskin tied with blue cord. A disc of red wax hangs from it: a ship, with a boar standing above it.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: 
+  - Caption: "The wax softens. The boar\u2019s head slumps. The ship runs, red, like blood, into the ash."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_archive
+    Camera: zoomIn
+    Ambient: 
+    Sfx: 
+    Fx: embers
+    Fade: 
+  - Caption: Fifteen years it waited in the dark for someone to come and read it. Someone came. He could not read.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_archive
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: ash
+    Fade: 
+  - Caption: Whatever it said is gone forever.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: black
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: black

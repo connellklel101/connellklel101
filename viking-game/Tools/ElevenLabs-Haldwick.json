@@ -1,0 +1,1077 @@
+[
+  {
+    "file": "opening00.mp3",
+    "generation": "Uav2xEOSzY7mLve2BlQN",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "credits": 32.49675
+  },
+  {
+    "file": "opening01.mp3",
+    "generation": "A7vnh8jZS3ifmiDVHEY5",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "credits": 41.49585
+  },
+  {
+    "file": "opening02.mp3",
+    "generation": "zxV2KKDSH5J31ooJy0Yh",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "credits": 36.49635
+  },
+  {
+    "file": "opening03.mp3",
+    "generation": "LbCLletTtZgzM2o0vyoA",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "credits": 35.496449999999996
+  },
+  {
+    "file": "opening04.mp3",
+    "generation": "TQ313fdknUi5ZQ0JLua0",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "credits": 40.9959
+  },
+  {
+    "file": "opening05.mp3",
+    "generation": "JMDySfvL9rhWDG61Hjc5",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "credits": 27.997200000000003
+  },
+  {
+    "file": "opening06.mp3",
+    "generation": "yGvZNbpFIQINfA7itWya",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "credits": 39.496050000000004
+  },
+  {
+    "file": "opening07.mp3",
+    "generation": "AIuf9ugHmTikYB37rXPy",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 46.495349999999995
+  },
+  {
+    "file": "opening08.mp3",
+    "generation": "BcFNYwTWZyMoLcLz5e3D",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "credits": 39.496050000000004
+  },
+  {
+    "file": "opening09.mp3",
+    "generation": "udFj8WhviN1jwT43RKvS",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "credits": 34.49655
+  },
+  {
+    "file": "opening10.mp3",
+    "generation": "VjjtEh6EQiPpaXR3BkYb",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_v3",
+    "credits": 44.9955
+  },
+  {
+    "file": "pro_0001.mp3",
+    "generation": "COzAdtzvyipYID1oE2Ps",
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "model": "eleven_v3",
+    "credits": 46.495349999999995
+  },
+  {
+    "file": "pro_0002.mp3",
+    "generation": "8hvBqcEydSQY1lNyatAP",
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "model": "eleven_v3",
+    "credits": 48.9951
+  },
+  {
+    "file": "pro_0003.mp3",
+    "generation": "n2kq7efbLzxDYMoMofaa",
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "model": "eleven_v3",
+    "credits": 47.49525
+  },
+  {
+    "file": "surf.mp3",
+    "generation": "taEwNHKn973IJfAshhRf",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8.3325
+  },
+  {
+    "file": "horn.mp3",
+    "generation": "02C2XRCluKTeGUfucvEs",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8.3325
+  },
+  {
+    "file": "gate.mp3",
+    "generation": "sCGVqEC3wrIcv7lpSkxq",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8.3325
+  },
+  {
+    "file": "hall.mp3",
+    "generation": "9Iu1cVSa3jAdKwQVdALt",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8.3325
+  },
+  {
+    "file": "cheer.mp3",
+    "generation": "B4XuiJrvK9iXn9ENdqAX",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8.3325
+  },
+  {
+    "file": "fire.mp3",
+    "generation": "twCxxDwE7rlJxb36Nw1F",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8.3325
+  },
+  {
+    "file": "oar.mp3",
+    "generation": "EkmqXjmczM66ErXlmbVM",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8.3325
+  },
+  {
+    "file": "step0.wav, step1.wav, step2.wav",
+    "generation": "Eqp49VsZYB2YeQWdZyr4",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8.3325
+  },
+  {
+    "file": "steel.mp3",
+    "generation": "on7NoN8lImKOt5dtBrG9",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8.3325
+  },
+  {
+    "file": "pro_0004.mp3",
+    "generation": "UZG6hQhHUc4cNMzmsbyY",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 43.49565
+  },
+  {
+    "file": "pro_0005.mp3",
+    "generation": "QGkzugXYuXTnruNBYWos",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 59.994
+  },
+  {
+    "file": "pro_0006.mp3",
+    "generation": "pVtmv5b1NDzduwLXH00A",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 76.9923
+  },
+  {
+    "file": "pro_0008.mp3",
+    "generation": "tqSAUarAyAhfPsq3qqZf",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 40.49595
+  },
+  {
+    "file": "pro_0009.mp3",
+    "generation": "Xl42WuztsCaKq3Jd2c8I",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 68.49315
+  },
+  {
+    "file": "pro_0012.mp3",
+    "generation": "1PWUyXRpFTzODqHRs8lh",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 55.49445
+  },
+  {
+    "file": "pro_0013.mp3",
+    "generation": "sBZs04onB6rt38ZLUWom",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 67.49325
+  },
+  {
+    "file": "pro_0016.mp3",
+    "generation": "RQyYyUbfrRAyMCWM4rzX",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 27.997200000000003
+  },
+  {
+    "file": "pro_0017.mp3",
+    "generation": "Asjm3cGDnzGkNjjbdPDp",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 99.49005
+  },
+  {
+    "file": "pro_0018.mp3",
+    "generation": "RfoZO65zqxuHrVkt2Bwb",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_v3",
+    "credits": 16.498350000000002
+  },
+  {
+    "file": "pro_0019.mp3",
+    "generation": "JOXw606xklyoTXEWi1PG",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 42.99569999999999
+  },
+  {
+    "file": "pro_0020.mp3",
+    "generation": "4BbRTbwoUlQhCRUZ1D2I",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "model": "eleven_v3",
+    "credits": 52.994699999999995
+  },
+  {
+    "file": "lyre.mp3",
+    "generation": "n2Lfe3G2QHGJ185pvoxc",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8.3325
+  },
+  {
+    "file": "pro_0025.mp3",
+    "generation": "D2Tt0ZB8cZtbV9WT26ea",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "credits": 27.997200000000003,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0026.mp3",
+    "generation": "mfQydQJnfO1HsgJopF5y",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "credits": 9.998999999999999,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0027.mp3",
+    "generation": "ClTGE0cvjbP2PvgyEQYk",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "credits": 26.9973,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0028.mp3",
+    "generation": "eCjwgStgAO1npkMz01xD",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "credits": 21.497849999999996,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0029.mp3",
+    "generation": "0LXwxd4ETtDg9Bd0WH1I",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "credits": 13.998600000000001,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0031.mp3",
+    "generation": "uB6VJ5JfeeXdykvb8Xr4",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "credits": 31.996800000000004,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0032.mp3",
+    "generation": "Uj4TuMX6HjuYdh7UUrmm",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "credits": 8.999099999999999,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0035.mp3",
+    "generation": "DQv8WH9sJztJh21l0oud",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "credits": 21.497849999999996,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0037.mp3",
+    "generation": "cS63vcbk3yqwZgehCWD0",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "credits": 21.497849999999996,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0038.mp3",
+    "generation": "L5TSuumudIpcSBou4YIv",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "credits": 31.996800000000004,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0040.mp3",
+    "generation": "ODyPsiu6MX8ouIGNMPs3",
+    "voice_id": "bIHbv24MWmeRgasZH58o",
+    "credits": 58.994099999999996,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0041.mp3",
+    "generation": "1lFFLwm9krGKTCX86uyU",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 66.49335,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0042.mp3",
+    "generation": "wO7lR8qLPXRDzXkOD2YI",
+    "voice_id": "bIHbv24MWmeRgasZH58o",
+    "credits": 13.49865,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0043.mp3",
+    "generation": "F8kmCEeImTcQWEUrFl4w",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 75.9924,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0044.mp3",
+    "generation": "HXdIOvLck2mNYJ2VPWHu",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 56.994299999999996,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0045.mp3",
+    "generation": "15pHBasDXcNtSth8AVdv",
+    "voice_id": "bIHbv24MWmeRgasZH58o",
+    "credits": 8.49915,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0046.mp3",
+    "generation": "lIj7qnADdIUbeyZJklVt",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 64.9935,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0047.mp3",
+    "generation": "s2AZVnYlMq49lKu3ocrm",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 67.9932,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0049.mp3",
+    "generation": "WhIF9T6DIgYBLWPDhmOt",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 39.995999999999995,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0052.mp3",
+    "generation": "ZCilLTlmqOFr31L2dUa4",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 26.9973,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0053.mp3",
+    "generation": "82XOSAUSeQG4OffHm8df",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 42.49575,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0054.mp3",
+    "generation": "Dl93FAkruYtcRbbl3wVO",
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "credits": 32.996700000000004,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0056.mp3",
+    "generation": "nToEbtR8cv0bZFaF3CUE",
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "credits": 40.9959,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0057.mp3",
+    "generation": "WxVkCeK0mTBg1Us26g9d",
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "credits": 71.49284999999999,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0059.mp3",
+    "generation": "Tl4YJilO3Qpx9NqML3QT",
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "credits": 43.49565,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0060.mp3",
+    "generation": "N6UyIKO9GnsQyetErXrN",
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "credits": 59.994,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0061.mp3",
+    "generation": "X1Sdpk8bLvlzC1NGpZ3X",
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "credits": 72.49275,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0062.mp3",
+    "generation": "z7thSuabTNb7x2C23hEg",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "credits": 34.49655,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0063.mp3",
+    "generation": "Wejkn72CC2eyAlPacleY",
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "credits": 41.9958,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0064.mp3",
+    "generation": "wLZqPeXOKlKC6usz1Kyh",
+    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+    "credits": 43.49565,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0066.mp3",
+    "generation": "rHEhsNcsYKVfsmxg1AVb",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 50.994899999999994,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0067.mp3",
+    "generation": "1yGnFA8FADfpZMx1h4KA",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 31.996800000000004,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0068.mp3",
+    "generation": "hhLqRWrAW0Qf9M5xkMb7",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 61.493849999999995,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0069.mp3",
+    "generation": "TUA07Smno6aUDScH5qHl",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "credits": 23.9976,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0070.mp3",
+    "generation": "xzYawQKZTkRQM0mS2r5m",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 9.998999999999999,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0072.mp3",
+    "generation": "unpYBapbAUP5RzpxSzau",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 2.9997,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0073.mp3",
+    "generation": "CqNZj5K0Zw5rZmMCvlF8",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 49.995000000000005,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0074.mp3",
+    "generation": "eIOlQxKZp1WsqpMeu7PY",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 48.49515,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0076.mp3",
+    "generation": "bZb9x4RLu1PazpUmz9Y8",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 56.994299999999996,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0078.mp3",
+    "generation": "PeaAxzw7xfMtcj4rypKa",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 39.496050000000004,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0079.mp3",
+    "generation": "9ljW9zdJQHClJssdvZQ8",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 44.495549999999994,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0081.mp3",
+    "generation": "j0nI4kX9t3KGBkwsNbtA",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 39.496050000000004,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0082.mp3",
+    "generation": "OHLp6suvpG3e3ezPmXvu",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 65.49345,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0084.mp3",
+    "generation": "iIS2L4p3dX0EoSWWcyZI",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "credits": 28.497149999999998,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0085.mp3",
+    "generation": "fvwb2zA2txAUiEUKCgH3",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "credits": 4.499549999999999,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0087.mp3",
+    "generation": "4FFCmKozeWpSxQ808HNp",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 33.9966,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0088.mp3",
+    "generation": "OIMosOf1ziY34kVrOVvz",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "credits": 45.995400000000004,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0089.mp3",
+    "generation": "3VxMzlkKnK24yQXE8z3p",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 18.49815,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0090.mp3",
+    "generation": "BZBz8Pmthh6MNFqOHYV7",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 51.49485,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0094.mp3",
+    "generation": "Fb52AwWFDcwhmqzKuhjX",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 57.49425,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0095.mp3",
+    "generation": "hnTZILfCF2sWa5QwBely",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "credits": 30.996899999999997,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0096.mp3",
+    "generation": "jT9Iuw0G53uUjGKO1ul3",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "credits": 41.9958,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0097.mp3",
+    "generation": "ejun4a6GyhPUMQFmXkmx",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 41.9958,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0098.mp3",
+    "generation": "FEkOdC6gFrkHA8RSoMCa",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 66.49335,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0099.mp3",
+    "generation": "YVz005BjPla0q8XYLeEe",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "credits": 55.994400000000006,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0100.mp3",
+    "generation": "ZWD2fRYE6nbV592FUeMh",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "credits": 36.9963,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0101.mp3",
+    "generation": "a5Wgvk91lIEDlcBQnPqq",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "credits": 10.49895,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0102.mp3",
+    "generation": "yfJeSfziSAMYhk0m1cxe",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 20.9979,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0103.mp3",
+    "generation": "O4caQbOdoGuxH1gTQxeB",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 77.49225,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0104.mp3",
+    "generation": "sbUjl6yezAp92wbj4D2h",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "credits": 5.4994499999999995,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0105.mp3",
+    "generation": "qSBzi4KSPcbRFqlpyvjh",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 59.994,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0106.mp3",
+    "generation": "557zNH3shmw6ZMTXAorK",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 35.496449999999996,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0109.mp3",
+    "generation": "EgiMsaYKOA9l8kqDnPPC",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "credits": 12.9987,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0119.mp3",
+    "generation": "W75u02qg6xxC4KtxC79S",
+    "voice_id": "IKne3meq5aSn9XLyUdCD",
+    "credits": 27.997200000000003,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0121.mp3",
+    "generation": "NdCpq8qzuaNw6x2Mg1Ls",
+    "voice_id": "IKne3meq5aSn9XLyUdCD",
+    "credits": 27.997200000000003,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0122.mp3",
+    "generation": "pBbfBdanIHxiwcvdhcqv",
+    "voice_id": "BVPhWQykET1TSvfGzrUr",
+    "credits": 51.49485,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0123.mp3",
+    "generation": "2VCaNNz7BiJPNRPGclNv",
+    "voice_id": "BVPhWQykET1TSvfGzrUr",
+    "credits": 12.498750000000001,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0126.mp3",
+    "generation": "7vFMO2ymemzlf7AcfcNH",
+    "voice_id": "BVPhWQykET1TSvfGzrUr",
+    "credits": 18.49815,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0127.mp3",
+    "generation": "tDdJIo6c98BucuLmjVQ9",
+    "voice_id": "IKne3meq5aSn9XLyUdCD",
+    "credits": 25.497449999999997,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0129.mp3",
+    "generation": "As7YA1JJYlHEB0qPkWH8",
+    "voice_id": "BVPhWQykET1TSvfGzrUr",
+    "credits": 24.997500000000002,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0130.mp3",
+    "generation": "KsLFktAC3uKkxGSUFEcl",
+    "voice_id": "IKne3meq5aSn9XLyUdCD",
+    "credits": 32.49675,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0132.mp3",
+    "generation": "vYm3SNedTqEM4aLC14HS",
+    "voice_id": "BVPhWQykET1TSvfGzrUr",
+    "credits": 15.998400000000002,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0133.mp3",
+    "generation": "oynVM4QcyUYjHv1E0K2a",
+    "voice_id": "IKne3meq5aSn9XLyUdCD",
+    "credits": 7.49925,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0134.mp3",
+    "generation": "52riX8XeoWIlrbXfJ3ZP",
+    "voice_id": "BVPhWQykET1TSvfGzrUr",
+    "credits": 12.498750000000001,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0135.mp3",
+    "generation": "Y5zaXQMfCseFEyc87KuJ",
+    "voice_id": "BVPhWQykET1TSvfGzrUr",
+    "credits": 16.498350000000002,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0136.mp3",
+    "generation": "KsXt7u13fzxkpNv52Cqp",
+    "voice_id": "IKne3meq5aSn9XLyUdCD",
+    "credits": 4.499549999999999,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_scar_1_0.mp3",
+    "generation": "b2whwyCmaY3ng1XQ6UC0",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 45.995400000000004,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_scar_1_1.mp3",
+    "generation": "zOG3x2h755YeG4xv6ReB",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 55.49445,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_scar_1_2.mp3",
+    "generation": "yHsUwEI35LLUjowzgFGM",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 61.493849999999995,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_scar_1_3.mp3",
+    "generation": "qBVCdNQzcyUZH9WLz4eT",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 23.9976,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_tapestry_1_0.mp3",
+    "generation": "xln4CS1kbxg98fdGl6Bc",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 24.997500000000002,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_tapestry_1_1.mp3",
+    "generation": "JiiEhQlCTNHAMxIicUlE",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 70.99289999999999,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_tapestry_1_2.mp3",
+    "generation": "WzRlEuoa0lccYT3tpYyj",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "credits": 33.9966,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_postern_1_0.mp3",
+    "generation": "2YTi5lgyTIlPcg0Snzgv",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 14.9985,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_postern_1_1.mp3",
+    "generation": "UxYztLablREhBmFy51MT",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 68.49315,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_postern_1_2.mp3",
+    "generation": "VQ5ip2eoOKr0zIStLG3P",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 56.994299999999996,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_postern_1_3.mp3",
+    "generation": "g8937vOGl2XzZ5EH9eWU",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 37.9962,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_postern_1_4.mp3",
+    "generation": "43eArhjxFLlpI3YrgLWC",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 51.49485,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_postern_1_5.mp3",
+    "generation": "zefwrYcTBBuWiAmQlqpm",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 57.49425,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_postern_1_6.mp3",
+    "generation": "NXUHbWzDnwfAZXbQnhHZ",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 65.49345,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_attack_1_0.mp3",
+    "generation": "LRlotOFAo1tLO2VWl7TN",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 29.497049999999998,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_attack_1_1.mp3",
+    "generation": "nQPlOvqzcalZYpUzeYEI",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 72.9927,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_attack_1_2.mp3",
+    "generation": "08Dp8wi0F9CdLz3HNPpX",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 46.495349999999995,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_attack_1_3.mp3",
+    "generation": "yZAbcz0KJXEfi1GkARBh",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "credits": 31.496850000000002,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_attack_1_4.mp3",
+    "generation": "SopaN4PNaL2GvLMCF9h2",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 57.49425,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_attack_2_0.mp3",
+    "generation": "U8s6kyEkhTnYmCDw9O0U",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 41.49585,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_attack_2_1.mp3",
+    "generation": "Zjpmts1L3PUSYrFGs1jI",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "credits": 11.9988,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_attack_2_2.mp3",
+    "generation": "RyKHdnLb11PPNJzlskFe",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 86.9913,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_attack_2_3.mp3",
+    "generation": "kqpXTMASxz4WAjCqrCds",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "credits": 43.995599999999996,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_attack_2_4.mp3",
+    "generation": "MLE6sKTJ0uIhvq6BKadK",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 68.49315,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_table_1_0.mp3",
+    "generation": "eAITglN800cz9LNWtvI8",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 79.99199999999999,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_table_1_1.mp3",
+    "generation": "muZPAcvkEMMnoU8cbCCX",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 62.49375,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_table_1_2.mp3",
+    "generation": "4GnA1Nzut6bAPSYyJr0v",
+    "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+    "credits": 22.49775,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_table_1_3.mp3",
+    "generation": "RIISkD3CMcBWVGgwMJBF",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 6.999300000000001,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_table_1_4.mp3",
+    "generation": "TRSqQOngKjWZvqp4VLGa",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 76.9923,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_table_1_5.mp3",
+    "generation": "YxQHbdIMdMEzRvIr8BUn",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 62.49375,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_table_2_0.mp3",
+    "generation": "PiUkBNYsX4bc7ic5Tu1r",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 75.49245,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_table_2_1.mp3",
+    "generation": "JGfcTLZtudxZO1Aqzkrn",
+    "voice_id": "BVPhWQykET1TSvfGzrUr",
+    "credits": 29.997,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0137.mp3",
+    "generation": "pq98vRnHKsrH3IVWehJs",
+    "voice_id": "BVPhWQykET1TSvfGzrUr",
+    "credits": 20.9979,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0142.mp3",
+    "generation": "JCuX6s2HanzZ92gHH50o",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "credits": 8.49915,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "pro_0144.mp3",
+    "generation": "9n8tTdtdNuyCGtnzgv9n",
+    "voice_id": "BVPhWQykET1TSvfGzrUr",
+    "credits": 14.9985,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_carried_1_0.mp3",
+    "generation": "7oReySK3M4UIHvJi8qSc",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 38.9961,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_carried_1_1.mp3",
+    "generation": "vFwUEoSzpwIEygC8331o",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 66.9933,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_carried_1_2.mp3",
+    "generation": "bm5Mcy6gIGbElN5AwS83",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 58.994099999999996,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_carried_1_3.mp3",
+    "generation": "4kxVqx0MyhiBdQOVLPHV",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 44.495549999999994,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_carried_1_4.mp3",
+    "generation": "RW3usay2phk4WqvRFga5",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 62.49375,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_carried_1_5.mp3",
+    "generation": "F52HLrsHpxMoePYAMyHs",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 49.995000000000005,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_carried_1_6.mp3",
+    "generation": "ROjLF3y9OnnDhbj8eALs",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 65.99340000000001,
+    "model": "eleven_v3"
+  },
+  {
+    "file": "cs_pro_carried_1_7.mp3",
+    "generation": "7n21XJbAkQcDowWDOKCI",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "credits": 3.9996000000000005,
+    "model": "eleven_v3"
+  }
+]

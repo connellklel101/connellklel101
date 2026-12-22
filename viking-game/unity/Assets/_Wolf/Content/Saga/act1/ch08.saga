@@ -1,0 +1,514 @@
+=== dlg_sq_wager
+checkpoint sq_wager_start
+{ quest sq_wager active "The Thegn's Wager • Win two of Beornoth's three contests." }
+beat sq_wager_hall type=E minutes=1 systems=traversal
+if a2_beornoth_covered:
+    beornoth(lang=english): I've lied to a king for you. Now you owe me a race. #ln:ch08_0001
+elif a2_yard_test_won:
+    beornoth(lang=english): Three touches in the yard. Let's see if that was luck. #ln:ch08_0002
+else:
+    beornoth(lang=english): If you're going to die in my care I want to know what you're worth first. #ln:ch08_0003
+saebald(lang=english): A race, a horn and a wrestling match. Best of three. #ln:ch08_0004
+choice "Saebald offers to call the turns and slow the count.":
+    -> "I'll take the help." { set sq_coached } #ln:ch08_0005
+        saebald(lang=english): Look for the white stones at the ford. The meadow will swallow a horse. #ln:ch08_0006
+    -> "Let us start." #ln:ch08_0007
+        beornoth(lang=english): Remember where we buried the last man who took the bog road. #ln:ch08_0008
+beat sq_mount type=E minutes=1 systems=traversal
+goto dlg_sq_race
+
+=== dlg_sq_race
+checkpoint sq_wager_race
+saebald(lang=english): Ride to the beacon and turn home. Left for the shallow ford, right for the bridge. Watch for rushes on the way back. #ln:ch08_0009
+encounter minigame sq_race:
+    win:
+        { set sq_race_won }
+        beornoth(lang=english): Your horse has wings. I'm going to look under that saddle. #ln:ch08_0010
+    lose:
+        choice "Beornoth rides under the flag first.":
+            -> "Once more." if !sq_race_retry #ln:ch08_0011
+                { set sq_race_retry }
+                goto dlg_sq_race
+            -> "To the drinking bench." #ln:ch08_0012
+                saebald(lang=english): First point to the thegn. #ln:ch08_0013
+goto dlg_sq_horn
+
+=== dlg_sq_horn
+checkpoint sq_wager_horn
+beornoth(lang=english): Three draughts. Hold the horn steady and swallow on the beat. #ln:ch08_0014
+choice "Make a boast before the hall.":
+    -> "In English. I once drank a stream dry." #ln:ch08_0015
+        beornoth(lang=english): In summer, was it? #ln:ch08_0016
+    -> "In Norse. I drink the sea each time I go rowing." #ln:ch08_0017
+        player(lang=norse): I drink the sea each time I go rowing. #ln:ch08_0018
+        if !sq_boasted:
+            { army +2; set sq_boasted }
+        saebald(lang=english): That explains the tide. #ln:ch08_0019
+encounter minigame sq_horn:
+    win:
+        { set sq_horn_won }
+        beornoth(lang=english): Not a drop on your beard. A damned waste. #ln:ch08_0020
+    lose:
+        choice "The horn slips.":
+            -> "Fill it once more." if !sq_horn_retry #ln:ch08_0021
+                { set sq_horn_retry }
+                goto dlg_sq_horn
+            -> "To the yard." #ln:ch08_0022
+                saebald(lang=english): A point to Beornoth. #ln:ch08_0023
+goto dlg_sq_wrestle
+
+=== dlg_sq_wrestle
+checkpoint sq_wager_yard
+beat sq_yard type=E minutes=1 systems=traversal
+saebald(lang=english): Catch his wrist when he reaches. Trip a planted foot. Throw when he leans. Two falls win. #ln:ch08_0024
+encounter minigame sq_wrestle:
+    win:
+        { set sq_wrestle_won }
+        saebald(lang=english): Two falls for the northman! #ln:ch08_0025
+    lose:
+        choice "You taste the mud.":
+            -> "Again." if !sq_fall_retry #ln:ch08_0026
+                { set sq_fall_retry }
+                goto dlg_sq_wrestle
+            -> "I yield." #ln:ch08_0027
+                saebald(lang=english): Two falls for Beornoth. #ln:ch08_0028
+cutscene cs_sq_hand
+if count(sq_race_won,sq_horn_won,sq_wrestle_won) >= 2:
+    { crown +10; set sq_wager_won; skillpoints +1 }
+    beornoth(lang=english): My brother was at Ashby. The river took him. I would have hated you for that if you'd let me. #ln:ch08_0029
+    beornoth(lang=english): Take my hand. Whatever line you stand in, I'll hold your right. #ln:ch08_0030
+else:
+    { crown +5 }
+    beornoth(lang=english): You stood up every time. That earns a helm in my house. #ln:ch08_0031
+{ xp +30; give beornoth_helm; set sq_wager_done; quest sq_wager done "Beornoth gave me his spare helm after the three contests." }
+goto dlg_ch07_roam
+
+=== dlg_sq_letters
+checkpoint sq_letters_garth
+beat sq_basket type=E minutes=1 systems=traversal
+hunig(lang=english): Take the basket. No one stops a man carrying enough onions to feed the monks. #ln:ch08_0032
+beat sq_garth type=E minutes=1 systems=traversal
+if a2_leofrun_promise_kept:
+    leofrun(lang=english): Who taught you to call me wolf-queen? #ln:ch08_0033
+else:
+    leofrun(lang=english): There are men who can buy the history of a house. Give me one thing no clerk wrote down. #ln:ch08_0034
+choice "A secret of Haldwick":
+    -> "Hwita had one black ear." if ( a2_memory_7 || pro_hwita_trick || pro_saw_leofrun ) #ln:ch08_0035
+        leofrun(lang=english): I painted the other with soot once. #ln:ch08_0036
+        { bond.leofrun +1 }
+    -> "Cenwulf told our stories twice, once for each of us." if ch3_memory_board_complete #ln:ch08_0037
+        leofrun(lang=english): He always let me choose the end. #ln:ch08_0038
+        { bond.leofrun +1 }
+    -> "I can only tell you what I remember of the fire." #ln:ch08_0039
+        leofrun(lang=english): Keep that for another night. #ln:ch08_0040
+goto dlg_sq_birthday
+
+=== dlg_sq_birthday
+checkpoint sq_letters_birthday
+beat sq_herbs type=E minutes=1 systems=traversal
+hunig(lang=english): Rue for water, sage for the old road, heartsease for the setting sun. Your sister tied rue to heartsease. #ln:ch08_0041
+choice "Where does the letter send you?":
+    -> "The old road at dawn." #ln:ch08_0042
+        hunig(lang=english): No sage in that knot. Read it again. #ln:ch08_0043
+        goto dlg_sq_birthday
+    -> "The river at sunset." #ln:ch08_0044
+        hunig(lang=english): Today she turns twenty. Take her something. #ln:ch08_0045
+beat sq_meadow type=E minutes=1 systems=traversal
+cutscene cs_sq_birthday
+leofrun(lang=english): What did Mother sing? #ln:ch08_0046
+choice "She hums a half-remembered tune.":
+    -> "She sang flat to make Father laugh." if a2_memory_8 #ln:ch08_0047
+        { set sq_song; bond.leofrun +1 }
+        leofrun(lang=english): He sang worse. #ln:ch08_0048
+    -> "The Haldwick fishing song." if sq_thrall_memory #ln:ch08_0049
+        { set sq_song; bond.leofrun +1 }
+        leofrun(lang=english): I know the second verse. #ln:ch08_0050
+    -> "I can't remember." #ln:ch08_0051
+        leofrun(lang=english): Then we'll have to make one up. #ln:ch08_0052
+choice "A birthday gift":
+    -> "Give her the heartsease." { set sq_birthday_gift } #ln:ch08_0053
+        leofrun(lang=english): I'll press it in my book. #ln:ch08_0054
+    -> "Give her a carved goose." if sq_boar_rune_goose #ln:ch08_0055
+        { set sq_birthday_gift }
+        leofrun(lang=english): Horrible little thing. I love it. #ln:ch08_0056
+    -> "Keep your hands in your cloak." #ln:ch08_0057
+        leofrun(lang=english): Come to the third light after dark. #ln:ch08_0058
+if ( sq_birthday_gift && !sq_song ):
+    { bond.leofrun +1 }
+goto dlg_sq_bower
+
+=== dlg_sq_bower
+checkpoint sq_letters_bower
+encounter stealth sq_window:
+    win:
+        leofrun(lang=english): Close the shutter. Cynewald counts the candles at night. #ln:ch08_0059
+leofrun(lang=english): Where were you when our hall burned? #ln:ch08_0060
+choice "The fire":
+    -> "Under the table, then at the kitchen passage." if sq_cliffs_memory #ln:ch08_0061
+        { bond.leofrun +1 }
+        leofrun(lang=english): I know the door. #ln:ch08_0062
+    -> "In the honey-cake tunnel." if a2_memory_9 #ln:ch08_0063
+        { bond.leofrun +1 }
+        leofrun(lang=english): I tried to crawl back for you. #ln:ch08_0064
+    -> "At the postern." if ( pro_postern_hwita || pro_postern_ran || pro_postern_screamed ) #ln:ch08_0065
+        { bond.leofrun +1 }
+        leofrun(lang=english): Who opened it? #ln:ch08_0066
+    -> "I cannot make myself tell you." #ln:ch08_0067
+        leofrun(lang=english): Then tell me what you know now. #ln:ch08_0068
+choice "Will you trust her with the truth?":
+    -> "Osric paid for our father's death." { set sq_letters_told_truth } #ln:ch08_0069
+        if bond.leofrun >= 3:
+            { set sq_letters_agent }
+            leofrun(lang=english): Tomorrow I will mend his cloak. He keeps the small key in the lining. #ln:ch08_0070
+        else:
+            { set sq_letters_betrayed }
+            leofrun(lang=english): He raised me. I will ask him myself. #ln:ch08_0071
+    -> "Not yet." #ln:ch08_0072
+        leofrun(lang=english): Then I will wait. But I won't stop looking. #ln:ch08_0073
+goto dlg_sq_brooch
+
+=== dlg_sq_brooch
+checkpoint sq_letters_brooch
+beat sq_hearth type=E minutes=1 systems=traversal
+if sq_birthday_gift:
+    leofrun(lang=english): I still have your birthday gift. I brought something of our mother's. #ln:ch08_0074
+leofrun(lang=english): What did Father leave us? #ln:ch08_0075
+choice "At the hearth":
+    -> "A cheating move at tafl." if a2_memory_10 #ln:ch08_0076
+        { bond.leofrun +1 }
+        leofrun(lang=english): His king had very long legs. #ln:ch08_0077
+    -> "Our heights cut into the door." if a2_memory_11 #ln:ch08_0078
+        { bond.leofrun +1 }
+        leofrun(lang=english): You were taller. You stood on your toes. #ln:ch08_0079
+    -> "Osric's penny and a warning about gifts." if ( a2_memory_12 || pro_refused_osric_penny ) #ln:ch08_0080
+        { bond.leofrun +1; name +1 }
+        leofrun(lang=english): I wish I had listened. #ln:ch08_0081
+    -> "The boar banner, the harbour, and a story about a bishop's cake." if ( hub_s_memory_banner || hub_w_memory_harbour || sq_hoard_memory ) #ln:ch08_0082
+        { bond.leofrun +1 }
+        leofrun(lang=english): We have so much to tell each other. #ln:ch08_0083
+    -> "Two children with his eyes." #ln:ch08_0084
+        leofrun(lang=english): I see him in you sometimes. #ln:ch08_0085
+if bond.leofrun >= 3:
+    cutscene cs_sq_brooch
+    { give mother_brooch }
+else:
+    leofrun(lang=english): I'll keep Mother's brooch safe a little longer. #ln:ch08_0086
+{ set sq_letters_done; xp +40; quest sq_letters done "We met four times in secret. My sister knows what I remember." }
+goto dlg_ch07_roam
+
+=== dlg_sq_hermit
+checkpoint sq_hermit_start
+{ quest sq_hermit active "The Hermit Priest • Find Ealhstan in Selwood." }
+beat sq_scribe type=E minutes=1 systems=traversal
+if has(charter):
+    wynstan(lang=english): The mark beneath the seal is a bird. Ealhstan made that cut with his knife. #ln:ch08_0087
+elif ch4_cenwulf_tells_wessex:
+    cenwulf(lang=english): The priest who wrote for Osric ran south. Ask after Ealhstan in Selwood. #ln:ch08_0088
+else:
+    wynstan(lang=english): Your sister's old teacher lives among the charcoal burners. He copied Osric's deeds. #ln:ch08_0089
+goto dlg_sq_selwood
+
+=== dlg_sq_selwood
+checkpoint sq_forest
+beat sq_cross type=E minutes=1 systems=traversal
+think: Two crosses cut into the bark. The lower one points east. #ln:ch08_0090
+beat sq_cart type=E minutes=1 systems=traversal
+think: Cart ruts. A broken hoop. The earth smells of wine. #ln:ch08_0091
+beat sq_burner type=E minutes=1 systems=traversal
+burner(lang=english): Follow the spring. Keep your steel close. Four wolves took my bitch in the night. #ln:ch08_0092
+encounter combat sq_wolves:
+    win:
+        wynstan(lang=english): That's the last of them. See the smoke? #ln:ch08_0093
+goto dlg_sq_priest
+
+=== dlg_sq_priest
+checkpoint sq_hermit_choice
+beat sq_hut type=E minutes=1 systems=traversal
+ealhstan(lang=english): I held the wax. He told me the silver was for peace. I could read the names of the dead before anyone died. #ln:ch08_0094
+choice "The priest reaches for his jug.":
+    -> "Empty the jug. I'll stay until you're sober." #ln:ch08_0095
+        { set sq_hermit_sobered; church +15; oath +1 }
+        beat sq_water type=E minutes=1 systems=traversal
+        player(lang=english): Here. Spring water. Tell me the names again. #ln:ch08_0096
+        ealhstan(lang=english): Eadwulf. And both his children. Does God hear a confession made in Danish? #ln:ch08_0097
+        player(lang=english): Tell me in any tongue you like. #ln:ch08_0098
+        cutscene cs_sq_spring
+    -> "Put your knife to the table. You will testify." #ln:ch08_0099
+        { set sq_hermit_threatened; church -5 }
+        ealhstan(lang=english): Yes. Yes, lord. Only let me fetch my cloak. #ln:ch08_0100
+        beat sq_wine type=E minutes=1 systems=traversal
+        think: Red drops on the roots. He took the jug. #ln:ch08_0101
+        cutscene cs_sq_flight
+goto dlg_sq_escort
+
+=== dlg_sq_escort
+checkpoint sq_hermit_escort
+beat sq_escort type=E minutes=1 systems=traversal
+if sq_hermit_threatened:
+    ealhstan(lang=english): Does heaven hear a confession made at knife-point? #ln:ch08_0102
+    wynstan(lang=english): Heaven heard the man with the knife as well. #ln:ch08_0103
+else:
+    ealhstan(lang=english): I'll say it once more, before the king. #ln:ch08_0104
+{ xp +30; set sq_hermit_done; quest sq_hermit done "Ealhstan will testify to the charter at the Witan." }
+goto dlg_ch07_roam
+
+=== dlg_sq_tafl
+checkpoint sq_tafl
+beat sq_board type=E minutes=1 systems=traversal
+eadric(lang=english): A hostage taught me this game. Take the white king to a corner before my men close the road. #ln:ch08_0105
+if !a2_tafl_1:
+    encounter minigame sq_board_one:
+        win:
+            eadric(lang=english): Exactly as he did it. Try a harder position. #ln:ch08_0106
+        lose:
+            eadric(lang=english): You watched the nearest spear. Look behind it. #ln:ch08_0107
+    { set a2_tafl_1; xp +5; crown +1 }
+    goto dlg_ch07_roam
+encounter minigame sq_board_two:
+    win:
+        { set sq_tafl_won; crown +2 }
+        eadric(lang=english): You play like a hostage. Always looking for the edge of the board. #ln:ch08_0108
+    lose:
+        { crown +1 }
+        eadric(lang=english): The last trap is always the one you set yourself. #ln:ch08_0109
+{ set a2_tafl_2; xp +5 }
+goto dlg_ch07_roam
+
+=== dlg_ch08_test
+checkpoint ch08_cp_king
+chapter ch08 "The King's Errand" place=cyneburh year=883
+{ quest ch8_errand active "The King's Errand • Ride west with Beornoth to stop the Somerset raiders." }
+eadric(lang=english): A man rode here from Brueford with a child's shoe in his belt. He was looking for the foot that went in it. #ln:ch08_0110
+eadric(lang=english): The Danes are burning Somerset. Take Beornoth. Deal with it. #ln:ch08_0111
+player(lang=english): How many men may I have? #ln:ch08_0112
+eadric(lang=english): Enough to choose what to do. I want to see what you choose. #ln:ch08_0113
+beat ch08_stable type=E minutes=1 systems=traversal
+if horse_sacrificed:
+    beornoth(lang=english): The grey shies at water. Keep a short rein. #ln:ch08_0114
+else:
+    beornoth(lang=english): Kolfaxi bit the groom. I've charged the groom a penny for feeding him. #ln:ch08_0115
+goto dlg_ch08_ride
+
+=== dlg_ch08_ride
+checkpoint ch08_cp_selwood
+[stage: Two days west • The road through Selwood]
+beornoth(lang=english): Follow the wagon ruts. The left fork runs down to the marsh. #ln:ch08_0116
+beat ch08_road type=E minutes=2 systems=traversal
+reeve(lang=english): The king's levy, lord. Every man of the hundred, harvest or no. #ln:ch08_0117
+harvester(lang=english): Then the king can eat the straw. #ln:ch08_0118
+choice "The barley is heavy with rain.":
+    -> "The king needs spears. Bring them." { crown +5; folk -15; set a2_levy_enforced } #ln:ch08_0119
+        harvester(lang=english): Tell him he can thresh it with his sword. #ln:ch08_0120
+    -> "Let them cut their barley. I'll answer for it." { crown -20; folk +10; set a2_levy_defied } #ln:ch08_0121
+        reeve(lang=english): I'll carry your words to the king myself. #ln:ch08_0122
+    -> "The king's reeve, the king's business." #ln:ch08_0123
+        beornoth(lang=english): Easy to ride past. Harder to walk back hungry. #ln:ch08_0124
+goto dlg_ch08_causeway
+
+=== dlg_ch08_causeway
+checkpoint ch08_cp_road
+beat ch08_canter type=E minutes=2 systems=traversal
+beornoth(lang=english): Dismount in the trees. The man above the cart has a bow. #ln:ch08_0125
+goto dlg_ch08_ditch
+
+=== dlg_ch08_ditch
+checkpoint ch08_cp_cart
+encounter combat enc_ch08_ditch:
+    win:
+        beornoth(lang=english): A raven feather on a silver thong. Hrolf's mark. What's his man doing this far west? #ln:ch08_0126
+        { set a2_raven_token; give raven_feather }
+beat ch08_farm type=E minutes=1 systems=traversal
+choice "Two men look up from a broken chest.":
+    -> "Call in Norse that the boats are leaving." #ln:ch08_0127
+        player(lang=norse): Last man to the landing swims home! #ln:ch08_0128
+        { set a2_farm_bluff }
+        beornoth(lang=english): Two fewer. Teach me that one. #ln:ch08_0129
+    -> "Draw your sword." #ln:ch08_0130
+        beornoth(lang=english): I'll take the far gate. #ln:ch08_0131
+goto dlg_ch08_farm
+
+=== dlg_ch08_farm
+checkpoint ch08_cp_farm
+encounter combat enc_ch08_farm:
+    win:
+        hild(lang=norse): The jarl's daughter leads us. She'll have your ears. #ln:ch08_0132
+choice "Hild throws down her axe.":
+    -> "Spare her. Go and tell her I'm coming." { set a2_hild_spared } #ln:ch08_0133
+        hild(lang=norse): She won't believe me. #ln:ch08_0134
+    -> "Give no quarter." { set a2_hild_dead } #ln:ch08_0135
+        beornoth(lang=english): She had no steel left in her hand. #ln:ch08_0136
+goto dlg_ch08_lane
+
+=== dlg_ch08_lane
+checkpoint ch08_cp_lane
+beat ch08_muster type=E minutes=1 systems=traversal
+if a2_levy_enforced:
+    beornoth(lang=english): Put the harvesters behind us. Six fresh shoulders for the push. #ln:ch08_0137
+beornoth(lang=english): Shield to shield. Drive them down the lane! #ln:ch08_0138
+encounter shieldwall enc_ch08_lane:
+    win:
+        { set a2_lane_held }
+        beornoth(lang=english): Through! To the boats! #ln:ch08_0139
+    lose:
+        beornoth(lang=english): Close the gap. We'll go again. #ln:ch08_0140
+        goto dlg_ch08_lane
+choice "Kolbeinn is trapped against your shield.":
+    -> "Shove him into the ditch." { kin +3; set a2_kolbeinn_spared } #ln:ch08_0141
+        player(lang=norse): Stay down, old friend. #ln:ch08_0142
+    -> "Strike his sword arm." { set a2_kolbeinn_wounded } #ln:ch08_0143
+        player(lang=norse): It will mend. Let go. #ln:ch08_0144
+goto dlg_ch08_river
+
+=== dlg_ch08_river
+checkpoint ch08_cp_river
+cutscene cs_ch08_eydis_turns
+if a2_hild_spared:
+    eydis(lang=norse): Hild said it was you. I told her she was drunk. #ln:ch08_0145
+if a2_baptism_refused:
+    eydis(lang=norse): They said the bishop couldn't make you bend. I almost liked you again when I heard that. #ln:ch08_0146
+else:
+    eydis(lang=norse): We heard you were dead. Then we heard you were baptised, which is worse. #ln:ch08_0147
+player(lang=norse): And I heard you were home, keeping Father out of trouble. #ln:ch08_0148
+eydis(lang=norse): Father shakes when he lifts his cup. Men see it. Men who once waited for his voice now look to Hrolf. #ln:ch08_0149
+player(lang=norse): Is that why a farmer's children are tied up beside your boats? #ln:ch08_0150
+eydis(lang=norse): We need the cattle. A hungry crew goes to the man who feeds it. #ln:ch08_0151
+beornoth(lang=english): What does she say? #ln:ch08_0152
+player(lang=english): She's... surrendering terms. #ln:ch08_0153
+beornoth(lang=english): Funny. She looks as if she's winning. #ln:ch08_0154
+cutscene cs_ch08_river_ravens
+if eydis_saw_betrayal:
+    eydis(lang=norse): At Ashby they stepped away together. Look at Skuli now. Look at his hands. #ln:ch08_0155
+choice "Your sister waits in the shallows.":
+    -> "Fight her and take her prisoner." #ln:ch08_0156
+        goto dlg_ch08_capture
+    -> "Whisper that she should run." #ln:ch08_0157
+        goto dlg_ch08_free
+    -> "Exchange the captives for safe passage." requires ( kin >= 10 || crown >= 10 ) "Needs 10 Kin or 10 Crown" #ln:ch08_0158
+        goto dlg_ch08_terms
+goto dlg_ch08_river
+
+=== dlg_ch08_capture
+checkpoint ch08_cp_duel
+eydis(lang=norse): Then fight me, brother. #ln:ch08_0159
+eydis(lang=norse): Skuli? Where are you going? SKULI! #ln:ch08_0160
+encounter combat enc_ch08_eydis_duel:
+    win:
+        { set a2_eydis_captured; crown +15; kin -25 }
+        eydis(lang=norse): Don't say anything kind. I'll bite you. #ln:ch08_0161
+cutscene cs_ch08_capture
+goto dlg_ch08_look
+
+=== dlg_ch08_free
+checkpoint ch08_cp_jetty
+player(lang=norse): Run. The boat. Now. #ln:ch08_0162
+skuli(lang=norse): Sigtrygg's whelp. Hrolf pays a pound of silver for your head. #ln:ch08_0163
+eydis(lang=norse): You still can't guard your left! #ln:ch08_0164
+encounter combat enc_ch08_jetty:
+    win:
+        { set a2_skuli_dead; set a2_eydis_freed; kin +20 }
+        eydis(lang=norse): He had the silver on him. Half a pound. Hrolf owes you the rest. #ln:ch08_0165
+cutscene cs_ch08_freed
+goto dlg_ch08_wire
+
+=== dlg_ch08_terms
+checkpoint ch08_cp_words
+beornoth(lang=english): The people walk free. The cattle stay. She leaves the boats and walks home. #ln:ch08_0166
+choice "Translate Beornoth's demand":
+    -> "The people, cattle and boats stay." { set a2_true_1 } #ln:ch08_0167
+        eydis(lang=norse): Tell the bull I'll swim home with a cow under each arm. #ln:ch08_0168
+    -> "He might let you keep the boats." #ln:ch08_0169
+        eydis(lang=norse): Might. I like might. #ln:ch08_0170
+    -> "He'll hang you from your mast." #ln:ch08_0171
+        eydis(lang=norse): He'll need a taller mast. #ln:ch08_0172
+eydis(lang=norse): The people for the cattle and the river. I want his oath on his god that nobody follows us. #ln:ch08_0173
+choice "Translate Eydis's demand":
+    -> "The people for the cattle, safe passage and your oath." { set a2_true_2 } #ln:ch08_0174
+        beornoth(lang=english): On Christ and my mother. They go free. #ln:ch08_0175
+    -> "She trusts your word if she can keep the cattle." #ln:ch08_0176
+        beornoth(lang=english): Does she? Then she has my word. #ln:ch08_0177
+    -> "She wants an oath, for what a Saxon oath is worth." #ln:ch08_0178
+        beornoth(lang=english): On Christ. You can keep the rest to yourself. #ln:ch08_0179
+beornoth(lang=english): Ask who sent her to burn Somerset at harvest. #ln:ch08_0180
+choice "Translate his question":
+    -> "Who sent you to burn Somerset?" { set a2_true_3 } #ln:ch08_0181
+        eydis(lang=norse): Nobody sends me. Father refused Hrolf his ships. I took my own to prove we could do without him. #ln:ch08_0182
+    -> "Why did you come?" #ln:ch08_0183
+        eydis(lang=norse): I wanted to bring Father a winter's food. #ln:ch08_0184
+    -> "How many children did you burn?" { bond.eydis -1 } #ln:ch08_0185
+        eydis(lang=norse): None. Tell him none. Tell him true, Ulfr. #ln:ch08_0186
+if count(a2_true_1,a2_true_2,a2_true_3) >= 2:
+    { set a2_translated_straight }
+skuli(lang=norse): There'll be no witnesses. Cut them down. #ln:ch08_0187
+goto dlg_ch08_pen
+
+=== dlg_ch08_pen
+checkpoint ch08_cp_pen
+encounter combat enc_ch08_pen:
+    win:
+        { folk +5; set a2_pen_saved }
+        beornoth(lang=english): Get the survivors away from the river. #ln:ch08_0188
+    lost:
+        beornoth(lang=english): Too many empty places at supper tonight. #ln:ch08_0189
+{ set a2_skuli_dead; set a2_eydis_bargain; crown +5; kin +10; folk +5 }
+cutscene cs_ch08_bargain
+goto dlg_ch08_wire
+
+=== dlg_ch08_wire
+if eydis_saw_betrayal:
+    { set a2_eydis_witness; give eydis_wire }
+    eydis(lang=norse): Take my silver wire. Send it back when you need me to say what I saw at Ashby. I'll come. #ln:ch08_0190
+goto dlg_ch08_look
+
+=== dlg_ch08_look
+checkpoint ch08_cp_look
+if a2_eydis_captured:
+    beornoth(lang=english): She called you brother. I was a hostage in Ribe. I know the words. #ln:ch08_0191
+    player(lang=english): Then you know what it cost me. #ln:ch08_0192
+elif a2_eydis_freed:
+    player(lang=english): She slipped away. #ln:ch08_0193
+    if ( crown >= 10 || sq_wager_won ):
+        { set a2_beornoth_covered }
+        if sq_wager_won:
+            beornoth(lang=english): I promised you my right hand in the yard. I'll give you my word as well. She slipped away. #ln:ch08_0194
+        else:
+            beornoth(lang=english): Aye. And I saw nothing. Remember that. #ln:ch08_0195
+    else:
+        { crown -15; set a2_beornoth_saw }
+        beornoth(lang=english): I know enough Norse to tell the king the very words you used. #ln:ch08_0196
+else:
+    if a2_translated_straight:
+        beornoth(lang=english): My foster father spoke Norse. Your translation was fair. I'll say so at court. #ln:ch08_0197
+    else:
+        beornoth(lang=english): I learned Norse as a boy. Next time you put words in my mouth, choose shorter ones. #ln:ch08_0198
+choice "His hand rests on your shoulder.":
+    -> "Thank him for staying beside you." { set a2_thanked_beornoth } #ln:ch08_0199
+        beornoth(lang=english): Someone has to bring the horses home. #ln:ch08_0200
+    -> "Ask what he'll tell Eadric." #ln:ch08_0201
+        beornoth(lang=english): Enough for him to judge us both. #ln:ch08_0202
+goto dlg_ch08_return
+
+=== dlg_ch08_return
+checkpoint ch08_cp_home
+if a2_levy_defied:
+    beornoth(lang=english): The barley is cut. They've left us bread and a skin of ale. #ln:ch08_0203
+elif a2_levy_enforced:
+    beornoth(lang=english): The women won't even look at us. #ln:ch08_0204
+if a2_eydis_captured:
+    player(lang=norse): Will you speak to me? #ln:ch08_0205
+    eydis(lang=norse): Ask me again when I'm not tied to a horse. #ln:ch08_0206
+beat ch08_home type=E minutes=2 systems=traversal
+goto dlg_ch08_steps
+
+=== dlg_ch08_steps
+checkpoint ch08_cp_steps
+cutscene cs_ch08_return
+if a2_eydis_captured:
+    eadric(lang=english): Sigtrygg's daughter. You've brought me a hostage worth a fleet. #ln:ch08_0207
+elif a2_eydis_bargain:
+    eadric(lang=english): You bought back my people with cattle. I've known kings do worse with gold. #ln:ch08_0208
+elif a2_beornoth_covered:
+    eadric(lang=english): No leader? Danes are so careless with themselves. #ln:ch08_0209
+else:
+    eadric(lang=english): Beornoth will tell me the rest, I think. #ln:ch08_0210
+{ set ch8_complete; xp +60; quest ch8_errand done "I answered the king at Cyneburh. The Witan will hear the rest." }
+goto dlg_ch07_roam

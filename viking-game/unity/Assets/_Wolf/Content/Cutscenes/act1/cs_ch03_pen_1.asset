@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch03_pen_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch03_pen_1
+  Sequence: dlg_ch03_pen
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Night. The thrall pen behind the byre. Split-oak stakes black against a sky full of cold stars. The ground inside is trampled mud and old straw.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: slave_pen_night
+    Camera: zoomIn
+    Ambient: 
+    Sfx: footstep
+    Fx: fog
+    Fade: black
+  - Caption: Thirty-odd people in a space built for twenty. They sleep sitting up, in heaps, for the warmth. A baby is coughing somewhere under the turf roof.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: slave_pen_night
+    Camera: panRight
+    Ambient: 
+    Sfx: chain
+    Fx: fog
+    Fade: 
+  - Caption: Ulfr walks the outside of the palisade with the lantern held high and the tally-stick in his other hand, counting heads through the gaps between the stakes.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: slave_pen_night
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: fog
+    Fade: 

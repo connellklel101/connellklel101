@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch02_landing_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch02_landing_1
+  Sequence: dlg_ch02_landing
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: The *Sea-Wolf* hits the shingle at the run. Her keel screams on the stones, and before she has stopped moving the first Danes are over the side, up to their thighs in the freezing surf.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_dawn
+    Camera: zoomIn
+    Ambient: 
+    Sfx: horn
+    Fx: fog
+    Fade: black
+  - Caption: Ulfr is over the side with them. The sea takes his breath. Then the shingle is under his boots, and the shield is on his arm, and there is no more time for thinking.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_dawn
+    Camera: shake
+    Ambient: 
+    Sfx: splash
+    Fx: fog
+    Fade: 
+  - Caption: Up the path from the beach, the monks are running. Brown habits scattering across the green like startled hens, toward the woods, toward the church, toward anywhere.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_dawn
+    Camera: panRight
+    Ambient: 
+    Sfx: bell
+    Fx: smoke
+    Fade: 
+  - Caption: But not everyone runs. At the gate-field below the wall, a handful of the village men have come out with spears and hay-forks to stand in front of their houses.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_dawn
+    Camera: panLeft
+    Ambient: 
+    Sfx: drum
+    Fx: smoke
+    Fade: 
+  - Caption: "Stand! Stand, in God\u2019s name! For St. Cuthred and the brothers! Let them come!"
+    Speaker: saxon_warrior
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "With me, Ulfr! Shield to shield! Let\u2019s show Hrolf whose ship hit the beach first!"
+    Speaker: eydis
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

@@ -5,10 +5,12 @@
     <ui:VisualElement name="root" class="fe-root">
         <ui:VisualElement name="backdrop" class="fe-backdrop" picking-mode="Ignore" />
 
+        <ui:VisualElement name="shade" class="fe-shade" picking-mode="Ignore" />
         <ui:VisualElement name="page-title" class="fe-page">
-            <ui:Label text="The Wolf of Two Bloods" class="fe-name" />
+            <ui:Label text="ᚢᛚᚠᛦ" class="wolf-runes" picking-mode="Ignore" />
+            <ui:Label text="The Wolf of&#10;Two Bloods" class="fe-name" />
             <ui:Label text="Born of two peoples. Sworn to neither." class="fe-subtitle" />
-            <ui:VisualElement class="fe-menu">
+            <ui:VisualElement class="fe-menu wolf-panel">
                 <ui:Button name="continue" text="Continue" class="wolf-button fe-item" />
                 <ui:Button name="new-game" text="New Game" class="wolf-button fe-item" />
                 <ui:Button name="load" text="Load" class="wolf-button fe-item" />

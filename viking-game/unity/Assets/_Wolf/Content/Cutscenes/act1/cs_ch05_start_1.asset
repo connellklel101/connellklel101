@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch05_start_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch05_start_1
+  Sequence: dlg_ch05_start
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: 'The Great Army goes south down the old Roman road: a river of men and horses and carts four miles long, under a cloud of its own dust.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: army_march
+    Camera: panRight
+    Ambient: 
+    Sfx: horn
+    Fx: dust
+    Fade: in
+  - Caption: 'Eight thousand spears. Banners of every jarl in Northumbria. Behind the fighting men, the tail: wives, children, thralls, smiths, cattle, priests of Odin with their sacred wagons, and the merchants who follow every army like gulls.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: army_march
+    Camera: drift
+    Ambient: 
+    Sfx: drum
+    Fx: dust
+    Fade: 
+  - Caption: "Hrolf\u2019s ravens ride at the head. They always do. Where the road forks, they are the ones who choose."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Behind the outriders, the farms burn. A barn. A mill. A wooden church with its bell still ringing as the roof goes in.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: burning_farmstead
+    Camera: zoomIn
+    Ambient: fire
+    Sfx: fire_whoosh
+    Fx: smoke
+    Fade: 
+  - Caption: "Every day the smoke goes up ahead of the Army like a signal: *we are coming*. Every night the sky to the south is red with somebody\u2019s harvest."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: burning_farmstead
+    Camera: panLeft
+    Ambient: 
+    Sfx: 
+    Fx: ash
+    Fade: 
+  - Caption: And over the column, every day, from the Humber to the Trent, the ravens. A black cloud of them, following the Army south, patient as priests. They know what armies are for.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: army_march
+    Camera: zoomOut
+    Ambient: 
+    Sfx: arrow
+    Fx: dust
+    Fade: 
+  - Caption: They cross the Trent on a bridge of boats lashed together, a thousand men at a time, and on the far bank the land is Mercian, and the Mercians have fled.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: longship_sea_day
+    Camera: panRight
+    Ambient: sea
+    Sfx: splash
+    Fx: fog
+    Fade: 
+  - Caption: "Ulfr marches in Sigtrygg\u2019s column, with his shield on his back and a war-arrow\u2019s worth of thoughts in his head, and watches the smoke, and watches Hrolf."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: On the ninth day the scouts come back at a gallop. The West Saxon fyrd is waiting at a ford on the Mercian border, on a ridge above the river. A place called Ashby.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: army_march
+    Camera: zoomIn
+    Ambient: 
+    Sfx: horn
+    Fx: dust
+    Fade: out

@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: Your uncle does not answer. He only lifts his cup.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: haldwick_hall_feast
     Camera: zoomIn
     Ambient: 
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: smoke
     Fade: 
   - Caption: His hand tightens on the silver until the knuckles whiten. On his finger, a ring worked into the shape of a boar's head catches the lamplight.
+    Speaker: 
+    MinimumSeconds: 4.2000003
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Of course, brother. Of course. I only want what's best for Haldwick.
+    Speaker: osric
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 

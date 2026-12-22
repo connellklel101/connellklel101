@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch05_aftermath_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch05_aftermath_1
+  Sequence: dlg_ch05_aftermath
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: Evening. The ford at Ashby, after. The river running slow and brown over the gravel, and the gravel covered in the dead.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: battlefield_aftermath
+    Camera: zoomOut
+    Ambient: 
+    Sfx: 
+    Fx: smoke
+    Fade: in
+  - Caption: Saxons moving among the bodies with spears and sacks. Stripping mail. Pulling rings off fingers. Putting a spear-point, quickly, into any Dane who moves.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: battlefield_aftermath
+    Camera: panRight
+    Ambient: 
+    Sfx: footstep
+    Fx: smoke
+    Fade: 
+  - Caption: On the far bank, nothing. The Great Army has gone back up into the trees. The Danish fires are burning on the slope again, fewer than last night.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: battlefield_aftermath
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: smoke
+    Fade: 

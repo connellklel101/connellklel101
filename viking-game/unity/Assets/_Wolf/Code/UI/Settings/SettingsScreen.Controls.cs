@@ -33,7 +33,7 @@ namespace Wolf.UI
                 _body.Add(heads);
                 foreach (var action in map.actions)
                     // Pointer plumbing (Point, Click, ScrollWheel) can't be usefully rebound: not listed.
-                    if (action.type != InputActionType.PassThrough || action.name == "Navigate") AddBindingRows(action);
+                    if (action.name is not ("Point" or "Click" or "ScrollWheel")) AddBindingRows(action);
             }
         }
 

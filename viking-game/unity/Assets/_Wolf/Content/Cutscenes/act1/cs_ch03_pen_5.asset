@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch03_pen_5
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch03_pen_5
+  Sequence: dlg_ch03_pen
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "A little girl with fair braids under the high table, feeding a white dog the bishop\u2019s fish."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: memory_flash
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: white
+  - Caption: "Aldric! Hwita stole a whole fish off the bishop\u2019s plate!"
+    Speaker: leofrun_child
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: 'And the last thing: a burning hall falling away behind a Danish shoulder, and somewhere in the noise, a little girl crying.'
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: haldwick_exterior_burning
+    Camera: zoomOut
+    Ambient: 
+    Sfx: scream
+    Fx: embers
+    Fade: black

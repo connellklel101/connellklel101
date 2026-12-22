@@ -31,6 +31,28 @@ namespace Wolf.Tests
         }
 
         [Test]
+        public void MouseCaptureFollowsNestedMenusChoicesAndFocus()
+        {
+            var modes = new GameModeService(new EventBus());
+            Assert.IsTrue(modes.CaptureMouse(true));
+            modes.Push(GameMode.Combat);
+            Assert.IsFalse(modes.CaptureMouse(false));
+            Assert.IsTrue(modes.CaptureMouse(true));
+            modes.Push(GameMode.Menu);
+            modes.Push(GameMode.Menu);
+            Assert.IsFalse(modes.CaptureMouse(true));
+            modes.Pop(GameMode.Menu);
+            Assert.IsFalse(modes.CaptureMouse(true));
+            modes.Pop(GameMode.Menu);
+            Assert.IsTrue(modes.CaptureMouse(true));
+            modes.Push(GameMode.Dialogue);
+            modes.ChoiceMenuOpen = true;
+            Assert.IsFalse(modes.CaptureMouse(true));
+            modes.ChoiceMenuOpen = false;
+            Assert.IsTrue(modes.CaptureMouse(true));
+        }
+
+        [Test]
         public void ModeStackRaisesChanges()
         {
             var bus = new EventBus();

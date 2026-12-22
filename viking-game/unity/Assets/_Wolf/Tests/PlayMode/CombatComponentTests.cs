@@ -51,6 +51,54 @@ namespace Wolf.Tests
         }
 
         [UnityTest]
+        public IEnumerator SimpleCombatAssistsAHeldGuard()
+        {
+            var options=Wolf.Core.Services.Get<Wolf.Core.SettingsService>().Current.Gameplay;
+            bool old=options.SimpleCombat;
+            try
+            {
+                options.SimpleCombat=true;
+                _attacker.BlockDown(false);
+                yield return PlayWait.Frames(40);
+                var hit=_attacker.TakeHit(new AttackSnapshot{Weapon=WeaponKind.Sword,Zone=HitZone.Body},_defender);
+                Assert.AreEqual(HitOutcome.Parried,hit.Outcome);
+                // Let the global parry hit-stop and the enemy stagger finish before tearing down the fighters.
+                float deadline = Time.realtimeSinceStartup + 4f;
+                while ((!_defender.CanAct || Time.timeScale != 1f) && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                Assert.IsTrue(_defender.CanAct, $"state {_defender.State}, remaining {_defender.Machine.Remaining}, scale {Time.timeScale}, dt {Time.deltaTime}, stop {Wolf.Core.Services.Get<Wolf.Core.HitStopService>().SecondsLeft}");
+                Assert.AreEqual(1f,Time.timeScale);
+            }
+            finally{options.SimpleCombat=old;}
+        }
+
+        [UnityTest]
+        public IEnumerator PlayerCanParryOnceAfterHoldingBlock()
+        {
+            _attacker.BlockDown(false);
+            yield return null;
+            var hit = _attacker.TakeHit(new AttackSnapshot{Weapon=WeaponKind.Sword,Zone=HitZone.Body},_defender);
+            Assert.AreEqual(HitOutcome.Blocked,hit.Outcome);
+            Assert.IsNull(_attacker.transform.Find("Blood impact"));
+            Assert.IsTrue(_attacker.TryCounter());
+            Assert.IsFalse(_attacker.TryCounter());
+            Assert.AreEqual(ActionState.Staggered,_defender.State);
+            yield return PlayWait.Until(()=>_attacker.CurrentIsRiposte,30);
+            Assert.IsTrue(_attacker.CurrentIsRiposte);
+        }
+
+        [UnityTest]
+        public IEnumerator DodgeCostsStaminaAndBeatsAnUnblockableCut()
+        {
+            _attacker.RequestDodge(Vector3.left);
+            yield return null;
+            Assert.That(_attacker.Stamina.Current,Is.LessThan(_attacker.Stamina.Max));
+            var hit = _attacker.TakeHit(new AttackSnapshot{Weapon=WeaponKind.Sword,Unblockable=true},_defender);
+            Assert.AreEqual(HitOutcome.Dodged,hit.Outcome);
+            Assert.IsNull(_attacker.transform.Find("Blood impact"));
+        }
+
+        [UnityTest]
         public IEnumerator UnguardedLightSwingDealsDamage()
         {
             yield return null;
@@ -60,6 +108,7 @@ namespace Wolf.Tests
             Assert.IsTrue(_got.HasValue, "the swing never reached the defender's hurtboxes");
             Assert.AreEqual(HitOutcome.Hit, _got.Value.Outcome);
             Assert.Greater(_got.Value.Damage, 0);
+            Assert.Greater(_defender.GetComponentInChildren<ParticleSystem>().particleCount,0);
             Assert.AreEqual(CombatTables.MaxHealth - _got.Value.Damage, _defender.Health);
         }
 

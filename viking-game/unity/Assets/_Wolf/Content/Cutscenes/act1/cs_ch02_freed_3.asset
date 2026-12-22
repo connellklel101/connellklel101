@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch02_freed_3
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch02_freed_3
+  Sequence: dlg_ch02_freed
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: The altar cloth goes up in a sheet of flame. The fire races up the hangings, into the old dry rafters, into the dark under the lead.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_chapel
+    Camera: zoomOut
+    Ambient: fire
+    Sfx: fire_whoosh
+    Fx: embers
+    Fade: 
+  - Caption: Wynstan watches the painted saints blister and blacken on the walls. His lips are moving. He does not seem to know they are.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

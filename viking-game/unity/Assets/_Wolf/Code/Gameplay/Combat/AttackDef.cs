@@ -32,7 +32,7 @@ namespace Wolf.Combat
         public static AttackDef DefaultHeavy(WeaponKind w) =>
             Make(w + " heavy", AttackKind.Heavy, HeavyWindup(w), 0.2f, w == WeaponKind.DaneAxe ? 0.6f : 0.5f, CombatTables.CostHeavy, TelegraphKind.Heavy, 0.7f, ReachOf(w));
 
-        /// <summary>Bosses and Dane-axe berserkers: a held 1.0-1.2 s wind-up, no block, no dodge i-frames.</summary>
+        /// <summary>Bosses and Dane-axe berserkers: a held 1.0-1.2 s wind-up, evade instead of blocking.</summary>
         public static AttackDef DefaultUnblockable(WeaponKind w) =>
             Make(w + " unblockable", AttackKind.Unblockable, w == WeaponKind.DaneAxe ? 1.2f : 1.0f, 0.25f, 0.6f, CombatTables.CostHeavy, TelegraphKind.Unblockable, 1f, ReachOf(w));
 

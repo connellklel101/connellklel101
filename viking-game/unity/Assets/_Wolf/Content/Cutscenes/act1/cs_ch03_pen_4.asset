@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch03_pen_4
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch03_pen_4
+  Sequence: dlg_ch03_pen
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "The feast. A handsome man at Father\u2019s right hand, with a neat beard and a rich green robe, who smiled at every guest and remembered every name."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: memory_flash
+    Camera: drift
+    Ambient: 
+    Sfx: heartbeat
+    Fx: 
+    Fade: white
+  - Caption: "A silver ring on his cup-hand, worked into the shape of a boar\u2019s head. It catches the torchlight."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "And later: moonlight on the postern. A hooded man\u2019s hand on the bar. A glint of silver."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: haldwick_yard_night
+    Camera: zoomIn
+    Ambient: 
+    Sfx: 
+    Fx: fog
+    Fade: black

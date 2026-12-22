@@ -106,7 +106,7 @@ radbod(mood=smile): Ha! Well. A man has to eat. #ln:pro_0042
 osric(mood=smile): He does. And a sensible man pays for his supper instead of arguing with the cook. Silver is cheaper than blood, my friend. I keep telling my brother so. #ln:pro_0043
 [stage: He sees you. His face lights up as if you were the guest he had been waiting for all night.]
 osric(mood=smile): Nephew! Come here, let me look at you. Radbod, this is the heir of Haldwick. Bow, man, he'll be your lord one day. #ln:pro_0044
-radbod(mood=smile): My lord. #ln:pro_0045
+radbod(mood=smile): Wes hāl, my lord. #ln:pro_0045
 osric(mood=smile): You've grown a hand's breadth since harvest. You'll be taller than your father. Taller than me, certainly, which is no great feat. #ln:pro_0046
 [stage: He presses something cold into your palm: a new silver penny, bright as a fish-scale.]
 osric(mood=smile): For you. Don't tell your father. He thinks silver spoils boys. I think boys who have never held silver grow into men who can't count it. #ln:pro_0047
@@ -150,7 +150,7 @@ goto dlg_pro_hall
 [music: feast]
 { codex cenwulf }
 [stage: Cenwulf has claimed a quiet corner by the doors, away from the fire, where the rushes are dry and there is room to swing. He is your father's oldest shield-man: grey-streaked beard, a face like a split log, and two wooden practice swords across his knees.]
-cenwulf(mood=smile): There he is. The terror of the honey cakes. Pick it up, lord. Show me what you remember. #ln:pro_0066
+cenwulf(mood=smile): Wes hāl, lad. There he is. The terror of the honey cakes. Pick it up, lord. Show me what you remember. #ln:pro_0066
 [stage: You take the wooden sword. You swing. He taps it aside without looking.]
 cenwulf(mood=neutral): Again. Feet apart. No, lad, you're standing like a heron. Again. #ln:pro_0067
 [sfx: shield_hit]
@@ -320,12 +320,12 @@ cutscene cs_pro_table_2
 hrolf(mood=angry, lang=norse): He doesn't need to say it. A boy grows. A boy remembers. #ln:pro_0121
 sigtrygg(mood=neutral, lang=norse): A boy forgets, if he's raised right. Look at him, Hrolf. Look. He's chewing his own hand to keep quiet. #ln:pro_0122
 [stage: The grey-bearded man lets go of the axe and crouches in front of you, close, so close you can smell the smoke and sweat on him. His eyes are pale and hard and, somehow, not unkind.]
-sigtrygg(mood=neutral, lang=english): Name, boy? #ln:pro_0123
+sigtrygg(mood=neutral, lang=english): Heill, sveinn. Name, boy? #ln:pro_0123
 think: He speaks English. Badly, like a Frisian. He killed my father. No. The other one killed my father. They're the same. They're all the same. #ln:pro_0124
 choice "The grey Dane waits for your answer. The hall burns around you." timer=15:
     -> "“Aldric. Son of Eadwulf.”" { set name_said; name +1 } #ln:pro_0125
         [stage: Your voice comes out cracked and small, but it comes out. You say it the way your father would have said it.]
-        sigtrygg(mood=smile, lang=norse): Brave. A brave fool, like his father. #ln:pro_0126
+        sigtrygg(mood=smile, lang=english): Brave. A brave fool, like his father. #ln:pro_0126
         hrolf(mood=angry, lang=norse): Brave fools grow into brave men with long memories. #ln:pro_0127
     -> "(Say nothing. Stare at him.)" { set stayed_silent; name -1 } default #ln:pro_0128
         [stage: You say nothing. You look at him. You look at him with everything you have, and you do not blink, and you do not cry.]
@@ -338,7 +338,7 @@ choice "The grey Dane waits for your answer. The hall burns around you." timer=1
         hrolf(mood=angry, lang=norse): Then pull them. #ln:pro_0133
 sigtrygg(mood=neutral, lang=norse): This one has wolf's eyes. #ln:pro_0134
 [stage: He stands and lifts you under one arm like a sack of meal. You kick. It makes no difference at all.]
-sigtrygg(mood=smile, lang=norse): Ulfr, then. That's your name now. #ln:pro_0135
+sigtrygg(mood=smile, lang=english): Ulfr, then. That's your name now. #ln:pro_0135
 hrolf(mood=angry, lang=norse): Sigtrygg— #ln:pro_0136
 sigtrygg(mood=angry, lang=norse): Touch him, Hrolf, and you'll answer to me. #ln:pro_0137
 think: “Ulfr.” I didn't know it was a word. I didn't know it was going to be my name for the next fifteen years. #ln:pro_0138
@@ -369,6 +369,11 @@ goto dlg_pro_montage_871
 
 === dlg_pro_montage_871
 cutscene cs_pro_montage_871_1
+goto dlg_pro_steading
+
+=== dlg_pro_steading
+checkpoint pro_cp_steading
+beat pro_b09_walk type=E minutes=2 systems=traversal
 goto dlg_pro_training
 
 === dlg_pro_training
@@ -390,8 +395,8 @@ choice "What do you call the sword?":
         sigtrygg(mood=smile): Ha! Listen to him. You've been sneaking into the skald's corner, haven't you? Good. A man should know what he'll be called when he's dead. #ln:pro_0152
     -> "“Sword.” (Answer in English.)" { set pro_english_answer; name +1 } #ln:pro_0153
         [stage: Sigtrygg's grin goes away. Not angry. Just gone, like a lamp turned down.]
-        sigtrygg(mood=neutral): In this yard we speak the tongue the gods understand, boy. #ln:pro_0154
-        sigtrygg(mood=sad): ...Your Saxon word is fine. Keep it. Keep it somewhere safe. But when you fight beside my men, you'll shout in Norse, or they'll take you for the enemy in the dark. #ln:pro_0155
+        sigtrygg(mood=neutral, lang=english): Aye, I know thy tongue. Sword, thou sayest. In our shield-wall we call it *sverð*. #ln:pro_0154
+        sigtrygg(mood=sad, lang=english): ...Your Saxon word is fine. Keep it. Keep it somewhere safe. But when you fight beside my men, you'll shout in Norse, or they'll take you for the enemy in the dark. #ln:pro_0155
         think: He didn't take the word from me. He told me to keep it. I don't understand him at all. #ln:pro_0156
     -> "“A stick.” (He's holding a wooden sword.)" { bond.sigtrygg +1 } #ln:pro_0157
         [stage: Sigtrygg looks at the wooden sword in his hand. He looks at you. Then he laughs so loud that the goats in the byre start bleating.]
@@ -417,6 +422,10 @@ choice "Eydis holds out her knife.":
         think: I don't. I don't talk Saxon in my sleep. ...Do I? #ln:pro_0169
 sigtrygg(mood=neutral): Enough. Shield up, Ulfr. Show me your feet. #ln:pro_0170
 sigtrygg(mood=neutral): I'll go slow. Watch my shoulders, not my sword; the shoulder moves first. Block when I strike. Strike when I've struck. Don't be a hero. #ln:pro_0171
+goto dlg_pro_spar
+
+=== dlg_pro_spar
+checkpoint pro_cp_spar
 [music: battle]
 // The First Lesson: Sigtrygg
 encounter combat enc_pro_training mode=duel enemies=sigtrygg_training lose=retry tutorial=true place=sigtrygg_steading look=training_yard:
@@ -476,6 +485,10 @@ goto dlg_pro_montage_875
 === dlg_pro_montage_875
 cutscene cs_pro_montage_875_1
 { codex ulfr_teen }
+goto dlg_pro_ford
+
+=== dlg_pro_ford
+checkpoint pro_cp_wall
 [stage: look=army_march, fx=dust, cam=shake]
 sigtrygg(mood=angry): Shoulder to my shoulder, Ulfr. Shield over Asgeir's. When they push, you lean. When I say stab, you stab. When I say nothing, you do nothing and you *stay alive*. #ln:pro_0204
 think: There are Saxons on the other side of that stream. Farmers. They look like the men who used to sing in my father's hall. #ln:pro_0205
@@ -499,11 +512,28 @@ encounter shieldwall enc_pro_wall_training mission=training tutorial=true look=a
 goto dlg_pro_farmstead
 
 === dlg_pro_farmstead
+checkpoint pro_cp_field
 [stage: place=first_raid_farmstead, look=burning_farmstead, fx=embers, cam=drift]
 [amb: fire]
 [music: tension]
 [stage: Afterwards, the farms. That is what the fyrd was for: to stand between the Danes and the farms. Now nothing does.]
 [stage: The steading by the stream is burning when you reach it. Hrolf's men are already in the byre, dragging out a squealing pig. Somebody has fired the thatch for no reason except that thatch burns.]
+encounter combat enc_pro_barley lose=retry place=first_raid_farmstead:
+    win:
+        [stage: The barley lies flat where the men stood. A horn sounds up by the fenced yard.]
+beat pro_b10_gate type=E minutes=0.5 systems=traversal
+goto dlg_pro_yard
+
+=== dlg_pro_yard
+checkpoint pro_cp_yard
+encounter combat enc_pro_longhouse lose=retry place=first_raid_farmstead:
+    win:
+        [stage: The last of the shouting dies away. Beyond the byre, a fork scrapes on stone.]
+beat pro_b10_byre type=E minutes=0.5 systems=traversal
+goto dlg_pro_woodpile
+
+=== dlg_pro_woodpile
+checkpoint pro_cp_woodpile
 [stage: You go round the back of the longhouse, because there might be silver buried by the back door, because Asgeir says Saxons always bury silver by the back door.]
 [stage: There is no silver. There is a boy.]
 { codex saxon_boy }
@@ -532,9 +562,15 @@ choice "The boy's pitchfork is shaking. Hrolf is watching.":
         hrolf(mood=smile, lang=norse): Maybe the Saxon pup has teeth after all. #ln:pro_0222
         [stage: Hrolf sounds almost surprised. He nods to you, once, the way one warrior nods to another, and rides on. His men slap your back as they pass.]
         think: It was easy. I keep waiting for it to have been hard. It was easy. #ln:pro_0223
+goto dlg_pro_landing
+
+=== dlg_pro_landing
+checkpoint pro_cp_landing
+beat pro_b10_ship type=E minutes=1 systems=traversal
 goto dlg_pro_ships
 
 === dlg_pro_ships
+checkpoint pro_cp_ships
 [stage: look=longship_sea_night, fx=fog, cam=drift]
 [amb: sea]
 [music: sorrow]

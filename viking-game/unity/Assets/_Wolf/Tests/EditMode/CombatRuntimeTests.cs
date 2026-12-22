@@ -19,6 +19,28 @@ namespace Wolf.Tests
         }
 
         [Test]
+        public void ImpactAccentFadesAfterHeavyContactAndResets()
+        {
+            var stop=new HitStopService();
+            stop.Request(.35f);
+            stop.Tick(Frame);
+            Assert.Zero(stop.Impact);
+            stop.Request(1);
+            stop.Tick(Frame);
+            Assert.AreEqual(1f,stop.Impact);
+            stop.Tick(.05f);
+            Assert.AreEqual(1f,stop.Impact);
+            stop.Tick(.06f);
+            Assert.That(stop.Impact,Is.InRange(.01f,.99f));
+            stop.Tick(.16f);
+            Assert.Zero(stop.Impact);
+            stop.Request(.8f);
+            stop.Tick(Frame);
+            stop.Cancel();
+            Assert.Zero(stop.Impact);
+        }
+
+        [Test]
         public void HeavyImpactStopsTheWorldFor50To80Ms()
         {
             var s = new HitStopService();

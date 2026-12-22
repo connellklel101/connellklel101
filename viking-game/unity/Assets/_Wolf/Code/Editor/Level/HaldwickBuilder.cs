@@ -60,6 +60,10 @@ namespace Wolf.EditorTools
             var cam = SandboxKit.MainCamera(start + facing * new Vector3(0f, 1.6f, -3.6f), facing * Quaternion.Euler(12f, 0f, 0f));
             var player = kit.Player(start, facing, cam.transform, child);
             Childlike(player);
+            UnityEngine.Object.DestroyImmediate(player.transform.Find("Visual").gameObject);
+            var aldric=F.Person("Visual",player.transform,Vector3.zero,0,child.Height,F.Haldwick);
+            UnityEngine.Object.DestroyImmediate(aldric.GetComponentInChildren<Collider>());
+            player.GetComponent<Combatant>().HasShield=false;
             var camRig = SandboxKit.CameraRig(player);
             var target = camRig.GetComponentInChildren<CameraTarget>();
             if (target != null) target.ShoulderHeight = child.Height * 0.85f;
@@ -73,12 +77,26 @@ namespace Wolf.EditorTools
             mission.Player = player.transform;
             mission.Motor = player.GetComponent<LocomotionMotor>();
             mission.CameraTarget = target;
+            mission.LeaveTo = Wolf.Session.SessionFlow.TrainingLevel;
             mission.LeaveOn = new[] { "dlg_pro_montage_871" };
             mission.Objectives = Objectives(mission.transform, talks).ToArray();
             mission.Spawns = Spawns(mission.transform).ToArray();
             YardStealth(mission, watchmen);
             Raid(world, mission, watch.gameObject);
+            HouseFinish.Postern(world);
+            Fall(world, people, cam, mission);
 
+            Hud(kit, panel, mission, interaction);
+
+            SandboxBuilder.EnsureFolder(ScenePath.Substring(0, ScenePath.LastIndexOf('/')));
+            LevelDetail.Finish("Haldwick");
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AddToBuild(ScenePath);
+            Debug.Log("[Level] built " + ScenePath + " with " + mission.Objectives.Length + " objective(s) and " + mission.Spawns.Length + " spawn(s)");
+        }
+
+        internal static void Hud(SandboxKit kit, PanelSettings panel, MissionDirector mission, InteractionSystem interaction)
+        {
             var hudGo = new GameObject("Hud", typeof(UIDocument), typeof(HudScreen));
             var doc = hudGo.GetComponent<UIDocument>();
             doc.panelSettings = panel;
@@ -89,11 +107,6 @@ namespace Wolf.EditorTools
             hud.Director = mission;
             hud.Interaction = interaction;
             hud.Actions = kit.Controls;
-
-            SandboxBuilder.EnsureFolder(ScenePath.Substring(0, ScenePath.LastIndexOf('/')));
-            EditorSceneManager.SaveScene(scene, ScenePath);
-            AddToBuild(ScenePath);
-            Debug.Log("[Level] built " + ScenePath + " with " + mission.Objectives.Length + " objective(s) and " + mission.Spawns.Length + " spawn(s)");
         }
 
         public static void BuildBatch()
@@ -156,7 +169,7 @@ namespace Wolf.EditorTools
             RenderSettings.fogColor = new Color(0.07f, 0.08f, 0.11f);
         }
 
-        static GameObject Fire(string name, Transform parent, Vector3 at, float intensity, float range)
+        internal static GameObject Fire(string name, Transform parent, Vector3 at, float intensity, float range)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
@@ -186,7 +199,7 @@ namespace Wolf.EditorTools
         static void Hall(Transform world, SandboxKit kit, Material stone, Material timber, Material floor)
         {
             var hall = SandboxKit.Group("Hall", world);
-            SandboxKit.Block(PrimitiveType.Cube, "Floor", hall, new Vector3(0f, -0.02f, 0f), new Vector3(15f, 0.04f, 40f), floor, false);
+            SandboxKit.Block(PrimitiveType.Cube, "Floor", hall, new Vector3(0f, 0f, 0f), new Vector3(15f, 0.04f, 40f), floor, false);
             // Walls: the great door in the south, the gap behind the dais's east end into the tapestry passage.
             Wall("Wall_W", hall, -7.5f, -20f, -7.5f, 20f, timber);
             Wall("Wall_E", hall, 7.5f, -20f, 7.5f, 21.75f, timber);
@@ -231,12 +244,12 @@ namespace Wolf.EditorTools
             // Behind the tapestry: the passage (the solar stair, barred, at its east end), then the kitchen passage
             // down the west side to the bakehouse and the yard.
             var back = SandboxKit.Group("BackPassages", world);
-            SandboxKit.Block(PrimitiveType.Cube, "Passage_Floor", back, new Vector3(-1.6f, -0.02f, 20.9f), new Vector3(18.4f, 0.04f, 1.7f), floor, false);
+            SandboxKit.Block(PrimitiveType.Cube, "Passage_Floor", back, new Vector3(-1.6f, 0f, 20.9f), new Vector3(18.4f, 0.04f, 1.7f), floor, false);
             Wall("Passage_N", back, -10.75f, 21.75f, 7.5f, 21.75f, timber);
             SandboxKit.Block(PrimitiveType.Cube, "SolarStair_Door", back, new Vector3(7.05f, 1.1f, 20.95f), new Vector3(0.3f, 2.2f, 1.3f), F.Wood);
             Wall("Kitchen_W", back, -10.75f, -20f, -10.75f, -17.2f, timber);
             Wall("Kitchen_W2", back, -10.75f, -15f, -10.75f, 21.75f, timber);
-            SandboxKit.Block(PrimitiveType.Cube, "Kitchen_Floor", back, new Vector3(-9.2f, -0.02f, 0.9f), new Vector3(2.8f, 0.04f, 41.8f), floor, false);
+            SandboxKit.Block(PrimitiveType.Cube, "Kitchen_Floor", back, new Vector3(-9.2f, 0f, 0.9f), new Vector3(2.8f, 0.04f, 41.8f), floor, false);
             var bake = SandboxKit.Group("Bakehouse", world);
             Wall("Bake_N", bake, -20.5f, -12f, -10.75f, -12f, stone);
             Wall("Bake_W", bake, -20.5f, -20f, -20.5f, -12f, stone);
@@ -244,7 +257,8 @@ namespace Wolf.EditorTools
             Wall("Bake_S_E", bake, -14.6f, -20f, -10.75f, -20f, stone);
             SandboxKit.Block(PrimitiveType.Cube, "Oven", bake, new Vector3(-18.5f, 0.8f, -14f), new Vector3(2.4f, 1.6f, 2.4f), stone);
             Fire("Oven_Glow", bake, new Vector3(-18.5f, 1.2f, -15.6f), 1.2f, 6f);
-            SandboxKit.Block(PrimitiveType.Cube, "Flour_Sacks", bake, new Vector3(-12.2f, 0.4f, -13.5f), new Vector3(1.2f, 0.8f, 1.2f), F.Collar);
+            var sacks=SandboxKit.Block(PrimitiveType.Cube, "Flour_Sacks", bake, new Vector3(-12.2f, 0.4f, -13.5f), new Vector3(1.2f, 0.8f, 1.2f), F.Collar);
+            HarvestImport.Fit(sacks,"FlourBundles","Field/poly_wool_herringbone_BAA375_15");
         }
 
         /// <summary>A table: a top at child-chest height on two trestle legs. <paramref name="along"/>: long on z.</summary>
@@ -258,37 +272,76 @@ namespace Wolf.EditorTools
             SandboxKit.Block(PrimitiveType.Cube, name + "_Leg", parent, at + new Vector3(0f, 0.36f, 0f) - legOff, legSize, m);
         }
 
+        internal static void FitHwita(GameObject dog)
+        {
+            // The original body capsule still handles contact in front of the dais.
+            foreach(var previous in dog.GetComponentsInChildren<MeshRenderer>())
+                if(previous.gameObject!=dog) previous.enabled=false;
+            var source=AssetDatabase.LoadAssetAtPath<GameObject>(FieldArt.Folder+"HwitaRest.fbx");
+            var mesh=source.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh;
+            if(mesh.subMeshCount!=1 || mesh.blendShapeCount!=4)
+                throw new InvalidOperationException("Hwita mesh or pose mismatch");
+            var coat=FieldArt.Surface("Hwita",Color.white,.22f,false,false);
+            coat.SetFloat("_Cull",0);
+            coat.SetFloat("_BumpScale",.37f);
+            EditorUtility.SetDirty(coat);
+            var rest=SandboxKit.Group("Rest",dog.transform);
+            rest.localRotation=Quaternion.Euler(90,180,0);
+            var skin=rest.gameObject.AddComponent<SkinnedMeshRenderer>();
+            skin.sharedMesh=mesh;
+            skin.sharedMaterial=coat;
+            var bounds=mesh.bounds;
+            bounds.Expand(.17f);
+            skin.localBounds=bounds;
+
+            const string path=FieldArt.Folder+"HwitaRest.anim";
+            var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+            if(!clip)
+            {
+                clip=new AnimationClip { legacy=true,wrapMode=WrapMode.Loop };
+                AssetDatabase.CreateAsset(clip,path);
+            }
+            void Pose(string name,params Keyframe[] keys)
+            {
+                if(mesh.GetBlendShapeIndex(name)<0) throw new InvalidOperationException(name);
+                clip.SetCurve("",typeof(SkinnedMeshRenderer),"blendShape."+name,new AnimationCurve(keys));
+            }
+            Pose("Inhale",new(0,0),new(1.1f,88),new(3,0),new(4.2f,100),new(6.4f,0),
+                new(7.6f,75),new(9.3f,0),new(10.6f,90),new(12.7f,0),new(14,97),new(16,0));
+            Pose("Listen",new(0,0),new(3.6f,0),new(4.24f,100),new(6.4f,86),new(7.7f,0),new(16,0));
+            Pose("Twitch",new(0,0),new(3.45f,0),new(3.57f,100),new(3.85f,0),new(11,0),new(11.12f,74),new(11.36f,0),new(16,0));
+            Pose("Blink",new(0,0),new(2,0),new(2.08f,100),new(2.24f,0),new(7.2f,0),new(7.3f,100),new(7.46f,0),
+                new(13.1f,0),new(13.18f,100),new(13.4f,0),new(16,0));
+            EditorUtility.SetDirty(clip);
+            var idle=rest.gameObject.AddComponent<Animation>();
+            idle.AddClip(clip,clip.name);
+            idle.clip=clip;
+            idle.playAutomatically=true;
+        }
+
         /// <summary>The people of the feast. Returns the four the player can walk up to, by name.</summary>
         static Dictionary<string, Interactable> HallPeople(Transform people)
         {
             var talks = new Dictionary<string, Interactable>();
-            var eadwulf = F.Person("Eadwulf", people, new Vector3(0f, 0.25f, 18.3f), 180f, 1.85f, F.Haldwick);
-            F.Prop(eadwulf, PrimitiveType.Cylinder, "Torc", new Vector3(0f, 1.42f, 0f), new Vector3(0.36f, 0.02f, 0.36f), F.Gold);
-            F.Prop(eadwulf, PrimitiveType.Cube, "Cloak", new Vector3(0f, 1.0f, -0.24f), new Vector3(0.7f, 1.1f, 0.08f), F.Haldwick);
+            F.Person("Eadwulf", people, new Vector3(0f, 0.25f, 18.3f), 180f, 1.85f, F.Haldwick);
 
-            var godric = F.Person("Godric_Scop", people, new Vector3(2.4f, 0f, -6.5f), 20f, 1.75f, F.Scop);
-            F.Prop(godric, PrimitiveType.Cube, "Harp", new Vector3(0.3f, 1.0f, 0.3f), new Vector3(0.08f, 0.6f, 0.35f), F.Wood);
+            F.Person("Godric_Scop", people, new Vector3(2.4f, 0f, -6.5f), 20f, 1.75f, F.Scop);
+
 
             var cenwulf = F.Person("Cenwulf", people, new Vector3(-5.6f, 0f, -17.6f), 60f, 1.85f, F.Haldwick);
-            F.Prop(cenwulf, PrimitiveType.Cube, "PracticeSword_1", new Vector3(0.45f, 0.95f, 0.35f), new Vector3(0.05f, 0.05f, 0.75f), F.Wood, new Vector3(-30f, 0f, 0f));
-            F.Prop(cenwulf, PrimitiveType.Cube, "PracticeSword_2", new Vector3(-0.6f, 0.3f, 0.2f), new Vector3(0.05f, 0.05f, 0.75f), F.Wood, new Vector3(0f, 70f, 0f));
-            F.Prop(cenwulf, PrimitiveType.Cube, "Belt", new Vector3(0f, 0.95f, 0.18f), new Vector3(0.5f, 0.07f, 0.4f), F.Gold);
             talks["cenwulf"] = Talk(cenwulf, 1.85f, "Talk to Cenwulf", "dlg_pro_scar", "");
 
             var leofrun = F.Person("Leofrun", people, new Vector3(-2.6f, 0.25f, 16.1f), 160f, 1.0f, F.Leofrun);
-            F.Hound("Hwita", people, new Vector3(-1.9f, 0f, 15.3f), 230f, true); // on the floor before the dais
+            FitHwita(F.Hound("Hwita", people, new Vector3(-1.9f, 0f, 15.3f), 230f, true)); // on the floor before the dais
             talks["leofrun"] = Talk(leofrun, 1.0f, "Crawl under the table to Leofrun", "dlg_pro_hall_leofrun", "pro_saw_leofrun");
 
             var osric = F.Person("Osric", people, new Vector3(2.6f, 0f, -0.4f), 250f, 1.8f, F.OsricGreen);
-            F.Prop(osric, PrimitiveType.Sphere, "Ring", new Vector3(0.38f, 0.95f, 0.15f), Vector3.one * 0.05f, F.Gold);
             F.Person("Radbod", people, new Vector3(2.9f, 0f, 0.9f), 230f, 1.7f, F.Merchant);
             talks["osric"] = Talk(osric, 1.8f, "Watch Uncle Osric", "dlg_pro_hall_osric", "pro_saw_osric");
 
             var bishop = F.Person("Bishop_Wigmund", people, new Vector3(5.6f, 0.25f, 18.2f), 180f, 1.7f, F.Church);
-            F.Prop(bishop, PrimitiveType.Cylinder, "Collar", new Vector3(0f, 1.38f, 0f), new Vector3(0.3f, 0.03f, 0.3f), F.Collar);
-            F.Prop(bishop, PrimitiveType.Cube, "Trout_Platter", new Vector3(0f, 0.52f, 0.95f), new Vector3(0.7f, 0.05f, 0.35f), F.Steel);
-            F.Prop(bishop, PrimitiveType.Cube, "Honey_Cakes", new Vector3(-0.5f, 0.58f, 0.95f), new Vector3(0.22f, 0.14f, 0.22f), F.Gold);
             talks["bishop"] = Talk(bishop, 1.7f, "Steal a honey cake from the bishop's end", "dlg_pro_hall_bishop", "pro_saw_bishop");
+            HouseFinish.HallFeast(people);
             return talks;
         }
 
@@ -389,9 +442,8 @@ namespace Wolf.EditorTools
 
             var tracks = Objective(root, "pro_b05_tracks", BeatGoal.FindAll, "Follow Hwita's trail.");
             var flour = Clue("Clue_Flour", clues, new Vector3(-15.4f, 0f, -21.3f), "Look at the spilled flour", "Paw-prints in the flour, going west.");
-            SandboxKit.Block(PrimitiveType.Cube, "Flour", flour.transform, new Vector3(0f, 0.01f, 0f), new Vector3(1.2f, 0.02f, 0.8f), F.Collar, false);
             var bone = Clue("Clue_Bone", clues, new Vector3(-27f, 0f, -45.4f), "Look at the bone", "A gnawed bone, still wet.");
-            SandboxKit.Block(PrimitiveType.Capsule, "Bone", bone.transform, new Vector3(0f, 0.05f, 0f), Quaternion.Euler(0f, 0f, 90f), new Vector3(0.08f, 0.18f, 0.08f), F.Collar, false);
+            HouseFinish.Trail(flour.transform,bone.transform);
             var bark = Clue("Clue_Well", clues, new Vector3(0f, 0f, -39.8f), "Listen at the well", "Barking, far off, by the postern.");
             tracks.Targets = new[] { flour, bone, bark };
             list.Add(tracks);
@@ -432,7 +484,7 @@ namespace Wolf.EditorTools
             {
                 Spawn(g, "dlg_pro_hall", new Vector3(1.5f, 0f, 13.5f), 180f, false),
                 Spawn(g, "dlg_pro_tapestry", new Vector3(6.6f, 0.25f, 19.3f), 0f, false),
-                Spawn(g, "dlg_pro_night", new Vector3(11.2f, 0f, -25f), 270f, true),   // at the bower door
+                Spawn(g, "dlg_pro_night", new Vector3(15.5f, 0f, -25f), 270f, true),   // inside the bower
                 Spawn(g, "dlg_pro_postern", new Vector3(-33f, 0f, -50f), 270f, false),
                 Spawn(g, "dlg_pro_attack", new Vector3(-33f, 0f, -50f), 90f, true),    // the raid comes through the postern
                 Spawn(g, "dlg_pro_table", new Vector3(0.5f, 0.25f, 16.2f), 180f, true), // under the high table
@@ -449,7 +501,7 @@ namespace Wolf.EditorTools
             return s;
         }
 
-        static void AddToBuild(string path)
+        internal static void AddToBuild(string path)
         {
             var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
             if (scenes.Exists(s => s.path == path)) return;

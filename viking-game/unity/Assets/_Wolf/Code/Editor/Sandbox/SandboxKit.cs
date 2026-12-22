@@ -151,12 +151,16 @@ namespace Wolf.EditorTools
             move.Input = input;
             move.CameraView = view;
 
-            var visual = Group("Visual", root.transform);
-            Block(PrimitiveType.Capsule, "Body", visual, new Vector3(0f, 0.9f, 0f), new Vector3(0.7f, 0.9f, 0.7f), Body, false);
-            Block(PrimitiveType.Sphere, "Head", visual, new Vector3(0f, 1.62f, 0f), new Vector3(0.3f, 0.3f, 0.3f), Skin, false);
-            Block(PrimitiveType.Cube, "Nose", visual, new Vector3(0f, 1.62f, 0.17f), new Vector3(0.08f, 0.08f, 0.14f), Accent, false);
-            Block(PrimitiveType.Cube, "Belt", visual, new Vector3(0f, 0.95f, 0.3f), new Vector3(0.3f, 0.08f, 0.12f), Accent, false);
-            visual.localScale = Vector3.one * (Locomotion.Height / 1.8f); // the figure above is drawn for 1.8 m
+            if (def == null) AddUlfr(root.transform);
+            else
+            {
+                var visual = Group("Visual", root.transform);
+                Block(PrimitiveType.Capsule, "Body", visual, new Vector3(0f, 0.9f, 0f), new Vector3(0.7f, 0.9f, 0.7f), Body, false);
+                Block(PrimitiveType.Sphere, "Head", visual, new Vector3(0f, 1.62f, 0f), new Vector3(0.3f, 0.3f, 0.3f), Skin, false);
+                Block(PrimitiveType.Cube, "Nose", visual, new Vector3(0f, 1.62f, 0.17f), new Vector3(0.08f, 0.08f, 0.14f), Accent, false);
+                Block(PrimitiveType.Cube, "Belt", visual, new Vector3(0f, 0.95f, 0.3f), new Vector3(0.3f, 0.08f, 0.12f), Accent, false);
+                visual.localScale = Vector3.one * (Locomotion.Height / 1.8f); // the figure above is drawn for 1.8 m
+            }
 
             var impulse = root.AddComponent<CinemachineImpulseSource>();
             impulse.ImpulseDefinition.ImpulseChannel = 1;
@@ -210,6 +214,17 @@ namespace Wolf.EditorTools
             combat.LockOn = lockOn;
             combat.View = view;
             return root;
+        }
+
+        public static void AddUlfr(Transform player)
+        {
+            const string art = "Assets/_Wolf/Art/Ulfr/";
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(art + "Ulfr.fbx");
+            var visual = (GameObject)PrefabUtility.InstantiatePrefab(model, player);
+            visual.name = "Visual";
+            visual.GetComponentInChildren<SkinnedMeshRenderer>().sharedMaterial =
+                AssetDatabase.LoadAssetAtPath<Material>(art + "Ulfr.mat");
+            visual.AddComponent<UlfrPose>();
         }
 
         /// <summary>

@@ -44,3 +44,7 @@
 .dlg-size-3 .dlg-speaker { font-size: 34px; }
 .dlg-size-3 .dlg-text { font-size: 42px; }
 .dlg-size-3 .dlg-caption-text { font-size: 44px; }
+
+.dlg-date { position: absolute; top: 12%; align-self: center; align-items: center; padding: 10px 32px 13px; background-color: rgba(14,18,21,.84); border-bottom-width: 2px; border-bottom-color: var(--ember); }
+#date-place { color: var(--ember); font-size: 20px; }
+#date-day { color: var(--parchment); font-size: 30px; -unity-font-style: bold; }

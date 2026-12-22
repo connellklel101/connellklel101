@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch06_baptism_refuse
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch06_baptism_refuse
+  Sequence: dlg_ch06_baptism
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: On the bank a woman gasps. You step out of the current.
+    Speaker: 
+    MinimumSeconds: 6.0000005
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: The heathen heart is hard. Bring the boys down from the house.
+    Speaker: aethelhard
+    MinimumSeconds: 8
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Do we get to go home after?
+    Speaker: tosti
+    MinimumSeconds: 6.0000005
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Tosti, receive the water of life.
+    Speaker: aethelhard
+    MinimumSeconds: 7.0000005
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: I can stand by myself. Take your hands off me.
+    Speaker: bersi
+    MinimumSeconds: 6.0000005
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: Bersi comes up coughing. Across the water his eyes find yours.
+    Speaker: 
+    MinimumSeconds: 7.0000005
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: There is room for a hundred men on the steps. You stand alone.
+    Speaker: 
+    MinimumSeconds: 8
+    Backdrop: 
+    Camera: static
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

@@ -16,6 +16,7 @@ namespace Wolf.Combat
         [Tooltip("Turns at the shoulder; the blade points along its forward.")] public Transform Pivot;
         public Renderer Blade;
         public Transform Shield;
+        public Vector3 ShieldOffset { get; set; }
         [Tooltip("A flat ring at the feet, shown through an unblockable wind-up.")] public Transform Ring;
 
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor"), EmissionColor = Shader.PropertyToID("_EmissionColor");
@@ -23,13 +24,17 @@ namespace Wolf.Combat
 
         // Pivot poses (pitch, yaw, roll) at the right shoulder; the blade points along +z.
         static readonly Quaternion Rest = Quaternion.Euler(35f, 15f, 0f),
-            LightBack = Quaternion.Euler(10f, 120f, 0f), LightThrough = Quaternion.Euler(15f, -75f, 0f),
-            HighBack = Quaternion.Euler(-125f, 10f, 0f), HighThrough = Quaternion.Euler(65f, -5f, 0f),
+            LightBack = Quaternion.Euler(-18f, 104f, -28f), LightThrough = Quaternion.Euler(32f, -67f, 32f),
+            HighBack = Quaternion.Euler(-109f, 14f, -12f), HighThrough = Quaternion.Euler(55f, -12f, 10f),
             Reeling = Quaternion.Euler(-20f, 60f, 30f), Down = Quaternion.Euler(80f, 0f, 0f);
 
-        static readonly Vector3 ShieldRest = new Vector3(-0.38f, 1.05f, 0.18f), ShieldUp = new Vector3(-0.12f, 1.35f, 0.45f),
+        static readonly Vector3 ShieldRest = new Vector3(-0.415f, 1.05f, 0.18f), ShieldUp = new Vector3(-0.12f, 1.35f, 0.45f),
             ShieldThrust = new Vector3(-0.08f, 1.3f, 0.8f), ShieldDropped = new Vector3(-0.4f, 0.75f, 0.25f);
 
+        Vector3 _shoulder;
+        // The exploration pose moves Pivot to the belt after the combat update.
+        Quaternion _drawnRotation = Rest;
+        float _guard, _thrust, _hook;
         MaterialPropertyBlock _block;
         int _tell = -1; // 0 none, 1 glint, 2 glow
 
@@ -38,6 +43,7 @@ namespace Wolf.Combat
             if (Owner == null) Owner = GetComponentInParent<Combatant>();
             _block = new MaterialPropertyBlock();
             if (Pivot == null) BuildWeapon();
+            _shoulder = Pivot.localPosition;
             if (Shield == null && Owner != null && Owner.HasShield) Shield = Part(PrimitiveType.Cylinder, "Shield", transform, ShieldRest, new Vector3(0.65f, 0.03f, 0.65f), new Color(0.45f, 0.3f, 0.18f)).transform;
             if (Ring == null) Ring = Part(PrimitiveType.Cylinder, "TellRing", transform, new Vector3(0f, 0.02f, 0f), new Vector3(1.8f, 0.005f, 1.8f), Glow).transform;
             Ring.gameObject.SetActive(false);
@@ -89,7 +95,11 @@ namespace Wolf.Combat
             {
                 case ActionState.Windup:
                 case ActionState.Riposte: want = Quaternion.Slerp(Rest, high ? HighBack : LightBack, t); break;
-                case ActionState.Active: want = Quaternion.Slerp(high ? HighBack : LightBack, high ? HighThrough : LightThrough, t); break;
+                case ActionState.Active:
+                    // Accelerate through contact, then let the point run out past the lead foot.
+                    want = high ? Quaternion.Euler(Mathf.Lerp(-109,55,t),Mathf.Lerp(14,-12,t),Mathf.Lerp(-12,10,t))
+                                : Quaternion.Euler(Mathf.Lerp(-18,32,t),Mathf.Lerp(104,-67,t),Mathf.Lerp(-28,32,t));
+                    break;
                 case ActionState.Recovery: want = Quaternion.Slerp(high ? HighThrough : LightThrough, Rest, t); break;
                 case ActionState.Staggered:
                 case ActionState.KnockedDown: want = Reeling; break;
@@ -97,16 +107,43 @@ namespace Wolf.Combat
                 default: want = Rest; break;
             }
             bool swinging = m.Attacking && attack != null && !attack.Shove;
-            Pivot.localRotation = swinging ? want : Quaternion.Slerp(Pivot.localRotation, want, 1f - Mathf.Exp(-20f * Time.deltaTime));
+            if (attack != null && attack.Shove) want = Rest;
+            _drawnRotation = swinging ? want : Quaternion.Slerp(_drawnRotation, want, 1f - Mathf.Exp(-20f * Time.deltaTime));
+            Pivot.localRotation = _drawnRotation;
+
+            // Carry the hilt forward as the cut crosses the chest. Move the hit sockets with it.
+            Vector3 edge=Pivot.localRotation*Vector3.forward;
+            float across = Mathf.SmoothStep(0,1,-1.35f*edge.x);
+            float back = Mathf.SmoothStep(0,1,edge.y*1.7f);
+            float draw = 0, reach = 0;
+            if (swinging)
+            {
+                draw = m.State==ActionState.Active ? 1-t : m.State==ActionState.Recovery ? 0 : t;
+                reach = m.State==ActionState.Active ? Mathf.Sin(Mathf.PI*t) : 0;
+                if (high)
+                {
+                    float follow = m.State==ActionState.Active ? t : m.State==ActionState.Recovery ? 1-t : 0;
+                    reach += .76f*follow;
+                }
+            }
+            Pivot.localPosition = _shoulder + new Vector3(.045f+.18f*back+.06f*draw,
+                draw*(high?.245f:.057f)-.045f*reach, .34f*across+.166f*reach);
 
             if (Shield != null)
             {
                 Shield.gameObject.SetActive(Owner.ShieldUp && !Owner.IsDead);
-                Vector3 at = Owner.ShieldHooked ? ShieldDropped
-                    : attack != null && attack.Kind == AttackKind.Bash && m.State == ActionState.Active ? ShieldThrust
-                    : Owner.Guarding ? ShieldUp : ShieldRest;
-                Shield.localPosition = Vector3.Lerp(Shield.localPosition, at, 1f - Mathf.Exp(-25f * Time.deltaTime));
-                Shield.localRotation = Quaternion.Euler(90f, Owner.Guarding ? 0f : -70f, 0f); // the disc faces forward when raised
+                bool bash = attack != null && attack.Kind == AttackKind.Bash;
+                float blend = 1f - Mathf.Exp(-25f * Time.deltaTime);
+                _guard = Mathf.Lerp(_guard, !Owner.ShieldHooked && (Owner.Guarding || bash) ? 1 : 0, blend);
+                // Sweep round the ribs instead of flipping the shield edge through the chest.
+                Vector3 at = Vector3.Lerp(ShieldRest, ShieldUp, _guard);
+                at.z += .11f * Mathf.Sin(Mathf.PI * _guard);
+                _thrust=Mathf.Lerp(_thrust,bash && m.State==ActionState.Active ? 1 : 0,blend);
+                _hook=Mathf.Lerp(_hook,Owner.ShieldHooked ? 1 : 0,blend);
+                at=Vector3.Lerp(at,ShieldThrust,_thrust);
+                at.y=Mathf.Lerp(at.y,ShieldDropped.y,_hook);
+                Shield.localPosition = at + ShieldOffset;
+                Shield.localRotation = Quaternion.Euler(90f, Mathf.Lerp(-70f, 0f, _guard), 0f); // the disc faces forward when raised
             }
 
             bool winding = m.State == ActionState.Windup || (m.State == ActionState.Active && high);
@@ -119,7 +156,7 @@ namespace Wolf.Combat
             _tell = tell;
             if (Ring != null) Ring.gameObject.SetActive(tell == 2);
             if (Blade == null) return;
-            Color c = tell == 2 ? Glow : tell == 1 ? Glint : Steel;
+            Color c = tell == 2 ? Glow : tell == 1 ? Glint : Owner.Practice ? new Color(.68f, .43f, .19f) : Steel;
             _block.SetColor(BaseColor, c);
             _block.SetColor(EmissionColor, tell == 0 ? Color.black : c * (tell == 2 ? 2f : 1.2f));
             Blade.SetPropertyBlock(_block);

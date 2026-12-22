@@ -1,9 +1,9 @@
 /* The settings screen's layout; its widgets come from Controls.uss. */
 .set-root {
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
-    background-color: rgba(8, 9, 10, 0.88); align-items: center; justify-content: center;
+    background-color: rgba(6, 12, 16, .62); align-items: center; justify-content: center;
 }
-.set-frame { width: 1360px; height: 960px; max-width: 96%; max-height: 96%; padding: 30px 40px 24px 40px; background-color: var(--iron); }
+.set-frame { width: 1360px; height: 960px; max-width: 96%; max-height: 96%; padding: 30px 40px 24px 40px; background-color: rgba(15, 23, 27, .92); }
 .set-frame > * { flex-shrink: 0; } /* only the body scrolls; the bar, hint and footer keep their height */
 .set-tabbar { flex-direction: row; align-items: center; margin-bottom: 10px; border-bottom-width: 1px; border-color: var(--ember-dim); }
 .set-tabs { flex-direction: row; flex-grow: 1; justify-content: center; }

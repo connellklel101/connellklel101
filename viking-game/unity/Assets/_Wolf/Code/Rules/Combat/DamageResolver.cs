@@ -30,6 +30,7 @@ namespace Wolf.Combat
         public HelmetKind Helmet;
         public float Stamina;
         public bool Winded;
+        public bool PlayerStep;
         public bool Dodging;      // inside the dodge's invulnerable time
         public bool ShieldHooked; // a hook pulled the shield down and it is still down
         public bool BrokenShieldArm;
@@ -65,7 +66,7 @@ namespace Wolf.Combat
             var dw = CombatTables.Weapon(d.Weapon);
             bool inArc = Math.Abs(NormalizeAngle(a.AngleFromFront)) <= CombatTables.BlockArcDegrees / 2f;
 
-            if (d.Dodging && !a.Heavy && !a.Unblockable)
+            if (d.Dodging && (d.PlayerStep || (!a.Heavy && !a.Unblockable)))
             {
                 r.Outcome = HitOutcome.Dodged;
                 return r;

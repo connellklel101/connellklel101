@@ -27,7 +27,7 @@ namespace Wolf.EditorTools
             return new[] { well, stables, shed, radbod };
         }
 
-        static Watchman Watchman(string name, Transform parent, Vector3 at, float yaw, bool lantern, params Transform[] patrol)
+        internal static Watchman Watchman(string name, Transform parent, Vector3 at, float yaw, bool lantern, params Transform[] patrol)
         {
             var go = F.Person(name, parent, at, yaw, 1.8f, name.StartsWith("Radbod") ? F.OsricGreen : F.Watch);
             if (lantern)
@@ -35,14 +35,14 @@ namespace Wolf.EditorTools
                 F.Lantern(go, 1.8f);
                 var lamp = go.transform.Find("Lantern");
                 if (lamp != null) Lit(lamp.gameObject, 0.8f, 4.5f, false);
-                F.Prop(go, PrimitiveType.Cylinder, "Spear", new Vector3(-0.42f, 1.1f, 0.1f), new Vector3(0.05f, 1.1f, 0.05f), F.Wood);
+                HouseFinish.Patrol(go.transform);
             }
             var w = go.AddComponent<Watchman>();
             w.Patrol = patrol;
             return w;
         }
 
-        static Transform Point(Transform parent, string name, Vector3 at, float yaw)
+        internal static Transform Point(Transform parent, string name, Vector3 at, float yaw)
         {
             var t = SandboxKit.Group(name, parent);
             t.SetPositionAndRotation(at, Quaternion.Euler(0f, yaw, 0f));
@@ -158,13 +158,13 @@ namespace Wolf.EditorTools
             for (int i = 0; i < run.Raiders.Length; i++)
             {
                 var go = F.Person("Raider_" + (i + 1), raiders, new Vector3(-50f, 0f, -50f), 90f, 1.9f, F.Raider);
-                F.Prop(go, PrimitiveType.Cube, "Axe", new Vector3(0.45f, 1.1f, 0.25f), new Vector3(0.06f, 0.9f, 0.06f), F.Wood, new Vector3(20f, 0f, 0f));
                 // A round shield on the left arm, angled out, in black and blood red.
                 PropModels.Shield("Shield", go.transform, new Vector3(-0.5f, 1.05f, 0.22f), Quaternion.Euler(0f, -25f, 0f), F.Raider, PropModels.Blood);
                 foreach (var c in go.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c); // shapes, not walls: they never hold the boy up
                 run.Raiders[i] = go.AddComponent<Raider>();
                 go.SetActive(false);
             }
+            HouseFinish.RaidGear(run);
             run.HideDuring = new[] { watch };
             o.Play = run;
         }
@@ -178,7 +178,6 @@ namespace Wolf.EditorTools
             // The flames grow from the ground: they scale about a pivot at their foot.
             var body = SandboxKit.Group("FlamesPivot", go.transform);
             body.localPosition = new Vector3(0f, -1.5f, 0f);
-            SandboxKit.Block(PrimitiveType.Cube, "Flames", body, new Vector3(0f, 0.9f, 0f), new Vector3(2.2f, 1.8f, 2.2f), F.Flame, false);
             var glow = Fire("Glow", go.transform, Vector3.zero, 3f, 10f);
             go.transform.Find("Glow").localPosition = new Vector3(0f, 0.5f, 0f);
             var h = go.AddComponent<Hazard>();
@@ -200,8 +199,6 @@ namespace Wolf.EditorTools
             go.GetComponent<ReachZone>().Size = new Vector3(1.6f, 3f, 4.2f);
             var pivot = SandboxKit.Group("Pivot", go.transform);
             pivot.SetPositionAndRotation(foot, Quaternion.Euler(0f, yaw, 0f));
-            SandboxKit.Block(PrimitiveType.Cube, "Timber", pivot, new Vector3(0f, 2f, 0f), new Vector3(0.35f, 4f, 0.35f), F.Wood, false);
-            SandboxKit.Block(PrimitiveType.Cube, "Embers", pivot, new Vector3(0f, 3.6f, 0f), new Vector3(0.45f, 0.7f, 0.45f), F.Flame, false);
             var h = go.AddComponent<Hazard>();
             h.Kind = HazardKind.Beam;
             h.TriggerAt = trigger;

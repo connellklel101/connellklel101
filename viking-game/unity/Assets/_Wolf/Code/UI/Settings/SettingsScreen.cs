@@ -28,7 +28,8 @@ namespace Wolf.UI
         static readonly string[] TabKeys = { G.GraphicsKey, G.AudioKey, G.GameplayKey, G.ControlsKey, G.AccessibilityKey };
 
         SettingsService _settings;
-        G _draft, _beforeApply;
+        G _draft;
+        SettingsApplier _applier;
         VisualElement _screen, _tabs, _footer, _dialogLayer;
         ScrollView _body, _dialogList;
         Label _hint, _dialogTitle, _dialogText;
@@ -97,6 +98,7 @@ namespace Wolf.UI
             }
             _onClosed = onClosed;
             IsOpen = true;
+            _applier = GetComponentInParent<SettingsApplier>();
             _draft = _settings.Current.Clone();
             // The row shows the run's own difficulty, so a change from it is one the applier sees (tech 5.18).
             if (!OnTitle) _draft.Gameplay.Difficulty = RunDifficulty();
@@ -108,6 +110,7 @@ namespace Wolf.UI
             // Take UI Toolkit's focus off the menu behind: its focused button would still take Enter and navigation.
             _screen.focusable = true;
             _screen.Focus();
+            MenuKit.Enter(_screen.Q("frame"));
             ShowTab(0);
         }
 
@@ -177,6 +180,13 @@ namespace Wolf.UI
         void Back()
         {
             if (_dialogOpen) { _dialogCancel?.Invoke(); return; }
+            if (DisplayPending())
+            {
+                OpenDialog("Unsaved display changes", "Preview your new screen settings before leaving?", CancelDialog);
+                DialogButtons(new[] { "Apply", "Discard", "Cancel" }, new Action[] {
+                    () => { HideDialog(); ApplyDisplay(); }, Close, CancelDialog });
+                return;
+            }
             Cue(UiSound.Back);
             Close();
         }
@@ -207,6 +217,7 @@ namespace Wolf.UI
             }
             _rows.Add(_footerRow);
             RefreshAll();
+            MenuKit.Enter(_body);
             _body.scrollOffset = Vector2.zero;
             Focus(0);
         }
@@ -243,6 +254,12 @@ namespace Wolf.UI
 
         void RefreshAll()
         {
+            if (_tab == 0)
+            {
+                _displays.Clear();
+                Screen.GetDisplayLayout(_displays);
+                RefreshOutput();
+            }
             foreach (var row in _rows) row.Refresh?.Invoke();
             ShowHint();
         }
@@ -354,33 +371,52 @@ namespace Wolf.UI
 
         static void CopyDisplay(G.GraphicsSection from, G.GraphicsSection to)
         {
-            to.Display = from.Display; to.Monitor = from.Monitor; to.Width = from.Width; to.Height = from.Height; to.RefreshHz = from.RefreshHz;
+            to.Display = from.Display; to.Monitor = from.Monitor; to.MonitorName = from.MonitorName; to.Width = from.Width; to.Height = from.Height; to.RefreshHz = from.RefreshHz;
         }
 
         bool DisplayPending()
         {
             var a = _draft.Graphics; var b = _settings.Current.Graphics;
-            return a.Display != b.Display || a.Monitor != b.Monitor || a.Width != b.Width || a.Height != b.Height || a.RefreshHz != b.RefreshHz;
+            return a.Display != b.Display || a.Monitor != b.Monitor || a.MonitorName != b.MonitorName || a.Width != b.Width || a.Height != b.Height || a.RefreshHz != b.RefreshHz;
         }
 
         void ApplyDisplay()
         {
             if (!DisplayPending()) return;
-            _beforeApply = _settings.Current.Clone();
-            _liveDirty = false;
-            _settings.Apply(_draft);
+            if (_liveDirty) ApplyLive();
+            if (!_applier) { Cue(UiSound.Error); return; }
+            _displays.Clear();
+            Screen.GetDisplayLayout(_displays);
+            int index = MonitorIndex();
+            if (index < 0)
+            {
+                RefreshAll();
+                OpenDialog("Screen disconnected", "Select a connected monitor and try again.", CancelDialog);
+                DialogButtons(new[] { "Back" }, new Action[] { CancelDialog });
+                return;
+            }
+            Gx.Monitor = index;
+            Gx.MonitorName = _displays[index].name;
+            _applier.ApplyDisplay(_draft.Clone().Graphics);
             Cue(UiSound.Confirm);
             _keepLeft = KeepSeconds;
             OpenDialog("Keep these settings?", CountdownText(), RevertAndHide);
-            DialogButtons(new[] { "Keep", "Revert" }, new Action[] { KeepDisplay, RevertAndHide });
+            DialogButtons(new[] { "Keep and save", "Revert" }, new Action[] { KeepDisplay, RevertAndHide });
         }
 
-        string CountdownText() => "The old display settings come back in " + Mathf.CeilToInt(_keepLeft) + " s.";
+        string CountdownText() => Gx.MonitorName + "  •  " + DisplayModes[(int)Gx.Display] +
+            "  •  Reverting in " + Mathf.CeilToInt(_keepLeft) + " s";
 
         void KeepDisplay()
         {
+            if (_applier.Moving) return;
+            if (!TargetScreen().Equals(Screen.mainWindowDisplayInfo) || MonitorIndex()<0)
+            {
+                RevertAndHide();
+                return;
+            }
             _keepLeft = -1f;
-            _beforeApply = null;
+            _settings.Apply(_draft);
             HideDialog();
             Cue(UiSound.Confirm);
             RefreshAll();
@@ -389,11 +425,8 @@ namespace Wolf.UI
         void RevertDisplay()
         {
             _keepLeft = -1f;
-            if (_beforeApply == null) return;
-            CopyDisplay(_beforeApply.Graphics, _draft.Graphics);
-            _beforeApply = null;
-            _liveDirty = false;
-            _settings.Apply(_draft);
+            CopyDisplay(_settings.Current.Graphics, Gx);
+            if (_applier) _applier.ApplyDisplay(_settings.Current.Graphics);
             RefreshAll();
         }
 

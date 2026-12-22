@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 using Wolf.Cinematics;
 using Wolf.Combat;
 using Wolf.Core;
+using Cursor = UnityEngine.Cursor;
 using Wolf.Session;
 using Wolf.Story.Unity;
 
@@ -17,7 +18,7 @@ namespace Wolf.UI
     /// runner and the cutscene director, which count unscaled time. Cancel or Pause again resumes.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class PauseMenu : MonoBehaviour
+    public sealed partial class PauseMenu : MonoBehaviour
     {
         public InputActionAsset Controls;
         public VisualTreeAsset ConfirmDialogTree;
@@ -45,6 +46,8 @@ namespace Wolf.UI
             _confirm = new ConfirmDialog(_root, ConfirmDialogTree);
             MenuKit.MoveSounds(_root);
 
+            SetupBook();
+            _book.SendToBack();
             MenuKit.Wire(_resume, Close, UiSound.Back);
             MenuKit.Wire(_settings, OpenSettings);
             MenuKit.Wire(_reload, () => _confirm.Ask("Go back to the last checkpoint? Anything since then is lost.", "Reload", "Stay", Reload));
@@ -65,8 +68,24 @@ namespace Wolf.UI
 
         void OnDisable()
         {
+            StopPhoto();
             if (IsOpen) Close();
             Release();
+            Capture(false);
+        }
+
+        void LateUpdate()
+        {
+            // Check after menu changes and restore capture if Windows released it during Alt-Tab.
+            Capture((_photo && Application.isFocused) || Services.TryGet(out GameModeService modes) && modes.CaptureMouse(Application.isFocused));
+        }
+
+        static void Capture(bool locked)
+        {
+            if (Application.isBatchMode) return;
+            var state = locked ? CursorLockMode.Locked : CursorLockMode.None;
+            if (Cursor.lockState != state) Cursor.lockState = state;
+            if (Cursor.visible == locked) Cursor.visible = !locked;
         }
 
         void Update()
@@ -74,10 +93,13 @@ namespace Wolf.UI
             if (!IsOpen && _held.Count > 0 && Time.frameCount >= _releaseFrame) Release();
             // the Cancel that closed settings this frame must not close the pause menu too
             if (_inSettings || _cancel == null || Time.frameCount == _settingsClosedFrame) return;
+            if(_photo){ PhotoInput();return; }
+            if(!IsOpen && CanOpen() && Shortcut())return;
             if (IsOpen)
             {
                 if (!(_cancel.WasPressedThisFrame() || _menuPause.WasPressedThisFrame())) return;
                 if (_confirm.IsOpen) _confirm.Cancel();
+                else if(_reading)BackToPause();
                 else { MenuKit.Sound(UiSound.Back); Close(); }
             }
             else if ((_menuPause.WasPressedThisFrame() || _playPause.WasPressedThisFrame()) && CanOpen()) Open();
@@ -98,14 +120,15 @@ namespace Wolf.UI
             Hold(FindObjectsByType<TimelineDirector>(FindObjectsInactive.Exclude));
             Services.Get<GameModeService>().Push(GameMode.Menu);
 
-            bool canSave = SessionFlow.CanSave, valhalla = SessionFlow.RunDifficulty() == Difficulty.Valhalla;
+            bool canSave = SessionFlow.CanSave, valhalla = SessionFlow.RunDifficulty() == Difficulty.Valhalla || SessionFlow.Replaying || SessionFlow.Visiting;
             MenuKit.Show(_save, !valhalla); // tech 5.18: a Valhalla run has no manual saves and no reloads
             MenuKit.Show(_reload, !valhalla);
             _save.SetEnabled(canSave);
             bool noCheckpoint = !valhalla && SessionFlow.Latest("checkpoint") == null;
             _reload.SetEnabled(!noCheckpoint);
-            _note.text = ((canSave ? "" : "You can't save during a scene or a fight. ") + (noCheckpoint ? "No checkpoint yet." : "")).Trim();
+            _note.text = SessionFlow.Visiting?"Visiting • Return via the journal":SessionFlow.Replaying?"Replay • Saves are protected":((canSave ? "" : "You can't save during a scene or a fight. ") + (noCheckpoint ? "No checkpoint yet." : "")).Trim();
             MenuKit.Show(_root, true);
+            MenuKit.Enter(_menu, _menu);
             MenuKit.Sound(UiSound.Select);
             MenuKit.FocusSoon(_resume);
         }
@@ -113,6 +136,8 @@ namespace Wolf.UI
         public void Close()
         {
             if (!IsOpen) return;
+            StopPhoto();
+            if(_reading)BackToPause();
             IsOpen = false;
             if (_confirm.IsOpen) _confirm.Cancel();
             MenuKit.Show(_root, false);
@@ -145,6 +170,7 @@ namespace Wolf.UI
                 _inSettings = false;
                 _settingsClosedFrame = Time.frameCount;
                 MenuKit.Show(_menu, true);
+                MenuKit.Enter(_menu, _menu);
                 MenuKit.FocusSoon(_settings);
             });
         }
@@ -193,6 +219,7 @@ namespace Wolf.UI
             if (!SessionFlow.Loading) { Fail("That scene is missing from the build.", null); return; }
             IsOpen = false;
             _held.Clear();
+            if(_reading)BackToPause();
             MenuKit.Show(_root, false);
         }
 

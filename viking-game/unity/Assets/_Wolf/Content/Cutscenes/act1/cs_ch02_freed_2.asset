@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch02_freed_2
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch02_freed_2
+  Sequence: dlg_ch02_freed
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: The great door bangs open against the wall. Smoke and daylight pour in together. And in the middle of them, filling the doorway, a bearskin.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_chapel
+    Camera: shake
+    Ambient: 
+    Sfx: door
+    Fx: smoke
+    Fade: black
+  - Caption: "Hrolf Bone-Breaker walks up the nave of St. Cuthred\u2019s with six of his crew behind him, and looks at everything, and says nothing at all."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: He reaches up with his axe and hooks down the great cross from above the altar. It hits the flagstones and the gold cracks off one arm in a long curl, like bark. Wood. Pale ash wood underneath.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: sword
+    Fx: 
+    Fade: 

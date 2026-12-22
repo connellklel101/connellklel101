@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: LocomotionDef_Child
   m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Player.LocomotionDef
   Walk: 1.2
-  Jog: 4
+  Jog: 2.5
   Sprint: 4
   Crouch: 0.9
   SprintSeconds: 8
   SprintRecovery: 4
-  SprintLimited: 0
+  SprintLimited: 1
   AccelerateTime: 0.15
   DecelerateTime: 0.1
   TurnSpeed: 900

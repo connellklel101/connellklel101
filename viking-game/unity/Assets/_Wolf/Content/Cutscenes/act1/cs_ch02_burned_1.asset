@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab9f32f598d0341ae876dbccdf3384, type: 3}
+  m_Name: cs_ch02_burned_1
+  m_EditorClassIdentifier: Wolf.Gameplay::Wolf.Cinematics.CutsceneDef
+  Id: cs_ch02_burned_1
+  Sequence: dlg_ch02_burned
+  Parts:
+  - Name: a
+    Timeline: {fileID: 0}
+  Shots:
+  - Caption: "The great door bangs open. Hrolf\u2019s crew pour into the church with torches in their fists, whooping, and see the altar already burning, and cheer."
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: monastery_chapel
+    Camera: shake
+    Ambient: 
+    Sfx: door
+    Fx: embers
+    Fade: black
+  - Caption: Hrolf Bone-Breaker walks up the nave behind them, and looks at the fire, and looks at Ulfr standing beside it with the candle still in his hand.
+    Speaker: 
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 
+  - Caption: "Well. Sigtrygg\u2019s son does what he\u2019s told. I\u2019d heard otherwise."
+    Speaker: hrolf
+    MinimumSeconds: 0
+    Backdrop: 
+    Camera: drift
+    Ambient: 
+    Sfx: 
+    Fx: 
+    Fade: 

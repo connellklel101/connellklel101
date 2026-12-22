@@ -4,6 +4,7 @@
     <Style src="Pause.uss" />
     <ui:VisualElement name="root" class="pm-root wolf-hidden">
         <ui:VisualElement name="menu" class="wolf-panel pm-panel">
+            <ui:Label text="ᚢᛚᚠᛦ" class="wolf-runes" picking-mode="Ignore" />
             <ui:Label text="Paused" class="wolf-title" />
             <ui:Button name="resume" text="Resume" class="wolf-button pm-item" />
             <ui:Button name="settings" text="Settings" class="wolf-button pm-item" />

@@ -19,6 +19,8 @@ MonoBehaviour:
     Timeline: {fileID: 0}
   Shots:
   - Caption: At the edge of the steading, by the frozen ford, Hrolf's crew saddle their horses for the ride back to Jorvik.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: steading_winter
     Camera: zoomOut
     Ambient: wind
@@ -26,6 +28,8 @@ MonoBehaviour:
     Fx: snow
     Fade: black
   - Caption: Bjarki sits his horse badly, one arm strapped across his chest, staring back at the hall.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -33,6 +37,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: He made me *nothing*, Uncle. In front of everyone. I want him dead.
+    Speaker: bjarki
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -40,6 +46,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Wanting is for children. Waiting is for men. Learn the difference, or I'll let him finish the job next time.
+    Speaker: hrolf
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
@@ -47,6 +55,8 @@ MonoBehaviour:
     Fx: 
     Fade: 
   - Caption: Hrolf looks up at the one lit window of Sigtrygg's hall for a long moment. Then he turns his horse, and rides into the snow.
+    Speaker: 
+    MinimumSeconds: 0
     Backdrop: 
     Camera: drift
     Ambient: 
