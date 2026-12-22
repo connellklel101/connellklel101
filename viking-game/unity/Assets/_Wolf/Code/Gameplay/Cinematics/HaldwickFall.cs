@@ -580,7 +580,10 @@ namespace Wolf.Cinematics
             }
         }
 
-        void Frame(Vector3 eye, Vector3 focus) =>
+        void Frame(Vector3 eye, Vector3 focus)
+        {
             Brain.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(focus - eye));
+            Wolf.Settings.Unity.FocusPuller.Aim(focus);
+        }
     }
 }

@@ -47,6 +47,23 @@ namespace Wolf.EditorTools
             Debug.Log($"[People] {wearing.Count} materials, {masks.Count} masks, {masks.Values.Count(x => !x)} with no skin found");
         }
 
+        /// <summary>Every head of hair and beard on Wolf/Hair. Safe to run again.</summary>
+        public static void Hair()
+        {
+            int n = 0;
+            foreach (string path in AssetDatabase.FindAssets("t:Material", new[] { "Assets/_Wolf/Art" }).Select(AssetDatabase.GUIDToAssetPath))
+            {
+                if (!Regex.IsMatch(Path.GetFileNameWithoutExtension(path), "^(hair|beards)|(Locks|Beard|Hair)$|^Hair$")) continue;
+                var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (m.shader.name is not ("Universal Render Pipeline/Lit" or "Wolf/Hair")) continue;
+                m.shader = Shader.Find("Wolf/Hair");
+                EditorUtility.SetDirty(m);
+                n++;
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[People] {n} heads of hair");
+        }
+
         static Texture2D Mask(SkinnedMeshRenderer skin, Texture map)
         {
             var albedo = new Texture2D(2, 2);

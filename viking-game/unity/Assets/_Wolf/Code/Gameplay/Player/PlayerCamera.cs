@@ -131,6 +131,7 @@ namespace Wolf.Player
         {
             if (_hidden.Count>0 && (!Camera.main || !Camera.main.TryGetComponent<CinemachineBrain>(out var brain) ||
                 !brain.enabled || (brain.ActiveVirtualCamera!=Explore && brain.ActiveVirtualCamera!=LockOn))) TightView(false);
+            Wolf.Settings.Unity.FocusPuller.Hero = Player;
             if (Orbit == null || Input == null) return;
             Vector2 look = Input.LookDegrees;
             if (look.sqrMagnitude > 0.0001f)

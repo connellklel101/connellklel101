@@ -97,7 +97,7 @@ namespace Wolf.Combat
                     target=new V(3,1.55f,-48);
                 }
             }
-            lens.LookAt(target);
+            lens.LookAt(target);Wolf.Settings.Unity.FocusPuller.Aim(target);
         }
 
 
@@ -134,7 +134,7 @@ namespace Wolf.Combat
                     target=new V(-5.48f,1.17f,-67);
                 }
             }
-            lens.LookAt(target);
+            lens.LookAt(target);Wolf.Settings.Unity.FocusPuller.Aim(target);
         }
 
         void RoadView()
@@ -192,7 +192,7 @@ namespace Wolf.Combat
                     lens.position=target+new V(monk?-1.14f:1.08f,.04f,1.18f);
                 }
             }
-            lens.LookAt(target);
+            lens.LookAt(target);Wolf.Settings.Unity.FocusPuller.Aim(target);
         }
     }
 }

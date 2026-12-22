@@ -15,6 +15,7 @@ Shader "Wolf/Uplands"
             Cull Off
             HLSLPROGRAM
             #pragma vertex vert
+            #pragma geometry shape
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -23,13 +24,27 @@ Shader "Wolf/Uplands"
                 float _Trees;
                 float _Winter;
             CBUFFER_END
-            struct Point {float4 p:SV_POSITION;float3 world:TEXCOORD0;};
+            struct Point {float4 p:SV_POSITION;float3 world:TEXCOORD0;float3 fir:TEXCOORD1;};
             Point vert(float4 p:POSITION)
             {
-                Point o;
+                Point o=(Point)0;
                 o.world=TransformObjectToWorld(p.xyz);
                 o.p=TransformWorldToHClip(o.world);
                 return o;
+            }
+            // A far tree is one triangle in the level: its highest corner is the tip, and boughs are cut from the rest.
+            [maxvertexcount(3)]
+            void shape(triangle Point t[3],inout TriangleStream<Point> made)
+            {
+                float3 y=float3(t[0].world.y,t[1].world.y,t[2].world.y);
+                int tip=y.x>y.y?(y.x>y.z?0:2):(y.y>y.z?1:2);
+                float own=frac(sin(dot(t[tip].world.xz,float2(12.9898,78.233)))*43758.5453);
+                for(int k=0;k<3;k++)
+                {
+                    Point o=t[k];
+                    o.fir=k==tip?float3(0,1,own):float3(k==(tip+1)%3?1:-1,0,own);
+                    made.Append(o);
+                }
             }
             half4 frag(Point i):SV_Target
             {
@@ -40,8 +55,10 @@ Shader "Wolf/Uplands"
                 if(_Trees>.5)
                 {
                     float needles=SAMPLE_TEXTURE2D(_Rock,sampler_Rock,float2(p.x+p.z,p.y*2.6)*.31).g;
-                    clip(needles+.033*sin(19*p.y+uv.x)-.044);
-                    detail=needles;
+                    float up=i.fir.y*lerp(6,10,i.fir.z)+i.fir.z*7+.7*needles*sign(i.fir.x);
+                    float bough=lerp(1-frac(up),.5,saturate(1.4*fwidth(up)));
+                    clip((1-i.fir.y)*lerp(.26,1,bough)*(.8+needles)-abs(i.fir.x)+.02);
+                    detail=needles*lerp(.5,1.35,bough);
                 }
                 float3 mist=unity_FogColor.rgb;
                 float day=smoothstep(.025,.2,max(mist.r,mist.b));

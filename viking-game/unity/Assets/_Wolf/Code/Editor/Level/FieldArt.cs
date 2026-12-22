@@ -148,6 +148,29 @@ namespace Wolf.EditorTools
             ShipLook.Views("sigtrygg");
         }
 
+        static bool Wood(string name) => name.StartsWith("fir_sapling_medium") || name.StartsWith("tree_small_02");
+
+        /// <summary>After ArtSource/trees has been run again: how the atlases are read, and every tree's materials.</summary>
+        [MenuItem("Wolf/Art/Dress the trees")]
+        public static void DressTrees()
+        {
+            foreach(string name in "fir_sapling_medium_branches fir_sapling_medium_twigs tree_small_02 tree_small_02_branch tree_small_02_leaves".Split(' '))
+            {
+                bool cut=name.EndsWith("_twigs") || name.EndsWith("_leaves");
+                var light=(TextureImporter)AssetImporter.GetAtPath(Folder+name+"_Light.png");
+                light.sRGBTexture=false; light.anisoLevel=4;
+                light.SaveAndReimport();
+                var color=(TextureImporter)AssetImporter.GetAtPath(Folder+name+".png");
+                color.anisoLevel=4; color.mipMapBias=cut || name=="tree_small_02_branch"?-.8f:0;   // needles and twigs stay lines
+                color.mipMapsPreserveCoverage=false;   // Wolf/Tree keeps it
+                color.alphaIsTransparency=cut || name=="tree_small_02_branch";
+                color.SaveAndReimport();
+                var m=Surface(name,Color.white,cut?.12f:.27f,cut,false);
+                if(name!="tree_small_02_leaves") Frost(m);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
         static Material Frost(Material source)
         {
             string id=source.name+"_Snow";
@@ -159,6 +182,15 @@ namespace Wolf.EditorTools
                 m=new Material(source);
                 m.shader=Shader.Find("Wolf/Frost");
                 AssetDatabase.CreateAsset(m,path);
+            }
+            if(Wood(source.name))
+            {
+                m.shader=source.shader;
+                m.CopyPropertiesFromMaterial(source);
+                m.EnableKeyword("_WINTER");
+                m.SetFloat("_Winter",1);
+                EditorUtility.SetDirty(m);
+                return materials[id]=m;
             }
             m.SetTexture("_BaseMap",source.GetTexture("_BaseMap"));
             m.SetTexture("_BumpMap",source.GetTexture("_BumpMap"));
@@ -174,6 +206,7 @@ namespace Wolf.EditorTools
         public static Material Surface(string name,Color tint,float smooth=.42f,bool cut=false,bool scanned=true)
         {
             string id=name+"_"+ColorUtility.ToHtmlStringRGB(tint)+"_"+(int)(smooth*100);
+            cut|=name=="tree_small_02_branch";   // bark on one half of the sheet, bare twigs on the other
             if(materials.TryGetValue(id,out var cached) && cached) return cached;
             var path=Folder+id+".mat";
             var m=AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -233,6 +266,18 @@ namespace Wolf.EditorTools
                 m.EnableKeyword("_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A");
             }
             if(LyingSnow(m)) m.shader=Shader.Find("Wolf/Snow");
+            if(Wood(name))
+            {
+                m.shader=Shader.Find("Wolf/Tree");
+                m.SetTexture("_Light",AssetDatabase.LoadAssetAtPath<Texture2D>(Folder+name+"_Light.png"));
+                m.SetTexture("_Snow",AssetDatabase.LoadAssetAtPath<Texture2D>(Folder+"snow_02.png"));
+                m.SetFloat("_BumpScale",cut?1.1f:1);
+                m.SetFloat("_Smoothness",cut?.5f:.9f);
+                m.SetFloat("_Cutoff",.4f);
+                m.SetFloat("_AlphaToMask",cut?1:0);
+                m.SetFloat("_Cull",cut?0:2);
+                m.SetFloat("_OcclusionStrength",name.EndsWith("_leaves") || name.EndsWith("_twigs")?1:0);
+            }
             m.enableInstancing=true;
             EditorUtility.SetDirty(m);
             materials[id]=m;

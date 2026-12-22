@@ -84,7 +84,7 @@ namespace Wolf.Cinematics
             _voice.Tick();
             if(_voice.Speaking && Services.TryGet(out SettingsService cfg) && !cfg.Current.Accessibility.Subtitles)
                 _captions?.HideCaption();
-            float dt = Time.unscaledDeltaTime;
+            float dt = Mathf.Min(Time.unscaledDeltaTime, .1f); // a stall while the level settles must not skip a shot
             if (_voice.Busy && _shotLeft <= dt) _shotLeft = dt + .001f;
             Advance(dt);
         }

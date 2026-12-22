@@ -75,7 +75,7 @@ namespace Wolf.Combat
                 }
             }
             lens.position=eye;
-            lens.LookAt(at);
+            lens.LookAt(at);Wolf.Settings.Unity.FocusPuller.Aim(at);
         }
 
         void ByTheFires()

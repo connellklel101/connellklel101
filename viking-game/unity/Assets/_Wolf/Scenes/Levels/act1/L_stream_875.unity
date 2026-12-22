@@ -31366,12 +31366,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0809c986d2612c547b67cd9c8ff8f93d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Wolf.Gameplay::Wolf.World.Meadow
-  Ground: {fileID: 2800000, guid: 852294b187f29434ba8118a653310430, type: 2}
+  Ground: {fileID: 2800000, guid: d35c67fae7db987488b252a95518ae8a, type: 2}
   Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
   Area: {x: -90, y: -70, z: 180, w: 62}
   Level: {x: 0.6, y: 0.00999999, z: 0.18, w: 0.1}
-  Earth: {fileID: 0}
-  Turf: {r: 0, g: 0, b: 0, a: 0}
+  Earth: {fileID: 2800000, guid: 69f9072cd56cfb84391089339df80782, type: 2}
+  Turf: {r: 0.72, g: 0.88, b: 0.52, a: 1}
 --- !u!1 &469399757
 GameObject:
   m_ObjectHideFlags: 0
@@ -94915,12 +94915,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0809c986d2612c547b67cd9c8ff8f93d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Wolf.Gameplay::Wolf.World.Meadow
-  Ground: {fileID: 2800000, guid: d35c67fae7db987488b252a95518ae8a, type: 2}
+  Ground: {fileID: 2800000, guid: 852294b187f29434ba8118a653310430, type: 2}
   Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
   Area: {x: -90, y: 8, z: 180, w: 62}
-  Level: {x: 0.6, y: 7.8816485, z: 0.18, w: 0.1}
-  Earth: {fileID: 2800000, guid: 69f9072cd56cfb84391089339df80782, type: 2}
-  Turf: {r: 0.72, g: 0.88, b: 0.52, a: 1}
+  Level: {x: 0.6, y: 0.00999999, z: 0.18, w: 0.1}
+  Earth: {fileID: 0}
+  Turf: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &1440173513
 GameObject:
   m_ObjectHideFlags: 0

@@ -196,7 +196,7 @@ namespace Wolf.Combat
                 }
             }
             else lens.position=new V(-1.6f,1.94f,-1.25f+pull*.15f);
-            lens.LookAt(target);
+            lens.LookAt(target);Wolf.Settings.Unity.FocusPuller.Aim(target);
         }
     }
 }

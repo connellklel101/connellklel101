@@ -69,7 +69,7 @@ namespace Wolf.EditorTools
             var all = Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include);
             // Stretches that touch share one map.
             var fields = new List<List<MeshRenderer>>();
-            foreach (var r in all.Where(r => Turf(r) && r.bounds.size.x * r.bounds.size.z > 4).OrderByDescending(r => r.bounds.size.x * r.bounds.size.z))
+            foreach (var r in all.Where(r => r.enabled && Turf(r) && r.bounds.size.x * r.bounds.size.z > 4).OrderByDescending(r => r.bounds.size.x * r.bounds.size.z))
             {
                 var near = r.bounds; near.Expand(new Vector3(6, 4, 6));
                 var home = fields.FirstOrDefault(f => f[0].transform.root == r.transform.root && f.Any(o => o.bounds.Intersects(near)));

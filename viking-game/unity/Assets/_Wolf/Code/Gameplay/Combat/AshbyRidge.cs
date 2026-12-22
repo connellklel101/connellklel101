@@ -280,7 +280,7 @@ namespace Wolf.Combat
                 at+=V.forward*.16f;
             }
             else lens.position=Bank+new V(-.14f,1.57f,-1.04f);
-            lens.LookAt(at);
+            lens.LookAt(at);Wolf.Settings.Unity.FocusPuller.Aim(at);
         }
 
         void TakePose(bool active)

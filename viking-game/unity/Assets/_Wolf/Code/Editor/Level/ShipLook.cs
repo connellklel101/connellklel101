@@ -149,6 +149,8 @@ namespace Wolf.EditorTools
             }
         }
 
+        public static void Openings() => Views("sigtrygg", "cyneburh", "jorvik");
+
         /// <summary>Where trodden earth meets turf, at eye height, in every level that has both: Logs/EdgeLook.</summary>
         public static void Edges()
         {

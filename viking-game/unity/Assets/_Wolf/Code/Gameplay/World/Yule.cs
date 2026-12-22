@@ -203,8 +203,8 @@ namespace Wolf.World
                     Ulfr.Ride(Horse,.11f*Mathf.Sin(_stride*.33f));
                     Vector3 eye=i switch
                     {
-                        0 => new Vector3(4-8*u,8-3*u,-44+14*u),
-                        1 => new Vector3(-8+4*u,3.7f+2*u,-35+8*u),
+                        0 => new Vector3(3.4f-4.6f*u,7.4f-2.6f*u,-45+15*u),
+                        1 => new Vector3(-2.9f+1.6f*u,3.3f+1.9f*u,-33+7*u),
                         2 => new Vector3(-5+6*u,3.2f,-20+7*u),
                         3 => new Vector3(5-4*u,1.62f,-12+6*u),
                         4 or 8 => new Vector3(-1.15f+u,2.1f,4+6*u),
@@ -214,7 +214,9 @@ namespace Wolf.World
                         _ => Horse.position+new Vector3(-2+3*u,2.6f,-4.7f)
                     };
                     lens.position=eye;
-                    lens.LookAt(i<4?new Vector3(0,2.5f,0):i==4||i==8?new Vector3(0,1.5f,36):Saddle.position+Vector3.up*.58f);
+                    var at=i<4?new Vector3(0,2.5f,0):i==4||i==8?new Vector3(0,1.5f,36):Saddle.position+Vector3.up*.58f;
+                    lens.LookAt(at);
+                    Settings.Unity.FocusPuller.Aim(at);
                     return;
                 }
                 lens.position=new Vector3(3.87f+.17f*Mathf.Sin(_toastTime*.36f),1.69f+.16f*u,40.74f+.33f*u);

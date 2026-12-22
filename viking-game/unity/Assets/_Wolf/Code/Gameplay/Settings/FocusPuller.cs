@@ -31,8 +31,10 @@ namespace Wolf.Settings.Unity
         public void Step(DepthOfField dof, bool wanted)
         {
             var lens = Camera.main;
-            bool film = wanted && lens && Services.TryGet(out GameModeService modes) && modes.Current is GameMode.Cutscene or GameMode.Dialogue;
+            bool film = lens && Services.TryGet(out GameModeService modes) && modes.Current is GameMode.Cutscene or GameMode.Dialogue;
             float to = film ? Subject(lens) : 0;
+            ClearTheView(lens, film, to);
+            if (!wanted) to = 0;
             if (to <= 0)
             {
                 if (Focus > 0) ReleaseTo(dof, wanted);
@@ -51,6 +53,28 @@ namespace Wolf.Settings.Unity
             // Opened or stopped down for the same softness at infinity whether they stand near or far.
             dof.aperture.Override(Mathf.Clamp(LensMm * LensMm / 1000 / (_at - LensMm / 1000) / Blur, 1, 32));
             dof.bladeCount.Override(7);
+        }
+
+        static readonly int Subjects = Shader.PropertyToID("_WolfSubject");
+
+        /// <summary>Whom the camera follows in play.</summary>
+        public static Transform Hero;
+
+        // Wolf/Tree dissolves leaves between the lens and this point.
+        void ClearTheView(Camera lens, bool film, float depth)
+        {
+            Vector4 at = default;
+            if (film && depth > 0)
+            {
+                at = Time.frameCount - _aimed <= 1 ? _aim : lens.transform.position + lens.transform.forward * depth;
+                at.w = 1;
+            }
+            else if (!film && lens && Hero && (Hero.position - lens.transform.position).sqrMagnitude < 100)
+            {
+                at = Hero.position + Vector3.up * 1.15f;
+                at.w = 1;
+            }
+            Shader.SetGlobalVector(Subjects, at);
         }
 
         static void ReleaseTo(DepthOfField dof, bool wanted)

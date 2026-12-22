@@ -27,7 +27,7 @@
 .hud-compass__tick { position: absolute; left: 259px; top: 18px; width: 2px; height: 8px; background-color: rgba(214, 196, 160, .6); }
 .hud-compass__goal { position: absolute; left: 249px; top: 24px; width: 22px; height: 22px; background-image: url("../Shared/Art/marker.png"); }
 .hud-compass__needle { position: absolute; top: -8px; width: 20px; height: 20px; background-image: url("../Shared/Art/needle.png"); }
-.hud-compass__place { color: var(--ember); font-size: 20px; margin-top: 2px; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
+.hud-compass__place { color: rgb(255, 214, 150); font-size: 20px; margin-top: 2px; text-shadow:  0 1px 8px rgba(0, 0, 0, 1); }
 
 /* ---- minimap: ground under a braided ring ---- */
 .hud-map { position: absolute; right: 36px; top: 36px; align-items: center; justify-content: center; }
