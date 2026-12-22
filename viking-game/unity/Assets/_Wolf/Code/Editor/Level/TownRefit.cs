@@ -251,6 +251,7 @@ namespace Wolf.EditorTools
             bool timber = mat.StartsWith("knotted_pine_bark") || mat.StartsWith("medieval_wood"), plain = p.Tris == 12;
             if (timber && plain && size.y is > .6f and < .9f && tables.Any(t => Near(Mathf.Abs(c.x - t.x), 1.22f, .1f) && Near(Mathf.Abs(c.z - t.z), .325f, .1f))) return true;
             if ((timber || mat.StartsWith("dark_wooden_planks")) && plain && size.y > .15f && Mathf.Abs(c.x + 18) < 2.5f && Near(c.z, -26)) return true;   // the cellar's front
+            if (CampRefit.Replaces(p, mat)) return true;
             foreach (var s in homes)
             {
                 V o = c - s.At;

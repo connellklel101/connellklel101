@@ -32,14 +32,15 @@ namespace Wolf.EditorTools
         }
 
         // Every trodden-earth material lets the turf beside it break in at its rim.
-        static void Soil()
+        public static void Soil()
         {
             foreach (string path in AssetDatabase.FindAssets("t:Material", new[] { "Assets/_Wolf/Art/Field" }).Select(AssetDatabase.GUIDToAssetPath))
             {
                 var m = AssetDatabase.LoadAssetAtPath<Material>(path);
                 if (!Earth(m) || m.shader.name is not ("Universal Render Pipeline/Lit" or "Wolf/Earth")) continue;
                 m.shader = Shader.Find("Wolf/Earth");
-                m.SetTexture("_Turf", AssetDatabase.LoadAssetAtPath<Material>(FieldArt.Folder + "grass_ground_FFFFFF_35.mat").GetTexture("_BaseMap"));
+                var lawn = AssetDatabase.LoadAssetAtPath<Material>(FieldArt.Folder + "grass_ground_FFFFFF_35.mat");
+                m.SetTexture("_Turf", lawn.GetTexture("_BaseMap")); m.SetTexture("_TurfBump", lawn.GetTexture("_BumpMap"));
                 // As photographed, one mud is grey and glassy, the other red: bring both to one brown. The name holds the tint asked for.
                 var asked = m.name.Split('_');
                 if (ColorUtility.TryParseHtmlString("#" + asked[^2], out var tint) && float.TryParse(asked[^1], out float wet))

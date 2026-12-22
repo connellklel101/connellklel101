@@ -171,7 +171,7 @@ namespace Wolf.UI
                 var action = controls.FindAction(items[i].action);
                 keys[i] = (new Label { pickingMode = PickingMode.Ignore }, Of(action, false), Of(action, true));
                 host.Add(keys[i].key);
-                if (items[i].label.Length == 0) continue; // it shares the next key's words
+                if (items[i].label.Length == 0) { keys[i].key.style.marginRight = 8; continue; } // it shares the next key's words
                 var label = new Label(items[i].label) { pickingMode = PickingMode.Ignore };
                 label.AddToClassList("wolf-keys__label");
                 host.Add(label);

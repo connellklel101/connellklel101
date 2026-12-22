@@ -12,6 +12,7 @@ Shader "Wolf/Standard Cloth"
         _BumpScale("Relief",Float)=.94
         _Smoothness("Smoothness",Float)=.21
         _Cull("Cull",Float)=2
+        [NoScaleOffset] _Stitch("Embroidery: ochre, linen, light",2D)="black"{}
     }
     SubShader
     {
@@ -51,6 +52,21 @@ Shader "Wolf/Standard Cloth"
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _FOG_ANALYTIC _FOG_VOLUMETRIC
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Fog.hlsl"
+            TEXTURE2D(_Stitch); SAMPLER(sampler_Stitch);
+            // The wolf is sewn over the wool: thread by thread, across the whole cloth.
+            void Embroidered(float2 uv,out SurfaceData s)
+            {
+                InitializeStandardLitSurfaceData(uv,s);
+                float2 cloth=(uv-_BaseMap_ST.zw)/_BaseMap_ST.xy;
+                float3 sewn=SAMPLE_TEXTURE2D(_Stitch,sampler_Stitch,float2(cloth.x/1.45,(cloth.y+.36)/2.81)).rgb;
+                if(sewn.b<=0)return;
+                float thread=saturate(sewn.r+sewn.g);
+                float3 dye=(float3(.93,.38,.036)*sewn.r+float3(.80,.68,.44)*sewn.g)/max(thread,.001);
+                s.albedo=lerp(s.albedo,dye*.82,thread)*sewn.b;
+                s.smoothness=lerp(s.smoothness,.34,thread);
+                s.normalTS=normalize(lerp(s.normalTS,float3(0,0,1),thread*.6));
+            }
+            #define InitializeStandardLitSurfaceData Embroidered
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
             Varyings Flap(Attributes input)
             {

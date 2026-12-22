@@ -252,7 +252,7 @@ namespace Wolf.World
                 if(V.Distance(m.Player.position,new V(612,0,283))>.27f)WarpWest(612,283);
                 var suspect=Has("sq_hostages_ignored")?Cast[8]:Ferryman;
                 if(i==0)Frame(new V(614,4,281+t),new V(609,1,286));
-                else if(i==1)Frame(suspect.position+new V(1.3f,.63f,-1),suspect.position+V.up*.7f);
+                else if(i==1)Frame(suspect.position+new V(1.75f-.2f*t,1.05f,-1.55f),suspect.position+V.up*1.3f);
                 else Portrait(i==2?Fowler:i==4?m.Player:suspect,2.12f-t*.35f);
             }
             else

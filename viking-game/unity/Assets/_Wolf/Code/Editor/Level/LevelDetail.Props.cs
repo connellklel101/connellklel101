@@ -94,8 +94,16 @@ namespace Wolf.EditorTools
                 AssetDatabase.CreateAsset(material,path);
             }
             material.CopyPropertiesFromMaterial(source);
-            EditorUtility.SetDirty(material);
+            Embroider(material);
             return material;
+        }
+
+        /// The standards' wool carries the sewn wolf; the two thread colours are drawn by the stitches themselves.
+        internal static void Embroider(Material material)
+        {
+            var dye=material.GetColor("_BaseColor");
+            if(dye.r+dye.g<1.2f)material.SetTexture("_Stitch",AssetDatabase.LoadAssetAtPath<Texture2D>(FieldArt.Folder+"WolfStandard_Stitch.png"));
+            EditorUtility.SetDirty(material);
         }
 
         void Feast(V p,V dir,int count)

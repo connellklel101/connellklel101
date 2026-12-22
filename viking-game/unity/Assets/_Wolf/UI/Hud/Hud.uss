@@ -6,7 +6,7 @@
 /* ---- what to do now, top left ---- */
 .hud-objective {
     position: absolute; left: 36px; top: 30px; max-width: 760px; padding: 14px 130px 18px 20px; flex-direction: row;
-    background-image: url("../Shared/Art/plate.png"); -unity-slice-left: 50; -unity-slice-right: 340; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 1px; -unity-background-image-tint-color: rgba(255, 255, 255, .8);
+    background-image: url("../Shared/Art/plate.png"); -unity-slice-left: 50; -unity-slice-right: 340; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 1px; -unity-background-image-tint-color: rgba(255, 255, 255, .96);
 }
 .hud-objective__mark { width: 26px; height: 26px; margin: 5px 12px 0 0; flex-shrink: 0; background-image: url("../Shared/Art/marker.png"); }
 .hud-objective__body { flex-shrink: 1; }
@@ -14,7 +14,7 @@
 .hud-objective--new .hud-objective__text { color: rgb(255, 206, 120); transition-duration: 0s; }
 .hud-objective__track { width: 360px; height: 6px; margin-top: 8px; background-color: rgba(0, 0, 0, .7); border-width: 1px; border-color: rgba(176, 132, 78, .6); }
 .hud-objective__fill { height: 100%; background-color: var(--ember); }
-.hud-note { color: var(--ember); font-size: 22px; -unity-font-style: italic; margin-top: 2px; white-space: pre-wrap; text-shadow: 0 1px 4px rgba(0, 0, 0, .9); }
+.hud-note { color: rgb(255, 222, 168); font-size: 22px; -unity-font-style: italic; margin-top: 2px; white-space: pre-wrap; text-shadow: 0 1px 5px rgba(0, 0, 0, 1); }
 
 /* ---- compass: letters slide past a fixed needle ---- */
 .hud-compass { position: absolute; top: 22px; left: 50%; width: 520px; height: 78px; margin-left: -260px; align-items: center; }

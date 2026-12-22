@@ -74,7 +74,7 @@ namespace Wolf.EditorTools
         }
 
         /// <summary>Draws and triangles the camera's own pass submits: enabled renderers in the frustum, at the level of detail their distance picks.</summary>
-        static void Count(Camera lens, string name)
+        internal static void Count(Camera lens, string name)
         {
             var planes = GeometryUtility.CalculateFrustumPlanes(lens);
             var skip = Object.FindObjectsByType<LODGroup>().SelectMany(g => {

@@ -109,6 +109,25 @@ All after 3.0.94 and not released. Paths are under `unity/Assets/_Wolf/`.
 3. Start the game in a window for half a minute and read its log.
 4. `A:\WolfBuilds\publish.ps1 -N <new> -From <live> -Notes '...' -Check`, then again without `-Check`. It makes the manifest, keeps the live version as `WolfOfTwoBloods.rollback<N>` and swaps the new one in; the running Box Hub shares it with all friends.
 
+**The later evening** (same rules: in the source, not released):
+- **Passes over built levels.** The scenes are no longer only what the builders make: these editor batches refit them, each safe to run again. After rebuilding a level, run them in this order (`-quit -executeMethod Wolf.EditorTools.<name>`):
+  1. `MeadowBaker.Batch`: where grass and bare earth lie. `MeadowBaker.Soil` redoes only the earth materials.
+  2. `TownRefit.Batch`: the king's town at Cyneburh: houses, great hall, church, walls, furniture (Blender kits in `Art/Town`, scripts in `Tools/Art/remake/town`).
+  3. `CampRefit.Willow`, then `CampRefit.Fen`: campfires, the willow, sacks; the fen's fires, wood stacks and bells, Swanholm's log seats, the wolf banners at the besieged hall.
+  4. `HallRefit.Batch`: Haldwick, Sigtrygg's hall (winter and spring), the 871 steading, the raided farm and St Cuthred (kits in `Art/Halls`, scripts in `Tools/Art/remake/halls`). `WOLF_HALL_LEVELS=haldwick,spring` limits it.
+  5. `VfxRefit.Batch`: every flame, smoke and spark (`Resources/Fx`). After anything that adds a fire.
+  6. `PuddleRefit.Batch`: standing water in the ruts and yards, which mirrors the sky and what stands near it.
+  - `ReedRefit` and `ShipRefit` do the same for reeds and ships. `CampRefit.Standards` only sets the embroidery on the banner materials.
+- **`KirtleBake.Batch` after any new body.** It gives the 13 full bodies and the fur mantle their cloth bones (`Code/Gameplay/Player/Kirtle.cs`: skirts swing, lift off the thighs and settle; the mantle lifts at a jolt). Without it the cloth quietly goes back to moving with the legs.
+- **People:** `Art/People` has the skin, hair and eye shaders (`Wolf/Person`, `Wolf/Hair`, `Eye.shader`). `PeopleBaker` bakes the background people. Eyes move first and the head follows; blinks vary.
+- **Films:** `FocusPuller` holds the lens on the speaking face, and leaves that would hide a shot dissolve. A test (`CourtCameraClearance`) keeps every court shot clear.
+- **Trees:** `Wolf/Tree`, imported by `TreeImport` from `Tools/Art/remake/trees`.
+- **Earth and rivers:** `Wolf/Earth` takes each field's own soil map (`Art/Steading/Meadows/*_earth`), so mud meets turf softly. `Current.shader` has clearer foam and is dark at night.
+- **Banners:** the wolf is stitched thread by thread in `StandardCloth.shader` (`_Stitch`; `Tools/Art/remake/standard.py`, `standard_mesh.py`).
+- **Menu sea:** heavier waves, and the ship drifts and works in them (`TitleVoyage`).
+- **Re-exporting an FBX from Blender** needs `apply_scale_options='FBX_SCALE_UNITS'` and the same first-use order of materials, or Unity shrinks it or swaps its colours.
+- **Frame times:** a `-wolfdev` build started with `-wolfframes <folder>` (`FrameTour`) visits every level and logs its frame times.
+
 ### What the user reported on 21 Dec (against 3.0.88)
 "In code" means the fix was found in the source or Codex's tests; it has not been confirmed by playing.
 

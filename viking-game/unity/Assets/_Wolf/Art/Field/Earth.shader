@@ -18,6 +18,7 @@ Shader "Wolf/Earth"
         _DetailNormalMapScale("Scale",Range(0,2))=1
         [Normal] _DetailNormalMap("Normal Map",2D)="bump"{}
         _Turf("Turf",2D)="white"{}
+        [Normal] _TurfBump("Turf normal",2D)="bump"{}
         [HideInInspector] _Surface("__surface",Float)=0
         _Cull("__cull",Float)=2
         [HideInInspector] _ZWrite("__zw",Float)=1
@@ -52,6 +53,7 @@ Shader "Wolf/Earth"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             TEXTURE2D(_Turf);
+            TEXTURE2D(_TurfBump);
             TEXTURE2D(_EarthMap); SAMPLER(sampler_EarthMap);
             float4 _EarthArea;   // x, z, one over width and depth; no width, no map
             half4 _EarthTurf;
@@ -67,11 +69,13 @@ Shader "Wolf/Earth"
                 half mean=SAMPLE_TEXTURE2D_LOD(_BaseMap,sampler_BaseMap,uv,9).g;
                 half rough=(coarse-mean)*2.6+(fine-mean)*2.2;
                 half cover=(1-smoothstep(-.16,.20,inside-.36-rough*.62))*smoothstep(.75,.93,up.y);
-                half3 turf=SAMPLE_TEXTURE2D(_Turf,sampler_BaseMap,p.zx/3.6).rgb*_EarthTurf.rgb*.80;
+                half3 turf=SAMPLE_TEXTURE2D(_Turf,sampler_BaseMap,p.zx/3.6).rgb*_EarthTurf.rgb;
                 s.albedo*=lerp(.80,1,smoothstep(0,.9,inside));   // damp under the overhang
                 s.albedo=lerp(s.albedo,turf,cover);
-                s.normalTS=normalize(lerp(s.normalTS,half3(0,0,1),cover*.7));
-                s.smoothness=lerp(s.smoothness,.10,cover); s.occlusion=lerp(s.occlusion,.72,cover);
+                // The field's own relief and gloss, or a low sun picks the patch out.
+                half3 lawn=UnpackNormalScale(SAMPLE_TEXTURE2D(_TurfBump,sampler_BaseMap,p.zx/3.6),.94);
+                s.normalTS=normalize(lerp(s.normalTS,lawn.yxz,cover));
+                s.smoothness=lerp(s.smoothness,.35,cover);
             }
             #define InitializeStandardLitSurfaceData(uv,data) Earth(input.positionWS,input.normalWS,uv,data)
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
