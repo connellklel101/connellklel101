@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/connellklel101/connellklel101 · **Branch:** `claude/great-babbage-pjzwu4`
 **On the PC:** `C:\Users\conne\Documents\WolfOfTwoBloods`, on this branch.
-**Updated:** 22 Dec 2026. **3.0.94** is live on Box Hub (Chapter 12, the remade horse, hound, wolves and Eydis). Everything under "The evening of 22 Dec" is in the source only, not released.
+**Updated:** 22 Dec 2026. **3.0.94** is live on Box Hub (Chapter 12, the remade horse, hound, wolves and Eydis). Everything under "The evening of 22 Dec" is in the source and built as 3.0.95 in `A:\WolfBuilds\Wolf-95` (started cleanly, publish check passed), not released.
 
 ## What the game is
 *The Wolf of Two Bloods* is an original, story-driven Viking action RPG set in 9th-century England. It is inspired by *The Last Kingdom* but takes no names, lines or characters from it.
@@ -101,7 +101,7 @@ All after 3.0.94 and not released. Paths are under `unity/Assets/_Wolf/`.
 - **Pictures without playing:** `ShipLook.cs` (menu methods `Sky`, `Meadows`, `Views`), and any test run with `WOLF_COURT_SHOTS` set to a folder.
 - **Working copies:** helpers work in `A:\WolfCopies\w1`, `w2` and `w3` (whole Unity projects, refreshed from here with robocopy); player builds are in `A:\WolfBuilds`.
 
-**Tests:** 22 Dec, evening, with everything above merged: 324 of 324 in the editor; 123 of 126 in play, one skipped on purpose (the pose reel) and two that failed only because my new menu test left the menu open (fixed, and both pass). `NoSceneWaitsForSilentThoughts` finds scenes that wait for narration lines that no longer play; three did (Hrolf's axe, Eydis's lean on the beach, the Ashby scout) and are fixed. The new models' frame-rate cost has not been measured. `CourtCameraClearance` covers every court cutscene shot, `SwanholmTruce` plays all four endings of Chapter 12. For 3.0.93 only targeted tests were run: two failed at first (`BackgroundWardrobe`, `DetailedMapsLoadTheirArt`) and both passed on the rerun. Nobody has recorded a full manual playthrough.
+**Tests:** 22 Dec, 21:35, at commit `8576ec9`: 326 of 326 in the editor; 150 of 154 in play, none failed, four skipped (they only take pictures, when asked). The last round after it (oath-ring banners, snow drifts), 21:48: the same counts, none failed. `NoSceneWaitsForSilentThoughts` finds scenes that wait for narration lines that no longer play; three did (Hrolf's axe, Eydis's lean on the beach, the Ashby scout) and are fixed. Frame times of the final state, measured on this PC at 2560x1440 in a developer build, standing at each level's start and looking four ways: medians 3.5 to 5.2 ms, worst 95th percentile 5.7 ms, slowest at Ashby and the king's town. 3.6 ms looks like a frame-rate cap, so the quick levels may be quicker than that. Fights and films were not measured. `CourtCameraClearance` covers every court cutscene shot, `SwanholmTruce` plays all four endings of Chapter 12. For 3.0.93 only targeted tests were run: two failed at first (`BackgroundWardrobe`, `DetailedMapsLoadTheirArt`) and both passed on the rerun. Nobody has recorded a full manual playthrough.
 
 **Releasing to Box Hub** (only when the user says so):
 1. Build: `PlayerBuild.BuildBatch -buildout A:\WolfBuilds\Wolf-N -buildnumber N` through the gate. Never ship a `-wolfdev` build.
@@ -113,7 +113,7 @@ All after 3.0.94 and not released. Paths are under `unity/Assets/_Wolf/`.
 - **Passes over built levels.** The scenes are no longer only what the builders make: these editor batches refit them, each safe to run again. After rebuilding a level, run them in this order (`-quit -executeMethod Wolf.EditorTools.<name>`):
   1. `MeadowBaker.Batch`: where grass and bare earth lie. `MeadowBaker.Soil` redoes only the earth materials.
   2. `TownRefit.Batch`: the king's town at Cyneburh: houses, great hall, church, walls, furniture (Blender kits in `Art/Town`, scripts in `Tools/Art/remake/town`).
-  3. `CampRefit.Willow`, then `CampRefit.Fen`: campfires, the willow, sacks; the fen's fires, wood stacks and bells, Swanholm's log seats, the wolf banners at the besieged hall.
+  3. `CampRefit.Willow`, then `CampRefit.Fen`: campfires, the willow, sacks; the fen's fires, wood stacks and bells, Swanholm's log seats, the baptism altar, the suppers and candles, Osric's board game, the drinking horn, jug and cup, the wolf banners at the besieged hall and the oath ring, and the melting snow in the ring. The snow's old blobs are read only once: to shape the drifts anew, first restore `Hazel rods.asset` from commit `8576ec9`.
   4. `HallRefit.Batch`: Haldwick, Sigtrygg's hall (winter and spring), the 871 steading, the raided farm and St Cuthred (kits in `Art/Halls`, scripts in `Tools/Art/remake/halls`). `WOLF_HALL_LEVELS=haldwick,spring` limits it.
   5. `VfxRefit.Batch`: every flame, smoke and spark (`Resources/Fx`). After anything that adds a fire.
   6. `PuddleRefit.Batch`: standing water in the ruts and yards, which mirrors the sky and what stands near it.

@@ -139,7 +139,7 @@ namespace Wolf.EditorTools
         {
             var scene = EditorSceneManager.OpenScene(EditorBuildSettings.scenes.First(s => s.path.Contains("L_cyneburh_883")).path);
             if (GameObject.Find("Fen dressing") is { } old) Object.DestroyImmediate(old);
-            foreach (var stale in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include).Where(t => t.name is "Bell" or "Rood" or "Turned" or "Tafl set").ToArray()) if (stale) Object.DestroyImmediate(stale.gameObject);
+            foreach (var stale in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include).Where(t => t.name is "Bell" or "Rood" or "Turned" or "Tafl set" or "Ring standards" or "Drifts").ToArray()) if (stale) Object.DestroyImmediate(stale.gameObject);
             var all = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include);
             var root = SandboxKit.Group("Fen dressing", null);
             var pits = FenFires.Select((p, i) => { var t = SandboxKit.Group("Fen hearth " + i, root); t.position = p; return t; }).ToArray();
@@ -162,9 +162,9 @@ namespace Wolf.EditorTools
 
             var isle = all.First(t => t.name == "SwanholmIsle").GetComponent<MeshFilter>();
             var seats = new[] { (At: new V(800.3f, 0, 402.62f), Half: 1.25f), (At: new V(800, 0, 397.1f), Half: .62f) };
-            Drop(isle, (mat, c) => (mat.StartsWith("knotted_pine_bark") || mat.StartsWith("dark_wooden_planks")) && seats.Any(q => Mathf.Abs(c.x - q.At.x) < q.Half + .1f && Mathf.Abs(c.z - q.At.z) < .1f && c.y > .1f && c.y < .4f));
+            Drop(isle, (mat, b) => (mat.StartsWith("knotted_pine_bark") || mat.StartsWith("dark_wooden_planks")) && seats.Any(q => Mathf.Abs(b.center.x - q.At.x) < q.Half + .1f && Mathf.Abs(b.center.z - q.At.z) < .1f && b.center.y > .1f && b.center.y < .4f));
             // Osric's board stands in a gap in the fence: a post used to come up through it.
-            Drop(all.First(t => t.name == "Hazel rods").GetComponent<MeshFilter>(), (mat, c) => Mathf.Abs(c.x - 8) < .1f && c.y > .3f && Mathf.Abs(c.z - 5) < .6f);
+            Drop(all.First(t => t.name == "Hazel rods").GetComponent<MeshFilter>(), (mat, b) => Mathf.Abs(b.center.x - 8) < .1f && b.center.y > .3f && Mathf.Abs(b.center.z - 5) < .6f);
             var trunks = new Carving();
             for (int i = 0; i < 2; i++) Log(trunks, bark, cut, ring, seats[i].At + V.up * .235f, seats[i].Half, .245f, 40 + i);
             trunks.Save("Swanholm seats", root);
@@ -206,11 +206,11 @@ namespace Wolf.EditorTools
                 bell.Save("Fen bell", Under(mark, "Bell"));
             }
 
-            foreach (int s in new[] { -1, 1 })
+            void Hang(Transform parent, V foot, float size, int s)
             {
-                var stand = SandboxKit.Group("Hall standard", root);
-                stand.position = new V(HallX + s * 3.5f, .62f, HallZ - .15f);
-                stand.localScale = V.one * 1.15f;
+                var stand = SandboxKit.Group("Hall standard", parent);
+                stand.position = foot;
+                stand.localScale = V.one * size;
                 var gear = new Carving();
                 V bar = new V(0, 3.61f, -.106f);
                 gear.Tube(cut, bar - V.right * .68f, bar + V.right * .68f, .047f, .047f, 12);
@@ -227,6 +227,15 @@ namespace Wolf.EditorTools
                 if (cloth.bounds.center.z > stand.position.z) flag.transform.Rotate(V.up, 180, Space.World);
                 Material Dye(string id) => AssetDatabase.LoadAssetAtPath<Material>(Surfaces.Dir + "/Flag_poly_wool_herringbone_" + id + "_21.mat");
                 cloth.sharedMaterials = cloth.sharedMaterials.Select(m => Dye(m.name switch { "Ochre" => "FAA636", "Linen" => "F7E6B5", _ => "8C1712" })).ToArray();
+            }
+            var fence = all.First(t => t.name == "Hazel rods");
+            Drop(fence.GetComponent<MeshFilter>(), (mat, b) => (mat.StartsWith("poly_wool") || mat == "M_Gold") && Mathf.Abs(Mathf.Abs(b.center.x) - 7.9f) < .2f && Mathf.Abs(b.center.z - 7.8f) < .2f && b.center.y > 2);
+            Melt(fence);
+            var flown = Under(fence, "Ring standards");
+            foreach (int s in new[] { -1, 1 })
+            {
+                Hang(root, new V(HallX + s * 3.5f, .62f, HallZ - .15f), 1.15f, s);
+                Hang(flown, new V(s * 7.9f, .12f, 7.67f), 1, s);
             }
             var wax = new[] { FieldArt.Surface("Feast", Color.white, .27f, false, false), AssetDatabase.LoadAssetAtPath<Material>(Surfaces.Dir + "/Tallow.mat") };
             Mesh high = Supper("HighSupper"), low = Supper("TrestleWest");
@@ -412,8 +421,70 @@ namespace Wolf.EditorTools
             light.gameObject.AddComponent<MeshRenderer>().sharedMaterials = wax;
         }
 
+        /// The flat round blobs of snow lying about a yard, run together into drifts that thin out to a ragged edge.
+        static void Melt(Transform yard)
+        {
+            var filter = yard.GetComponent<MeshFilter>();
+            var slots = yard.GetComponent<MeshRenderer>().sharedMaterials;
+            bool Lies(string mat, Bounds b) => mat.StartsWith("snow_02") && b.size.y < .09f && b.center.y < .1f;
+            var blobs = TownPieces.Of(filter.sharedMesh, out _).Where(p => Lies(slots[p.Sub].name, p.Box)).Select(p => p.Box).ToArray();
+            string path = Surfaces.Dir + "/" + yard.name + " drifts.asset";
+            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            var home = Under(yard, "Drifts");
+            var snow = slots.First(m => m.name.StartsWith("snow_02"));
+            home.gameObject.AddComponent<MeshFilter>();
+            home.gameObject.AddComponent<MeshRenderer>().sharedMaterial = snow;
+            if (blobs.Length > 0)   // the first time; after that the drifts are the only record of them
+            {
+                const float Cell = .06f;
+                var all = blobs[0];
+                foreach (var b in blobs) all.Encapsulate(b);
+                all.Expand(1.2f);
+                int w = Mathf.CeilToInt(all.size.x / Cell), d = Mathf.CeilToInt(all.size.z / Cell);
+                var deep = new float[(w + 1) * (d + 1)];
+                foreach (var b in blobs)
+                {
+                    float rx = b.extents.x * 1.35f, rz = b.extents.z * 1.35f;
+                    for (int j = Mathf.Max(0, Mathf.FloorToInt((b.center.z - rz - all.min.z) / Cell)); j <= d && all.min.z + j * Cell < b.center.z + rz; j++)
+                        for (int i = Mathf.Max(0, Mathf.FloorToInt((b.center.x - rx - all.min.x) / Cell)); i <= w && all.min.x + i * Cell < b.center.x + rx; i++)
+                        {
+                            float x = (all.min.x + i * Cell - b.center.x) / rx, z = (all.min.z + j * Cell - b.center.z) / rz, near = Mathf.Max(0, 1 - x * x - z * z);
+                            deep[j * (w + 1) + i] += near * near;
+                        }
+                }
+                var points = new System.Collections.Generic.List<V>(); var maps = new System.Collections.Generic.List<Vector2>(); var tris = new System.Collections.Generic.List<int>();
+                for (int k = 0; k < deep.Length; k++)
+                {
+                    float x = all.min.x + k % (w + 1) * Cell, z = all.min.z + k / (w + 1) * Cell;
+                    float rag = Mathf.PerlinNoise(x * .9f + 40, z * .9f + 40) * .34f + Mathf.PerlinNoise(x * 3.1f + 9, z * 3.1f + 9) * .22f;
+                    deep[k] -= .10f + rag;
+                    float h = Mathf.Clamp01(deep[k] / .9f);
+                    float lump = .7f + .5f * Mathf.PerlinNoise(x * 1.7f + 70, z * 1.7f + 70);
+                    points.Add(new V(x, deep[k] > 0 ? .10f * Mathf.Pow(h, .7f) * lump : Mathf.Max(-.03f, deep[k] * .4f), z));
+                    maps.Add(new Vector2(x, z) * .6f);
+                }
+                for (int j = 0; j < d; j++)
+                    for (int i = 0; i < w; i++)
+                    {
+                        int a = j * (w + 1) + i, b = a + w + 1;
+                        if (deep[a] <= 0 && deep[a + 1] <= 0 && deep[b] <= 0 && deep[b + 1] <= 0) continue;
+                        tris.AddRange(new[] { a, b, a + 1, a + 1, b, b + 1 });
+                    }
+                if (!mesh) AssetDatabase.CreateAsset(mesh = new Mesh { name = yard.name + " drifts" }, path);
+                mesh.Clear();
+                mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+                mesh.SetVertices(points); mesh.SetUVs(0, maps); mesh.SetTriangles(tris, 0);
+                mesh.RecalculateNormals(); mesh.RecalculateTangents();
+                mesh.Optimize();   // also lets go of the points no snow lies on
+                mesh.RecalculateBounds();
+                EditorUtility.SetDirty(mesh);
+                Drop(filter, (mat, b) => Lies(mat, b));
+            }
+            home.GetComponent<MeshFilter>().sharedMesh = mesh;
+        }
+
         /// Takes pieces out of a built mesh, by material and middle.
-        static void Drop(MeshFilter from, System.Func<string, V, bool> which)
+        static void Drop(MeshFilter from, System.Func<string, Bounds, bool> which)
         {
             var mesh = from.sharedMesh;
             var slots = from.GetComponent<MeshRenderer>().sharedMaterials;
@@ -421,7 +492,7 @@ namespace Wolf.EditorTools
             for (int s = 0; s < owner.Length; s++)
             {
                 var tri = mesh.GetTriangles(s);
-                mesh.SetTriangles(Enumerable.Range(0, owner[s].Length).Where(i => !which(slots[s].name, pieces[owner[s][i]].Box.center)).SelectMany(i => new[] { tri[i * 3], tri[i * 3 + 1], tri[i * 3 + 2] }).ToArray(), s);
+                mesh.SetTriangles(Enumerable.Range(0, owner[s].Length).Where(i => !which(slots[s].name, pieces[owner[s][i]].Box)).SelectMany(i => new[] { tri[i * 3], tri[i * 3 + 1], tri[i * 3 + 2] }).ToArray(), s);
             }
             EditorUtility.SetDirty(mesh);
         }
