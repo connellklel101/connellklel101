@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/connellklel101/connellklel101 · **Branch:** `claude/great-babbage-pjzwu4`
 **On the PC:** `C:\Users\conne\Documents\WolfOfTwoBloods`, on this branch.
-**Updated:** 22 Dec 2026. **3.0.94** is live on Box Hub (Chapter 12, the remade horse, hound, wolves and Eydis). Everything under "The evening of 22 Dec" is in the source and built as 3.0.95 in `A:\WolfBuilds\Wolf-95` (started cleanly, publish check passed), not released.
+**Updated:** 22 Dec 2026. **3.0.95** is live on Box Hub (released 22 Dec, 22:05: everything under "The evening of 22 Dec"; build in `A:\WolfBuilds\Wolf-95`). 3.0.94 (Chapter 12, the remade horse, hound, wolves and Eydis) is kept as the rollback.
 
 ## What the game is
 *The Wolf of Two Bloods* is an original, story-driven Viking action RPG set in 9th-century England. It is inspired by *The Last Kingdom* but takes no names, lines or characters from it.
@@ -89,7 +89,7 @@ Codex's work was committed in one go on 22 Dec, so its history between 3.0.26 an
 - Codex's Blender scripts and `.blend` files are outside the repo: `C:\Users\conne\Documents\Codex\2026-12-20\wolf-of-two-bloods\` (`work\Cast92`, `work\Fibre93`, `work\Portrait91`, `work\Forge90`, `outputs\*.blend`). Every local build, preview and report is in its `outputs`.
 
 ### The evening of 22 Dec: menu, ship, sky, grass, snow, UI, motion
-All after 3.0.94 and not released. Paths are under `unity/Assets/_Wolf/`.
+All after 3.0.94; released as 3.0.95. Paths are under `unity/Assets/_Wolf/`.
 - **Main menu:** a live scene, the Sea-Wolf under sail with Ulfr aboard (`Scenes/Frontend/S_frontend`, built by `Code/Editor/Menu/FrontendBuilder` and `TitleSea.cs`; run by `Code/Gameplay/Cinematics/TitleVoyage.cs`). `OpenSea.cs` works out nine deep-water waves the same way as the shader (`Art/Title`), `ShipFloat.cs` floats the hull on them (buoyancy, slam, roll), and a wave that breaks on the hull throws spray and plays a crash. The camera takes its own shots of the voyage. The sea sounds are synthesised, because ElevenLabs' sound generator kept failing on its side.
 - **The longship:** remade in Blender (`Tools/Art/remake/ship_*.py`), in every level. `Wolf.EditorTools.ShipRefit.Batch` puts it into scenes that are already built.
 - **Never change the order of objects in a built scene.** A person's face is chosen from the scene path and the sibling numbers of their parents (`UlfrPose.SceneSlot`). Add components to existing objects, or add new roots at the end.
