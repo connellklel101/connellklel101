@@ -44,18 +44,18 @@ Material:
     m_TexEnvs:
     - _BaseMap:
         m_Texture: {fileID: 2800000, guid: 92b8fbd51ddd415459ab5caa0fe90dc4, type: 3}
-        m_Scale: {x: 1, y: 1}
+        m_Scale: {x: 0.625, y: 0.625}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 406e6d64cbf429a43aea30f274ebcfa6, type: 3}
+        m_Texture: {fileID: 2800000, guid: 0567a250da7c0ba429043ed7702382b4, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
         m_Texture: {fileID: 2800000, guid: e0000cd4eaf94f23baffb4baeb407a38, type: 3}
-        m_Scale: {x: 8, y: 8}
+        m_Scale: {x: 12.8, y: 12.8}
         m_Offset: {x: 0, y: 0}
     - _DetailMask:
-        m_Texture: {fileID: 2800000, guid: 9a929eebd69d74d49aee2a881c5c6cec, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2a2fa035cb2e0e04191ea15930714e0c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailNormalMap:
@@ -68,14 +68,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 92b8fbd51ddd415459ab5caa0fe90dc4, type: 3}
-        m_Scale: {x: 1, y: 1}
+        m_Scale: {x: 0.625, y: 0.625}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: 6becd991482105b438640c4b2904d093, type: 3}
+        m_Texture: {fileID: 2800000, guid: 6452a3c997c07b6479865aa87390874b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
-        m_Texture: {fileID: 2800000, guid: 08ec2d21737ec1a41b63741019bf54a2, type: 3}
+        m_Texture: {fileID: 2800000, guid: 12053835eb33a9441a4f0ffc36fecdb5, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:
@@ -105,7 +105,7 @@ Material:
     - _AlphaToMask: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
-    - _BumpScale: 0.24
+    - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _Cull: 2
@@ -121,14 +121,14 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _Metallic: 0
-    - _OcclusionStrength: 0.24
+    - _OcclusionStrength: 0.6
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveFog: 1
     - _ReceiveShadows: 1
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
-    - _Smoothness: 0.44
+    - _Smoothness: 1
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1

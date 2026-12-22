@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/connellklel101/connellklel101 · **Branch:** `claude/great-babbage-pjzwu4`
 **On the PC:** `C:\Users\conne\Documents\WolfOfTwoBloods`, on this branch.
-**Updated:** 22 Dec 2026. **3.0.93** is live on Box Hub; Chapter 12 is in the source only, not released.
+**Updated:** 22 Dec 2026. **3.0.93** is live on Box Hub. Chapter 12, the remade models and the scene fixes below are in the source only, not released.
 
 ## What the game is
 *The Wolf of Two Bloods* is an original, story-driven Viking action RPG set in 9th-century England. It is inspired by *The Last Kingdom* but takes no names, lines or characters from it.
@@ -77,9 +77,18 @@ Codex's work was committed in one go on 22 Dec, so its history between 3.0.26 an
 - Chapter logic: `Code/Gameplay/World` (`Yule`, `WinterRoads`, `SpringStory`, `Cyneburh.*`) and `Code/Gameplay/Combat` (`AshbyRidge.*`, `ShieldWall`, `SwordLesson`, `Director/*`).
 - Characters: `UlfrPose` (all body motion is procedural: no animation clips), `FingerRig`, `CastModels`, `Wardrobe`, `BackgroundBake`. The user wants **Blender models only, no Tripo**.
 - Voices: `DialogueVoice`. Recordings are in `Audio/Resources/Haldwick` (Prologue only, ElevenLabs). Every later chapter is spoken by offline Windows speech (`WolfSpeech`, source in `Tools/Speech`). It drops bracketed text and fixes St, Jorvik, jarl and hm.
+- **Models remade by Claude, 22 Dec** (`viking-game/Tools/Art/remake`, run headless in Blender 5.2; each script's header says how; `before.py` and `studio.py` take the before-and-after pictures):
+  - The horse (`horse_*.py`): `Kolfaxi.fbx`, `KolfaxiHair.obj`, `KolfaxiBridle.obj`, `Kolfaxi*` maps. Its eyes are part of the body.
+  - The hound and the Selwood wolves (`hound*.py`): `HwitaRest.fbx`, `WolfStand.fbx` and their maps. The coat is layered cards with alpha clip. The wolf runs by blending its `Gather` and `Reach` keys (`Cyneburh.Errand.cs`, `Prowl`).
+  - Eydis (`eydis*.py`; importer `EydisRemake.cs`, kept out of the project: copy it into `Code/Editor/Level`, set `WOLF_CAST` to the folder with `Eydis.body`, run `EydisRemake.Run`, then take it out again). Her first 38,822 vertices must stay as they are: the winter fur is laid on them.
+  - The scripts write to a temp folder (`OUT` near the top of `horse_lib.py`, `hound.py` and `eydis_io.py`): point it somewhere lasting before a rerun. `eydis_pack.py` also needs her painting from before the remake, and says how to get it from git.
+  - Research on making good models: `design/blender-research-*.md`.
+  - `*_Finish.png` maps in `Art/Field` hold occlusion in green and smoothness in alpha.
+  - `SurfaceRelief.Apply` must run after a new material is made, but it also changes about 22 other materials (villagers' cloth, a flame): put those back with git.
+  - Rebuilding `YuleBuilder` or `AshbyBuilder` moves scattered trees and changes the order of some people, and `BackgroundWardrobe` then fails. Rebuild them only with a plan to bake those people again; `CourtBuilder` is safe.
 - Codex's Blender scripts and `.blend` files are outside the repo: `C:\Users\conne\Documents\Codex\2026-12-20\wolf-of-two-bloods\` (`work\Cast92`, `work\Fibre93`, `work\Portrait91`, `work\Forge90`, `outputs\*.blend`). Every local build, preview and report is in its `outputs`.
 
-**Tests:** the last full editor run (22 Dec, with Chapter 12) passed 318 of 320; the two failures were fixed and passed on the rerun. `CourtCameraClearance` covers every court cutscene shot, `SwanholmTruce` plays all four endings of Chapter 12. For 3.0.93 only targeted tests were run: two failed at first (`BackgroundWardrobe`, `DetailedMapsLoadTheirArt`) and both passed on the rerun. Nobody has recorded a full manual playthrough.
+**Tests:** the last full editor run (22 Dec, with the new models) passed 321 of 321. The last full play run (22 Dec, with the new models) passed 108 of 108. `NoSceneWaitsForSilentThoughts` finds scenes that wait for narration lines that no longer play; three did (Hrolf's axe, Eydis's lean on the beach, the Ashby scout) and are fixed. The new models' frame-rate cost has not been measured. `CourtCameraClearance` covers every court cutscene shot, `SwanholmTruce` plays all four endings of Chapter 12. For 3.0.93 only targeted tests were run: two failed at first (`BackgroundWardrobe`, `DetailedMapsLoadTheirArt`) and both passed on the rerun. Nobody has recorded a full manual playthrough.
 
 **Releasing to Box Hub:** build with `PlayerBuild.BuildBatch -buildnumber N`, then follow Codex's `work\check93.ps1`, `publish93.ps1` and `audit93.ps1` (each release has its own copy with the version, file count and bundle id filled in). They make the manifest, keep the live version as `WolfOfTwoBloods.rollback<N>` and swap the new one in; the running Box Hub then shares it with all friends. Release only when the user says so.
 

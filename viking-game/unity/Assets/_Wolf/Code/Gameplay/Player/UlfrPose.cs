@@ -208,6 +208,7 @@ namespace Wolf.Player
             fur.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             var props = new MaterialPropertyBlock();
             props.SetTexture("_BaseMap", body.sharedMaterial.GetTexture("_BaseMap"));
+            props.SetVector("_BaseMap_ST", body.sharedMaterial.GetVector("_BaseMap_ST"));
             fur.SetPropertyBlock(props);
             if (fit >= 0) fur.SetBlendShapeWeight(fit, 100);
             var lod = fleece.AddComponent<LODGroup>();

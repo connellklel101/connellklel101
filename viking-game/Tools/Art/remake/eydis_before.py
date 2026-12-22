@@ -1,0 +1,16 @@
+"""Before pictures of Eydis from the files the game uses now."""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import studio; studio.setup()
+from eydis_io import *
+d = asset(WOLF + 'Resources/HandBodies/Eydis.asset')
+np.savez(OUT + 'game.npz', **{k: d[k] for k in ('v', 'n', 'uv', 'bi', 'bw', 'tri')}, **{'key_' + k: np.column_stack((i, x)) for k, (i, x) in d['keys'].items()})
+print({k: (len(i), np.abs(x).max(0)) for k, (i, x) in d['keys'].items()}, d['v'].min(0), d['v'].max(0))
+f = d['tri'][5000]; p = d['v'][f]; print('winding', np.dot(np.cross(p[1]-p[0], p[2]-p[0]), d['n'][f].mean(0)))
+body = wear(mesh('Eydis', blend(d['v']), d['tri'], d['uv'], blend(d['n'])), lit('Eydis', ART + 'Cast/Eydis.png', ART + 'Ulfr/Ulfr_normal.png', .24, .44, ART + 'Ulfr/Ulfr_Finish.png'))
+wear(obj(ART + 'Cast/EydisHair.obj'), lit('hair', ART + 'Cast/EydisHair.png', gloss=.25)); wear(obj(WOLF + 'Resources/Strands/EydisHair.obj'), bpy.data.materials['hair'])
+wear(obj(ART + 'Cast/EydisClasps.obj'), lit('clasps', ART + 'Cast/EydisClasps.png', gloss=.5))
+wear(obj(ART + 'Cast/EydisEyes.obj'), lit('eyes', ART + 'Ulfr/Iris.png', gloss=.68, st=(.125, .25, 0, .5)))
+bpy.ops.wm.save_as_mainfile(filepath=OUT + 'before.blend')
+shoot(OUT + 'before_eydis')
+shoot(OUT + 'b0', ('front', 'three', 'side'), 32, (700, 700))
+shoot(OUT + 'b0clay', ('front', 'three', 'side'), 32, (700, 700), clay=True)
