@@ -284,7 +284,7 @@ namespace Wolf.World
                     Guests.SetActive(false);
                     DuelCrowd.SetActive(true);
                     Eydis.position = new Vector3(36,0,-26);
-                    Sun.intensity = 1.15f;
+                    Sun.intensity = 1.35f;
                     RenderSettings.fogColor = new Color(.8f,.66f,.61f);
                     RenderSettings.ambientLight = new Color(.43f,.48f,.58f);
                     break;

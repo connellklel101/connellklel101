@@ -89,6 +89,9 @@ Shader "Wolf/Thaw"
                 bankUV=(p.zx+float2(20,10))/3.66;
                 #endif
                 half3 turf=SAMPLE_TEXTURE2D(_Bank,sampler_BaseMap,bankUV).rgb;
+                #if defined(MEADOW) || defined(ASHBY)
+                turf*=half3(.479,.748,.233);   // the open turf's own tint, so the verge runs into it
+                #endif
                 half3 n=UnpackNormalScale(SAMPLE_TEXTURE2D(_BankBump,sampler_BumpMap,bankUV),.94);
                 float inset=min(width-abs(local.x),lerp(69,78,grove)-abs(local.y));
                 #if defined(ASHBY)

@@ -46,7 +46,7 @@ namespace Wolf.World
                 _tasks[0]=Has("ring_found")?"Return the silver ring":"Search the landing";
                 _selected=7;
             }
-            Yule.Sun.intensity=1.08f;
+            Yule.Sun.intensity=1.35f;
             RenderSettings.fogColor=new Color(.65f,.72f,.79f);
             RenderSettings.ambientLight=new Color(.48f,.51f,.59f);
             Yule.Horse.position=new Vector3(3,0,-8);

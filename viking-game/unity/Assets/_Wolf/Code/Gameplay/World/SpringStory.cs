@@ -33,11 +33,11 @@ namespace Wolf.World
             bool dusk=id=="dlg_ch03_evening" || id=="dlg_ch03_leave";
             bool after=id=="dlg_ch03_end" || id=="dlg_ch03_spring";
             var state=Services.Get<StoryService>().State;
-            Home.Sun.intensity=day?1.04f:dusk?.53f:.19f;
+            Home.Sun.intensity=day?1.6f:dusk?.7f:.19f;
             Home.Sun.color=day?new Color(1,.905f,.74f):dusk?new Color(1,.57f,.31f):new Color(.54f,.70f,1);
             Home.Sun.transform.rotation=Quaternion.Euler(day?32:17,day?-44:114,0);
             RenderSettings.fogColor=day?new Color(.63f,.71f,.73f):dusk?new Color(.56f,.38f,.29f):new Color(.09f,.14f,.21f);
-            RenderSettings.fogDensity=day?.012f:.021f;
+            RenderSettings.fogDensity=day?.0078f:.016f;
             RenderSettings.ambientLight=day?new Color(.52f,.55f,.59f):dusk?new Color(.38f,.32f,.31f):new Color(.21f,.25f,.34f);
             Home.Guests.SetActive(id=="dlg_ch03_evening");
             Home.Hammer.SetActive(false);

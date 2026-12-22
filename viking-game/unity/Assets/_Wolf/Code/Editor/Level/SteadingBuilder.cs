@@ -107,7 +107,7 @@ namespace Wolf.EditorTools
             var sun = Sun();
             sun.transform.rotation = Quaternion.Euler(34, -52, 0);
             RenderSettings.fog = true;
-            RenderSettings.fogDensity = .009f;
+            RenderSettings.fogDensity = .006f;
             RenderSettings.fogColor = new Color(.7f,.78f,.85f);
             RenderSettings.ambientLight = new Color(.57f,.57f,.59f);
             var grass = Mat("M_SpringGrass", new Color(.36f,.46f,.22f), .1f);

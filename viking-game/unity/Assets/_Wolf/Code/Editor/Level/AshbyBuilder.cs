@@ -101,7 +101,7 @@ namespace Wolf.EditorTools
             ridge.Sun=Sun();
             ridge.Sun.transform.rotation=Quaternion.Euler(41,-38,0);
             RenderSettings.fog=true;
-            RenderSettings.fogDensity=.016f;
+            RenderSettings.fogDensity=.0104f;
             ridge.Brain=camera.GetComponent<Unity.Cinemachine.CinemachineBrain>();
             var wall=ridge.Wall=mission.gameObject.AddComponent<ShieldWall>();
             wall.Mission=mission;

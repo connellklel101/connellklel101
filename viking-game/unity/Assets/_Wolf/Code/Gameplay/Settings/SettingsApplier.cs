@@ -42,6 +42,7 @@ namespace Wolf.Settings.Unity
         VolumeProfile _profile;
         ChromaticAberration _fringe;
         ColorAdjustments _grade;
+        SplitToning _split;
         Bloom _bloom; MotionBlur _motionBlur; DepthOfField _dof; FilmGrain _grain; Vignette _vignette; LiftGammaGain _gamma; ShadowsVolumeOverride _shadows;
         readonly Dictionary<CinemachineCamera, float> _authoredFov = new Dictionary<CinemachineCamera, float>();
         string _displayApplied;
@@ -73,8 +74,16 @@ namespace Wolf.Settings.Unity
             float impact = x.ImpactFrames && !x.ReduceFlicker && Time.timeScale > 0 &&
                 Services.TryGet(out HitStopService stop) ? stop.Impact : 0f;
             _fringe.intensity.Override(.075f * impact);
-            _grade.contrast.Override(12f * impact);
-            _grade.saturation.Override(-26f * impact);
+            // Days are warm and clear, nights keep their shadows open; the haze's brightness tells them apart.
+            // The title is graded by its own volume.
+            bool title = SceneManager.GetActiveScene().name == Session.SessionFlow.TitleScene;
+            float day = Mathf.InverseLerp(.12f, .5f, RenderSettings.fogColor.grayscale);
+            _grade.active = _split.active = !title;
+            _grade.contrast.Override(9f * day + 12f * impact);
+            _grade.saturation.Override(5f * day - 26f * impact);
+            _grade.postExposure.Override(Mathf.Lerp(.22f, .17f, day));
+            _split.shadows.Override(Color.Lerp(new Color(.48f, .50f, .53f), new Color(.46f, .50f, .56f), day));
+            _split.highlights.Override(Color.Lerp(new Color(.52f, .50f, .48f), new Color(.55f, .51f, .45f), day));
         }
 
         void OnEnable()
@@ -282,6 +291,7 @@ namespace Wolf.Settings.Unity
                 _shadows = _profile.Add<ShadowsVolumeOverride>();
                 _fringe = _profile.Add<ChromaticAberration>();
                 _grade = _profile.Add<ColorAdjustments>();
+                _split = _profile.Add<SplitToning>();
                 var go = new GameObject("Settings Volume");
                 go.transform.SetParent(transform, false);
                 var volume = go.AddComponent<Volume>();

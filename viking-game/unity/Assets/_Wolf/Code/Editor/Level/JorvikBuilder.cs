@@ -42,7 +42,7 @@ namespace Wolf.EditorTools
             city.Sun=Sun();
             city.Sun.transform.rotation=Quaternion.Euler(38,-43,0);
             RenderSettings.fog=true;
-            RenderSettings.fogDensity=.012f;
+            RenderSettings.fogDensity=.0078f;
             RenderSettings.fogColor=new Color(.65f,.73f,.79f);
             var root=Group("Ouse meadow");
             var stone=Mat("M_Stone",new Color(.53f,.5f,.43f),.25f);

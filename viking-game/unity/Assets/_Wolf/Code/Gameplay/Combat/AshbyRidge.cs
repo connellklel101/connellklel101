@@ -61,10 +61,10 @@ namespace Wolf.Combat
             bool camp=id.StartsWith("dlg_ch05_camp") || riding;
             bool dawn=id=="dlg_ch05_battle_morning" || after;
             bool captive=id is "dlg_ch05_collapse" or "dlg_ch05_aftermath" or "dlg_ch05_cart" or "dlg_act1_end";
-            Sun.intensity=camp?.22f:dawn?.78f:1.13f;
+            Sun.intensity=camp?.22f:dawn?1f:1.7f;
             Sun.color=camp?new Color(.51f,.63f,1):dawn?new Color(1,.71f,.48f):new Color(1,.92f,.78f);
             Sun.transform.rotation=Quaternion.Euler(camp?26:dawn?12:41,dawn?67:-38,0);
-            RenderSettings.fogDensity=camp?.033f:dawn?.028f:.016f;
+            RenderSettings.fogDensity=camp?.033f:dawn?.022f:.0104f;
             RenderSettings.fogColor=camp?new Color(.07f,.1f,.17f):dawn?new Color(.68f,.59f,.53f):new Color(.58f,.68f,.73f);
             RenderSettings.ambientLight=camp?new Color(.17f,.2f,.31f):new Color(.49f,.51f,.54f);
             Villagers.SetActive(id is "dlg_ch05_start" or "dlg_ch05_road" or "dlg_ch05_village");
@@ -72,7 +72,7 @@ namespace Wolf.Combat
             if(!Scout.activeSelf)Scout.transform.Find("Scout").gameObject.SetActive(true);
             if(question)
             {
-                Sun.intensity=.49f;
+                Sun.intensity=.65f;
                 Sun.color=new Color(1,.57f,.34f);
                 Sun.transform.rotation=Quaternion.Euler(9,-61,0);
                 RenderSettings.fogColor=new Color(.44f,.33f,.35f);

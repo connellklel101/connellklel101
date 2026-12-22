@@ -99,6 +99,35 @@ namespace Wolf.EditorTools
             }
         }
 
+        /// <summary>Faces of a level's people, lit from the front, the side and behind: Logs/PeopleLook.</summary>
+        public static void People()
+        {
+            Directory.CreateDirectory("Logs/PeopleLook");
+            var scene = EditorSceneManager.OpenScene(EditorBuildSettings.scenes.First(s => s.path.Contains("spring")).path);
+            var lens = new GameObject("Look", typeof(Camera)).GetComponent<Camera>();
+            lens.fieldOfView = 24; lens.nearClipPlane = .05f;
+            lens.Render();
+            var sun = Object.FindObjectsByType<Light>().First(l => l.type == LightType.Directional);
+            int n = 0;
+            foreach (var person in Object.FindObjectsByType<Player.UlfrPose>().GroupBy(p => p.GetComponentInChildren<SkinnedMeshRenderer>()?.sharedMesh).Where(g => g.Key).Select(g => g.First()).Take(6))
+            {
+                var head = person.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name.EndsWith("Head"));
+                if (!head) continue;
+                person.transform.position = new Vector3(-30, 60, 100);
+                var at = head.position + Vector3.up * .06f;
+                var way = person.transform.forward;
+                lens.transform.position = at + Quaternion.Euler(0, 24, 0) * way * 1.7f;
+                lens.transform.LookAt(at - Vector3.up * .10f);
+                for (int k = 0; k < 3; k++)
+                {
+                    sun.transform.rotation = Quaternion.LookRotation(-(Quaternion.Euler(0, k * 80 - 20, 0) * way) + Vector3.down * .6f);
+                    Take(lens, $"Logs/PeopleLook/{n}_{k}.png");
+                }
+                n++;
+                person.gameObject.SetActive(false);
+            }
+        }
+
         /// <summary>Each named level from its own camera, turned about: Logs/LevelLook.</summary>
         public static void Views(params string[] levels)
         {

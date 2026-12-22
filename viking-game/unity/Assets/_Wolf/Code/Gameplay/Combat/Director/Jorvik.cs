@@ -47,12 +47,12 @@ namespace Wolf.World
             bool night=id is "dlg_ch04_night" or "dlg_ch04_follow" or "dlg_ch04_reveal" or "dlg_ch04_partial" or "dlg_ch04_caught";
             bool dawn=id=="dlg_ch04_dawn" || id.StartsWith("dlg_ch04_tell");
             bool council=id is "dlg_ch04_thing" or "dlg_ch04_debate" or "dlg_ch04_silent" or "dlg_ch04_vote" or "dlg_ch04_after_thing";
-            Sun.intensity=night?.21f:dawn?.64f:1.21f;
+            Sun.intensity=night?.21f:dawn?.85f:1.8f;
             Sun.color=night?new Color(.49f,.61f,1):dawn?new Color(1,.65f,.4f):new Color(1,.91f,.76f);
             Sun.transform.rotation=Quaternion.Euler(night?23:dawn?11:38,dawn?83:-43,0);
             RenderSettings.ambientLight=night?new Color(.16f,.19f,.28f):new Color(.48f,.49f,.54f);
             RenderSettings.fogColor=night?new Color(.05f,.09f,.16f):dawn?new Color(.74f,.58f,.44f):new Color(.65f,.73f,.79f);
-            RenderSettings.fogDensity=night?.031f:dawn?.025f:.012f;
+            RenderSettings.fogDensity=night?.031f:dawn?.019f:.0078f;
             Assembly.SetActive(council || id=="dlg_ch04_camp_menu");
             Wynstan.gameObject.SetActive(Has("wynstan_joined"));
             Wynstan.position=dawn?new V(-5,0,-18):new V(21,0,-4);

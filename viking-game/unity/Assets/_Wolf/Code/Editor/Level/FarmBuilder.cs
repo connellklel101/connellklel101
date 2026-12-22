@@ -197,7 +197,7 @@ namespace Wolf.EditorTools
             var root = Group(raid.Coast?"St Cuthred’s headland":"Mercian farm");
             Sun().transform.rotation = Quaternion.Euler(28,-32,0);
             RenderSettings.fog = true;
-            RenderSettings.fogDensity = .016f;
+            RenderSettings.fogDensity = .0104f;
             RenderSettings.fogColor = new Color(.7f,.6f,.49f);
             var grass = Mat("M_SpringGrass", new Color(.36f,.46f,.22f), .1f);
             var earth = Mat("M_YardEarth", new Color(.3f,.29f,.24f), .05f);

@@ -64,7 +64,7 @@ namespace Wolf.EditorTools
             court.Brain=cam.GetComponent<CinemachineBrain>();
             court.Sun=Sun();
             RenderSettings.fog=true;
-            RenderSettings.fogDensity=.009f;
+            RenderSettings.fogDensity=.006f;
             RenderSettings.fogColor=new Color(.59f,.63f,.65f);
             var root=Group("Court and market");
             Transform Person(string name,float x,float z,float yaw=180,float height=1.76f)

@@ -51,7 +51,7 @@ namespace Wolf.EditorTools
             y.Sun = Sun();
             RenderSettings.fog = true;
             RenderSettings.fogColor = new Color(.55f,.64f,.74f);
-            RenderSettings.fogDensity = .016f;
+            RenderSettings.fogDensity = .0104f;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
             RenderSettings.ambientLight = new Color(.43f,.48f,.58f);
             Landscape(y,spring);

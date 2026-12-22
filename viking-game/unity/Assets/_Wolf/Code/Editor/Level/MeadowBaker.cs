@@ -35,7 +35,8 @@ namespace Wolf.EditorTools
             level.Contains("farmstead") ? .52f : level.Contains("cyneburh") ? .44f : level.Contains("ashby") ? .36f : .18f;
 
         // Grass creeps a little way over trodden earth, so a road's edge is ragged and never a cut line.
-        static bool Earth(Material m) => m.name.StartsWith("mud_forest") || m.name.StartsWith("brown_mud") || m.shader.name == "Wolf/Thaw";
+        static bool Earth(Material m) => m.name.StartsWith("mud_forest") || m.name.StartsWith("brown_mud");
+        static bool Verge(Material m) => m.shader.name == "Wolf/Thaw";   // turf at its rim, mud at its middle
 
         static bool Turf(Renderer r) => r.sharedMaterial && r.sharedMaterial.name.StartsWith("grass_ground");
 
@@ -68,7 +69,7 @@ namespace Wolf.EditorTools
                 System.Array.Fill(top, float.MinValue);
                 foreach (var r in field) Raster(r, b, w, d, (i, y, _) => top[i] = Mathf.Max(top[i], y));
                 // Whatever lies on the turf, or stands on it, keeps it bare. Things high above it do not.
-                var bare = new bool[w * d]; var earth = new bool[w * d];
+                var bare = new bool[w * d]; var earth = new bool[w * d]; var soft = new bool[w * d];
                 var mine = new HashSet<MeshRenderer>(field);
                 foreach (var r in all)
                 {
@@ -79,18 +80,20 @@ namespace Wolf.EditorTools
                     Raster(r, b, w, d, (i, y, part) =>
                     {
                         if (y <= top[i] - .015f || y >= top[i] + .30f) return;
-                        (on[Mathf.Min(part, on.Length - 1)] is { } s && Earth(s) ? earth : bare)[i] = true;
+                        (on[Mathf.Min(part, on.Length - 1)] is { } s ? Earth(s) ? earth : Verge(s) ? soft : bare : bare)[i] = true;
                     });
                 }
                 float low = top.Where(y => y > float.MinValue).DefaultIfEmpty(0).Min(), high = Mathf.Max(top.Max(), low + .01f);
                 var gap = Distance(bare.Select((x, i) => x || top[i] == float.MinValue).ToArray(), w, d);
                 var verge = Distance(earth, w, d);
                 var inside = Distance(earth.Select(x => !x).ToArray(), w, d);
+                var into = Distance(soft.Select(x => !x).ToArray(), w, d);
                 var pixels = new Color32[w * d];
                 for (int i = 0; i < pixels.Length; i++)
                 {
                     float open = Mathf.Min(gap[i], verge[i] + 1) * Step;
                     float grow = gap[i] * Step < .2f ? 0 : Mathf.Lerp(.30f, 1, Mathf.SmoothStep(0, 1, (open - .2f) / 3.2f));
+                    if (soft[i]) grow *= Mathf.SmoothStep(1, 0, into[i] * Step / 1.5f);
                     if (earth[i]) grow = Mathf.Min(grow, Mathf.Max(0, .24f - .17f * inside[i] * Step / .5f));
                     if (field[0].name.StartsWith("Frozen")) grow *= .55f;
                     float y = top[i] == float.MinValue ? low : top[i];

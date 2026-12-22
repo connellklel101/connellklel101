@@ -95,8 +95,8 @@ namespace Wolf.Cinematics
             bool seated=e.Id=="dlg_ch02_night";
             BeachSeat.SetActive(seated);
             _brain.enabled=!_atSea && e.Id!="dlg_ch02_camp" && !seated;
-            Sun.intensity=_camp?.17f:_atSea?1.35f:1.03f;
-            RenderSettings.fogDensity=_camp?.037f:_atSea?.009f:.016f;
+            Sun.intensity=_camp?.17f:_atSea?1.8f:1.5f;
+            RenderSettings.fogDensity=_camp?.037f:_atSea?.006f:.0104f;
             RenderSettings.fogColor=_camp?new Color(.071f,.092f,.166f):_atSea?new Color(.54f,.66f,.72f):new Color(.61f,.64f,.66f);
             RenderSettings.ambientLight=_camp?new Color(.15f,.17f,.24f):new Color(.46f,.48f,.5f);
             Monk.SetParent(_atSea?Ship:null,true);

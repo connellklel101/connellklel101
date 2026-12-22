@@ -112,7 +112,7 @@ namespace Wolf.UI
 
         /// <summary>`-shotsize WxH`: a window of that size (else 1920x1080), set through the settings so the applier keeps it.
         /// Run with WOLF_DATA pointing at a scratch folder: this writes profile.json.</summary>
-        static void Windowed()
+        internal static void Windowed()
         {
             var args = System.Environment.GetCommandLineArgs();
             int i = System.Array.IndexOf(args, "-shotsize");

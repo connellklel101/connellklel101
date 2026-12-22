@@ -102,7 +102,7 @@ namespace Wolf.EditorTools
             go.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
             var light = go.AddComponent<Light>();
             light.type = LightType.Directional;
-            light.intensity = 1.2f;
+            light.intensity = 1.7f;
             light.color = new Color(1f, 0.96f, 0.88f);
             light.shadows = LightShadows.Soft;
             light.GetUniversalAdditionalLightData();
