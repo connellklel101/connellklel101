@@ -103,7 +103,7 @@ namespace Wolf.UI
             Heading("Options");
             OnOff("Mono audio", "Plays every sound through both speakers alike.", () => Ax.Mono, v => Ax.Mono = v);
             OnOff("Mute in background", "Silences the game while its window isn't in front.", () => Ax.MuteUnfocused, v => Ax.MuteUnfocused = v);
-            OnOff("Visual cues", "Marks important sounds on screen, such as an attack from behind.", () => Ax.VisualCues, v => Ax.VisualCues = v);
+            OnOff("Visual cues", "An arrow points toward an attack from behind you or from the side.", () => Ax.VisualCues, v => Ax.VisualCues = v);
         }
 
         void BuildGameplay()
@@ -139,8 +139,8 @@ namespace Wolf.UI
             OnOff("Auto-bandage", "Wounds are bound on their own when no enemy is near.", () => Px.AutoBandage, v => Px.AutoBandage = v);
             OnOff("Untimed choices", "Dialogue choices wait for you.", () => Px.UntimedChoices, v => Px.UntimedChoices = v);
             Pick("Consequence hints", "How much a choice tells you of what it may lead to.", HintLevels, () => Px.Hints, v => Px.Hints = v);
-            Pick("Signposting", "How clearly the way forward is marked.", Signposts, () => Px.Signposting, v => Px.Signposting = v);
-            OnOff("Tutorials", "Shows how-to cards the first time something comes up.", () => Px.Tutorials, v => Px.Tutorials = v);
+            Pick("Signposting", "Minimal: only the compass and the map. Standard: a marker on the place. Guided: also studs on the ground along the way.", Signposts, () => Px.Signposting, v => Px.Signposting = v);
+            OnOff("Tutorials", "Shows a how-to card the first time something comes up.", () => Px.Tutorials, v => Px.Tutorials = v);
 
             Heading("HUD");
             OnOff("Health", "Shows the health bar.", () => Px.ShowHealth, v => Px.ShowHealth = v);
@@ -157,7 +157,7 @@ namespace Wolf.UI
             OnOff("Speaker colours","Give each speaker a consistent subtitle colour.",()=>Px.SpeakerColours,v=>Px.SpeakerColours=v);
             OnOff("Compass", "Shows the compass ribbon.", () => Px.ShowCompass, v => Px.ShowCompass = v);
             OnOff("Button prompts", "Shows what a button does near things you can use.", () => Px.ShowPrompts, v => Px.ShowPrompts = v);
-            OnOff("Notices", "Shows short notices: items found, the journal updated.", () => Px.ShowToasts, v => Px.ShowToasts = v);
+            OnOff("Notices", "Shows short notices while you explore: things found, silver and standing changed. Cues in a fight always show.", () => Px.ShowToasts, v => Px.ShowToasts = v);
             Range("HUD opacity", "How solid the HUD is drawn.", 20, 100, 5, () => Px.HudOpacity, v => Px.HudOpacity = v, Percent);
         }
 
@@ -170,10 +170,10 @@ namespace Wolf.UI
             Pick("Subtitle size", "How large subtitles are drawn.", SubtitleSizes, () => Xx.SubtitleSize, v => Xx.SubtitleSize = v);
             Range("Subtitle background", "How dark the box behind subtitles is.", 0, 100, 5,
                 () => Xx.SubtitleBackground, v => Xx.SubtitleBackground = v, Percent);
-            OnOff("Dyslexia-friendly font", "A clearer font for all text.", () => Xx.DyslexiaFont, v => Xx.DyslexiaFont = v);
+            OnOff("Wide text spacing", "More room between letters and words, which some dyslexic readers find easier.", () => Xx.DyslexiaFont, v => Xx.DyslexiaFont = v);
 
             Heading("Vision");
-            Pick("Colour-blind mode", "Re-tints faction colours and meters, and adds patterns.", ColourBlinds,
+            Pick("Colour-blind mode", "Changes the colours of health, stamina, foes and warnings, and gives foes a shape of their own on the map.", ColourBlinds,
                 () => Xx.ColourBlind, v => Xx.ColourBlind = v);
             OnOff("High-contrast prompts", "Button prompts in strong colours on a dark ground.", () => Xx.HighContrastPrompts, v => Xx.HighContrastPrompts = v);
 

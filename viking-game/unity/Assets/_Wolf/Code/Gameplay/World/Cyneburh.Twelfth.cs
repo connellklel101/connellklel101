@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Wolf.Core;
 using Wolf.Player;
 using V=UnityEngine.Vector3;
@@ -133,7 +132,7 @@ namespace Wolf.World
                 _=>throw new System.ArgumentException(o.BeatId)
             };
             foreach(int step in steps)Actions[route*8+step].gameObject.SetActive(true);
-            rescue.Hint=travel.Input.Actions.FindAction("Gameplay/Interact").GetBindingDisplayString()+"   Interact at the marker";
+            rescue.Hint="{Interact} at the marker";
             MarkRescue();
         }
 

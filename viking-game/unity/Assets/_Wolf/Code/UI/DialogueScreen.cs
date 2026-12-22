@@ -27,6 +27,8 @@ namespace Wolf.UI
         float _remaining, _dateFor;
         /// <summary>The date card holds the top of the screen: the boss bar waits for it.</summary>
         internal static bool DateShowing { get; private set; }
+        /// <summary>A choice is open and the mouse is free for it.</summary>
+        internal static bool Choosing { get; private set; }
         string _sequence;
 
         // Story bible section 2. Dates within a season are campaign anchors.
@@ -112,7 +114,11 @@ namespace Wolf.UI
 
         void Update()
         {
-            if (_remaining<=0 || AudioListener.pause) return;
+            if (_remaining<=0) return;
+            // the pause menu, the journal and the map lie over the scene: the card waits behind them, unseen
+            bool menu=Services.TryGet(out GameModeService modes) && modes.Has(GameMode.Menu);
+            _dateCard.style.visibility=menu?Visibility.Hidden:Visibility.Visible;
+            if (menu || AudioListener.pause) return;
             _remaining-=Time.unscaledDeltaTime;
             DateShowing=_remaining>0;
             if (_remaining<=0) _dateCard.AddToClassList("dlg-hidden");
@@ -160,6 +166,7 @@ namespace Wolf.UI
             var x = settings.Current.Accessibility;
             _speakerNames = x.SpeakerNames;
             _langTags = x.LanguageTags;
+            if (_root != null) MenuKit.Spacing(_root);
             _hints = settings.Current.Gameplay.Hints;
             for (int i = 0; i <= (int)SubtitleSize.Huge; i++) _root?.EnableInClassList("dlg-size-" + i, i == (int)x.SubtitleSize);
             var bg = new Color(1f, 1f, 1f, x.SubtitleBackground / 100f); // the plate is already dark
@@ -260,6 +267,7 @@ namespace Wolf.UI
             MoveFocus(1);
             Appear(_choices);
             if (Services.TryGet(out GameModeService modes)) modes.ChoiceMenuOpen = true;
+            Choosing = true;
         }
 
         public void SetTimer(float share)
@@ -272,6 +280,7 @@ namespace Wolf.UI
         {
             _choices?.AddToClassList("dlg-hidden");
             if (Services.TryGet(out GameModeService modes)) modes.ChoiceMenuOpen = false;
+            Choosing = false;
             _rows.Clear();
             _locked.Clear();
             _focus = -1;

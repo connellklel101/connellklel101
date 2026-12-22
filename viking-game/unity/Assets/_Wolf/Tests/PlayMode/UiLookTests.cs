@@ -3,12 +3,16 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using Wolf.Combat;
 using Wolf.Core;
+using Wolf.Player;
 using Wolf.Session;
+using Wolf.Settings;
 using Wolf.Story;
 using Wolf.Story.Unity;
 using Wolf.World;
@@ -287,6 +291,9 @@ namespace Wolf.Tests
             var pause = GameObject.Find("PauseMenu");
             pause.SendMessage("Open");
             yield return new WaitForSecondsRealtime(.6f);
+            var card = Ui<VisualElement>("date-card");
+            Assert.IsFalse(card.ClassListContains("dlg-hidden"), "the card should wait out the menu");
+            Assert.AreEqual(Visibility.Hidden, card.resolvedStyle.visibility, "the chapter card shows through the pause menu");
             yield return Shot("pause");
             yield return Press("journal-Journal  &  travel");
             foreach (var page in new[] { "Quests", "Dialogue", "Bonds", "Travel", "Replay", "Tools" })
@@ -294,6 +301,201 @@ namespace Wolf.Tests
                 yield return Press("journal-" + page);
                 yield return Shot("journal_" + page.ToLowerInvariant());
             }
+            pause.SendMessage("Close");
+            yield return PlayWait.Frames(4);
+            Assert.AreEqual(Visibility.Visible, card.resolvedStyle.visibility, "the chapter card never came back");
+        }
+
+        /// <summary>Into a level at <paramref name="sequence"/> and on through its talk until <paramref name="there"/>.</summary>
+        IEnumerator Reach(string level, string sequence, System.Func<bool> there)
+        {
+            UnityEngine.Events.UnityAction<Scene, LoadSceneMode> fast = null;
+            fast = (s, m) =>
+            {
+                SceneManager.sceneLoaded -= fast;
+                var first = Object.FindAnyObjectByType<DialogueRunner>();
+                if (first) { first.AutoAdvance = true; first.MinLineSeconds = .01f; first.ReadingWpm = 1e6f; }
+            };
+            SceneManager.sceneLoaded += fast;
+            SessionFlow.Travel(level, sequence);
+            yield return PlayWait.Until(() => SceneManager.GetActiveScene().name == level && Object.FindAnyObjectByType<DialogueRunner>(), 600);
+            var runner = Object.FindAnyObjectByType<DialogueRunner>();
+            for (int i = 0; i < 1500 && !there(); i++)
+            {
+                if (runner.Timeline.Playing) runner.Timeline.Advance(1);
+                if (runner.WaitingChoice) runner.Choose(0);
+                var director = Object.FindAnyObjectByType<MissionDirector>();
+                if (director && director.Current && director.Current.Zone) director.Warp(director.Current.transform.position - Vector3.up * .96f, Quaternion.identity);
+                yield return null;
+            }
+            Assert.IsTrue(there(), sequence + " stopped at " + runner.CurrentSequence + ", " + runner.WaitingBeat);
+            yield return PlayWait.Frames(30);
+        }
+
+        [UnityTest]
+        public IEnumerator TaflIsPlayedOnTheBoard()
+        {
+            Cyneburh court = null;
+            bool armed = false;
+            PlayerCombat Arms() => Object.FindAnyObjectByType<MissionDirector>().Player.GetComponent<PlayerCombat>();
+            yield return Reach(SessionFlow.CourtLevel, "dlg_sq_tafl", () =>
+            {
+                court = Object.FindAnyObjectByType<Cyneburh>();
+                if (court && court.BoardOpen) return true;
+                var director = Object.FindAnyObjectByType<MissionDirector>();
+                if (director && director.Current && director.Current.Zone) armed = Arms() && Arms().enabled;
+                return false;
+            });
+            Assert.IsFalse(Arms() && Arms().enabled, "a click on the board would swing the axe");
+            var board = Ui<VisualElement>("tafl");
+            Assert.IsFalse(board.ClassListContains("wolf-hidden"));
+            Assert.IsTrue(Services.Get<GameModeService>().ChoiceMenuOpen, "the mouse is still the camera's");
+            Assert.AreEqual(Enumerable.Range(0, 81).Count(court.Hunter), Ui<VisualElement>("tafl-men").Children().Count(e => !e.ClassListContains("wolf-hidden")));
+            yield return Shot("tafl");
+
+            int from = court.BoardKing, moves = court.BoardMoves, to = Enumerable.Range(0, 81).First(court.CanSlide);
+            var squares = Ui<VisualElement>("tafl-squares");
+            void Click(int cell)
+            {
+                var at = squares.LocalToWorld(new Vector2(cell % 9 * 64 + 32, cell / 9 * 64 + 32));
+                using var press = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, mousePosition = at, button = 0 });
+                press.target = squares;
+                squares.SendEvent(press);
+            }
+            Click(Enumerable.Range(0, 81).First(i => i != from && !court.CanSlide(i)));
+            yield return PlayWait.Frames(3);
+            Assert.AreEqual(from, court.BoardKing, "the king went where it can't");
+            Click(to);
+            yield return PlayWait.Frames(3);
+            Assert.AreEqual(to, court.BoardKing);
+            Assert.AreEqual(moves - 1, court.BoardMoves);
+            yield return new WaitForSecondsRealtime(.4f);
+            yield return Shot("tafl_moved");
+
+            Object.FindAnyObjectByType<MissionDirector>().FinishObjective(court, "win");
+            yield return PlayWait.Frames(4);
+            Assert.IsTrue(board.ClassListContains("wolf-hidden"));
+            Assert.AreEqual(armed, Arms() && Arms().enabled, "the axe is not as it was before the game");
+        }
+
+        [UnityTest]
+        public IEnumerator TheChannelIsShownFromAbove()
+        {
+            Cyneburh fen = null;
+            Services.Get<StoryService>().State.Flags["ch10_complete"] = Value.True;
+            yield return Reach(SessionFlow.CourtLevel, "dlg_ch11_boats", () => (fen = Object.FindAnyObjectByType<Cyneburh>()) && fen.ChannelOpen);
+            var ice = Ui<VisualElement>("channel-ice");
+            Assert.IsFalse(Ui<VisualElement>("channel").ClassListContains("wolf-hidden"));
+            Assert.AreEqual(Cyneburh.ChannelRows * Cyneburh.ChannelColumns, ice.childCount);
+            Assert.AreEqual(2, ice.Children().Count(tile => !tile[0].ClassListContains("wolf-hidden")), "a cut takes two cells");
+            var pad = InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                InputSystem.QueueStateEvent(pad, new GamepadState(GamepadButton.West));
+                yield return PlayWait.Frames(3);
+                InputSystem.QueueStateEvent(pad, new GamepadState());
+                yield return PlayWait.Frames(3);
+            }
+            finally { InputSystem.RemoveDevice(pad); }
+            Assert.AreEqual(2, ice.Children().Count(tile => tile.ClassListContains("hud-ice__tile--water")));
+            yield return Shot("channel");
+        }
+
+        [UnityTest]
+        public IEnumerator TheSteadingsMapAndTheHowToCards()
+        {
+            WinterRoads roads = null;
+            var settings = Services.Get<SettingsService>();
+            settings.Profile.TutorialsSeen.Clear();
+            yield return Reach(SessionFlow.SpringLevel, "dlg_ch03_spring", () => (roads = Object.FindAnyObjectByType<WinterRoads>()) && Object.FindAnyObjectByType<MissionDirector>().Current?.Play is WinterRoads);
+            var lesson = Ui<VisualElement>("lesson");
+            for (float until = Time.realtimeSinceStartup + 20; Time.realtimeSinceStartup < until && lesson.ClassListContains("wolf-hidden");) yield return null;
+            Assert.IsFalse(lesson.ClassListContains("wolf-hidden"), "no how-to card");
+            Assert.IsTrue(settings.Profile.TutorialsSeen.Count > 0);
+            yield return PlayWait.Frames(20);
+            yield return Shot("lesson");
+
+            var pad = InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                IEnumerator Tap(GamepadButton button)
+                {
+                    InputSystem.QueueStateEvent(pad, new GamepadState(button));
+                    yield return PlayWait.Frames(3);
+                    InputSystem.QueueStateEvent(pad, new GamepadState());
+                    yield return PlayWait.Frames(3);
+                }
+                yield return Tap(GamepadButton.Select);
+                Assert.IsTrue(roads.Browsing);
+                Assert.IsFalse(Ui<VisualElement>("roads").ClassListContains("wolf-hidden"));
+                yield return Shot("map");
+                yield return Tap(GamepadButton.DpadDown);
+                Assert.AreEqual(1, Ui<VisualElement>("roads-rows").Query(className: "road-row--lit").ToList().Count);
+                InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = Vector2.right });
+                yield return PlayWait.Frames(30);
+                InputSystem.QueueStateEvent(pad, new GamepadState());
+                yield return PlayWait.Frames(3);
+                Assert.IsTrue(roads.PinCursor.HasValue);
+                yield return Shot("map_pin");
+                yield return Tap(GamepadButton.East);
+                Assert.IsTrue(Ui<VisualElement>("roads").ClassListContains("wolf-hidden"));
+            }
+            finally { InputSystem.RemoveDevice(pad); }
+
+            var plain = settings.Current.Clone();
+            var next = plain.Clone();
+            next.Accessibility.ColourBlind = ColourBlind.Deuteranopia;
+            next.Accessibility.DyslexiaFont = true;
+            next.Gameplay.Signposting = Signposting.Guided;
+            next.Gameplay.Tutorials = false;
+            settings.Apply(next);
+            try
+            {
+                Object.FindAnyObjectByType<MissionDirector>().Warp(new Vector3(0, .1f, -16), Quaternion.Euler(0, 135, 0)); // facing the way to go
+                yield return PlayWait.Frames(60);
+                Assert.IsTrue(lesson.ClassListContains("wolf-hidden"));
+                Assert.IsTrue(Ui<VisualElement>("trail").Children().Any(e => !e.ClassListContains("wolf-hidden")), "no studs on the way");
+                yield return Shot("hud_access");
+                next = next.Clone();
+                next.Gameplay.Signposting = Signposting.Minimal;
+                settings.Apply(next);
+                yield return PlayWait.Frames(4);
+                Assert.IsTrue(Ui<VisualElement>("marker").ClassListContains("wolf-hidden"));
+                Assert.IsFalse(Ui<VisualElement>("trail").Children().Any(e => !e.ClassListContains("wolf-hidden")));
+
+                next = next.Clone();
+                next.Gameplay.ShowToasts = false;
+                settings.Apply(next);
+                var note = GameObject.Find("Hud").GetComponent<UIDocument>().rootVisualElement.Q<Label>("note");
+                string said = note.text;
+                Services.Events.Raise(new ObjectiveNote("Paw-prints in the flour"));
+                Assert.AreEqual(said, note.text, "a notice came through");
+                Services.Events.Raise(new ObjectiveNote("Hold {Block}"));
+                Assert.AreNotEqual(said, note.text, "a key cue was dropped");
+            }
+            finally { settings.Apply(plain); }
+
+            var pause = GameObject.Find("PauseMenu");
+            next = plain.Clone();
+            next.Accessibility.DyslexiaFont = true;
+            settings.Apply(next);
+            pause.SendMessage("Open");
+            yield return new WaitForSecondsRealtime(.6f);
+            Assert.IsNotNull(Ui<VisualElement>("resume").parent.panel.visualTree.Query(className: "wolf-spaced").First());
+            yield return Shot("spaced_pause");
+            yield return Press("journal-Journal  &  travel");
+            yield return Shot("spaced_journal");
+            pause.SendMessage("Close");
+            settings.Apply(plain);
+            yield return PlayWait.Frames(4);
+            pause.SendMessage("Open");
+            yield return new WaitForSecondsRealtime(.6f);
+            pause.SendMessage("StartPhoto");
+            yield return PlayWait.Frames(4);
+            Assert.IsFalse(Ui<VisualElement>("photo").ClassListContains("wolf-hidden"));
+            yield return Shot("photo");
+            pause.SendMessage("StopPhoto");
+            Assert.IsTrue(Ui<VisualElement>("photo").ClassListContains("wolf-hidden"));
             pause.SendMessage("Close");
             yield return PlayWait.Frames(4);
         }
@@ -374,7 +576,27 @@ namespace Wolf.Tests
             yield return PlayWait.Frames(40);
             Assert.IsFalse(boss.ClassListContains("wolf-hidden"), "no boss bar in a duel");
             for (int i = 0; i < 400 && !(foe.TimeToActive > .1f && foe.TimeToActive < .5f); i++) yield return null;
+            Time.timeScale = 0; // his first blow may end the duel: look at it while it is on its way
             yield return Shot("hud_fight");
+
+            var settings = Services.Get<SettingsService>();
+            var plain = settings.Current.Clone();
+            var next = plain.Clone();
+            next.Accessibility.ColourBlind = ColourBlind.Deuteranopia;
+            next.Audio.VisualCues = true;
+            settings.Apply(next);
+            try
+            {
+                bool Pointed() => Ui<VisualElement>("arrows").Children().Any(e => !e.ClassListContains("wolf-hidden"));
+                yield return PlayWait.Frames(4);
+                Assert.IsFalse(Pointed(), "an arrow toward a blow the player can see");
+                ((Behaviour)Camera.main.GetComponent("CinemachineBrain")).enabled = false;
+                Camera.main.transform.RotateAround(me.transform.position, Vector3.up, 180);
+                yield return PlayWait.Frames(4);
+                Assert.IsTrue(Pointed(), "no arrow toward an attack from behind");
+                yield return Shot("hud_cue");
+            }
+            finally { settings.Apply(plain); }
         }
     }
 }

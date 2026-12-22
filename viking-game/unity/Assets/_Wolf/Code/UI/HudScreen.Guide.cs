@@ -72,7 +72,7 @@ namespace Wolf.UI
             source=attacker.transform.position;
             struckUntil=Time.time+1.4f;
         }
-        void UpdateGuide(bool playing,Camera cam,Interactable focus,Vector3? target)
+        void UpdateGuide(bool playing,Camera cam,Interactable focus,Vector3? target,Wolf.Stealth.StealthDirector watch)
         {
             if(!Services.TryGet(out SettingsService settings) || !Services.TryGet(out GameModeService modesNow))return;
             opts=settings.Current.Gameplay;
@@ -94,6 +94,14 @@ namespace Wolf.UI
             if(_vitals!=null)_vitals.style.opacity=alpha*opts.HudOpacity*.01f;
             _compass.style.opacity=alpha;
             Guide(modesNow,cam);
+            UpdateBoards(modesNow);
+            Teach(settings,modesNow,watch);
+            // a player who can't hear an attack from behind or the side is shown where it comes from
+            if(guideLive && settings.Current.Audio.VisualCues && _striker)
+            {
+                float round=Bearing(cam,Director.Player.position,_striker.transform.position);
+                if(Mathf.Abs(round)>60)PointTo(_arrow[0],round,new Color(1f,.42f,.32f));
+            }
             _map.style.opacity=alpha*opts.MapOpacity*.01f;
             if(!guideLive)return;
             var at=Director.Player.position;
@@ -105,7 +113,7 @@ namespace Wolf.UI
             if(Interaction && Services.TryGet(out StoryService story))
                 foreach(var it in Interaction.Nearby)
                     if(it && it.isActiveAndEnabled && it.Usable(story.State) && (it.transform.position-at).sqrMagnitude<625)objects.Add(it);
-            if(opts.Minimap)Survey(at);
+            if(opts.Minimap || opts.Signposting==Signposting.Guided)Survey(at);
         }
 
         Vector3 Point(int i)=>centre+new Vector3(i%N-N/2,0,i/N-N/2)*Step;
@@ -172,7 +180,8 @@ namespace Wolf.UI
                 strip.Insert(0,mark);
                 _marks[i]=mark;
             }
-            _dotPool.Clear();_studs.Clear();
+            _root.Q("trail").Clear();
+            _dotPool.Clear();_studs.Clear();_steps.Clear();
             _shownYaw=float.NaN;
             if(terrain)_terrain.style.backgroundImage=terrain;
         }
@@ -249,6 +258,7 @@ namespace Wolf.UI
             Show(_map,map);
             if(map)Map(modes,at,yaw);
             Marks(on,cam,at);
+            Trail(on && opts.Signposting==Signposting.Guided && destination.HasValue,cam);
             Foe(on,cam);
 
             float struck=struckUntil-Time.time;
@@ -290,7 +300,7 @@ namespace Wolf.UI
             _used=0;
             if(destination.HasValue)
             {
-                foreach(var step in route)Dot(at,step,pix,edge,"hud-dot--path");
+                if(opts.Signposting!=Signposting.Minimal)foreach(var step in route)Dot(at,step,pix,edge,"hud-dot--path");
                 Dot(at,destination.Value,pix,edge,"hud-dot--goal");
             }
             foreach(var place in PlacesHere())
@@ -316,6 +326,21 @@ namespace Wolf.UI
                     if(OnScreen(cam,it.PromptPoint,out var p))Move(Spare(_studs,_highlights,ref used,"hud-highlight",null),p.x,p.y);
                 }
             for(int i=used;i<_studs.Count;i++)Show(_studs[i],false);
+        }
+
+        readonly List<VisualElement> _steps=new();
+        /// <summary>Guided signposting: a stud every few steps along the way, out to some fifteen metres.</summary>
+        void Trail(bool on,Camera cam)
+        {
+            int used=0;
+            // the route runs from the far end back to the player. shortcut: level ground is assumed, raycast each step if a hill hides them
+            if(on)for(int i=route.Count-2;i>=0 && used<6;i-=2)
+            {
+                var step=route[i]+Vector3.up*.12f;
+                if(!OnScreen(cam,step,out var p) || Physics.Linecast(cam.transform.position,step+Vector3.up*.3f,~0,QueryTriggerInteraction.Ignore))continue;
+                Move(Spare(_steps,_root.Q("trail"),ref used,"hud-step",null),p.x,p.y);
+            }
+            for(int i=used;i<_steps.Count;i++)Show(_steps[i],false);
         }
 
         bool OnScreen(Camera cam,Vector3 world,out Vector2 p)

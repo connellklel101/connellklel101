@@ -103,6 +103,48 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="arrows" class="hud-layer" picking-mode="Ignore" />
+        <ui:VisualElement name="trail" class="hud-layer" picking-mode="Ignore" />
+        <ui:VisualElement name="lesson" class="wolf-card hud-lesson wolf-hidden" picking-mode="Ignore">
+            <ui:Label name="lesson-title" class="hud-lesson__title wolf-cinzel" picking-mode="Ignore" />
+            <ui:Label name="lesson-text" class="hud-lesson__text" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="tafl" class="hud-board wolf-hidden" picking-mode="Ignore">
+            <ui:VisualElement class="wolf-panel hud-board__frame" picking-mode="Ignore">
+                <ui:VisualElement name="tafl-squares" class="hud-board__squares">
+                    <ui:VisualElement name="tafl-slides" class="hud-layer" picking-mode="Ignore" />
+                    <ui:VisualElement name="tafl-cursor" class="hud-board__cursor" picking-mode="Ignore" />
+                    <ui:VisualElement name="tafl-men" class="hud-layer" picking-mode="Ignore" />
+                    <ui:VisualElement name="tafl-king" class="hud-piece hud-piece--king" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-board__foot" picking-mode="Ignore">
+                <ui:VisualElement name="tafl-turns" class="hud-board__turns" picking-mode="Ignore" />
+                <ui:VisualElement name="tafl-keys" class="wolf-keys" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="channel" class="hud-board wolf-hidden" picking-mode="Ignore">
+            <ui:VisualElement class="wolf-panel hud-board__frame" picking-mode="Ignore">
+                <ui:VisualElement name="channel-ice" class="hud-ice" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-board__foot" picking-mode="Ignore">
+                <ui:VisualElement name="channel-keys" class="wolf-keys" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="roads" class="road wolf-hidden" picking-mode="Ignore">
+            <ui:VisualElement name="roads-sheet" class="road-sheet" picking-mode="Ignore">
+                <ui:VisualElement name="roads-atlas" class="road-atlas" picking-mode="Ignore" />
+                <ui:VisualElement name="roads-ink" class="hud-layer" picking-mode="Ignore" />
+                <ui:VisualElement name="roads-marks" class="hud-layer" picking-mode="Ignore" />
+                <ui:VisualElement class="wolf-panel road-panel" picking-mode="Ignore" />
+                <ui:Label name="roads-season" class="road-season" picking-mode="Ignore" />
+                <ui:Label text="Sigtrygg’s steading" class="road-title wolf-cinzel" picking-mode="Ignore" />
+                <ui:VisualElement class="road-hint" picking-mode="Ignore">
+                    <ui:Label name="roads-hint" class="road-hint__text" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="roads-rows" class="hud-layer" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="roads-keys" class="wolf-keys road-keys" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="bar-top" class="hud-letterbox hud-letterbox--top" picking-mode="Ignore" />
         <ui:VisualElement name="bar-bottom" class="hud-letterbox hud-letterbox--bottom" picking-mode="Ignore" />
         <ui:VisualElement name="fade" class="hud-fade" picking-mode="Ignore">

@@ -88646,6 +88646,8 @@ MonoBehaviour:
   Blades: {fileID: 2100000, guid: 6e99dc6ec9e4f924c8c6b39fdca372d1, type: 2}
   Area: {x: -45, y: -35, z: 90, w: 70}
   Level: {x: 0, y: 6.478133, z: 0.18, w: 0.1}
+  Earth: {fileID: 2800000, guid: 09c73301e5d0bfe42b4fa54b13a4fd10, type: 2}
+  Turf: {r: 0.72, g: 0.88, b: 0.52, a: 1}
 --- !u!1 &1123002774
 GameObject:
   m_ObjectHideFlags: 0

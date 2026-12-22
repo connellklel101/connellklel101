@@ -27,4 +27,8 @@
         </ui:VisualElement>
         <ui:VisualElement name="keys" class="wolf-keys pm-keys" picking-mode="Ignore" />
     </ui:VisualElement>
+    <ui:VisualElement name="photo" class="pm-photo wolf-hidden" picking-mode="Ignore">
+        <ui:Label name="photo-note" class="pm-photo__note" picking-mode="Ignore" />
+        <ui:VisualElement name="photo-keys" class="wolf-keys pm-photo__keys" picking-mode="Ignore" />
+    </ui:VisualElement>
 </ui:UXML>

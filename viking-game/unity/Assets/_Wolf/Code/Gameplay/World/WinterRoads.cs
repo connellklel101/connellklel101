@@ -25,10 +25,8 @@ namespace Wolf.World
         bool _open, _confirm;
         float _oldTime;
         int _closed;
-        readonly string[] _names={"Sigtrygg  /  Chapter 2","Eydis at the forge","The missing hammer","Watch on the road","The dark beacon","A sealed purse","The oath stone","Jorvik  /  Chapter 4"};
+        readonly string[] _names={"Sigtrygg • Chapter 2","Eydis at the forge","The missing hammer","Watch on the road","The dark beacon","A sealed purse","The oath stone","Jorvik • Chapter 4"};
         readonly string[] _tasks={"Depart for St. Cuthred’s","Speak to Eydis","Recover the hammer","Speak to the watchman","Light the south beacon","Take the purse","Leave silver for the dead","Sail to the Spear-Thing"};
-        readonly Color _gold=new Color(.96f,.74f,.37f), _blue=new Color(.51f,.82f,.81f);
-
         public bool Browsing=>_open;
         public void Begin(BeatObjective objective)
         {
@@ -290,8 +288,7 @@ namespace Wolf.World
             if(Spring && Dist(Player,Departure.position)<1.6f && !(_near==0 && _selected==0)) _near=7;
             if(_near!=(Spring?7:0)) _confirm=false;
             if(!Wolf.Session.SessionFlow.Visiting && _near>=0 && Yule.Input.InteractPressed) { Use(_near); return; }
-            string hint=mapAction.GetBindingDisplayString();
-            string text="Free roam    /    "+hint+"  Map";
+            string text="Free roam   {Map} Map";
             if(Wolf.Session.SessionFlow.Visiting)text="Visiting • Journal to return";
             _beat.Marker=null;
             if(_selected!=-1)
@@ -311,135 +308,62 @@ namespace Wolf.World
                 }
             }
             if(_near>=0 && !Wolf.Session.SessionFlow.Visiting)
-                text+="\nInteract   "+(_confirm?"Confirm departure • walk away to stay":TaskName(_near));
+                text+="\n{Interact} "+(_confirm?"Confirm departure • walk away to stay":TaskName(_near));
             _beat.Objective=text;
         }
 
-        static void Fill(Rect r,Color c)
+        // ---- what the map screen draws (HudScreen.Boards), all in the map's own 1100 x 780 sheet ----
+
+        public const int SheetWide=1100, SheetHigh=780;
+        public static readonly Rect AtlasArea=new Rect(88,20,420,720);
+        public Texture2D Atlas=>_atlas;
+        public bool InSpring=>Spring;
+        public int TaskCount=>Tasks;
+        /// <summary>The row lit up: a task, or <see cref="TaskCount"/> for "Clear waypoint"; -1 while the pin is being moved.</summary>
+        public int LitRow=>_preview.HasValue?-1:_focus;
+        /// <summary>The player is looking through the rows, not at the task they follow.</summary>
+        public bool Comparing=>_browsing;
+        public Rect RowArea(int i)=>Row(i);
+        public string RowName(int i)=>_names[RowTarget(i)];
+        public string RowTask(int i)=>Done(RowTarget(i))?"Completed":TaskName(RowTarget(i));
+        public bool RowDone(int i)=>Done(RowTarget(i));
+        public bool RowLeaves(int i)=>RowTarget(i)==(Spring?7:0);
+        public bool RowTracked(int i)=>RowTarget(i)==_selected;
+        public int RowMetres(int i)=>WalkDistance(_places[RowTarget(i)].position);
+        public Vector2 RowBadge(int i)=>Badge(RowTarget(i));
+        public Vector2 RowPlace(int i)=>Map(_places[RowTarget(i)].position);
+        public Vector2 PlayerSpot=>Map(Player);
+        public float PlayerTurn=>Yule.Input.transform.eulerAngles.y;
+        public Vector2? PinCursor=>_preview.HasValue?Map(_preview.Value):null;
+        int Shown=>_browsing?(_focus<Tasks?RowTarget(_focus):-1):_selected;
+
+        /// <summary>What the lit row or the pin would do, with its keys as {Action}.</summary>
+        public string MapHint=>_preview.HasValue?"Waypoint • "+WalkDistance(_preview.Value)+" m • {Submit} to set"
+            :_browsing && Shown==-1?"{Submit} to clear the route. Quest progress is kept."
+            :_browsing && Shown!=_selected?"{Submit} to follow this task"
+            :Shown==-2?"Waypoint • "+WalkDistance(_pin)+" m • Move the pin to change it"
+            :"Choose a task, or move the pin to set a waypoint.";
+
+        /// <summary>The walk from the player to the shown place, turn by turn; empty when nothing is shown.</summary>
+        public void Route(System.Collections.Generic.List<Vector2> into)
         {
-            GUI.color=c;
-            GUI.DrawTexture(r,Texture2D.whiteTexture);
-            GUI.color=Color.white;
-        }
-        static void Line(Vector2 a,Vector2 b,float width,Color c)
-        {
-            var old=GUI.matrix;
-            // Rotate in map space, then apply the same scale and letterbox as the pins.
-            float angle=Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg;
-            GUI.matrix=old*Matrix4x4.TRS(a,Quaternion.Euler(0,0,angle),Vector3.one);
-            Fill(new Rect(0,-width*.5f,Vector2.Distance(a,b),width),c);
-            GUI.matrix=old;
+            into.Clear();
+            int shown=Shown;
+            if(!_preview.HasValue && shown==-1) return;
+            var goal=_preview.HasValue?Routes(Spring).Clear(_preview.Value):shown==-2?_pin:_places[shown].position;
+            var at=Player;
+            into.Add(Map(at));
+            for(int leg=0;leg<16 && Dist(at,goal)>.01f;leg++)
+            {
+                at=Guide(at,goal,Spring);
+                into.Add(Map(at));
+            }
         }
 
         int WalkDistance(Vector3 to)
         {
             Routes(Spring).Next(Player,to,out float metres);
             return Mathf.RoundToInt(metres);
-        }
-
-        void OnGUI()
-        {
-            if(_beat==null || Event.current.type!=EventType.Repaint) return;
-            if(!_open)
-            {
-                if(_modes.Current!=GameMode.Explore || !_beat.Marker || !Camera.main) return;
-                var d=_marker.position-Player;
-                var look=Camera.main.transform.forward;
-                float angle=Vector3.SignedAngle(new Vector3(look.x,0,look.z),new Vector3(d.x,0,d.z),Vector3.up);
-                var centre=new Vector2(Screen.width*.5f,Screen.height*.085f);
-                float radius=26*Scale;
-                Fill(new Rect(centre.x-radius,centre.y-radius,radius*2,radius*2),new Color(.05f,.08f,.08f,.84f));
-                Vector2 axis=new Vector2(Mathf.Sin(angle*Mathf.Deg2Rad),-Mathf.Cos(angle*Mathf.Deg2Rad))*radius*.68f;
-                var tip=centre+axis;
-                Line(centre-axis*.75f,tip,3*Scale,_gold);
-                foreach(int sign in new[]{-1,1})
-                    Line(tip,centre+axis*.35f+sign*new Vector2(-axis.y,axis.x)*.55f,3*Scale,_gold);
-                return;
-            }
-            Fill(new Rect(0,0,Screen.width,Screen.height),new Color(.022f,.035f,.05f,.97f));
-            var old=GUI.matrix;
-            GUI.matrix=Matrix4x4.TRS(Offset,Quaternion.identity,Vector3.one*Scale);
-            var style=new GUIStyle(GUI.skin.label);
-            void Text(float x,float y,string label,int size,Color color)
-            {
-                style.fontSize=size;
-                style.normal.textColor=color;
-                GUI.Label(new Rect(x,y,510,size+12),label,style);
-            }
-            Color ink=new Color(.075f,.14f,.15f);
-            GUI.DrawTexture(new Rect(88,20,420,720),_atlas,ScaleMode.StretchToFill);
-            Text(120,28,"N",18,ink);
-            Text(287,94,"Grove",16,ink);
-            Text(315,333,"Hall",16,ink);
-            Text(181,389,"Forge",16,ink);
-            Text(357,427,Spring?"Pen":"Duel",14,ink);
-            if(Spring) Text(396,506,"Quay",15,ink);
-            Text(307,646,"South road",15,ink);
-            Text(109,694,"0            50 m",14,ink);
-            Fill(new Rect(110,718,100,3),ink);
-            Text(578,48,Spring?"SPRING    /    883":"WINTER    /    882",17,_gold);
-            Text(576,80,"Sigtrygg’s steading",36,Color.white);
-            int shown=_browsing ? (_focus<Tasks?RowTarget(_focus):-1) : _selected;
-            Text(578,140,_preview.HasValue
-                ?"Waypoint preview    /    "+WalkDistance(_preview.Value)+" m    /    Enter or A to set"
-                :_browsing && shown==-1?"Clear the route with Enter or A. Quest progress is kept."
-                :_browsing && shown!=_selected?"Route preview    /    Enter or A to track this task"
-                :shown==-2?"Waypoint    /    "+WalkDistance(_pin)+" m    /    Click the map to move it"
-                :"Choose a task or click the map to set a waypoint.",18,_blue);
-            if(_preview.HasValue || shown!=-1)
-            {
-                var goal=_preview.HasValue?Routes(Spring).Clear(_preview.Value):shown==-2?_pin:_places[shown].position;
-                var at=Player;
-                for(int leg=0;leg<16 && Dist(at,goal)>.01f;leg++)
-                {
-                    var next=Guide(at,goal,Spring);
-                    Line(Map(at),Map(next),5,new Color(.96f,.86f,.65f,.87f));
-                    Line(Map(at),Map(next),2.5f,new Color(.54f,.18f,.085f));
-                    at=next;
-                }
-                Vector2 c=Map(goal);
-                Fill(new Rect(c.x-6,c.y-6,12,12),ink);
-                Fill(new Rect(c.x-4,c.y-4,8,8),new Color(.94f,.29f,.12f));
-            }
-            for(int i=0;i<=Tasks;i++)
-            {
-                Rect r=Row(i);
-                Fill(r,!_preview.HasValue && i==_focus?new Color(.17f,.24f,.24f):new Color(.085f,.115f,.13f));
-                if(i==Tasks) { Text(602,r.y+23,"Clear waypoint",20,Color.white); continue; }
-                int id=RowTarget(i);
-                if(!Done(id))
-                {
-                    var p=Badge(id);
-                    var at=Map(_places[id].position);
-                    if(at!=p) Line(at,p,2,ink);
-                    if(shown==id && !_preview.HasValue)
-                    {
-                        Fill(new Rect(p.x-12,p.y-12,24,24),_gold);
-                        Fill(new Rect(r.x,r.y,4,r.height),_gold);
-                    }
-                    Fill(new Rect(p.x-10,p.y-10,20,20),ink);
-                    Text(p.x-6,p.y-13,(i+1).ToString(),16,_gold);
-                }
-                Text(598,r.y+8,(i+1)+"    "+_names[id],21,id==(Spring?7:0)?_gold:Color.white);
-                Text(638,r.y+41,Done(id)?"Completed":TaskName(id)+"    "+WalkDistance(_places[id].position)+" m",16,_blue);
-            }
-            Vector2 you=Map(Player);
-            Fill(new Rect(you.x-6,you.y-6,12,12),ink);
-            Fill(new Rect(you.x-4,you.y-4,8,8),_blue);
-            Vector3 f=Yule.Input.transform.forward;
-            Line(you,you+new Vector2(f.x,-f.z)*17,3,_blue);
-            if(_preview.HasValue)
-            {
-                var cursor=Map(_preview.Value);
-                foreach(var axis in new[]{Vector2.up,Vector2.down,Vector2.left,Vector2.right})
-                {
-                    Line(cursor+axis*7,cursor+axis*16,6,ink);
-                    Line(cursor+axis*7,cursor+axis*16,3,_gold);
-                }
-            }
-            Text(578,696,"WASD or right stick • move pin     /     Up or down • tasks",16,_blue);
-            Text(578,724,"Blue • Ulfr     /     M or View • close     /     Enter or A • set",16,_blue);
-            GUI.matrix=old;
         }
     }
 }

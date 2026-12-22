@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Wolf.Core;
 using Wolf.Player;
 using Wolf.World;
@@ -98,14 +97,7 @@ namespace Wolf.Combat
                 if(state.Flag("a2_waldric_spared").Truthy)Strength++;
             }
             Beat = 0;
-            string Keys(string action)
-            {
-                var a = Input.Actions.FindAction("Gameplay/" + action, true);
-                return a.GetBindingDisplayString(InputBinding.MaskByGroup("Keyboard&Mouse")) + " / " +
-                       a.GetBindingDisplayString(InputBinding.MaskByGroup("Gamepad"));
-            }
-            _keys = new[] { "Brace! Hold " + Keys("Block"), "Lock shields! Press " + Keys("Interact"),
-                            "Heave! Press " + Keys("Kick"), "Stab low! Press " + Keys("Attack") };
+            _keys = new[] { "Brace! Hold {Block}", "Lock shields! Press {Interact}", "Heave! Press {Kick}", "Stab low! Press {Attack}" };
             if (Drill)
             {
                 _keys[0]="Scyldas! "+_keys[0];

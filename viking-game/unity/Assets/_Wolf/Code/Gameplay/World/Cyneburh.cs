@@ -1,6 +1,5 @@
 using UnityEngine;
 using Unity.Cinemachine;
-using UnityEngine.InputSystem;
 using Wolf.Core;
 using Wolf.Combat;
 using Wolf.Player;
@@ -159,7 +158,7 @@ namespace Wolf.World
             roaming=objective.BeatId=="ch06_roam";
             if(roaming)
             {
-                string key=travel.Input.Actions.FindAction("Gameplay/Interact").GetBindingDisplayString();
+                const string key="{Interact}";
                 objective.Objective=(Has("ch7_complete")?"Cyneburh  •  ":"Chapter 6 complete  •  ")+key+"   Wax tablet";
                 objective.Hint=Has("ch7_complete")?"Companions, side quests and rest":"Chapter 7, side quests and rest";
                 return;

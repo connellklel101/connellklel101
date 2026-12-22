@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Wolf.Player;
 using Wolf.Core;
 using Wolf.Combat;
@@ -145,8 +144,7 @@ namespace Wolf.World
             clock=stride=pace=0;
             round=wins=attempts=0;
             coached=Has("sq_coached");
-            string Key(string id)=>travel.Input.Actions.FindAction("Gameplay/"+id).GetBindingDisplayString();
-            controls=new[]{Key("Interact"),Key("Block"),Key("Kick"),Key("Attack")};
+            controls=new[]{"{Interact}","{Block}","{Kick}","{Attack}"};
             if(o.BeatId.StartsWith("sq_board")){StartBoard();return;}
             if(o.BeatId is "ch09_guard" or "ch09_theft"){o.Marker=Chest;return;}
             if(o.BeatId=="sq_window"){o.Marker=Leofrun;return;}
@@ -210,6 +208,8 @@ namespace Wolf.World
                 m.CameraTarget.ShoulderHeight=1.55f;
                 riding=false;
             }
+            if(arms)arms.enabled=true;
+            arms=null;
             board=null;
             errand.Progress=0;errand.Marker=null;errand.Hint=null;
             errand=null;
@@ -333,8 +333,14 @@ namespace Wolf.World
         char[] board;
         int king,cursor,moves;
         float repeat;
+        bool clicked;
+        PlayerCombat arms;
         void StartBoard()
         {
+            // a click on the board must not swing an axe
+            arms=m.Player.GetComponent<PlayerCombat>();
+            if(arms&&arms.enabled)arms.enabled=false;else arms=null;
+            clicked=false;
             board=new string('.',81).ToCharArray();
             bool second=errand.BeatId=="sq_board_two";
             foreach(int n in second?new[]{2,6,14,27,35,45,53,58,74,78}:new[]{12,14,28,34,46,52,66,68})board[n]='X';
@@ -342,6 +348,7 @@ namespace Wolf.World
             moves=second?7:5;
             repeat=0;
             errand.Objective="Tafl • Escape to a corner";
+            errand.Hint="The king slides any distance in a straight line. One hunter answers each move.";
         }
         static bool Corner(int n)=>n==0||n==8||n==72||n==80;
         bool ClearLine(int a,int b)
@@ -367,8 +374,9 @@ namespace Wolf.World
                 cursor=Mathf.Clamp(y,0,8)*9+Mathf.Clamp(x,0,8);
                 repeat=.19f;
             }
-            errand.Hint=$"Move cursor • {controls[0]} slide king in a straight line • {moves} turns remaining";
-            if(!travel.Input.InteractPressed||!ClearLine(king,cursor))return;
+            bool slide=clicked||travel.Input.InteractPressed;
+            clicked=false;
+            if(!slide||!ClearLine(king,cursor))return;
             king=cursor;
             if(Corner(king)){m.FinishObjective(this);return;}
             int best=-1,from=-1,to=-1;
@@ -387,25 +395,23 @@ namespace Wolf.World
             m.FinishObjective(this,"lose");
         }
 
-        void OnGUI()
-        {
-            if(fenGoal&&fenGoal.BeatId=="ch11_channel"&&travel.Input.Live){DrawChannel();return;}
-            if(board==null||!travel.Input.Live)return;
-            float size=Mathf.Min(Screen.height*.068f,Screen.width*.077f);
-            var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=(int)(size*.62f)};
-            var old=GUI.color;
-            GUI.color=new Color(.07f,.05f,.035f,.96f);
-            GUI.DrawTexture(new Rect(Screen.width*.5f-4.7f*size,Screen.height*.54f-4.7f*size,size*9.4f,size*9.4f),Texture2D.whiteTexture);
-            for(int i=0;i<81;i++)
-            {
-                var rect=new Rect(Screen.width*.5f+(i%9-4.5f)*size,Screen.height*.54f+(i/9-4.5f)*size,size-2,size-2);
-                GUI.color=i==cursor?new Color(.98f,.73f,.23f):Corner(i)?new Color(.12f,.47f,.33f):i%2==0?new Color(.37f,.23f,.14f):new Color(.52f,.35f,.22f);
-                GUI.DrawTexture(rect,Texture2D.whiteTexture);
-                GUI.color=i==king?Color.white:Color.black;
-                GUI.Label(rect,i==king?"K":board[i]=='X'?"X":Corner(i)?"+":"",style);
-            }
-            GUI.color=old;
-        }
+        // What the HUD draws of the board, and where its mouse comes in.
+        public bool BoardOpen=>board!=null&&travel.Input.Live;
+        public int BoardKing=>king;
+        public int BoardCursor=>cursor;
+        public int BoardMoves=>moves;
+        public bool Hunter(int cell)=>board[cell]=='X';
+        public bool CanSlide(int cell)=>ClearLine(king,cell);
+        public void PointAt(int cell){if(BoardOpen)cursor=cell;}
+        public void SlideTo(int cell){if(BoardOpen){cursor=cell;clicked=true;}}
+
+        // The channel through the fen ice: rows run away from the landing, a cut takes two cells side by side.
+        public const int ChannelRows=4,ChannelColumns=6;
+        public bool ChannelOpen=>fenGoal&&fenGoal.BeatId=="ch11_channel"&&travel.Input.Live;
+        public bool Shoal(int x,int y)=>(shoals[y]&(1<<x))!=0;
+        public bool Opened(int x,int y)=>(opened[y]&(1<<x))!=0;
+        public bool Cutting(int x,int y)=>y==row&&x>=column&&x<=column+1;
+
         void ErrandShot(string id,int i,float t)
         {
             if(id=="cs_sq_hand")

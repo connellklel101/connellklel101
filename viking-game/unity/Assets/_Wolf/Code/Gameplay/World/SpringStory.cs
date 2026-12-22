@@ -141,7 +141,7 @@ namespace Wolf.World
                 _unlock=close && Home.Input.InteractHeld?Mathf.Min(1,_unlock+dt*.82f):0;
                 // Step back before the gate sweeps inward.
                 Cenwulf.position=V.MoveTowards(Cenwulf.position,new V(30,0,-25.1f+1.45f*_unlock),dt*1.6f);
-                _escape.Objective=close?"Hold Interact to lift the latch   "+Mathf.RoundToInt(100*_unlock)+"%":
+                _escape.Objective=close?"Hold {Interact} to lift the latch   "+Mathf.RoundToInt(100*_unlock)+"%":
                     "Slip past the watch. Reach the latch on the south side of the pen.";
                 if(_unlock<1) return;
                 _released=true;

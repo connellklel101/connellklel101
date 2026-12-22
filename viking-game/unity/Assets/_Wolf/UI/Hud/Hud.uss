@@ -144,3 +144,85 @@
     align-items: center; justify-content: center;
 }
 .hud-fade__text { color: var(--parchment); font-size: 30px; -unity-font-style: italic; max-width: 900px; white-space: normal; -unity-text-align: middle-center; }
+
+/* ---- Guided signposting: the next few steps, laid on the ground ---- */
+.hud-step { position: absolute; left: 0; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; background-image: url("../Shared/Art/marker.png"); }
+
+/* ---- the first time something comes up: how it is done ---- */
+.hud-lesson { position: absolute; right: 36px; top: 372px; width: 430px; padding: 18px 24px 22px 24px; transition-property: opacity, translate; transition-duration: 260ms; }
+.hud-lesson--away { opacity: 0; translate: 24px 0; }
+.hud-lesson__title { color: var(--ember); font-size: 23px; margin-bottom: 8px; }
+.hud-lesson__text { color: var(--parchment); font-size: 22px; white-space: normal; }
+
+/* ---- the tafl board, and the plan of the channel through the ice ---- */
+.hud-board { position: absolute; left: 0; right: 0; top: 118px; align-items: center; }
+.hud-board__frame { padding: 47px; }
+.hud-board__squares { width: 576px; height: 576px; background-image: url("../Shared/Art/tafl_board.png"); }
+.hud-board__foot {
+    align-items: center; margin-top: 6px; padding: 12px 120px 16px 120px;
+    background-image: url("../Shared/Art/plate_mid.png"); -unity-slice-left: 200; -unity-slice-right: 200; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 0.5px; -unity-background-image-tint-color: rgba(255, 255, 255, .84);
+}
+.hud-board__turns { flex-direction: row; align-items: center; margin-bottom: 8px; }
+.hud-board__turns-text { color: var(--parchment); font-size: 22px; margin-right: 12px; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
+.hud-peg { width: 24px; height: 24px; margin: 0 2px; background-image: url("../Shared/Art/marker.png"); }
+.hud-peg--spent { -unity-background-image-tint-color: rgb(84, 78, 70); opacity: .7; }
+.hud-board__cursor { position: absolute; left: 0; top: 0; width: 64px; height: 64px; background-image: url("../Shared/Art/tafl_ring.png"); -unity-background-image-tint-color: rgb(150, 156, 164); }
+.hud-board__cursor--open { -unity-background-image-tint-color: white; }
+.hud-piece { position: absolute; left: 0; top: 0; width: 64px; height: 64px; background-image: url("../Shared/Art/tafl_man.png"); transition-property: translate; transition-duration: 220ms; transition-timing-function: ease-in-out; }
+.hud-piece--king { background-image: url("../Shared/Art/tafl_king.png"); }
+.hud-board--still .hud-piece { transition-duration: 0s; }
+.hud-slide { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: 23px 0 0 23px; border-radius: 50%; background-color: rgba(255, 224, 150, .9); border-width: 2px; border-color: rgba(30, 18, 8, .85); }
+.hud-slide--home { width: 64px; height: 64px; margin: 0; border-width: 4px; border-radius: 8px; border-color: rgb(255, 224, 140); background-color: rgba(255, 196, 80, .18); }
+.hud-ice { width: 504px; height: 336px; flex-direction: row; flex-wrap: wrap-reverse; }
+.hud-ice__tile { width: 84px; height: 84px; background-image: url("../Shared/Art/fen_ice.png"); }
+.hud-ice__tile--water { background-image: url("../Shared/Art/fen_water.png"); }
+.hud-ice__tile--stone { background-image: url("../Shared/Art/fen_stone.png"); }
+.hud-ice__cut { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-image: url("../Shared/Art/tafl_ring.png"); }
+
+/* ---- the map of the steading. Its sheet is laid out at 1100 by 780 and scaled to the screen (WinterRoads). ---- */
+.road { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(9, 9, 11, .95); }
+.road-sheet { position: absolute; left: 50%; top: 50%; width: 1100px; height: 780px; margin: -390px 0 0 -550px; }
+.road-atlas { position: absolute; left: 82px; top: 14px; width: 432px; height: 732px; border-width: 6px; border-color: rgb(28, 27, 28); background-color: rgb(28, 27, 28); }
+.road-panel { position: absolute; left: 532px; top: 14px; width: 560px; height: 732px; -unity-slice-scale: 0.36px; }
+.road-season { position: absolute; left: 578px; top: 56px; color: var(--ember); font-size: 16px; }
+.road-title { position: absolute; left: 578px; top: 74px; color: var(--parchment); font-size: 32px; }
+.road-hint { position: absolute; left: 578px; top: 128px; width: 468px; height: 44px; justify-content: center; }
+.road-hint__text { color: rgb(178, 208, 206); font-size: 16px; }
+.road-sheet .wolf-key { height: 24px; min-width: 24px; font-size: 13px; padding: 0 6px 2px 6px; -unity-slice-scale: 0.34px; }
+.road-sheet .wolf-key--round, .road-sheet .wolf-key--stick, .road-sheet .wolf-key--dpad_u, .road-sheet .wolf-key--dpad_d { width: 24px; padding: 0; }
+.road-row { position: absolute; padding: 0 18px 0 62px; justify-content: center; background-color: rgba(0, 0, 0, .24); border-bottom-width: 1px; border-color: rgba(176, 132, 78, .28); }
+.road-row--lit { background-color: rgba(0, 0, 0, 0); background-image: url("../Shared/Art/row_focus.png"); -unity-slice-left: 12; -unity-slice-right: 4; -unity-slice-top: 6; -unity-slice-bottom: 6; -unity-slice-scale: 0.5px; border-width: 0; }
+.road-row--done { opacity: .72; }
+.road-row__name { color: var(--parchment); font-size: 18px; }
+.road-row--lit .road-row__name, .road-row--leave .road-row__name { color: rgb(255, 222, 160); }
+.road-row__task { color: var(--parchment-dim); font-size: 15px; margin-top: 2px; }
+.road-row__metres { position: absolute; right: 18px; top: 0; bottom: 0; -unity-text-align: middle-right; color: rgb(178, 208, 206); font-size: 16px; }
+.road-row__track { position: absolute; right: -9px; top: 50%; width: 22px; height: 22px; margin-top: -11px; background-image: url("../Shared/Art/marker.png"); }
+.road-badge { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; border-width: 2px; border-color: rgb(196, 148, 86); background-color: rgb(24, 22, 21); color: rgb(255, 222, 160); font-size: 14px; -unity-font-style: bold; -unity-text-align: middle-center; padding: 0 0 1px 0; }
+.road-badge--lit { width: 30px; height: 30px; margin: -15px 0 0 -15px; background-color: rgb(236, 184, 100); border-color: rgb(40, 24, 12); color: rgb(28, 18, 10); font-size: 16px; }
+.road-row .road-badge { left: 34px; top: 50%; }
+.road-row__tick { position: absolute; left: 22px; top: 50%; width: 24px; height: 24px; margin-top: -12px; background-image: url("../Shared/Art/tick.png"); }
+.road-place { position: absolute; color: rgb(38, 26, 14); font-size: 14px; }
+.road-place--big { font-size: 16px; -unity-font-style: bold; }
+.road-you { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; background-image: url("../Shared/Art/player.png"); -unity-background-image-tint-color: rgb(196, 236, 246); }
+.road-goal { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; background-image: url("../Shared/Art/marker.png"); }
+.road-stud { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; background-image: url("../Shared/Art/marker.png"); }
+.road-keys { position: absolute; left: 0; right: 0; bottom: 4px; justify-content: center; }
+
+/* ---- colour-blind palettes: health and stamina, foes and warnings keep apart without red against green ---- */
+.hud-cb-red .hud-bar__health { -unity-background-image-tint-color: rgb(236, 130, 38); }
+.hud-cb-red .hud-vitals--low .hud-bar__health { -unity-background-image-tint-color: rgb(255, 176, 70); }
+.hud-cb-red .hud-bar__stamina { -unity-background-image-tint-color: rgb(84, 160, 236); }
+.hud-cb-red .hud-foe__health { -unity-background-image-tint-color: rgb(236, 130, 38); }
+.hud-cb-red .hud-defence--evade .hud-defence__label { color: rgb(255, 176, 70); }
+.hud-cb-red .hud-defence--evade .hud-defence__time { background-color: rgb(255, 150, 40); }
+.hud-cb-red .hud-defence--counter .hud-defence__label { color: rgb(255, 255, 255); }
+.hud-cb-red .hud-defence--counter .hud-defence__time { background-color: rgb(255, 255, 255); }
+.hud-cb-blue .hud-bar__health, .hud-cb-blue .hud-foe__health { -unity-background-image-tint-color: rgb(232, 62, 74); }
+.hud-cb-blue .hud-bar__stamina { -unity-background-image-tint-color: rgb(92, 214, 214); }
+.hud-cb-blue .hud-valour__line { background-color: rgb(246, 240, 236); }
+.hud-cb-blue .hud-defence--counter .hud-defence__label { color: rgb(255, 255, 255); }
+.hud-cb-blue .hud-defence--counter .hud-defence__time { background-color: rgb(255, 255, 255); }
+/* foes on the little map are also a shape: a pale-edged square on its corner */
+.hud-cb-red .hud-dot--foe, .hud-cb-blue .hud-dot--foe { border-radius: 0; rotate: 45deg; border-width: 2px; border-color: rgb(255, 255, 255); }
+.hud-cb-red .hud-dot--foe { background-color: rgb(214, 96, 10); }

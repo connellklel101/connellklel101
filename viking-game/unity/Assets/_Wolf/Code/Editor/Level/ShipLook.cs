@@ -149,6 +149,31 @@ namespace Wolf.EditorTools
             }
         }
 
+        /// <summary>Where trodden earth meets turf, at eye height, in every level that has both: Logs/EdgeLook.</summary>
+        public static void Edges()
+        {
+            Directory.CreateDirectory("Logs/EdgeLook");
+            foreach (string path in EditorBuildSettings.scenes.Select(s => s.path))
+            {
+                var scene = EditorSceneManager.OpenScene(path);
+                var field = Object.FindObjectsByType<World.Meadow>().FirstOrDefault(m => m.Earth);
+                if (!field) continue;
+                var lens = new GameObject("Look", typeof(Camera)).GetComponent<Camera>();
+                lens.fieldOfView = 55; lens.nearClipPlane = .1f; lens.Render();
+                var map = field.Earth.GetPixels32();
+                int w = field.Earth.width, d = field.Earth.height;
+                var rim = Enumerable.Range(0, map.Length).Where(i => map[i].r is > 25 and < 60 && i % w > 20 && i % w < w - 20).ToArray();
+                for (int n = 0; n < 3 && rim.Length > 0; n++)
+                {
+                    int i = rim[rim.Length * (n * 2 + 1) / 6];
+                    var at = new Vector3(field.Area.x + (i % w + .5f) / w * field.Area.z, field.Level.x, field.Area.y + (i / w + .5f) / d * field.Area.w);
+                    lens.transform.position = at + new Vector3(2.4f, 1.8f, -3.4f);
+                    lens.transform.LookAt(at + Vector3.up * .2f);
+                    Take(lens, $"Logs/EdgeLook/{scene.name}_{n}.png");
+                }
+            }
+        }
+
         static void Take(Camera lens, string file)
         {
             var rt = new RenderTexture(1280, 720, 24);

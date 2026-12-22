@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Wolf.Core;
 using Wolf.Player;
 using V=UnityEngine.Vector3;
@@ -78,7 +77,7 @@ namespace Wolf.World
         void BeginFen(BeatObjective o)
         {
             fenGoal=o;fenIndex=0;glide=stroke=steer=repeatCut=chill=0;
-            string key=travel.Input.Actions.FindAction("Gameplay/Interact").GetBindingDisplayString();
+            const string key="{Interact}";
             poling=o.BeatId is "ch11_punt" or "ch11_landing" or "ch11_lode_punt";
             skating=o.BeatId is "ch11_skates" or "ch11_mere";
             if(poling||skating)
@@ -93,7 +92,7 @@ namespace Wolf.World
             {
                 row=0;column=2;System.Array.Clear(opened,0,4);
                 o.Objective="Cut a channel for the barges";
-                o.Hint="Steer left or right • "+key+"   Cut a pair • Overlap the previous cut";
+                o.Hint="Each cut takes two lanes and must overlap the last. Keep clear of the stones.";
                 return;
             }
             fenMarks=o.BeatId switch
@@ -105,7 +104,7 @@ namespace Wolf.World
                 _=>throw new System.ArgumentException(o.BeatId)
             };
             foreach(int k in fenMarks)FenTools[k].gameObject.SetActive(true);
-            o.Hint=key+"   Interact close to the marker";
+            o.Hint=key+" at the marker";
             MarkFen();
         }
         static readonly string[] fenTasks={"Cut a weakness in the ice","String the snare","Light the decoy","Set a basket at the steaming spring","Set the second basket upstream","Set the third trap","Sound the hollow ice","Break through beside the axle","Secure the rope to the tripod","Light the north end","Ignite the middle","Light the last hurdle"};
@@ -213,25 +212,6 @@ namespace Wolf.World
             fenGoal.Objective="Channel cut   "+row+"/4";
             if(row==4)m.FinishObjective(this);
         }
-        void DrawChannel()
-        {
-            float s=Mathf.Min(Screen.height*.105f,Screen.width*.12f);
-            var old=GUI.color;
-            var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=(int)(s*.38f)};
-            GUI.color=new Color(.04f,.09f,.12f,.95f);
-            GUI.DrawTexture(new Rect(Screen.width*.5f-3.18f*s,Screen.height*.5f-2.2f*s,6.36f*s,4.4f*s),Texture2D.whiteTexture);
-            for(int y=0;y<4;y++)for(int x=0;x<6;x++)
-            {
-                var cell=new Rect(Screen.width*.5f+(x-3)*s,Screen.height*.5f+(1-y)*s,s-3,s-3);
-                bool blocked=(shoals[y]&(1<<x))!=0,selected=y==row&&x>=column&&x<=column+1;
-                GUI.color=selected?new Color(.95f,.69f,.28f):blocked?new Color(.28f,.22f,.19f):(opened[y]&(1<<x))!=0?new Color(.06f,.4f,.5f):new Color(.66f,.82f,.88f);
-                GUI.DrawTexture(cell,Texture2D.whiteTexture);
-                GUI.color=selected?Color.black:Color.white;
-                GUI.Label(cell,blocked?"×":selected?"O":"",style);
-            }
-            GUI.color=old;
-        }
-
         void FenShot(string id,int i,float t)
         {
             if(id=="cs_ch11_reeds")

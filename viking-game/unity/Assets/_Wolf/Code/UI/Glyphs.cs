@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
@@ -17,20 +18,113 @@ namespace Wolf.UI
         {
             string all = action?.GetBindingDisplayString(InputBinding.MaskByGroup(pad ? "Gamepad" : "Keyboard&Mouse")) ?? "";
             int more = all.IndexOf(" | ", System.StringComparison.Ordinal);
-            return more > 0 ? all.Substring(0, more) : all;
+            if (more > 0) all = all.Substring(0, more);
+            return all.StartsWith("Up Arrow/", System.StringComparison.Ordinal) ? "Arrows" : all == "W/A/S/D" ? "WASD" : all;
         }
 
-        /// <summary>A line that names both of an action's bindings ("E | X  Wax tablet") with only the one in use.</summary>
-        public static string Plain(string text, InputActionAsset controls, bool pad)
+        // "{Block}" in a line stands for the key bound to that action; scenes saved with the bare word "Interact" mean the same.
+        static readonly Regex Named = new Regex(@"\{(\w+)\}|\bInteract\b", RegexOptions.Compiled);
+
+        static string Key(Match m, InputActionAsset controls, bool pad)
         {
-            if (string.IsNullOrEmpty(text) || controls == null || text.IndexOf(" | ", System.StringComparison.Ordinal) < 0) return text ?? "";
-            foreach (var map in controls.actionMaps)
-                foreach (var action in map.actions)
+            string name = m.Groups[1].Success ? m.Groups[1].Value : m.Value;
+            string key = controls ? Of(controls.FindAction(name), pad) : "";
+            return key.Length > 0 ? key : name;
+        }
+
+        /// <summary>A line of play with its keys named for the device in use: "Hold {Block}" reads "Hold RMB".</summary>
+        public static string Plain(string text, InputActionAsset controls, bool pad)
+            => string.IsNullOrEmpty(text) || !Named.IsMatch(text) ? text ?? "" : Named.Replace(text, m => Key(m, controls, pad));
+
+        /// <summary>
+        /// Puts a line of play on a label. With keys in it the label keeps the plain words but stands aside for a row
+        /// beside it (<see cref="Line"/>) of words and drawn keys, wrapped as the text would be.
+        /// </summary>
+        public static void Write(Label label, string text, InputActionAsset controls, bool pad)
+        {
+            string plain = Plain(text, controls, pad);
+            if (label.text != plain) label.text = plain;
+            var line = Line(label);
+            bool keys = !string.IsNullOrEmpty(text) && Named.IsMatch(text);
+            label.style.display = keys ? DisplayStyle.None : StyleKeyword.Null;
+            if (line != null) line.style.display = keys ? StyleKeyword.Null : DisplayStyle.None;
+            if (!keys) return;
+            if (line == null)
+            {
+                line = new VisualElement { pickingMode = PickingMode.Ignore };
+                line.AddToClassList("wolf-line");
+                label.userData = line;
+                label.parent.Insert(label.parent.IndexOf(label) + 1, line);
+            }
+            int row = 0;
+            foreach (var said in text.Split('\n'))
+            {
+                if (row == line.childCount)
                 {
-                    string both = action.GetBindingDisplayString(), one = Of(action, pad);
-                    if (one.Length > 0 && both.IndexOf(" | ", System.StringComparison.Ordinal) > 0) text = text.Replace(both, one);
+                    var made = new VisualElement { pickingMode = PickingMode.Ignore };
+                    made.AddToClassList("wolf-line__row");
+                    line.Add(made);
                 }
-            return text;
+                var cells = line[row++];
+                int used = 0, from = 0;
+                for (var m = Named.Match(said); m.Success; m = m.NextMatch())
+                {
+                    Words(cells, ref used, said.Substring(from, m.Index - from), label);
+                    var cell = Cell(cells, ref used, label, true);
+                    Put(cell, Key(m, controls, pad), pad);
+                    from = m.Index + m.Length;
+                    cell.style.marginRight = Gap(said, from, label);
+                }
+                Words(cells, ref used, said.Substring(from), label);
+                while (cells.childCount > used) cells.RemoveAt(used);
+            }
+            while (line.childCount > row) line.RemoveAt(row);
+        }
+
+        /// <summary>The row that stands in for a label with keys in its text; null when it has never had any.</summary>
+        public static VisualElement Line(Label label) => label.userData as VisualElement;
+
+        static float Gap(string text, int at, Label like)
+        {
+            int n = 0;
+            while (at + n < text.Length && text[at + n] == ' ') n++;
+            float size = like.resolvedStyle.fontSize;
+            return n * (size > 13f ? size * .27f : 7f); // a space of the body face; not yet laid out, at the HUD's size
+        }
+
+        static void Words(VisualElement cells, ref int used, string text, Label like)
+        {
+            for (int i = 0; i < text.Length;)
+            {
+                if (text[i] == ' ') { i++; continue; }
+                int end = text.IndexOf(' ', i);
+                if (end < 0) end = text.Length;
+                var cell = Cell(cells, ref used, like, false);
+                string word = text.Substring(i, end - i);
+                if (cell.text != word) cell.text = word;
+                cell.style.marginRight = Gap(text, end, like);
+                i = end;
+            }
+        }
+
+        /// <summary>The next label of a row, dressed as a key cap or like the label it stands in for.</summary>
+        static Label Cell(VisualElement cells, ref int used, Label like, bool key)
+        {
+            if (used == cells.childCount) cells.Add(new Label { pickingMode = PickingMode.Ignore });
+            var cell = (Label)cells[used++];
+            if (cell.ClassListContains("wolf-key") != key || cell.name != (key ? "key" : "word"))
+            {
+                cell.name = key ? "key" : "word";
+                foreach (var style in like.GetClasses())
+                    if (style != "wolf-hidden" && !style.StartsWith("unity-", System.StringComparison.Ordinal)) cell.EnableInClassList(style, !key);
+                if (!key)
+                {
+                    if (cell.userData is string art) cell.RemoveFromClassList(art);
+                    cell.RemoveFromClassList("wolf-key");
+                    cell.userData = null;
+                }
+            }
+            return cell;
         }
 
         /// <summary>Draws one binding on a label: a picture for the mouse, stick and pad cross, else a cap with its name.</summary>
@@ -76,9 +170,10 @@ namespace Wolf.UI
             {
                 var action = controls.FindAction(items[i].action);
                 keys[i] = (new Label { pickingMode = PickingMode.Ignore }, Of(action, false), Of(action, true));
+                host.Add(keys[i].key);
+                if (items[i].label.Length == 0) continue; // it shares the next key's words
                 var label = new Label(items[i].label) { pickingMode = PickingMode.Ignore };
                 label.AddToClassList("wolf-keys__label");
-                host.Add(keys[i].key);
                 host.Add(label);
             }
             void Refresh()

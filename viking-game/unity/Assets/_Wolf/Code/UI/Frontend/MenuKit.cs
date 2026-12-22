@@ -65,6 +65,10 @@ namespace Wolf.UI
             }
         }
 
+        /// <summary>Accessibility's wider letters and words, on a screen's root.</summary>
+        internal static void Spacing(VisualElement root)
+            => root.EnableInClassList("wolf-spaced", Services.TryGet(out SettingsService s) && s.Current.Accessibility.DyslexiaFont);
+
         public static void Show(VisualElement e, bool on) => e.EnableInClassList("wolf-hidden", !on);
     }
 }

@@ -107,7 +107,7 @@ namespace Wolf.UI
                 var row=Styled(_pages,new VisualElement(),"pm-task");
                 row.EnableInClassList("pm-task--done",done);
                 Styled(row,new VisualElement(),"pm-task__mark");
-                Say(row,text,"pm-task__text");
+                Glyphs.Write(Say(row,"","pm-task__text"),text,Controls,Glyphs.UsingPad);
             }
             var story=Services.Get<StoryService>().State;
             var m=FindAnyObjectByType<MissionDirector>();
@@ -116,7 +116,7 @@ namespace Wolf.UI
             {
                 case 0:
                     Head("Current objective");
-                    if(beat)Task(Glyphs.Plain(beat.Objective,Controls,Glyphs.UsingPad),false);
+                    if(beat)Task(beat.Objective,false);
                     else Line("No active objective");
                     foreach(var pair in story.Quests.OrderBy(p=>p.Value.Status!="active"))
                         Task(string.IsNullOrEmpty(pair.Value.Text)?pair.Key.Replace('_',' '):pair.Value.Text,pair.Value.Status!="active");

@@ -117,6 +117,7 @@ namespace Wolf.UI
             if (_pushedMode) modes.Push(GameMode.Menu);
             if (_menu != null) { _menuWasOn = _menu.enabled; _menu.Enable(); }
             _waitRelease = true; // the press that opened the screen must not act in it too
+            MenuKit.Spacing(_screen.parent);
             _screen.RemoveFromClassList("wolf-hidden");
             // Take UI Toolkit's focus off the menu behind: its focused button would still take Enter and navigation.
             _screen.focusable = true;
@@ -380,6 +381,7 @@ namespace Wolf.UI
             var next = _draft.Clone();
             CopyDisplay(_settings.Current.Graphics, next.Graphics); // the display waits for Apply
             _settings.Apply(next);
+            MenuKit.Spacing(_screen.parent);
         }
 
         static void CopyDisplay(G.GraphicsSection from, G.GraphicsSection to)

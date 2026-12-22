@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Wolf.Core;
 using Wolf.Combat;
 using Wolf.Player;
@@ -142,8 +141,8 @@ namespace Wolf.World
         void BeginWelcome(BeatObjective goal)
         {
             welcomeGoal=goal;
-            action=travel.Input.Actions.FindAction("Gameplay/Interact").GetBindingDisplayString();
-            crouch=travel.Input.Actions.FindAction("Gameplay/Crouch").GetBindingDisplayString();
+            action="{Interact}";
+            crouch="{Crouch}";
             elapsed=risk=turn=0;
             marks=null;
             switch(goal.BeatId)

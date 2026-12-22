@@ -50,6 +50,8 @@ namespace Wolf.UI
             SetupBook();
             _book.SendToBack();
             Glyphs.Legend(_root.Q("keys"), Controls, ("Menu/Submit", "Select"), ("Menu/Cancel", "Back"));
+            _photoBar = doc.Q("photo"); _photoNote = doc.Q<Label>("photo-note");
+            Glyphs.Legend(doc.Q("photo-keys"), Controls, ("Menu/Navigate", "Orbit"), ("Menu/TabPrev", ""), ("Menu/TabNext", "Zoom"), ("Menu/Submit", "Take photo"), ("Menu/Cancel", "Back"));
             MenuKit.Wire(_resume, Close, UiSound.Back);
             MenuKit.Wire(_settings, OpenSettings);
             MenuKit.Wire(_reload, () => _confirm.Ask("Go back to the last checkpoint? Anything since then is lost.", "Reload", "Stay", Reload));
@@ -137,6 +139,7 @@ namespace Wolf.UI
             _reload.SetEnabled(!noCheckpoint);
             _note.text = SessionFlow.Visiting?"Visiting • Return via the journal":SessionFlow.Replaying?"Replay • Saves are protected":((canSave ? "" : "You can't save during a scene or a fight. ") + (noCheckpoint ? "No checkpoint yet." : "")).Trim();
             Summary();
+            MenuKit.Spacing(_root);
             MenuKit.Show(_root, true);
             MenuKit.Enter(_menu, _column);
             MenuKit.Sound(UiSound.Select);
@@ -151,7 +154,7 @@ namespace Wolf.UI
             _root.Q<Label>("where-number").text = chapter < 0 ? "" : Chapters.Name(chapter);
             _root.Q<Label>("where-title").text = Chapters.Title(chapter);
             _root.Q<Label>("where-played").text = Services.TryGet(out StoryService story) ? Chapters.Played((int)story.State.SecondsPlayed) : "";
-            _root.Q<Label>("where-objective").text = beat ? Glyphs.Plain(beat.Objective, Controls, Glyphs.UsingPad) : "";
+            Glyphs.Write(_root.Q<Label>("where-objective"), beat ? beat.Objective : "", Controls, Glyphs.UsingPad);
         }
 
         public void Close()
@@ -192,6 +195,7 @@ namespace Wolf.UI
                 MenuKit.Show(_root.Q("keys"), true);
                 _inSettings = false;
                 _settingsClosedFrame = Time.frameCount;
+                MenuKit.Spacing(_root);
                 MenuKit.Show(_menu, true);
                 MenuKit.Enter(_menu, _column);
                 MenuKit.FocusSoon(_settings);

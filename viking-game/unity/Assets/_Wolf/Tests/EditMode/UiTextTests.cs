@@ -50,11 +50,44 @@ namespace Wolf.Tests
             Assert.IsTrue(key.ClassListContains("wolf-key--round"));
 
             var controls = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/_Wolf/Settings/Input/WolfControls.inputactions");
-            string both = controls.FindAction("Gameplay/Interact").GetBindingDisplayString();
-            StringAssert.Contains(" | ", both);
-            Assert.AreEqual("E   Wax tablet", Glyphs.Plain(both + "   Wax tablet", controls, false));
-            Assert.AreEqual("X   Wax tablet", Glyphs.Plain(both + "   Wax tablet", controls, true));
+            Assert.AreEqual("E   Wax tablet", Glyphs.Plain("{Interact}   Wax tablet", controls, false));
+            Assert.AreEqual("X   Wax tablet", Glyphs.Plain("{Interact}   Wax tablet", controls, true));
+            Assert.AreEqual("Hold E 2 s to yield.", Glyphs.Plain("Hold Interact 2 s to yield.", controls, false));
             Assert.AreEqual("Follow the road", Glyphs.Plain("Follow the road", controls, false));
+            Assert.AreEqual("{Nothing}".Trim('{', '}'), Glyphs.Plain("{Nothing}", controls, false));
+        }
+
+        [Test]
+        public void ALineWithKeysStandsAsideForWordsAndCaps()
+        {
+            var controls = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/_Wolf/Settings/Input/WolfControls.inputactions");
+            var host = new VisualElement();
+            var label = new Label();
+            label.AddToClassList("hud-note");
+            host.Add(label);
+            Glyphs.Write(label, "Follow the road", controls, false);
+            Assert.IsNull(Glyphs.Line(label), "plain words need no row");
+
+            Glyphs.Write(label, "Brace! Hold {Block}\n{Interact} read", controls, false);
+            var line = Glyphs.Line(label);
+            Assert.AreEqual("Brace! Hold RMB\nE read", label.text);
+            Assert.AreEqual(DisplayStyle.None, label.style.display.value);
+            Assert.AreEqual(2, line.childCount);
+            Assert.AreEqual(3, line[0].childCount);
+            Assert.IsTrue(line[0][2].ClassListContains("wolf-key--mouse_r"));
+            Assert.IsTrue(line[0][0].ClassListContains("hud-note"));
+            Assert.IsFalse(line[0][2].ClassListContains("hud-note"));
+
+            Glyphs.Write(label, "{Interact} read the stone", controls, true); // the same cells, dressed the other way about
+            Assert.AreEqual(1, line.childCount);
+            Assert.AreEqual("X", ((Label)line[0][0]).text);
+            Assert.IsTrue(line[0][0].ClassListContains("wolf-key"));
+            Assert.IsFalse(line[0][2].ClassListContains("wolf-key"));
+            Assert.IsFalse(line[0][2].ClassListContains("wolf-key--mouse_r"));
+
+            Glyphs.Write(label, "Done", controls, true);
+            Assert.AreEqual(DisplayStyle.None, line.style.display.value);
+            Assert.AreEqual("Done", label.text);
         }
     }
 }

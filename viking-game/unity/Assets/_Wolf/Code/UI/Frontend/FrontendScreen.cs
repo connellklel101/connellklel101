@@ -160,6 +160,7 @@ namespace Wolf.UI
             _page = page;
             _root.EnableInClassList("fe-inner",page != _title);
             _root.EnableInClassList("wolf-still", MenuKit.ReducedMotion);
+            MenuKit.Spacing(_root);
             MenuKit.Enter(page, page == _title ? page.Q(className: "fe-menu") : page == _new ? page.Q("sagas") : page == _load ? _slots.contentContainer : null);
             Film(page == _new ? Shot.NewGame : page == _load ? Shot.Load : page == _credits ? Shot.Credits : Shot.Title);
             MenuKit.FocusSoon(focus);
@@ -356,6 +357,7 @@ namespace Wolf.UI
             screen.Open(() =>
             {
                 MenuKit.Show(_root.Q("keys"), true);
+                MenuKit.Spacing(_root);
                 _inSettings = false;
                 Show(_title, _settings);
             });

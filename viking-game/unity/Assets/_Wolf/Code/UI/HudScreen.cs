@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using Wolf.Core;
 using Wolf.Combat;
+using Wolf.Settings;
 using Wolf.Stealth;
 using Wolf.World;
 
@@ -94,6 +95,8 @@ namespace Wolf.UI
             _keysSub = Services.Events.Subscribe<SettingsChanged>((in SettingsChanged _) => ReadKeys());
             ReadKeys();
             SetupGuide();
+            SetupBoards();
+            SetupLessons();
         }
 
         void OnDisable()
@@ -122,7 +125,17 @@ namespace Wolf.UI
             if (e.To > 0f) Set(_fadeText, e.Text ?? "");
         }
 
-        void OnNote(in ObjectiveNote e) { Set(_note, e.Text); _noteLeft = NoteSeconds; }
+        void OnNote(in ObjectiveNote e)
+        {
+            // Notices off: what is found or changed goes unsaid while exploring. A line that names a key, or comes in a fight, is a cue and stays.
+            if (Services.TryGet(out SettingsService s) && !s.Current.Gameplay.ShowToasts && !e.Text.Contains('{')
+                && Services.TryGet(out GameModeService modes) && modes.Current == GameMode.Explore) return;
+            _hinted = null;
+            Glyphs.Write(_note, e.Text, Actions, Glyphs.UsingPad);
+            _noteText = e.Text;
+            _noteLeft = NoteSeconds;
+        }
+        string _noteText;
         void OnSaved(in CheckpointSaved e) => _savedLeft = SavedSeconds;
 
         void LateUpdate()
@@ -142,6 +155,13 @@ namespace Wolf.UI
                 && (modes.Current == GameMode.Explore || modes.Current == GameMode.Stealth || modes.Current == GameMode.Combat || modes.Current == GameMode.ShieldWall);
             Vitals(playing);
             Defence(playing);
+            if (Glyphs.UsingPad != _linesPad)
+            {
+                _linesPad = !_linesPad; // the other device's keys
+                _asked = _hinted = null;
+                if (_noteLeft > 0f) Glyphs.Write(_note, _noteText, Actions, _linesPad);
+                if (_lessonShown >= 0) Glyphs.Write(_lessonText, Lessons[_lessonShown].text, Actions, _linesPad);
+            }
             var cam = Camera.main;
             var live = playing && Director != null ? Director.Current : null;
             if (playing) _noteLeft -= dt; // a note raised as the beat ends waits out the caption that follows
@@ -158,7 +178,7 @@ namespace Wolf.UI
                 }
                 Ask(text);
             }
-            Show(_objective, live != null);
+            ShowLine(_objective, live != null);
             Show(_objectiveTrack, progress>0);
             if (progress>0 && _objectiveFill!=null) Fill(_objectiveFill,progress,1);
             Show(_objectiveBox, (live != null && !string.IsNullOrEmpty(live.Objective)) || (playing && _noteLeft > 0f));
@@ -168,11 +188,15 @@ namespace Wolf.UI
                 hint=watch.InSight?"In view • Break the line of sight":watch.Audible?"Footsteps heard • Slow down":
                     watch.Hidden?"Hidden in cover":watch.Peak>0?"Out of sight • Wait for the search to pass":"Unseen";
             if(_noteLeft<=0 && !string.IsNullOrEmpty(hint))Hint(hint);
-            Show(_note, playing && (_noteLeft > 0f || !string.IsNullOrEmpty(hint)));
+            ShowLine(_note, playing && (_noteLeft > 0f || !string.IsNullOrEmpty(hint)));
 
             var focus = playing && Interaction != null ? Interaction.Focus : null;
             var shown = Services.TryGet(out SettingsService set) ? set.Current : null;
-            _root.EnableInClassList("hud-contrast", shown != null && shown.Accessibility.HighContrastPrompts);
+            var access = shown?.Accessibility;
+            _root.EnableInClassList("hud-contrast", access != null && access.HighContrastPrompts);
+            _root.EnableInClassList("hud-cb-red", access != null && (access.ColourBlind == ColourBlind.Protanopia || access.ColourBlind == ColourBlind.Deuteranopia));
+            _root.EnableInClassList("hud-cb-blue", access != null && access.ColourBlind == ColourBlind.Tritanopia);
+            MenuKit.Spacing(_root);
             bool prompt = focus != null && (shown?.Gameplay.ShowPrompts ?? true) && cam != null && Place(_prompt, focus.PromptPoint, cam, false);
             Show(_prompt, prompt);
             if (prompt)
@@ -183,7 +207,7 @@ namespace Wolf.UI
             }
 
             var target = live != null && Director != null ? Director.MarkerPoint : null;
-            bool marker = target.HasValue && cam != null && !prompt
+            bool marker = target.HasValue && cam != null && !prompt && shown?.Gameplay.Signposting != Signposting.Minimal
                 && (live.Goal == BeatGoal.FindAll || !Director.Player || (target.Value - Director.Player.position).sqrMagnitude > MarkerNear * MarkerNear)
                 && Place(_marker, target.Value + Vector3.up * 0.4f, cam, true);
             Show(_marker, marker);
@@ -191,33 +215,50 @@ namespace Wolf.UI
             _fadeAt = Mathf.MoveTowards(_fadeAt, _fadeTo, _fadeRate * dt);
             if (_fade != null) _fade.style.opacity = _fadeAt; // animated, so a runtime style
             Stealth(watch,cam);
-            UpdateGuide(playing,cam,focus,target);
+            UpdateGuide(playing,cam,focus,target,watch);
         }
 
         string _hinted;
         void Hint(string text)
         {
-            if (_hinted != text) { _hinted = text; _hintShown = Glyphs.Plain(text, Actions, Glyphs.UsingPad); }
-            Set(_note, _hintShown);
+            if (_hinted == text) return;
+            _hinted = text;
+            Glyphs.Write(_note, text, Actions, _linesPad);
         }
-        string _hintShown;
+        bool _linesPad;
 
         /// <summary>A new objective lights up for a moment, then settles.</summary>
         void Ask(string text)
         {
             if (_asked == text) return;
+            bool same = SameButNumbers(_asked, text);
             _asked = text;
-            Set(_objective, Glyphs.Plain(text, Actions, Glyphs.UsingPad));
+            Glyphs.Write(_objective, text, Actions, _linesPad);
+            if (same) return; // only the metres or a count moved on
             _objectiveBox.AddToClassList("hud-objective--new");
             _objectiveBox.schedule.Execute(() => _objectiveBox.RemoveFromClassList("hud-objective--new")).StartingIn(1600);
         }
         string _asked;
+
+        static bool SameButNumbers(string a, string b)
+        {
+            if (a == null || b == null) return false;
+            int i = 0, j = 0;
+            while (true)
+            {
+                while (i < a.Length && char.IsDigit(a[i])) i++;
+                while (j < b.Length && char.IsDigit(b[j])) j++;
+                if (i == a.Length || j == b.Length) return i == a.Length && j == b.Length;
+                if (a[i++] != b[j++]) return false;
+            }
+        }
 
         void Defence(bool playing)
         {
             if (_defence == null) return;
             string message = null, action = null;
             float time = 0;
+            _striker = null;
             if (playing && _fighter && !_fighter.IsDead && _fighter.CanAct)
             {
                 if (_fighter.CanCounter || _fighter.RiposteOpen)
@@ -237,6 +278,7 @@ namespace Wolf.UI
                         var incoming = foe.transform.position-_tracked.position;
                         if (incoming.magnitude>attack.Reach+1.1f) continue;
                         soonest = foe.TimeToActive;
+                        _striker = foe;
                         bool evade = attack.Unblockable || attack.Kind==AttackKind.Bash || _fighter.ShieldHooked ||
                             (!_fighter.ShieldUp && !CombatTables.Weapon(_fighter.Weapon).TwoHanded) ||
                             Vector3.Angle(_tracked.forward,incoming)>CombatTables.BlockArcDegrees*.5f;
@@ -267,7 +309,11 @@ namespace Wolf.UI
                 _defence.EnableInClassList("hud-defence--counter",action=="Attack");
             }
             if (message!=null) Fill(_timing,time,1);
+            _cued = action;
         }
+
+        Combatant _striker;
+        string _cued;
 
         void Vitals(bool playing)
         {
@@ -333,24 +379,30 @@ namespace Wolf.UI
             int n = 0;
             if (cam != null && s.ShowsMeter)
             {
-                Vector3 fwd = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up);
-                Vector2 mid = _root.layout.size * .5f;
-                float ring = mid.y * 0.55f;
                 foreach (var w in s.Live)
                 {
                     if (n >= _arrow.Length || w == null || w.Level == Alertness.Calm) continue;
-                    Vector3 to = Vector3.ProjectOnPlane(w.transform.position - cam.transform.position, Vector3.up);
-                    float a = Vector3.SignedAngle(fwd, to, Vector3.up);
-                    var e = _arrow[n++];
-                    e.style.left = mid.x + Mathf.Sin(a * Mathf.Deg2Rad) * ring;
-                    e.style.top = mid.y - Mathf.Cos(a * Mathf.Deg2Rad) * ring;
-                    e.style.rotate = new Rotate(a);
-                    e.style.unityBackgroundImageTintColor = w.Level == Alertness.Alert ? new Color(1f, .42f, .32f)
-                        : w.Level == Alertness.Searching ? new Color(1f, .74f, .42f) : new Color(1f, .95f, .7f);
-                    Show(e, true);
+                    PointTo(_arrow[n++], Bearing(cam, cam.transform.position, w.transform.position), w.Level == Alertness.Alert ? new Color(1f, .42f, .32f)
+                        : w.Level == Alertness.Searching ? new Color(1f, .74f, .42f) : new Color(1f, .95f, .7f));
                 }
             }
             for (int i = n; i < _arrow.Length; i++) Show(_arrow[i], false);
+        }
+
+        /// <summary>Degrees clockwise from the way the view faces to <paramref name="to"/>, seen from <paramref name="from"/>.</summary>
+        static float Bearing(Camera cam, Vector3 from, Vector3 to)
+            => Vector3.SignedAngle(Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up), Vector3.ProjectOnPlane(to - from, Vector3.up), Vector3.up);
+
+        /// <summary>An arrow on a ring round the middle of the screen, <paramref name="a"/> degrees round.</summary>
+        void PointTo(VisualElement e, float a, Color tint)
+        {
+            Vector2 mid = _root.layout.size * .5f;
+            float ring = mid.y * .55f;
+            e.style.left = mid.x + Mathf.Sin(a * Mathf.Deg2Rad) * ring;
+            e.style.top = mid.y - Mathf.Cos(a * Mathf.Deg2Rad) * ring;
+            e.style.rotate = new Rotate(a);
+            e.style.unityBackgroundImageTintColor = tint;
+            Show(e, true);
         }
 
         /// <summary>Puts <paramref name="e"/> over a world point; <paramref name="clamp"/>: kept on screen when the point
@@ -415,6 +467,13 @@ namespace Wolf.UI
         static void Set(Label l, string text)
         {
             if (l != null && l.text != text) l.text = text;
+        }
+
+        /// <summary>Shows a line of play in whichever of its two forms it has (Glyphs.Write).</summary>
+        static void ShowLine(Label l, bool on)
+        {
+            Show(l, on);
+            Show(Glyphs.Line(l), on);
         }
 
         static void Show(VisualElement e, bool on)

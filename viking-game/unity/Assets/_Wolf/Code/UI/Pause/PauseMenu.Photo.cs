@@ -15,6 +15,8 @@ namespace Wolf.UI
         Vector3 _centre;
         float _yaw,_pitch,_distance;
         int _cleanUntil;
+        VisualElement _photoBar;
+        Label _photoNote;
         readonly List<(VisualElement root,StyleEnum<DisplayStyle> before)> hidden=new();
         void StartPhoto()
         {
@@ -34,9 +36,13 @@ namespace Wolf.UI
             {
                 var root=doc.rootVisualElement;
                 if(root==null)continue;
+                if(root==_root.parent)root=_root; // this one keeps the photo bar
                 hidden.Add((root,root.style.display));root.style.display=DisplayStyle.None;
             }
             _cleanUntil=0;
+            _photoNote.text="";
+            MenuKit.Spacing(_photoBar);
+            MenuKit.Show(_photoBar,true);
             OrbitPhoto();
         }
         void OrbitPhoto()
@@ -50,6 +56,7 @@ namespace Wolf.UI
         }
         void PhotoInput()
         {
+            MenuKit.Show(_photoBar,Time.frameCount>_cleanUntil); // out of the picture while it is taken
             if(_cancel.WasPressedThisFrame() || _menuPause.WasPressedThisFrame()){StopPhoto();return;}
             Vector2 look=Controls.FindAction("Menu/Navigate").ReadValue<Vector2>();
             float dt=Time.unscaledDeltaTime;
@@ -60,25 +67,22 @@ namespace Wolf.UI
             if(Controls.FindAction("Menu/Submit").WasPressedThisFrame() && Time.frameCount>_cleanUntil)
             {
                 _cleanUntil=Time.frameCount+3;
+                MenuKit.Show(_photoBar,false);
                 var folder=Path.Combine(Services.Get<SaveService>().Folder,"..","Photos");
                 try
                 {
                     Directory.CreateDirectory(folder);
                     ScreenCapture.CaptureScreenshot(Path.Combine(folder,DateTime.Now.ToString("yyyyMMdd-HHmmss-fff")+".png"));
-                    _note.text="Photo requested • "+Path.GetFullPath(folder);
+                    _photoNote.text="Photo taken. It is in the Photos folder.";
+                    _note.text="Photos • "+Path.GetFullPath(folder);
                 }
-                catch(Exception e) when(e is IOException || e is UnauthorizedAccessException){_note.text="Photo folder unavailable.";}
+                catch(Exception e) when(e is IOException || e is UnauthorizedAccessException){_photoNote.text="The photo could not be saved.";}
             }
-        }
-        void OnGUI()
-        {
-            if(!_photo || Time.frameCount<=_cleanUntil)return;
-            GUI.Box(new Rect(Screen.width*.15f,Screen.height-52,Screen.width*.7f,35),
-                "Navigate   Orbit        Previous / Next tab   Zoom        Submit   Save photo        Cancel   Back");
         }
         void StopPhoto()
         {
             if(_photo){_photo.enabled=false;Destroy(_photo.gameObject);_photo=null;}
+            if(_photoBar!=null)MenuKit.Show(_photoBar,false);
             foreach(var entry in hidden)entry.root.style.display=entry.before;
             if(hidden.Count>0)MenuKit.FocusSoon(_resume);
             hidden.Clear();

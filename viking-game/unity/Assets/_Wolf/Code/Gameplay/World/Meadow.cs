@@ -15,6 +15,8 @@ namespace Wolf.World
         public Material Blades;
         [Tooltip("World x, z, width and depth the map covers")] public Vector4 Area;
         [Tooltip("Lowest ground, height range, dryness, flowers")] public Vector4 Level;
+        [Tooltip("How far trodden earth is from the turf beside it, for Wolf/Earth; one meadow in a level has it")] public Texture2D Earth;
+        public Color Turf;
 
         /// <summary>1 as built; settings lower it for slower machines, and 0 grows none.</summary>
         public static float Density = 1f;
@@ -40,12 +42,19 @@ namespace Wolf.World
             _turf = GetComponent<MeshRenderer>();
             _set = Rings.Select(_ => new MaterialPropertyBlock()).ToArray();
             _using++;
+            if (Earth)
+            {
+                Shader.SetGlobalTexture("_EarthMap", Earth);
+                Shader.SetGlobalVector("_EarthArea", new Vector4(Area.x, Area.y, 1 / Area.z, 1 / Area.w));
+                Shader.SetGlobalColor("_EarthTurf", Turf);
+            }
             RenderPipelineManager.beginCameraRendering += Draw;
         }
 
         void OnDisable()
         {
             RenderPipelineManager.beginCameraRendering -= Draw;
+            if (Earth) Shader.SetGlobalVector("_EarthArea", Vector4.zero);
             if (--_using > 0) return;
             for (int i = 0; i < Weave.Length; i++) { Weave[i]?.Dispose(); Weave[i] = null; }
             _people = System.Array.Empty<Transform>();

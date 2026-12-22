@@ -122,7 +122,7 @@ namespace Wolf.Combat
             _teacher.Teleport(new Vector3(0, .04f, 1), Quaternion.Euler(0, 180, 0));
             _controls.LockOn.Lock(Sigtrygg);
             Score();
-            Note("Block the cut, then tap Attack to counter.");
+            Note("{Block} the cut, then {Attack} to counter.");
         }
 
         static void Note(string text) => Services.Events.Raise(new ObjectiveNote(text));
@@ -135,7 +135,7 @@ namespace Wolf.Combat
             if (hit.Outcome != HitOutcome.Hit)
             {
                 if (attacker == Sigtrygg && (hit.Outcome == HitOutcome.Blocked || hit.Outcome == HitOutcome.Parried))
-                    Note("Now! Tap Attack to counter.");
+                    Note("Now! {Attack} to counter.");
                 return;
             }
             if (attacker == Ulfr) PupilTouches++;
@@ -174,7 +174,7 @@ namespace Wolf.Combat
             {
                 _cut = 0;
                 _controls.Traversal.Locked = false;
-                Note("Block (RMB / LB), then attack (LMB / RB).");
+                Note("{Block} to guard, then {Attack} to strike.");
                 _wait = 2f;
             }
             Vector3 delta = Ulfr.transform.position - Sigtrygg.transform.position;

@@ -100,7 +100,7 @@ namespace Wolf.Combat
                 for (int i=0;i<Shields.Length;i++) Shields[i].SetActive(i%2 < (i<2 ? _ulfr : _bjarki).SpareShields);
                 if (_ulfr.Difficulty != Difficulty.Valhalla)
                     _objective.Objective = _held > 0 ? $"Yielding   {_held:0.0} / 2 s" :
-                        $"Shields   Ulfr {Count(_ulfr)}    Bjarki {Count(_bjarki)}     Hold Interact 2 s to yield.";
+                        $"Shields   Ulfr {Count(_ulfr)}    Bjarki {Count(_bjarki)}     Hold {{Interact}} 2 s to yield.";
             }
             var pos = _ulfr.transform.position - Cloak.position;
             float edge = Mathf.Max(Mathf.Abs(pos.x), Mathf.Abs(pos.z));

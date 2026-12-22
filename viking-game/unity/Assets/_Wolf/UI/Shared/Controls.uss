@@ -66,6 +66,13 @@
 .wolf-key--dpad_d { background-image: url("Art/dpad_d.png"); }
 .wolf-key--dpad_l { background-image: url("Art/dpad_l.png"); }
 .wolf-key--dpad_r { background-image: url("Art/dpad_r.png"); }
+/* A line of play with its keys drawn in it (Glyphs.Write). */
+.wolf-line { margin-left: 3px; }
+.wolf-line__row { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.wolf-line__row > Label { margin-top: 0; margin-bottom: 0; margin-left: 0; padding: 0; flex-shrink: 0; }
+.wolf-line__row > .wolf-key { height: 32px; min-width: 32px; font-size: 17px; padding: 0 8px 2px 8px; margin: 1px 0; }
+.wolf-line__row > .wolf-key--round, .wolf-line__row > .wolf-key--stick, .wolf-line__row > .wolf-key--mouse_l, .wolf-line__row > .wolf-key--mouse_r, .wolf-line__row > .wolf-key--mouse_m,
+.wolf-line__row > .wolf-key--dpad_u, .wolf-line__row > .wolf-key--dpad_d, .wolf-line__row > .wolf-key--dpad_l, .wolf-line__row > .wolf-key--dpad_r { width: 32px; padding: 0; }
 .wolf-tab-key { margin: 0 8px 10px 8px; }
 
 /* What the keys do, along the foot of a menu. */
@@ -180,3 +187,8 @@
 }
 .fe-diff.wolf-enter, .wolf-dialog.wolf-enter { translate: 0 18px; }
 .wolf-still, .wolf-still .wolf-item, .wolf-still .fe-diff, .wolf-still .fe-slot { transition-duration: 0s; translate: 0 0; scale: 1 1; }
+
+/* ---- Accessibility: wider letter and word spacing ---- */
+.wolf-spaced .unity-text-element { letter-spacing: 12px; word-spacing: 30px; }
+.wolf-spaced .wolf-line__row > Label { margin-left: 5px; }
+.wolf-spaced .wolf-key { letter-spacing: 0; }

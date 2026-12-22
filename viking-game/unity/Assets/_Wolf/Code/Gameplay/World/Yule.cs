@@ -347,7 +347,7 @@ namespace Wolf.World
                     _throws = _hits = 0;
                     _wide = _armed = false;
                     _flight = _aimTime = 0;
-                    Note("Hold Attack to aim. Release over the knot. Three hits win.");
+                    Note("Hold {Attack} to aim. Release over the knot. Three hits win.");
                     break;
                 case "ch01_staves":
                     MarkStaves(0);
@@ -436,8 +436,8 @@ namespace Wolf.World
                     return;
                 }
             }
-            _beat.Objective = $"Knives   {_hits} hits in {_throws} throws. Hold and release Attack." +
-                (_throws == 4 ? " Interact to throw wide on purpose." : "");
+            _beat.Objective = $"Knives   {_hits} hits in {_throws} throws. Hold and release {{Attack}}." +
+                (_throws == 4 ? " {Interact} to throw wide on purpose." : "");
             _wide = _throws == 4 && Input.InteractPressed;
             if (!_wide && !(_armed && Input.AttackReleased))
             {
@@ -479,7 +479,7 @@ namespace Wolf.World
             for (int i=0;i<Staves.Length;i++)
                 if ((Input.transform.position-Staves[i].position).sqrMagnitude < 5) near = i;
             _beat.Objective = $"Read the staves in order.   {_rune} / 3   Thorn, road, home." +
-                (near >= 0 ? " Interact with " + Runes[near] : "");
+                (near >= 0 ? "   {Interact} " + Runes[near] : "");
             if (near < 0 || !Input.InteractPressed) return;
             if (near != _rune)
             {

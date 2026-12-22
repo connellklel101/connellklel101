@@ -54,3 +54,13 @@
 .pm-keylist__row { width: 372px; height: 52px; flex-direction: row; align-items: center; }
 .pm-keylist__key { width: 130px; align-items: center; margin-right: 14px; }
 .pm-keylist__what { color: var(--parchment); font-size: 23px; }
+
+/* ---- photo mode: the keys along the foot, gone while a picture is taken ---- */
+.pm-photo { position: absolute; left: 0; right: 0; bottom: 26px; align-items: center; }
+.pm-photo__note { color: var(--parchment); font-size: 22px; margin-bottom: 6px; text-shadow: 0 1px 4px rgba(0, 0, 0, 1); }
+.pm-photo__keys {
+    padding: 12px 120px 14px 148px; -unity-background-image-tint-color: rgba(255, 255, 255, .84);
+    background-image: url("../Shared/Art/plate_mid.png"); -unity-slice-left: 200; -unity-slice-right: 200; -unity-slice-top: 40; -unity-slice-bottom: 40; -unity-slice-scale: 0.5px;
+}
+.pm-summary .wolf-line { margin-left: 0; margin-right: 3px; }
+.pm-summary .wolf-line__row { justify-content: flex-end; }
