@@ -76,6 +76,17 @@ namespace Wolf.Tests
             Assert.Less(high - low, 1.8f, "the ship leaps");
             Assert.That(tilt, Is.InRange(1.5f, 14f));
             Assert.Greater(voyage.Blows, 4, "no wave broke on the hull");
+            if (!string.IsNullOrEmpty(Folder))
+            {
+                var big = voyage.Lens.targetTexture = new RenderTexture(2560, 1440, 24);
+                yield return PlayWait.Frames(20);
+                var took = new System.Collections.Generic.List<float>();
+                for (int i = 0; i < 240; i++) { yield return null; took.Add(Time.unscaledDeltaTime * 1000); }
+                took.Sort();
+                TestContext.WriteLine($"frame at 2560x1440: median {took[120]:0.0} ms, 95th {took[228]:0.0} ms");
+                voyage.Lens.targetTexture = null;
+                Object.Destroy(big);
+            }
             foreach (TitleVoyage.Shot shot in System.Enum.GetValues(typeof(TitleVoyage.Shot)))
             {
                 if (shot == TitleVoyage.Shot.Title) continue;

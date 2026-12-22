@@ -345,11 +345,11 @@ namespace Wolf.EditorTools
             var rawhide=FieldArt.Surface("brown_leather",new Color(.81f,.57f,.37f),.25f);
             var wax=FieldArt.Surface("mossy_rock",new Color(.95f,.74f,.38f),.41f);
             var silt=FieldArt.Surface("brown_mud_03",new Color(.59f,.52f,.47f),.62f);
-            var dye=FieldArt.Surface("poly_wool_herringbone",new Color(.12f,.19f,.36f),.21f);
+            var dye=FieldArt.Surface("ShipSailBlue",Color.white,1f,false,false);
             for(int i=0;i<2;i++)
             {
                 var sail=town.Ships.GetChild(i).Find("Passage").GetComponent<MeshRenderer>();
-                var cloth=sail.sharedMaterials;cloth[0]=dye;sail.sharedMaterials=cloth;
+                var cloth=sail.sharedMaterials;cloth[0]=cloth[1]=dye;sail.sharedMaterials=cloth;
             }
             for(int i=0;i<5;i++)
             {

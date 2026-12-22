@@ -96,6 +96,27 @@ namespace Wolf.EditorTools
                 }
         }
 
+        /// <summary>A laid rope from a to b, sagging by `sag` in the middle; the texture's three strands wind once round it.</summary>
+        public void Rope(Material m,V a,V b,float r,float sag,int steps=10)
+        {
+            if(!faces.TryGetValue(m,out var tri)) faces.Add(m,tri=new List<int>());
+            const int sides=8;
+            var turn=Quaternion.LookRotation(b-a,Abs((b-a).normalized.y)>.999f?V.forward:V.up);
+            int start=points.Count;
+            float tile=(b-a).magnitude/(r*7.5f);
+            for(int j=0;j<=steps;j++)
+                for(int i=0;i<=sides;i++)
+                {
+                    float t=(float)j/steps,q=i*2*PI/sides;
+                    points.Add(V.Lerp(a,b,t)+V.down*sag*4*t*(1-t)+turn*new V(Cos(q)*r,Sin(q)*r,0));
+                    uv.Add(new Vector2(t*tile,(float)i/sides));
+                    if(j==0 || i==sides) continue;
+                    int k=start+(j-1)*(sides+1)+i,n=k+sides+1;
+                    tri.Add(k);tri.Add(k+1);tri.Add(n+1);
+                    tri.Add(k);tri.Add(n+1);tri.Add(n);
+                }
+        }
+
         public void Oval(Material m,V p,float x,float y,float z,int slices=12)
         {
             Surface(m,slices,slices/2,(a,t)=>{

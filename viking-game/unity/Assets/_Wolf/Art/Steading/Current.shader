@@ -4,6 +4,7 @@ Shader "Wolf/Current"
     {
         _BaseMap("Ripples",2D)="gray"{}
         [Normal] _BumpMap("Fine ripples",2D)="bump"{}
+        _Foam("Foam: lace, bubbles",2D)="white"{}
         _BumpScale("Ripple strength",Range(0,1))=.41
         _BaseColor("Depth",Color)=(.1,.2,.3,1)
     }
@@ -25,8 +26,10 @@ Shader "Wolf/Current"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
+            #include "../Title/SeaMirror.hlsl"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
+            TEXTURE2D(_Foam); SAMPLER(sampler_Foam);
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseColor;
                 float _BumpScale;
@@ -143,14 +146,26 @@ Shader "Wolf/Current"
                 // Broader reflected light underneath the sharp glints, broken by the wave slope.
                 float haze=pow(saturate(dot(ray,sun.direction)),34)*sun.shadowAttenuation;
                 sky+=sun.color*haze*(.15+.26*fetch);
-                float3 water=lerp(_BaseColor.rgb*(.34+.35*(a+b)),sky*.87,fresnel);
+                if(fresnel>.07)
+                {
+                    // Banks, ships and people mirrored in the water, off a calmer slope than the glints use.
+                    float3 still=normalize(float3(tilt.x*.38,1,tilt.y*.38));
+                    float3 up=reflect(-v,still); up.y=max(up.y,.02);
+                    float4 seen=Mirror(i.pos+float3(0,.02,0),normalize(up),.5);
+                    sky=lerp(sky,seen.rgb*1.15,seen.a*.86);
+                }
+                float3 water=lerp(_BaseColor.rgb*(.52+.16*(a+b)),sky*.87,fresnel);
                 // Break up the foam along exposed banks, with occasional flecks on high crests.
                 float wash=(1-smoothstep(.08,.86,bank+.45*(b-.5)))*fetch;
                 float froth=fetch*smoothstep(1.64,1.94,a+b+.54*wash);
                 float crest=smoothstep(.105,.21,i.swell.z)*smoothstep(.71,1.44,a+b);
                 float threads=wave(float2(drift.x*.19,drift.y*.19+.032*sin(p.x*.82)+a*.044));
                 float streak=stream*smoothstep(.64,.87,threads)*smoothstep(.68,1.4,a+b);
-                froth=saturate(froth+crest*.81+streak*.41);
+                froth=saturate(froth+crest*.81+streak*.5);
+                // Bubbles gather into strings and tear apart; two layers drift over each other so the lace never repeats.
+                float2 slide=downstream*.23+a*.05;
+                float web=SAMPLE_TEXTURE2D(_Foam,sampler_Foam,slide).r*.62+SAMPLE_TEXTURE2D(_Foam,sampler_Foam,slide.yx*2.7+float2(.013,-.02)*t).r*.38;
+                froth*=smoothstep(.30,.62,web+.30*froth);
                 if(_Moorings[0].w>0)
                 {
                     float edge=100;
@@ -158,18 +173,18 @@ Shader "Wolf/Current"
                     {
                         float2 d=abs(i.pos.xz-_Moorings[k].xy);
                         // The clinker strakes narrow to a point over the last metre.
-                        edge=min(edge,max(d.x-1.55,d.x*.55+d.y-6.04));
+                        edge=min(edge,max(d.x-1.5,d.x*1.15+d.y-6.75));
                     }
                     float lap=abs(edge+.13*(a-b)+.032*sin(t*2+p.x*3));
-                    float foam=(1-smoothstep(.025,.24,lap))*smoothstep(.59,1.53,a+b);
+                    float foam=(1-smoothstep(.025,.24,lap))*smoothstep(.22,.6,web);
                     water=lerp(water*.60,water,smoothstep(0,.53,lap));
                     water=lerp(water,float3(.64,.75,.78),foam*.64);
                 }
                 if(_Longship.z>0)
                 {
                     float2 hull=i.pos.xz-_Longship.xy;
-                    float aft=5.65-hull.y;
-                    float dist=abs(hull.x)-min(1.62,1.42*aft)-.095*aft;
+                    float aft=6.6-hull.y;
+                    float dist=abs(hull.x)-min(1.5,.95*aft)-.095*aft;
                     float edge=abs(dist+.49*(a-b)+.15*sin(hull.y*4.6+t*3));
                     float washLine=1-smoothstep(.04,.47+.042*max(0,aft),edge);
                     float foam=washLine*(1-smoothstep(6,17,aft))*smoothstep(-.05,.3,aft);

@@ -123,12 +123,7 @@ namespace Wolf.EditorTools
 
         internal static void Hull(Transform ship,bool underSail=false)
         {
-            foreach (int side in new[]{-1,1})
-            {
-                for (int i=-4;i<=4;i++)
-                    PropModels.Shield("Round shield",ship,new Vector3(side*1.69f,.47f,i*1.12f),
-                        Quaternion.Euler(0,90*side,0),i%2==0 ? PropModels.Blood : F.Haldwick,PropModels.Bone);
-            }
+            HouseFinish.ShipShields(ship);
             HouseFinish.ShipFittings(ship,underSail);
         }
 

@@ -232,7 +232,7 @@ namespace Wolf.EditorTools
             boat.localRotation=Quaternion.Euler(0,90,0);
             foreach(Transform child in story.Ship)
             {
-                if(child.name is not ("Clinker" or "HullDeck" or "WolfStem" or "Round shield" or "Spar" or "KeelAndRigging" or "SeaChest"))continue;
+                if(child.name is not ("Clinker" or "HullDeck" or "WolfStem" or "SeaShield" or "Spar" or "KeelAndRigging" or "SeaChest"))continue;
                 Object.Instantiate(child,boat,false).name=child.name;
             }
             Sail(boat,false);
@@ -979,23 +979,70 @@ namespace Wolf.EditorTools
             }
         }
 
+        const string Iron="shield_iron_52524F_37", Brass="shield_iron_FCB25C_41";
+
+        static string Painted(string name)
+        {
+            foreach(string end in new[]{"","_Normal","_Finish"})
+                if(AssetImporter.GetAtPath(FieldArt.Folder+name+end+".png") is TextureImporter t && t.maxTextureSize<4096)
+                {
+                    t.maxTextureSize=4096;
+                    t.SaveAndReimport();
+                }
+            return FieldArt.Surface(name,Color.white,1f,false,false).name;
+        }
+
+        /// <summary>The Sea-Wolf's parts and what each is made of, slot by slot; null for anything that isn't hers.</summary>
+        static string[] ShipPart(string part)
+        {
+            switch(part)
+            {
+                case "WolfStem": return new[]{Painted("ShipPost"),"mossy_rock_24211F_14",Brass,Painted("ShipProw")};
+                case "Clinker": { var t=Painted("ShipTimber"); return new[]{Painted("ShipHull"),t,t,t,Iron,Painted("ShipPost")}; }
+                case "HullDeck": { var t=Painted("ShipTimber"); return new[]{t,t,t,t,Iron,Painted("ShipRope")}; }
+                case "Spar": { var t=Painted("ShipTimber"); return new[]{t,t,Iron,Painted("ShipRope"),Brass}; }
+                case "Sweep": return new[]{Painted("ShipTimber"),"brown_leather_8A5C38_21",Iron};
+                case "Passage": { var t=Painted("ShipSail"); return new[]{t,t,"brown_leather_8A5C38_21",Painted("ShipRope")}; }
+                case "KeelAndRigging": return new[]{Painted("ShipRope"),Painted("ShipTimber")};
+                default: return null;
+            }
+        }
+
+        /// <summary>Today's materials for a ship part already standing in a scene. A fleet's own sail keeps its colour.</summary>
+        internal static Material[] ShipMaterials(string part,Material[] now)
+        {
+            var fit=ShipPart(part);
+            if(fit==null)return null;
+            if(part=="Passage" && now.Length>0 && now[0] && (now[0].name.Contains("1F305C") || now[0].name.Contains("Blue")))
+                fit[0]=fit[1]=Painted("ShipSailBlue");
+            return System.Array.ConvertAll(fit,m=>AssetDatabase.LoadAssetAtPath<Material>(FieldArt.Folder+m+".mat") ?? throw new FileNotFoundException(m));
+        }
+
         internal static void HullSides(Transform ship)
         {
-            Place(ship,"WolfStem",new Vector3(0,1.42f,5.966f),"medieval_wood_C79C75_24",
-                "mossy_rock_24211F_14","shield_iron_FCB25C_41","medieval_wood_DBCCA8_26");
-            Place(ship,"Clinker",Vector3.zero,"medieval_wood_C79C75_24","medieval_wood_C7AD8A_29",
-                "medieval_wood_C9AB7A_29","knotted_pine_bark_3D2B21_13","shield_iron_52524F_37");
+            Place(ship,"WolfStem",new Vector3(0,1.42f,5.966f),ShipPart("WolfStem"));
+            Place(ship,"Clinker",Vector3.zero,ShipPart("Clinker"));
         }
 
         internal static void ShipFittings(Transform ship,bool underSail)
         {
-            const string oak="medieval_wood_C79C75_24", bark="knotted_pine_bark_78614F_25",
-                iron="shield_iron_52524F_37", rope="brown_leather_C9966E_42", brass="shield_iron_FCB25C_41";
             HullSides(ship);
-            Place(ship,"HullDeck",Vector3.zero,oak,"medieval_wood_C7AD8A_29","medieval_wood_C9AB7A_29","knotted_pine_bark_3D2B21_13",iron);
-            Place(ship,"SeaChest",Vector3.zero,bark,oak,iron,"shield_iron_C2CFDB_45","brown_leather_8A5C38_21",brass,"mossy_rock_24211F_14");
-            Place(ship,"Spar",new Vector3(0,0,-2.8f),oak,bark,iron,rope,brass);
+            Place(ship,"HullDeck",Vector3.zero,ShipPart("HullDeck"));
+            Place(ship,"SeaChest",Vector3.zero,"knotted_pine_bark_78614F_25","medieval_wood_C79C75_24",Iron,"shield_iron_C2CFDB_45","brown_leather_8A5C38_21",Brass,"mossy_rock_24211F_14");
+            Place(ship,"Spar",new Vector3(0,0,-2.8f),ShipPart("Spar"));
             Sail(ship,underSail);
+        }
+
+        internal static void ShipShields(Transform ship)
+        {
+            string red=Painted("ShipShield"),blue=Painted("ShipShieldBlue");
+            foreach(int side in new[]{-1,1})
+                for(int i=-4;i<=4;i++)
+                {
+                    bool end=Mathf.Abs(i)==4; // the hull draws in here
+                    Place(ship,"SeaShield",new Vector3(side*(end?1.62f:1.69f),.47f,i*1.12f),i%2==0?red:blue)
+                        .localRotation=Quaternion.Euler(0,90*side-(end?9*side*Mathf.Sign(i):0),0);
+                }
         }
 
         internal static void Sweeps(Transform ship,Transform[] crew,out Transform[] oars,out Wolf.Player.UlfrPose[] rowers)
@@ -1011,14 +1058,15 @@ namespace Wolf.EditorTools
                 rowers[i]=crew[i].GetComponentInChildren<Wolf.Player.UlfrPose>(true);
                 if(!rowers[i])throw new InvalidDataException(crew[i].name);
                 var oar=oars[i]=Place(ship,"Sweep",new Vector3(side*1.59f,.66f,z),
-                    "medieval_wood_DBCCA8_26","brown_leather_8A5C38_21","shield_iron_C2CFDB_45");
+                    ShipPart("Sweep"));
                 oar.localScale=new Vector3(side,1,1);
             }
         }
 
         internal static void Sail(Transform ship,bool raised)
         {
-            Place(ship,raised?"Passage":"Furled",raised?Vector3.zero:new Vector3(0,5.53f,-2.8f),
+            if(raised){ Place(ship,"Passage",Vector3.zero,ShipPart("Passage")); return; }
+            Place(ship,"Furled",new Vector3(0,5.53f,-2.8f),
                 "poly_wool_herringbone_8C1712_21","poly_wool_herringbone_F7E6B5_21","brown_leather_8A5C38_21","brown_leather_C9966E_42");
         }
 

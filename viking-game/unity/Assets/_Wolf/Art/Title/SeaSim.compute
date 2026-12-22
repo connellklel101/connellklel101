@@ -47,11 +47,11 @@ void Step(uint3 id:SV_DispatchThreadID)
     float s3=along*3; int k=min((int)s3,2);
     float press=lerp(side[k],side[k+1],s3-k);
     float push=_Speed*normalZ*2.1*(along>.5?1:.55)+press*2.6;
-    v+=push*band*_Dt*4.2;
+    v+=push*band*_Dt*2.9;
     float foam=max(0,max(c.z,.25*(l.z+r.z+d.z+u.z))-.0)*exp(-.30*_Dt);
     foam=lerp(foam,.25*(l.z+r.z+d.z+u.z),.055);
     float grain=.62+.38*sin(p.y*9.1+_Seed*3.7+sin(p.x*7.3+_Seed));
-    foam+=band*_Dt*grain*(max(0,push)*1.5+.55*abs(normalZ)*_Speed+.26*_Speed);
+    foam+=band*_Dt*grain*(max(0,push)*1.5+.55*abs(normalZ)*_Speed+.42*_Speed);
     for(uint i=0;i<_Oars;i++)
     {
         float2 q=p-_Oar[i].xy; float g=exp(-dot(q,q)/(_Oar[i].w*_Oar[i].w));
@@ -59,8 +59,9 @@ void Step(uint3 id:SV_DispatchThreadID)
     }
     float h=c.x+v*_Dt;
     foam+=saturate(abs(lap)/cell*.9-.22)*_Dt*1.6;               // breaking crests
+    if(h>.26) h=.26+(h-.26)*exp(-(h-.26)*9*_Dt*8);               // a wave this steep topples instead of climbing the rail
     float2 rim=min(uv,1-uv)*_Side;
     float calm=smoothstep(0,2.6,min(rim.x,rim.y));
     if(inside>.18) { h*=.9; v*=.8; }
-    _To[id.xy]=float4(clamp(h,-.9,.9)*lerp(.93,.9994,calm),clamp(v,-8,8)*lerp(.9,1,calm),min(foam,1.6)*lerp(.95,1,calm),0);
+    _To[id.xy]=float4(clamp(h,-.6,.5)*lerp(.93,.9994,calm),clamp(v,-8,8)*lerp(.9,1,calm),min(foam,1.6)*lerp(.95,1,calm),0);
 }

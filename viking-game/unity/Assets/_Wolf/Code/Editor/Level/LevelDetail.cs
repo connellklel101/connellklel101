@@ -392,26 +392,41 @@ namespace Wolf.EditorTools
             Rigging(GameObject.Find("Longship").transform);
         }
 
-        void Rigging(Transform ship)
+        void Rigging(Transform ship)=>RigShip(ship);
+
+        /// <summary>Stays, shrouds and the posts they make fast to. With no ship, only the shared mesh is remade.</summary>
+        internal static void RigShip(Transform ship)
         {
             var boat=new Carving();
+            var rope=FieldArt.Surface("ShipRope",Color.white,1f,false,false);
+            var post=FieldArt.Surface("ShipTimber",Color.white,1f,false,false);
             foreach(int s in Sides)
             {
-                boat.Beam(straw,new V(s*1.42f,.57f,3.71f),new V(0,6.7f,-2.8f),.045f);
+                boat.Rope(rope,new V(s*1.42f,.57f,3.71f),new V(s*.06f,6.7f,-2.8f),.021f,.05f);
                 for(int i=0;i<4;i++)
                 {
                     // Keep the aft shrouds behind the full sail and the forward stays clear of its belly.
                     float z=i==1?-2.78f:-4+i*2.63f;
-                    boat.Beam(straw,new V(s*1.44f,.61f,z),new V(0,i<2?6.2f:6.78f,-2.8f),.026f);
-                    boat.Beam(bark,new V(s*1.43f,.54f,z),new V(s*1.43f,0,z),.135f);
-                    boat.Beam(straw,new V(s*1.42f,.58f,z),new V(s*1.42f,.58f,z+.08f),.162f);
+                    boat.Rope(rope,new V(s*1.44f,.61f,z),new V(s*.06f,i<2?6.2f:6.78f,-2.8f),.015f,.035f);
+                    boat.Beam(post,new V(s*1.43f,.56f,z),new V(s*1.43f,.24f,z),.11f);
+                    // Three turns round the post and the tail hanging down inside.
+                    for(int k=0;k<3;k++)
+                    {
+                        var at=new V(s*1.43f,.43f+k*.036f,z);
+                        for(int j=0;j<8;j++)
+                            boat.Rope(rope,at+Quaternion.Euler(0,j*45,0)*V.right*.079f,at+Quaternion.Euler(0,j*45+45,0)*V.right*.079f,.017f,0,1);
+                    }
+                    boat.Rope(rope,new V(s*1.355f,.46f,z+.02f),new V(s*1.33f,.17f,z+.05f),.013f,0,2);
                 }
-                for(int i=0;i<11;i++)
-                    boat.Beam(iron,new V(s*1.32f,.02f,i-5),new V(s*1.32f,.026f,i-5),.045f);
             }
-            for(int i=0;i<5;i++)
-                boat.Tube(straw,new V(0,.51f+i*.048f,-2.8f),new V(0,.55f+i*.048f,-2.8f),.175f,.175f);
+            for(int k=0;k<5;k++)
+                for(int j=0;j<10;j++)
+                {
+                    var at=new V(0,6.12f+k*.036f,-2.8f);
+                    boat.Rope(rope,at+Quaternion.Euler(0,j*36,0)*V.right*.115f,at+Quaternion.Euler(0,j*36+36,0)*V.right*.115f,.018f,0,1);
+                }
             boat.Save("KeelAndRigging",ship);
+            if(!ship)Object.DestroyImmediate(GameObject.Find("KeelAndRigging"));
         }
 
         void Burh()

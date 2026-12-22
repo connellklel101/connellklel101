@@ -25,6 +25,7 @@ Shader "Wolf/Open Sea"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
             #include "SeaSky.hlsl"
+            #include "SeaMirror.hlsl"
             TEXTURE2D(_Ripples); SAMPLER(sampler_Ripples);
             TEXTURE2D(_Foam); SAMPLER(sampler_Foam);
             TEXTURE2D(_SeaWake); SAMPLER(sampler_SeaWake);
@@ -35,6 +36,7 @@ Shader "Wolf/Open Sea"
             float4 _SeaWaves[WAVES];     // direction, wave number, amplitude
             float4 _SeaRates[WAVES];     // phase, choppiness
             float4 _SeaHullProfile[17];
+            float4 _SeaHullTop[17];      // half width at the rail
             float4 _SeaHullSpan;         // stern z, 1/length, wake side, 1 when a ship floats here
             float4 _SeaDrift;            // how far the water has streamed aft
             float4x4 _SeaToShip;
@@ -76,37 +78,13 @@ Shader "Wolf/Open Sea"
                 if(_SeaHullSpan.w<.5) return -1;
                 float3 q=mul(_SeaToShip,float4(w,1)).xyz;
                 float s=(q.z-_SeaHullSpan.x)*_SeaHullSpan.y;
-                if(s<=0||s>=1||q.y>.75) return -1;
+                if(s<=0||s>=1||q.y>1.7) return -1;
                 s*=32; int i=min((int)s,31),j=i+1; float f=s-i;
                 float a=(i&1)?_SeaHullProfile[i>>1].z:_SeaHullProfile[i>>1].x;
                 float b=(j&1)?_SeaHullProfile[j>>1].z:_SeaHullProfile[j>>1].x;
-                return lerp(a,b,f)-.07-abs(q.x);
-            }
-
-            // The ship's own reflection, found by walking the mirrored ray through the depth buffer.
-            float4 Mirror(float3 from,float3 ray,float noise)
-            {
-                float reach=.10+.12*noise;
-                [loop] for(int i=0;i<22;i++)
-                {
-                    float3 at=from+ray*reach;
-                    float4 clip=TransformWorldToHClip(at);
-                    if(clip.w<=.1) return 0;
-                    float2 uv=clip.xy/clip.w*float2(.5,_ProjectionParams.x*.5)+.5;
-                    if(any(uv<=0)||any(uv>=1)) return 0;
-                    float scene=LinearEyeDepth(SampleSceneDepth(uv),_ZBufferParams);
-                    float behind=clip.w-scene;
-                    if(behind>.02 && behind<.35+reach*.16)
-                    {
-                        float2 e=min(uv,1-uv);
-                        float2 px=_ScreenSize.zw*(2+reach);
-                        float3 seen=(SampleSceneColor(uv)*2+SampleSceneColor(uv+px*float2(1,.4))+SampleSceneColor(uv-px*float2(1,.4))+SampleSceneColor(uv+px*float2(-.4,1))+SampleSceneColor(uv-px*float2(-.4,1)))/6;
-                        return float4(seen,smoothstep(0,.07,min(e.x,e.y))*smoothstep(22,9,reach));
-                    }
-                    reach=reach*1.27+.05;
-                    if(reach>24) return 0;
-                }
-                return 0;
+                // The planking flares: follow it up from the waterline to the rail.
+                float c=(i&1)?_SeaHullTop[i>>1].z:_SeaHullTop[i>>1].x, e=(j&1)?_SeaHullTop[j>>1].z:_SeaHullTop[j>>1].x;
+                return lerp(lerp(a,b,f),lerp(c,e,f),saturate((q.y+.05)*1.6))-.02-abs(q.x);
             }
 
             half4 frag(Pixel i,bool front:SV_IsFrontFace):SV_Target

@@ -57,7 +57,7 @@ namespace Wolf.EditorTools
             for(int i=0;i<3;i++)
             {
                 var hull=city.Moorings[i]=Group("Ouse ship "+i,root);
-                hull.position=new V(34.7f+i*.43f,.17f,-19+i*15);
+                hull.position=new V(34.7f+i*.43f,.17f,-20.4f+i*16.4f);
                 ShipBuilder.Hull(hull);
             }
             foreach(int sign in new[]{-1,1})

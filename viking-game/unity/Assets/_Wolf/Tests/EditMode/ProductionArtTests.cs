@@ -98,7 +98,7 @@ namespace Wolf.Tests
         public void ScannedSurfacesUseLinearFinishMaps()
         {
             var paths=System.IO.Directory.GetFiles("Assets/_Wolf/Art/Field","*_Finish.png");
-            Assert.AreEqual(10,paths.Length);
+            Assert.AreEqual(19,paths.Length);
             foreach(var path in paths)
             {
                 string asset=path.Replace('\\','/');

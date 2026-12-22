@@ -27,7 +27,8 @@ namespace Wolf.Cinematics
         public UlfrPose Ulfr, Eydis, Helm;
         public Transform SteeringOar;
         [Tooltip("Half width and slope of the hull at the waterline, 33 slices from stern to stem.")] public Vector2[] Hull;
-        public float Stern = -6.2f, Stem = 6.4f, Waterline = -.05f, Speed = 3.1f, WaveScale = 1f;
+        [Tooltip("Half width at the rail, slice by slice.")] public float[] HullTop = new float[33];
+        public float Stern = -6.7f, Stem = 6.7f, Waterline = -.05f, Speed = 3.1f, WaveScale = 1f;
         public AudioClip[] Crashes;
         public AudioClip SeaBed, Creak;
 
@@ -43,6 +44,8 @@ namespace Wolf.Cinematics
         ShipFloat _float;
         RenderTexture _a, _b;
         readonly Vector4[] _press = new Vector4[2], _oar = new Vector4[6], _profile = new Vector4[17];
+        readonly Vector4[] _top = new Vector4[17];
+        static readonly int TopId = Shader.PropertyToID("_SeaHullTop");
         readonly float[] _rest = new float[ShipFloat.Slices * 2];
         readonly Vector3[] _tips = new Vector3[6];
         AudioSource _bed, _creak;
@@ -71,11 +74,11 @@ namespace Wolf.Cinematics
         // Angle runs round the ship from the bow (0) to starboard (90). Pan slides the ship right of centre, clear of the menu.
         static Pose5 Framing(Shot shot) => shot switch
         {
-            Shot.NewGame => new Pose5 { Angle = 34, Distance = 6.4f, Height = 1.75f, Lens = 34, Pan = .27f, Look = new Vector3(0, 1.35f, 3.6f) },
+            Shot.NewGame => new Pose5 { Angle = 34, Distance = 6.4f, Height = 1.85f, Lens = 36, Pan = .27f, Look = new Vector3(0, 1.3f, 3.3f) },
             Shot.Load => new Pose5 { Angle = 118, Distance = 10.5f, Height = 2.5f, Lens = 38, Pan = .26f, Look = new Vector3(0, 1.5f, -.6f) },
             Shot.Settings => new Pose5 { Angle = 78, Distance = 17f, Height = 3.4f, Lens = 36, Pan = .25f, Look = new Vector3(0, 2.4f, 0) },
             Shot.Credits => new Pose5 { Angle = 152, Distance = 21f, Height = 4.6f, Lens = 40, Pan = 0f, Look = new Vector3(0, 3f, 0) },
-            _ => new Pose5 { Angle = 46, Distance = 15.2f, Height = 1.6f, Lens = 37, Pan = .24f, Look = new Vector3(0, 2.3f, .9f) }
+            _ => new Pose5 { Angle = 38, Distance = 17.1f, Height = 1.5f, Lens = 37, Pan = .30f, Look = new Vector3(0, 2.55f, 1.3f) }
         };
 
         public void Show(Shot shot)
@@ -97,6 +100,7 @@ namespace Wolf.Cinematics
                 var v = _profile[i >> 1];
                 if ((i & 1) == 0) { v.x = Hull[i].x; v.y = Hull[i].y; } else { v.z = Hull[i].x; v.w = Hull[i].y; }
                 _profile[i >> 1] = v;
+                if ((i & 1) == 0) _top[i >> 1].x = HullTop[i]; else _top[i >> 1].z = HullTop[i];
             }
             if (SystemInfo.supportsComputeShaders && Water != null) { _a = Field(); _b = Field(); }
             _bed = Voice(SeaBed, true, 0f);
@@ -215,7 +219,7 @@ namespace Wolf.Cinematics
                     float speed = _float.Fall[n] - ShipFloat.SlamSpeed + (i >= 4 ? .22f : 0);
                     if (_rest[n] > 0 || speed <= 0 || water < hull.y - .22f) continue;
                     // Only as the water climbs past the resting line: one blow a wave at each station.
-                    float power = Mathf.Clamp(speed * (i >= 4 ? 1.9f : .85f), .08f, 1.9f);
+                    float power = Mathf.Clamp(speed * (i >= 4 ? 2.4f : 1.15f), .08f, 1.9f);
                     _rest[n] = Dice(.7f, 1.15f);
                     Burst(s == 0 ? -1 : 1, z, water, power);
                 }
@@ -296,6 +300,7 @@ namespace Wolf.Cinematics
             Shader.SetGlobalVector(SunId, -Sun.transform.forward);
             Shader.SetGlobalColor(SunColorId, SunColor);
             Shader.SetGlobalVectorArray(ProfileId, _profile);
+            Shader.SetGlobalVectorArray(TopId, _top);
             Shader.SetGlobalVector(SpanId, new Vector4(Stern, 1f / (Stem - Stern), Side, 1));
             Shader.SetGlobalMatrix(ToShipId, Ship.worldToLocalMatrix);
             Shader.SetGlobalTexture(WakeId, _a != null ? _a : (Texture)Texture2D.blackTexture);
@@ -314,12 +319,14 @@ namespace Wolf.Cinematics
             _shakeSpeed += (-_shake * 190 - _shakeSpeed * 11) * dt;
             _shake += _shakeSpeed * dt;
             var round = Quaternion.Euler(0, angle, 0) * Vector3.forward;
-            var look = _now.Look + Vector3.up * (_float.Position.y * .35f);
+            // Close in, the camera rides with the ship; from further off it lets her climb and fall in the frame.
+            float ride = Mathf.Lerp(.92f, .3f, Mathf.InverseLerp(6f, 14f, far)), lift = (Ship.TransformPoint(_now.Look).y - _now.Look.y) * ride;
+            var look = _now.Look + Vector3.up * lift;
             var at = new Vector3(round.x * far, 0, round.z * far);
             float swell = 0;
             for (int i = 0; i < 4; i++) swell = Mathf.Max(swell, _sea.Height(at.x + (i & 1) * .8f - .4f, at.z + (i >> 1) * .8f - .4f));
             float floatY = _sea.Height(at.x, at.z);
-            at.y = Mathf.Max(_now.Height + .38f * floatY, swell + .42f);
+            at.y = Mathf.Max(_now.Height + Mathf.Lerp(.38f * floatY, lift, ride), swell + .42f);
             var facing = Quaternion.LookRotation(look - at);
             Lens.fieldOfView = _now.Lens;
             // Slide the frame rather than turn it, so the mast stays upright beside the menu.

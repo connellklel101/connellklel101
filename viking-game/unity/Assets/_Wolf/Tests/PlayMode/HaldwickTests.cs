@@ -1795,7 +1795,7 @@ namespace Wolf.Tests
                 Assert.IsTrue(SessionFlow.Visiting);
                 Assert.IsFalse(SessionFlow.CanSave);
                 SessionFlow.Visit("ch11_roam");
-                yield return Seconds(()=>Runner && Runner.WaitingBeat=="ch11_roam",15);
+                yield return Seconds(()=>Runner && Runner.WaitingBeat=="ch11_roam",60);   // a cold load on a busy machine takes 20 s
                 Assert.AreSame(state,Services.Get<StoryService>().State);
                 Assert.IsFalse(SessionFlow.Visiting);
                 SessionFlow.ArchiveChapter("ch11","dlg_ch11_camp");
@@ -1804,7 +1804,7 @@ namespace Wolf.Tests
                 var before=slots.Select(s=>File.ReadAllText(_saves.PathOf(s.Slot))).ToArray();
                 var previous=Runner;
                 SessionFlow.Load(SessionFlow.ArchivePrefix+"ch11");
-                yield return Seconds(()=>Runner && Runner!=previous && Runner.WaitingBeat=="ch11_roam",15);
+                yield return Seconds(()=>Runner && Runner!=previous && Runner.WaitingBeat=="ch11_roam",60);   // a cold load on a busy machine takes 20 s
                 Assert.IsTrue(SessionFlow.Replaying);
                 Assert.IsFalse(SessionFlow.CanSave);
                 CollectionAssert.AreEqual(before,SessionFlow.Slots().Select(s=>File.ReadAllText(_saves.PathOf(s.Slot))).ToArray());
@@ -1865,7 +1865,7 @@ namespace Wolf.Tests
                 if(page=="credits")Assert.Greater(root.Q<ScrollView>("credits-scroll").scrollOffset.y,0);
             }
             using(var ev=NavigationSubmitEvent.GetPooled()){ev.target=button;button.SendEvent(ev);}
-            yield return Seconds(()=>Runner && Runner.WaitingBeat=="ch11_roam",15);
+            yield return Seconds(()=>Runner && Runner.WaitingBeat=="ch11_roam",60);   // a cold load on a busy machine takes 20 s
             Assert.AreEqual(SessionFlow.CourtLevel,SceneManager.GetActiveScene().name);
             Assert.AreEqual("ch11_roam",Runner.WaitingBeat);
             Assert.IsTrue(Services.Get<StoryService>().State.Flag("ch11_complete").Truthy);
@@ -2961,12 +2961,12 @@ namespace Wolf.Tests
                     {
                         var ship=deck.transform.parent;
                         Assert.IsNull(ship.Find("Gunwale"));
-                        Assert.AreEqual(5,ship.Find("Clinker").GetComponent<MeshRenderer>().sharedMaterials.Length);
+                        Assert.AreEqual(6,ship.Find("Clinker").GetComponent<MeshRenderer>().sharedMaterials.Length);
                         Assert.That(ship.Find("WolfStem").localPosition.z,Is.InRange(5.9f,6.1f));
                         Assert.AreEqual(.43f,ship.Find("SeaChest").GetComponent<MeshFilter>().sharedMesh.bounds.max.y,.002f);
                         Assert.AreEqual(4,ship.Find(ship.name=="Sea-Wolf"?"Passage":"Furled").GetComponent<MeshRenderer>().sharedMaterials.Length);
                         Assert.AreEqual(-2.8f,ship.Find("Spar").localPosition.z,.001f);
-                        Assert.AreEqual(18,ship.Cast<Transform>().Count(t=>t.name=="Round shield"));
+                        Assert.AreEqual(18,ship.Cast<Transform>().Count(t=>t.name=="SeaShield"));
                     }
                 }
                 if(step.Item3 is "Stream" or "Ship" or "Spring" or "Jorvik" or "Ashby")
@@ -3194,7 +3194,7 @@ namespace Wolf.Tests
                     helmets++;
                     Assert.That(pose.Headgear.GetComponent<MeshFilter>().sharedMesh.bounds.size.x,Is.InRange(.21f,.26f));
                 }
-                Debug.Log($"[Models] {step.Item3} • {people} rigged, {helmets} helmets, {shields} shield boards, {checkedMeshes.Count} distinct helmet meshes");
+                Debug.Log($"[Models] {step.Item3} • {faces} faces so far, {people} rigged, {helmets} helmets, {shields} shield boards, {checkedMeshes.Count} distinct helmet meshes");
             }
             Assert.GreaterOrEqual(faces,83);
             Assert.GreaterOrEqual(ranks,106);

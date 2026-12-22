@@ -30,7 +30,7 @@ namespace Wolf.EditorTools
             var sun = new GameObject("Dawn sun", typeof(Light)).GetComponent<Light>();
             sun.type = LightType.Directional;
             sun.color = new Color(1f, .75f, .52f);
-            sun.intensity = 3.1f;
+            sun.intensity = 3.6f;
             sun.shadows = LightShadows.Soft;
             sun.transform.rotation = Quaternion.LookRotation(-Bearing(150, 12f));
             sun.GetUniversalAdditionalLightData();
@@ -114,22 +114,30 @@ namespace Wolf.EditorTools
                 stage.Eydis = eydis.GetComponentInChildren<UlfrPose>(true);
                 foreach (var c in ship.GetComponentsInChildren<Collider>(true)) UnityEngine.Object.DestroyImmediate(c);
                 stage.Hull = Profile(ship, stage);
+                foreach (var f in ship.GetComponentsInChildren<MeshFilter>())
+                    if (f.name == "Passage") Billow(f);
             }
             finally { EditorSceneManager.CloseScene(from, true); }
             UnityEngine.SceneManagement.SceneManager.SetActiveScene(title);
         }
 
-        /// <summary>Half the hull's width at the waterline in 33 slices, with its slope, read from the planking itself.</summary>
+        internal static void Billow(MeshFilter sail)
+        {
+            var im = (ModelImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(sail.sharedMesh));
+            if (!im.isReadable) { im.isReadable = true; im.SaveAndReimport(); }
+            if (!sail.GetComponent<SailCloth>()) sail.gameObject.AddComponent<SailCloth>();
+        }
+
+        /// <summary>Half the hull's width at the waterline in 33 slices, with its slope, and at the rail, read from the planking itself.</summary>
         static Vector2[] Profile(Transform ship, TitleVoyage stage)
         {
-            var half = new float[33];
-            foreach (var f in ship.GetComponentsInChildren<MeshFilter>())
+            var planks = ship.GetComponentsInChildren<MeshFilter>().First(f => f.name == "Clinker");
+            var v = planks.sharedMesh.vertices; // she hangs at the ship's own origin
+            var t = planks.sharedMesh.triangles;
+            float[] Widths(params float[] heights)
             {
-                if (f.name is not ("Clinker" or "ShipHull")) continue;
-                var at = ship.worldToLocalMatrix * f.transform.localToWorldMatrix;
-                var v = f.sharedMesh.vertices.Select(p => at.MultiplyPoint3x4(p)).ToArray();
-                var t = f.sharedMesh.triangles;
-                foreach (float height in new[] { 0f, .08f, .16f, .24f })
+                var half = new float[33];
+                foreach (float height in heights)
                 for (int k = 0; k < t.Length; k++)
                 {
                     float y = stage.Waterline + height;
@@ -139,17 +147,20 @@ namespace Wolf.EditorTools
                     int i = Mathf.RoundToInt(Mathf.InverseLerp(stage.Stern, stage.Stem, p.z) * 32);
                     half[i] = Mathf.Max(half[i], Mathf.Abs(p.x));
                 }
+                if (half.Max() < 1f || half.Max() > 2.4f) throw new Exception("No waterline on the hull: " + half.Max());
+                // A hull only bulges: raise any slice no plank edge crossed to the line between its neighbours.
+                half[0] = half[32] = 0;
+                for (int i = 1; i < 32; i++)
+                for (int l = 0; l < i; l++)
+                for (int r = i + 1; r < 33; r++)
+                    half[i] = Mathf.Max(half[i], Mathf.Lerp(half[l], half[r], (i - l) / (float)(r - l)));
+                return half;
             }
-            if (half.Max() < 1f || half.Max() > 2.4f) throw new Exception("No waterline on the hull: " + half.Max());
-            // A hull only bulges: raise any slice no plank edge crossed to the line between its neighbours.
-            half[0] = half[32] = 0;
-            for (int i = 1; i < 32; i++)
-            for (int l = 0; l < i; l++)
-            for (int r = i + 1; r < 33; r++)
-                half[i] = Mathf.Max(half[i], Mathf.Lerp(half[l], half[r], (i - l) / (float)(r - l)));
+            stage.HullTop = Widths(.48f, .56f, .64f);
+            var line = Widths(0f, .06f);
             float cell = (stage.Stem - stage.Stern) / 32;
-            Debug.Log("[Title] waterline " + string.Join(" ", half.Select(h => h.ToString("0.00"))));
-            return half.Select((h, i) => new Vector2(h, (half[Mathf.Min(32, i + 1)] - half[Mathf.Max(0, i - 1)]) / (2 * cell))).ToArray();
+            Debug.Log("[Title] waterline " + string.Join(" ", line.Select(h => h.ToString("0.00"))) + "\n[Title] rail " + string.Join(" ", stage.HullTop.Select(h => h.ToString("0.00"))));
+            return line.Select((h, i) => new Vector2(h, (line[Mathf.Min(32, i + 1)] - line[Mathf.Max(0, i - 1)]) / (2 * cell))).ToArray();
         }
 
         static Material Keep(string name, string shader, Action<Material> set)
@@ -261,7 +272,7 @@ namespace Wolf.EditorTools
                 return c;
             }
             var tone = Get<Tonemapping>(); tone.mode.Override(TonemappingMode.ACES);
-            var grade = Get<ColorAdjustments>(); grade.postExposure.Override(.34f); grade.contrast.Override(7f); grade.saturation.Override(4f);
+            var grade = Get<ColorAdjustments>(); grade.postExposure.Override(.52f); grade.contrast.Override(10f); grade.saturation.Override(9f);
             var balance = Get<WhiteBalance>(); balance.temperature.Override(5f);
             EditorUtility.SetDirty(p);
             var v = new GameObject("Title look", typeof(Volume)).GetComponent<Volume>();

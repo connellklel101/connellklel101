@@ -13,7 +13,7 @@ namespace Wolf.Cinematics
         const float Step = 1f / 60f, G = 9.81f, Draught = .62f;
         public const float SlamSpeed = .55f;
         static readonly float[] Along = { -5f, -3f, -1f, 1f, 3.1f, 5f };
-        const float Beam = 1.15f, PitchInertia = 7.4f, RollInertia = 1.35f;
+        const float Beam = 1.15f, PitchInertia = 6f, RollInertia = 1.35f;
 
         readonly OpenSea _sea;
         readonly float _line;
@@ -62,7 +62,7 @@ namespace Wolf.Cinematics
                 float depth = Mathf.Clamp(water - at + Draught, 0, Draught * 2.1f);
                 // The bow flares, so it meets more water the deeper it digs.
                 float flare = i == Slices - 1 ? 1 + .5f * Mathf.Max(0, depth / Draught - 1) : 1;
-                float force = (G * flare * depth / Draught + 2.3f * Fall[n]) / (Slices * 2);
+                float force = (G * flare * depth / Draught + 4.5f * Fall[n]) / (Slices * 2);
                 lift += force;
                 pitch -= force * z;
                 roll += force * x;
