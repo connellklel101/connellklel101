@@ -21,7 +21,7 @@ namespace Wolf.EditorTools
         const float Cell = 64;
         static readonly V Hall = new(0, 0, 21);
 
-        struct Shelter { public V At; public float W, D, H; public bool Open, Stone; }
+        internal struct Shelter { public V At; public float W, D, H; public bool Open, Stone; }
 
         [MenuItem("Wolf/Art/Refit Cyneburh's buildings")]
         public static void Batch()
@@ -194,7 +194,7 @@ namespace Wolf.EditorTools
         static bool Under(Shelter s, V p) => Mathf.Abs(p.x - s.At.x) < s.W / 2 && p.z > s.At.z - s.D / 2 - .2f && p.z < s.At.z + s.D / 2;
         static bool Near(float a, float b, float by = .06f) => Mathf.Abs(a - b) < by;
 
-        static List<Shelter> Shelters(Transform plants)
+        internal static List<Shelter> Shelters(Transform plants)
         {
             var walls = plants.Cast<Transform>().ToArray();
             var sides = walls.Where(t => t.name == "Side wall").ToArray();

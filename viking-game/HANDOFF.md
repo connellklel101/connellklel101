@@ -117,6 +117,7 @@ All after 3.0.94; released as 3.0.95. Paths are under `unity/Assets/_Wolf/`.
   4. `HallRefit.Batch`: Haldwick, Sigtrygg's hall (winter and spring), the 871 steading, the raided farm and St Cuthred (kits in `Art/Halls`, scripts in `Tools/Art/remake/halls`). `WOLF_HALL_LEVELS=haldwick,spring` limits it.
   5. `VfxRefit.Batch`: every flame, smoke and spark (`Resources/Fx`). After anything that adds a fire.
   6. `PuddleRefit.Batch`: standing water in the ruts and yards, which mirrors the sky and what stands near it.
+  7. `SolidRefit.Batch`, always last, because the tables are made anew by 2 and 4: tables, casks, looms and hearths get box colliders named "Solid", and the snow and rain learn which roofs they must not fall under (`Roofs.cs`, `Drift.shader`; at most 16 roofs for each snowfall or shower). It leaves open anything a person already stands in or a story zone covers, and names it in its log ("left open").
   - `ReedRefit` and `ShipRefit` do the same for reeds and ships. `CampRefit.Standards` only sets the embroidery on the banner materials.
 - **`KirtleBake.Batch` after any new body.** It gives the 13 full bodies and the fur mantle their cloth bones (`Code/Gameplay/Player/Kirtle.cs`: skirts swing, lift off the thighs and settle; the mantle lifts at a jolt). Without it the cloth quietly goes back to moving with the legs.
 - **People:** `Art/People` has the skin, hair and eye shaders (`Wolf/Person`, `Wolf/Hair`, `Eye.shader`). `PeopleBaker` bakes the background people. Eyes move first and the head follows; blinks vary.
@@ -127,6 +128,14 @@ All after 3.0.94; released as 3.0.95. Paths are under `unity/Assets/_Wolf/`.
 - **Menu sea:** heavier waves, and the ship drifts and works in them (`TitleVoyage`).
 - **Re-exporting an FBX from Blender** needs `apply_scale_options='FBX_SCALE_UNITS'` and the same first-use order of materials, or Unity shrinks it or swaps its colours.
 - **Frame times:** a `-wolfdev` build started with `-wolfframes <folder>` (`FrameTour`) visits every level and logs its frame times.
+
+### After 3.0.95 (22 Dec, from 22:05; not released)
+- **Furniture and fires are solid** in every level that has them (`SolidRefit`, above). The low kerbs of the long hearths used to be stepped over, straight through the fire. `TablesAndHearthsStopTheWalker` walks into the king's table and hearth.
+- **No snow or rain under a roof** where the weather falls over open halls and sheds. The flakes that follow the camera (`Fx.Snowfall`) take the same roof list from the snow they thicken. `NoSnowFallsUnderARoof` checks it on a real particle cloud. If a copy of the project still shows flakes indoors, reimport `Drift.shader`: one copy went on using an old compiled version.
+- **The whole story in one sitting:** `WholeStoryTests` starts a new game and goes on to the free roam after Chapter 12, twice: once with every first answer and first outcome, once with every last one. It answers, wins or loses, and moves to each goal by itself; it does not fight, ride or walk the way there, so it proves that the story never gets stuck, not that it plays well. Nobody has played it through by hand yet.
+- **Coats already move like cloth** (`Code/Gameplay/Player/Drape.cs`, live since 3.0.95): tunics, noble coats, cloaks, dresses and habits hang from two panels at the hips, on springs. `PoseReelTests` now films them (`WOLF_POSE_ONLY=50_`).
+- **Tests of this state,** 22 Dec, 22:53: 326 of 326 in the editor; 154 of 158 in play, none failed, four skipped (they only take pictures, when asked). The play tests were split over this folder and two identical copies (`w1`, `w2`), which takes about 6 minutes instead of 11.
+- The guard struck down in the king's hall (Chapter 10) no longer falls with his face in the hearth.
 
 ### What the user reported on 21 Dec (against 3.0.88)
 "In code" means the fix was found in the source or Codex's tests; it has not been confirmed by playing.

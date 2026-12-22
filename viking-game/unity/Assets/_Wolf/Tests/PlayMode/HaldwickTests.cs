@@ -1281,6 +1281,26 @@ namespace Wolf.Tests
         }
 
         [UnityTest]
+        public IEnumerator TablesAndHearthsStopTheWalker()
+        {
+            yield return Enter("dlg_ch06_roam",SessionFlow.CourtLevel);
+            yield return AdvanceUntil(()=>Runner.WaitingBeat=="ch06_roam");
+            var m=Director;
+            var body=m.Player.GetComponent<CharacterController>();
+            Vector3 Walk(Vector3 from,Vector3 way)
+            {
+                m.Warp(from,Quaternion.identity);
+                Physics.SyncTransforms();
+                for(int i=0;i<60;i++)body.Move(way*.05f+Vector3.down*.02f);
+                return m.Player.position;
+            }
+            var hall=new Vector3(0,.2f,20.5f);
+            Assert.Less(Walk(hall,Vector3.forward).z,23.5f,"the king's table");
+            Assert.Greater(Walk(new Vector3(-1.6f,.2f,22.1f),Vector3.left).x,-3.6f,"the hearth");
+            Assert.Greater(Walk(new Vector3(0,.2f,18),Vector3.forward).z,20.5f,"the floor between them is free");
+        }
+
+        [UnityTest]
         public IEnumerator FenNightRoutes()
         {
             var state=Services.Get<StoryService>().State;
@@ -2944,7 +2964,7 @@ namespace Wolf.Tests
                     Assert.AreEqual(16,baths.childCount);
                     Assert.IsNotNull(baths.Find("Cald"));
                     Assert.IsTrue(GameObject.Find("Broken sill").GetComponent<BoxCollider>().enabled);
-                    Assert.AreEqual(18,GameObject.Find("Burgesses").GetComponentsInChildren<BoxCollider>().Length);
+                    Assert.AreEqual(24,GameObject.Find("Burgesses").GetComponentsInChildren<BoxCollider>().Length);
                     Assert.AreEqual(12,GameObject.Find("Western tents").transform.childCount);
                     Assert.AreEqual(5,stalls.childCount);
                     foreach(Transform stall in stalls)

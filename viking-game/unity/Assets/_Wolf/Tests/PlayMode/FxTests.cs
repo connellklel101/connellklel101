@@ -37,6 +37,62 @@ namespace Wolf.Tests
             Time.captureDeltaTime = 0;
         }
 
+        /// <summary>A sheet of the snow's own material from above: nothing is drawn of the half that lies under a roof.</summary>
+        [UnityTest]
+        public IEnumerator NoSnowFallsUnderARoof()
+        {
+            var sheet = new GameObject("Snow sheet");
+            sheet.SetActive(false);
+            sheet.transform.SetParent(_root.transform, false);
+            // A grid of still flakes, 4 m by 4 m, 2 m up.
+            var cloud = sheet.AddComponent<ParticleSystem>();
+            var main = cloud.main;
+            main.playOnAwake = false;
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            var none = cloud.emission;
+            none.enabled = false;
+            var flakes = new ParticleSystem.Particle[400];
+            for (int i = 0; i < 400; i++) flakes[i] = new ParticleSystem.Particle { position = new Vector3(i % 20 * .2f - 1.9f, 2, i / 20 * .2f - 1.9f), startSize = .16f, startColor = Color.white, startLifetime = 99, remainingLifetime = 99 };
+            sheet.GetComponent<Renderer>().sharedMaterial = Resources.Load<Material>("HitDroplet");
+            var roofs = sheet.AddComponent<Roofs>();
+            roofs.Ground = new[] { new Vector4(-2, 0, 2, 3) };   // over the half with x below 0
+            roofs.Eaves = new[] { new Vector2(302.5f, .7f) };
+            sheet.SetActive(true);
+            cloud.SetParticles(flakes);
+            var eye = new GameObject("Eye").AddComponent<Camera>();
+            eye.transform.SetParent(_root.transform, false);
+            eye.transform.SetLocalPositionAndRotation(new Vector3(0, 5, 0), Quaternion.LookRotation(Vector3.down, Vector3.forward));
+            eye.orthographic = true;
+            eye.orthographicSize = 2;
+            eye.clearFlags = CameraClearFlags.SolidColor;
+            eye.backgroundColor = Color.black;
+            eye.enabled = false;
+            foreach (var r in _root.GetComponentsInChildren<Renderer>()) r.enabled = r.gameObject == sheet;
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            var picture = new RenderTexture(128, 128, 24);
+            eye.targetTexture = picture;
+            yield return null;
+            (int under, int open) Count()
+            {
+                eye.Render();
+                RenderTexture.active = picture;
+                var pixels = new Texture2D(128, 128, TextureFormat.RGB24, false);
+                pixels.ReadPixels(new Rect(0, 0, 128, 128), 0, 0);
+                RenderTexture.active = null;
+                int under = 0, open = 0;
+                for (int i = 0; i < 128 * 128; i++) if (pixels.GetPixel(i % 128, i / 128).maxColorComponent > .02f) { if (i % 128 < 60) under++; else if (i % 128 > 68) open++; }
+                Object.Destroy(pixels);
+                return (under, open);
+            }
+            var (hidden, shown) = Count();
+            Assert.Greater(shown, 200, "it snows outside");
+            Assert.AreEqual(0, hidden, "and not indoors");
+            sheet.transform.localPosition = Vector3.up * 2;
+            yield return null;
+            Assert.Greater(Count().under, 200, "above the roof it snows as well");
+            picture.Release();
+        }
+
         Transform Ground(string material, Vector3 at)
         {
             var floor = GameObject.CreatePrimitive(PrimitiveType.Cube).transform;
@@ -128,8 +184,17 @@ namespace Wolf.Tests
         public IEnumerator SnowThickensOnlyUnderALevelsOwnSnowAndAnOpenSky()
         {
             var snow = Snow();
+            snow.gameObject.SetActive(false);
+            var roofs = snow.gameObject.AddComponent<Roofs>();
+            roofs.Ground = new[] { new Vector4(3, 0, 2, 2) };
+            roofs.Eaves = new[] { new Vector2(303, .7f) };
+            snow.gameObject.SetActive(true);
+            snow.Play();
             var here = _root.transform.position + Vector3.up;
             Assert.IsTrue(Fx.One.Snowfall(here, false));
+            var known = new MaterialPropertyBlock();
+            Fx.One.Flakes.GetComponent<Renderer>().GetPropertyBlock(known);
+            Assert.AreEqual(1, known.GetFloat("_Roofs"), "the flakes by the lens keep out from under it too");
             yield return PlayWait.Frames(30);
             Assert.Greater(Fx.One.Flakes.particleCount, 100);
             Assert.IsTrue(Fx.One.Snowfall(here, true));

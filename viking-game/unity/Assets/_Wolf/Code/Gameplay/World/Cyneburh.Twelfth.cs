@@ -192,7 +192,7 @@ namespace Wolf.World
                     for(int j=0;j<Watchmen.Length;j++)
                     {
                         float over=Mathf.Clamp01(t*3.4f-.9f-.35f*j);over*=over;
-                        Watchmen[j].rotation=Quaternion.Euler(84*over,j==0?232:128,0);
+                        Watchmen[j].rotation=Quaternion.Euler(84*over,j==0?168:128,0);   // clear of the hearth
                         Watchmen[j].GetComponentInChildren<UlfrPose>().FallForward(Mathf.Clamp01(t*3.4f-.25f*j),over);
                     }
                     Portrait(Osric,2.36f);

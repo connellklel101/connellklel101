@@ -52,7 +52,7 @@ namespace Wolf.Tests
             AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Wolf/Content/Enemies/" + name + ".prefab");
 
         // A bystander: the prefab's body with none of its fighting parts.
-        static UlfrPose Civilian(string prefab, Vector3 at, float yaw)
+        static UlfrPose Civilian(string prefab, Vector3 at, float yaw, string garment = null)
         {
             var asleep = new GameObject("Asleep");
             asleep.SetActive(false);
@@ -62,6 +62,17 @@ namespace Wolf.Tests
             stand.SetParent(asleep.transform, false);
             visual.SetParent(stand, false);
             visual.GetComponent<UlfrPose>().Companion = true;
+            if (garment != null)
+            {
+                var body = visual.GetComponentInChildren<SkinnedMeshRenderer>(true);
+                var coat = new GameObject(garment).AddComponent<SkinnedMeshRenderer>();
+                coat.transform.SetParent(body.transform, false);
+                coat.sharedMesh = AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_Wolf/Art/Folk/" + garment + ".asset");
+                coat.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Wolf/Art/Folk/" + garment + "0.mat");
+                coat.bones = body.bones;
+                coat.rootBone = body.rootBone;
+                coat.updateWhenOffscreen = true;
+            }
             stand.SetPositionAndRotation(at, Quaternion.Euler(0, yaw, 0));
             Object.DestroyImmediate(whole);
             stand.SetParent(null, true);
@@ -403,6 +414,20 @@ namespace Wolf.Tests
                 walker.position -= Vector3.up * .8f;
                 Object.Destroy(staged);
                 yield return Strip("48_reach", man.transform, 10, 12, f => man.CatchWrist(man.transform.TransformPoint(.2f, 1.15f, .55f)));
+
+                foreach (string garment in new[] { "Tunic", "Noble", "Cloak", "Habit" })
+                {
+                    var worn = Civilian("Fyrdman", new Vector3(0, 0, -20), 0, garment);
+                    made.Add(worn.transform.parent.gameObject);
+                    var on = worn.transform.parent;
+                    // A walk, a stop at frame 100 and a turn on the spot.
+                    yield return Strip("50_" + garment, worn.transform, 72, 9, f =>
+                    {
+                        if (f < 100) on.position += on.forward * (1.5f / 60);
+                        else if (f < 124) on.Rotate(0, 90f / 24, 0);
+                    });
+                    on.gameObject.SetActive(false);
+                }
 
                 // What one body costs.
                 foreach (var actor in new MonoBehaviour[] { pose, speaker, pose.GetComponent<Kirtle>() })

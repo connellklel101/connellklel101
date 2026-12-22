@@ -15,6 +15,18 @@ Shader "Wolf/Drift"
             #pragma multi_compile_vertex _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            // The roofs under this sky (World.Roofs): middle and half size on the ground; the eaves' height and the pitch above them.
+            float4 _Roof[16],_Eaves[16];
+            float _Roofs;
+            bool Indoors(float3 at)
+            {
+                for(int i=0;i<(int)_Roofs;i++)
+                {
+                    float2 off=_Roof[i].zw-abs(at.xz-_Roof[i].xy);
+                    if(min(off.x,off.y)>0 && at.y<_Eaves[i].x+off.x*_Eaves[i].y) return true;
+                }
+                return false;
+            }
             struct Vertex {float4 position:POSITION; float4 color:COLOR; float2 uv:TEXCOORD0;};
             struct Render {float4 pos:SV_POSITION; half4 color:COLOR; float3 uv:TEXCOORD0; float fog:TEXCOORD1;};
             Render vert(Vertex v)
@@ -28,6 +40,7 @@ Shader "Wolf/Drift"
                 o.color=half4(v.color.rgb*light,v.color.a*smoothstep(.25,.9,o.pos.w));
                 o.uv=float3(v.uv*2-1,smoothstep(2.4,.7,o.pos.w));
                 o.fog=ComputeFogFactor(o.pos.z);
+                if(Indoors(at)) o.pos=asfloat(0x7fc00000u);   // not a number: the flake is not drawn
                 return o;
             }
             half4 frag(Render i):SV_Target

@@ -97,7 +97,12 @@ namespace Wolf.World
             {
                 if (!snow || !snow.isPlaying) continue;
                 V at = snow.transform.InverseTransformPoint(eye), half = snow.shape.scale / 2;
-                if (snows = Mathf.Abs(at.x) < half.x && Mathf.Abs(at.y) < half.y) break;
+                if (!(snows = Mathf.Abs(at.x) < half.x && Mathf.Abs(at.y) < half.y)) continue;
+                // Under the same roofs as the snow they thicken (World.Roofs).
+                var roofs = new MaterialPropertyBlock();
+                snow.GetComponent<Renderer>().GetPropertyBlock(roofs);
+                Flakes.GetComponent<Renderer>().SetPropertyBlock(roofs);
+                break;
             }
             var flow = Flakes.emission;
             flow.enabled = snows && !roofed;
