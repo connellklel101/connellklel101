@@ -2,7 +2,7 @@
 
 **Repo:** https://github.com/connellklel101/connellklel101 · **Branch:** `claude/great-babbage-pjzwu4`
 **On the PC:** `C:\Users\conne\Documents\WolfOfTwoBloods`, on this branch.
-**Updated:** 22 Dec 2026. **3.0.95** is live on Box Hub (released 22 Dec, 22:05: everything under "The evening of 22 Dec"; build in `A:\WolfBuilds\Wolf-95`). 3.0.94 (Chapter 12, the remade horse, hound, wolves and Eydis) is kept as the rollback.
+**Updated:** 22 Dec 2026. **3.0.96** is live on Box Hub (released 22 Dec, 23:28: everything under "After 3.0.95"; build in `A:\WolfBuilds\Wolf-96`). 3.0.95 (the evening of 22 Dec: menu, towns, cloth, eyes) is kept as the rollback.
 
 ## What the game is
 *The Wolf of Two Bloods* is an original, story-driven Viking action RPG set in 9th-century England. It is inspired by *The Last Kingdom* but takes no names, lines or characters from it.
@@ -49,7 +49,7 @@ The story has a Prologue, 4 acts, 16 chapters, 21 side quests and 6 endings.
 
 **Measured playtime:** 482 min (8.0 h) on the critical path, about 757 min (12.6 h) for a typical playthrough, and 900–941 min (15–15.7 h) for completionists. A 24,000-run faction simulation reached all 6 endings.
 
-## State of the game (22 Dec 2026, 3.0.95)
+## State of the game (22 Dec 2026, 3.0.96)
 
 Claude built the foundation up to commit `66083fb` (20 Dec, 04:45). ChatGPT (Codex) carried on from there to 3.0.93. Claude built Chapter 12 on 22 Dec.
 
@@ -129,12 +129,13 @@ All after 3.0.94; released as 3.0.95. Paths are under `unity/Assets/_Wolf/`.
 - **Re-exporting an FBX from Blender** needs `apply_scale_options='FBX_SCALE_UNITS'` and the same first-use order of materials, or Unity shrinks it or swaps its colours.
 - **Frame times:** a `-wolfdev` build started with `-wolfframes <folder>` (`FrameTour`) visits every level and logs its frame times.
 
-### After 3.0.95 (22 Dec, from 22:05; not released)
+### After 3.0.95 (22 Dec, from 22:05; released as 3.0.96)
 - **Furniture and fires are solid** in every level that has them (`SolidRefit`, above). The low kerbs of the long hearths used to be stepped over, straight through the fire. `TablesAndHearthsStopTheWalker` walks into the king's table and hearth.
 - **No snow or rain under a roof** where the weather falls over open halls and sheds. The flakes that follow the camera (`Fx.Snowfall`) take the same roof list from the snow they thicken. `NoSnowFallsUnderARoof` checks it on a real particle cloud. If a copy of the project still shows flakes indoors, reimport `Drift.shader`: one copy went on using an old compiled version.
 - **The whole story in one sitting:** `WholeStoryTests` starts a new game and goes on to the free roam after Chapter 12, twice: once with every first answer and first outcome, once with every last one. It answers, wins or loses, and moves to each goal by itself; it does not fight, ride or walk the way there, so it proves that the story never gets stuck, not that it plays well. Nobody has played it through by hand yet.
 - **Coats already move like cloth** (`Code/Gameplay/Player/Drape.cs`, live since 3.0.95): tunics, noble coats, cloaks, dresses and habits hang from two panels at the hips, on springs. `PoseReelTests` now films them (`WOLF_POSE_ONLY=50_`).
 - **Tests of this state,** 22 Dec, 22:53: 326 of 326 in the editor; 154 of 158 in play, none failed, four skipped (they only take pictures, when asked). The play tests were split over this folder and two identical copies (`w1`, `w2`), which takes about 6 minutes instead of 11.
+- **Frame times** with the solid furniture, measured as before (2560x1440, developer build, each level's start, four ways): medians 3.5 to 5.3 ms, worst 95th percentile 6.9 ms (Sigtrygg's steading).
 - The guard struck down in the king's hall (Chapter 10) no longer falls with his face in the hearth.
 
 ### What the user reported on 21 Dec (against 3.0.88)
@@ -178,6 +179,7 @@ All after 3.0.94; released as 3.0.95. Paths are under `unity/Assets/_Wolf/`.
 | 3.0.93 | 22 Dec | 346 background character shapes, woven clothing, fur coats of real strands |
 | 3.0.94 | 22 Dec | Ch 12; the horse, hound, wolves and Eydis remade in Blender; three stuck scenes fixed |
 | 3.0.95 | 22 Dec | The live sea menu; the king's town, halls and farms rebuilt; new trees, fire, puddles, snow and banners; moving cloth and fur, livelier eyes; modelled cutscene props |
+| 3.0.96 | 22 Dec | Solid furniture, hearths and campfires; no snow or rain under roofs; a guard in Chapter 10 falls clear of the fire |
 
 ## Next steps
 1. Keep committing as you go: nothing should live only on this PC again.
