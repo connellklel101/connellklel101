@@ -173,6 +173,24 @@ namespace Wolf.World
             body.enabled=false;
             o.Hint="Move forward to canter • Steer left and right";
         }
+        // Four legs from two poses: gathered under the belly, then stretched over the ground.
+        static void Prowl(Transform wolf,bool running,float snap,float dt)
+        {
+            var skin=wolf.GetComponentInChildren<SkinnedMeshRenderer>();
+            float beat=Mathf.Sin(Time.time*13+wolf.GetSiblingIndex());
+            void Key(string pose,float share)
+            {
+                int k=skin.sharedMesh.GetBlendShapeIndex(pose);
+                skin.SetBlendShapeWeight(k,Mathf.MoveTowards(skin.GetBlendShapeWeight(k),100*share,900*dt));
+            }
+            Key("Gather",running?Mathf.Max(0,beat):0);
+            Key("Reach",running?Mathf.Max(0,-beat):0);
+            Key("Lower",running?.25f:.8f);
+            Key("Snap",snap);
+            Key("Inhale",.5f+.5f*Mathf.Sin(Time.time*3.1f+wolf.GetSiblingIndex()));
+            skin.transform.localPosition=Vector3.down*(running?.15f*Mathf.Abs(beat):0);
+        }
+
         void StopErrand()
         {
             if(!errand)return;
@@ -240,6 +258,8 @@ namespace Wolf.World
                     if(round==4){m.FinishObjective(this);return;}
                     errand.Marker=Wolves[round];
                 }
+                foreach(var beast in Wolves)
+                    if(beast.gameObject.activeSelf)Prowl(beast,beast==wolf&&dir.magnitude>2.1f,beast==wolf?Mathf.InverseLerp(1.1f,1.5f,clock):0,dt);
                 errand.Objective=$"Guard the spring  {round}/4   •   Hold {controls[1]}";
                 errand.Hint=dir.magnitude<=2.1f?"Counter now   "+controls[3]:"Wait until the wolf is in reach";
                 return;

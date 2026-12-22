@@ -1650,6 +1650,40 @@ namespace Wolf.Tests
         }
 
         [UnityTest]
+        public IEnumerator WolvesRunAtTheSpring()
+        {
+            yield return Enter("dlg_sq_selwood",SessionFlow.CourtLevel);
+            yield return AdvanceUntil(()=>
+            {
+                var o=Director.Current;
+                if(o && o.BeatId=="sq_wolves")return true;
+                if(o && o.Zone)Director.Warp(o.transform.position-Vector3.up*.96f,Quaternion.identity);
+                return false;
+            });
+            Assert.AreEqual("sq_wolves",Director.Current.BeatId);
+            var wolf=Object.FindObjectsByType<SkinnedMeshRenderer>(FindObjectsSortMode.None).First(s=>s.sharedMesh.name.Contains("Wolf") && s.transform.parent.position.x<256);
+            int Pose(string id)=>wolf.sharedMesh.GetBlendShapeIndex(id);
+            float gather=0,reach=0,snap=0;
+            int shot=0;
+            var at=wolf.transform.parent.position;
+            yield return Seconds(()=>
+            {
+                gather=Mathf.Max(gather,wolf.GetBlendShapeWeight(Pose("Gather")));
+                reach=Mathf.Max(reach,wolf.GetBlendShapeWeight(Pose("Reach")));
+                snap=Mathf.Max(snap,wolf.GetBlendShapeWeight(Pose("Snap")));
+                if(shot==0 && gather>0)shot=1;
+                if(shot==1 && wolf.GetBlendShapeWeight(Pose("Gather"))>70){CloseUp("wolf_gather",wolf.transform.parent,new Vector3(2.2f,.8f,.6f),new Vector3(0,.5f,0));shot=2;}
+                if(shot==2 && wolf.GetBlendShapeWeight(Pose("Reach"))>70){CloseUp("wolf_reach",wolf.transform.parent,new Vector3(2.2f,.8f,.6f),new Vector3(0,.5f,0));CaptureView("wolf_player",1200,675);shot=3;}
+                if(shot==3 && snap>70){CloseUp("wolf_snap",wolf.transform.parent,new Vector3(1.1f,.9f,1.6f),new Vector3(0,.6f,.3f));CaptureView("wolf_bite",1200,675);shot=4;}
+                return shot==4;
+            },12);
+            Assert.Greater(gather,70);
+            Assert.Greater(reach,70);
+            Assert.Greater(snap,70,"The wolf should snap before its bite lands.");
+            Assert.Greater(Vector3.Distance(at,wolf.transform.parent.position),2);
+        }
+
+        [UnityTest]
         public IEnumerator WestPaths()
         {
             yield return Enter("dlg_sq_selwood",SessionFlow.CourtLevel);
@@ -3313,6 +3347,10 @@ namespace Wolf.Tests
             yield return PlayWait.Frames(20);
             var y = Object.FindAnyObjectByType<Yule>();
             Director.Warp(new Vector3(-3,.06f,8.6f),Quaternion.identity);
+            var eydis=Find("Eydis").transform;
+            CloseUp("eydis_face",eydis,new Vector3(.38f,1.68f,.85f),new Vector3(0,1.6f,0));
+            CloseUp("eydis_side",eydis,new Vector3(1.15f,1.7f,.1f),new Vector3(0,1.58f,0));
+            CloseUp("eydis_full",eydis,new Vector3(.9f,1.4f,2.5f),new Vector3(0,.95f,0));
             Assert.IsTrue(y.Input.GetComponent<InteractionSystem>().Use(Find("Eydis")));
             yield return PlayWait.Until(()=>y.Aim.gameObject.activeSelf,500);
             Assert.IsTrue(y.Aim.gameObject.activeSelf);

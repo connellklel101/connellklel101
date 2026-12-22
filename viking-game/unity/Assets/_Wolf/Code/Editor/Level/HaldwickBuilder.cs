@@ -272,18 +272,17 @@ namespace Wolf.EditorTools
             SandboxKit.Block(PrimitiveType.Cube, name + "_Leg", parent, at + new Vector3(0f, 0.36f, 0f) - legOff, legSize, m);
         }
 
-        internal static void FitHwita(GameObject dog)
+        static SkinnedMeshRenderer Coat(GameObject dog,string model,string fur,int poses)
         {
             // The original body capsule still handles contact in front of the dais.
             foreach(var previous in dog.GetComponentsInChildren<MeshRenderer>())
                 if(previous.gameObject!=dog) previous.enabled=false;
-            var source=AssetDatabase.LoadAssetAtPath<GameObject>(FieldArt.Folder+"HwitaRest.fbx");
+            var source=AssetDatabase.LoadAssetAtPath<GameObject>(FieldArt.Folder+model+".fbx");
             var mesh=source.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh;
-            if(mesh.subMeshCount!=1 || mesh.blendShapeCount!=4)
-                throw new InvalidOperationException("Hwita mesh or pose mismatch");
-            var coat=FieldArt.Surface("Hwita",Color.white,.22f,false,false);
-            coat.SetFloat("_Cull",0);
-            coat.SetFloat("_BumpScale",.37f);
+            if(mesh.subMeshCount!=1 || mesh.blendShapeCount!=poses)
+                throw new InvalidOperationException(model+" mesh or pose mismatch");
+            var coat=FieldArt.Surface(fur,Color.white,.22f,true,false);
+            coat.SetFloat("_BumpScale",1);
             EditorUtility.SetDirty(coat);
             var rest=SandboxKit.Group("Rest",dog.transform);
             rest.localRotation=Quaternion.Euler(90,180,0);
@@ -293,7 +292,15 @@ namespace Wolf.EditorTools
             var bounds=mesh.bounds;
             bounds.Expand(.17f);
             skin.localBounds=bounds;
+            return skin;
+        }
 
+        internal static void FitWolf(GameObject wolf)=>Coat(wolf,"WolfStand","WolfStand",6);
+
+        internal static void FitHwita(GameObject dog)
+        {
+            var skin=Coat(dog,"HwitaRest","Hwita",4);
+            var mesh=skin.sharedMesh;
             const string path=FieldArt.Folder+"HwitaRest.anim";
             var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
             if(!clip)
@@ -313,7 +320,7 @@ namespace Wolf.EditorTools
             Pose("Blink",new(0,0),new(2,0),new(2.08f,100),new(2.24f,0),new(7.2f,0),new(7.3f,100),new(7.46f,0),
                 new(13.1f,0),new(13.18f,100),new(13.4f,0),new(16,0));
             EditorUtility.SetDirty(clip);
-            var idle=rest.gameObject.AddComponent<Animation>();
+            var idle=skin.gameObject.AddComponent<Animation>();
             idle.AddClip(clip,clip.name);
             idle.clip=clip;
             idle.playAutomatically=true;

@@ -39,6 +39,7 @@ namespace Wolf.EditorTools
             if(n.Contains("clasp") || n.Contains("iron_") || n.Contains("inlay")) return ("Iron",4,1.25f);
             if(n.Contains("locks") || n.Contains("hair") || n.Contains("beard") || n.Contains("mane")) return ("Strand",2,.66f);
             if(n.Contains("kolfaxicoat")) return ("Fleece",13,.6f);
+            if(n.StartsWith("hwita_") || n.StartsWith("wolfstand")) return ("Fleece",13,.3f);
             if(n.Contains("hwita") || n.Contains("coat")) return ("Fleece",6,.68f);
             if(n.Contains("leather") || n.Contains("muzzle")) return ("Leather",4,.74f);
             if(n.Contains("complexion") || n.Contains("deed") || n.Contains("feast")) return ("Parchment",4,.38f);
@@ -67,7 +68,7 @@ namespace Wolf.EditorTools
             string source=tile switch
             {
                 "Iron"=>"shield_iron_Normal.png", "Oak"=>"medieval_wood_Normal.jpg",
-                "Leather"=>"brown_leather_Normal.jpg", "Fleece"=>"Hwita_Normal.png",
+                "Leather"=>"brown_leather_Normal.jpg", "Fleece"=>"Fleece_Normal.png",
                 "Twill"=>"poly_wool_herringbone_Normal.jpg", "Grit"=>"mossy_rock_Normal.jpg",
                 "Reed"=>"thatch_roof_angled_Normal.jpg", _=>null
             };
@@ -89,6 +90,8 @@ namespace Wolf.EditorTools
                 if(!path.EndsWith(".mat")) continue;
                 var m=AssetDatabase.LoadAssetAtPath<Material>(path);
                 if(!m.HasProperty("_DetailNormalMap")) continue;
+                // Eydis brings her own baked relief (Tools/Art/remake/EydisRemake.cs).
+                if(m.name is "Eydis" or "EydisHair") continue;
                 // Preserve emissive effects, navigation markers and transparent water.
                 if(m.name is "M_Marker" or "M_MarkerMajor" or "M_Flame" or "M_HallBlaze" or "M_HornLight"
                     or "M_EyeLight" or "M_Ford" or "M_NightSea" or "M_ShallowWater") continue;

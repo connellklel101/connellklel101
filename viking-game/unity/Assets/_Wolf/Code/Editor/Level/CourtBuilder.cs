@@ -363,10 +363,8 @@ namespace Wolf.EditorTools
             for(int j=0;j<4;j++)
             {
                 var wolf=F.Hound("Selwood wolf",court.West,new V(255+j*3,0,69),180,false);
-                HaldwickBuilder.FitHwita(wolf);
+                HaldwickBuilder.FitWolf(wolf);
                 foreach(var col in wolf.GetComponentsInChildren<Collider>())col.enabled=false;
-                var fur=FieldArt.Surface("Hwita",new Color(.37f,.31f,.28f),.24f,false,false);
-                wolf.GetComponentInChildren<SkinnedMeshRenderer>().sharedMaterial=fur;
                 court.Wolves[j]=wolf.transform;
             }
             court.Mount=YuleBuilder.Tack("Road mount",V.zero,out court.Seat,out court.Hooves);
