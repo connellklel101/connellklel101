@@ -82,7 +82,6 @@ namespace Wolf.EditorTools
             var soil = AssetDatabase.LoadAssetAtPath<Material>(FieldArt.Folder + "grass_ground_FFFFFF_35.mat");
             soil.SetColor("_BaseColor", new Color(.72f, .88f, .52f));
             int made = 0;
-            bool mapped = false;
             foreach (var field in fields.Where(f => f.Sum(r => r.bounds.size.x * r.bounds.size.z) > 60))
             {
                 var b = field[0].bounds;
@@ -117,7 +116,7 @@ namespace Wolf.EditorTools
                     float open = Mathf.Min(gap[i], verge[i] + 1) * Step;
                     float grow = gap[i] * Step < .2f ? 0 : Mathf.Lerp(.30f, 1, Mathf.SmoothStep(0, 1, (open - .2f) / 3.2f));
                     if (soft[i]) grow *= Mathf.SmoothStep(1, 0, into[i] * Step / 1.5f);
-                    if (earth[i]) grow = Mathf.Min(grow, Mathf.Max(0, .26f - .17f * inside[i] * Step / .8f));
+                    if (earth[i]) grow = Mathf.Min(grow, Mathf.Max(0, .72f - .72f * inside[i] * Step / .95f));
                     if (field[0].name.StartsWith("Frozen")) grow *= .55f;
                     float y = top[i] == float.MinValue ? low : top[i];
                     pixels[i] = new Color32((byte)(grow * 255), (byte)((y - low) / (high - low) * 255), 0, 255);
@@ -132,16 +131,15 @@ namespace Wolf.EditorTools
                 meadow.Ground = map; meadow.Blades = blades;
                 meadow.Area = new Vector4(b.min.x, b.min.z, b.size.x, b.size.z);
                 meadow.Level = new Vector4(low, high - low, Dryness(level, field[0].name), field[0].name.StartsWith("Frozen") ? 0 : level.Contains("ashby") || level.Contains("cyneburh") ? .02f : .10f);
-                if (!mapped && earth.Any(x => x))
+                if (earth.Any(x => x))
                 {
-                    mapped = true;   // fields come largest first
                     var grass = new bool[w * d];
                     for (int i = 0; i < grass.Length; i++) grass[i] = top[i] > float.MinValue && !bare[i] && !earth[i] && !soft[i];
                     var from = Distance(grass, w, d);
                     var rim = new Texture2D(w, d, TextureFormat.R8, false, true) { wrapMode = TextureWrapMode.Clamp };
                     rim.SetPixels32(from.Select((x, i) => new Color32((byte)(earth[i] || grass[i] ? Mathf.Min(255, x * Step / 1.6f * 255) : 255), 0, 0, 255)).ToArray());
                     rim.Apply(false, false);
-                    string edge = $"{Dir}/{level}_earth.asset";
+                    string edge = $"{Dir}/{level}_earth{(made == 0 ? "" : made)}.asset";
                     AssetDatabase.DeleteAsset(edge); AssetDatabase.CreateAsset(rim, edge);
                     meadow.Earth = rim; meadow.Turf = field[0].sharedMaterial.GetColor("_BaseColor");
                 }

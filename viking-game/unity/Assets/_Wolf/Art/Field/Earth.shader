@@ -67,11 +67,11 @@ Shader "Wolf/Earth"
                 half mean=SAMPLE_TEXTURE2D_LOD(_BaseMap,sampler_BaseMap,uv,9).g;
                 half rough=(coarse-mean)*2.6+(fine-mean)*2.2;
                 half cover=(1-smoothstep(-.16,.20,inside-.36-rough*.62))*smoothstep(.75,.93,up.y);
-                half3 turf=SAMPLE_TEXTURE2D(_Turf,sampler_BaseMap,p.zx/3.6).rgb*_EarthTurf.rgb;
+                half3 turf=SAMPLE_TEXTURE2D(_Turf,sampler_BaseMap,p.zx/3.6).rgb*_EarthTurf.rgb*.80;
                 s.albedo*=lerp(.80,1,smoothstep(0,.9,inside));   // damp under the overhang
                 s.albedo=lerp(s.albedo,turf,cover);
                 s.normalTS=normalize(lerp(s.normalTS,half3(0,0,1),cover*.7));
-                s.smoothness=lerp(s.smoothness,.22,cover);
+                s.smoothness=lerp(s.smoothness,.10,cover); s.occlusion=lerp(s.occlusion,.72,cover);
             }
             #define InitializeStandardLitSurfaceData(uv,data) Earth(input.positionWS,input.normalWS,uv,data)
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"

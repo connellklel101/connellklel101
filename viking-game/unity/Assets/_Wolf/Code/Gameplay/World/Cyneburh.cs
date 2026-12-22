@@ -42,8 +42,10 @@ namespace Wolf.World
         static readonly string[] Labels={"wool merchants","well","smithy","minster gate","gatehouse"};
         bool Has(string id)=>Services.Get<StoryService>().State.Flag(id).Truthy;
 
+        Pose hornRest;
         void Awake()
         {
+            hornRest=new Pose(Horn.position,Horn.rotation);
             ripples=new MaterialPropertyBlock();
             m=GetComponent<MissionDirector>();
             lesson=GetComponent<SwordLesson>();
@@ -233,6 +235,7 @@ namespace Wolf.World
         {
             var modes=Services.Get<GameModeService>();
             if(modes.Has(GameMode.Menu)) return;
+            Horn.SetPositionAndRotation(hornRest.position,hornRest.rotation);   // whoever holds it this frame takes it up again
             var film=m.Runner.Timeline;
             bool drill=modes.Current==GameMode.ShieldWall;
             bool dialogue=modes.Current==GameMode.Dialogue;

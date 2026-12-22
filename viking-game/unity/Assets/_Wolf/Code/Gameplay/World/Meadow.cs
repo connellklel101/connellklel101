@@ -15,7 +15,7 @@ namespace Wolf.World
         public Material Blades;
         [Tooltip("World x, z, width and depth the map covers")] public Vector4 Area;
         [Tooltip("Lowest ground, height range, dryness, flowers")] public Vector4 Level;
-        [Tooltip("How far trodden earth is from the turf beside it, for Wolf/Earth; one meadow in a level has it")] public Texture2D Earth;
+        [Tooltip("How far trodden earth is from the turf beside it, for Wolf/Earth; each stretch with a path across it has its own")] public Texture2D Earth;
         public Color Turf;
 
         /// <summary>1 as built; settings lower it for slower machines, and 0 grows none.</summary>
@@ -42,12 +42,7 @@ namespace Wolf.World
             _turf = GetComponent<MeshRenderer>();
             _set = Rings.Select(_ => new MaterialPropertyBlock()).ToArray();
             _using++;
-            if (Earth)
-            {
-                Shader.SetGlobalTexture("_EarthMap", Earth);
-                Shader.SetGlobalVector("_EarthArea", new Vector4(Area.x, Area.y, 1 / Area.z, 1 / Area.w));
-                Shader.SetGlobalColor("_EarthTurf", Turf);
-            }
+            if (Earth) Tread();
             RenderPipelineManager.beginCameraRendering += Draw;
         }
 
@@ -59,6 +54,14 @@ namespace Wolf.World
             for (int i = 0; i < Weave.Length; i++) { Weave[i]?.Dispose(); Weave[i] = null; }
             _people = System.Array.Empty<Transform>();
             _looked = 0;
+        }
+
+        // The shader reads one map: the stretch the camera is in.
+        void Tread()
+        {
+            Shader.SetGlobalTexture("_EarthMap", Earth);
+            Shader.SetGlobalVector("_EarthArea", new Vector4(Area.x, Area.y, 1 / Area.z, 1 / Area.w));
+            Shader.SetGlobalColor("_EarthTurf", Turf);
         }
 
         static GraphicsBuffer WeaveOf(int ring)
@@ -94,10 +97,11 @@ namespace Wolf.World
 
         void Draw(ScriptableRenderContext context, Camera lens)
         {
-            if (Density <= 0 || !Ground || !Blades || !_turf.enabled || lens.cameraType == CameraType.Preview) return;
-            if (lens.orthographic || (lens.cullingMask & 1 << gameObject.layer) == 0) return;
             var eye = lens.transform.position;
             float away = Mathf.Max(Mathf.Abs(eye.x - Area.x - Area.z / 2) - Area.z / 2, Mathf.Abs(eye.z - Area.y - Area.w / 2) - Area.w / 2);
+            if (Earth && away < 30) Tread();
+            if (Density <= 0 || !Ground || !Blades || !_turf.enabled || lens.cameraType == CameraType.Preview) return;
+            if (lens.orthographic || (lens.cullingMask & 1 << gameObject.layer) == 0) return;
             if (away > Rings[2].Out1 || eye.y - Level.x > Rings[2].Out1) return;
             GeometryUtility.CalculateFrustumPlanes(lens, Sides);
             FindPeople(eye);

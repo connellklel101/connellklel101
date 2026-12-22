@@ -13,7 +13,7 @@ namespace Wolf.Cinematics
     /// </summary>
     public sealed class TitleVoyage : MonoBehaviour
     {
-        public enum Shot { Title, NewGame, Load, Settings, Credits }
+        public enum Shot { Title, NewGame, Load, Settings, Credits, Hero }
 
         public Transform Ship;
         public Camera Lens;
@@ -28,7 +28,7 @@ namespace Wolf.Cinematics
         public Transform SteeringOar;
         [Tooltip("Half width and slope of the hull at the waterline, 33 slices from stern to stem.")] public Vector2[] Hull;
         [Tooltip("Half width at the rail, slice by slice.")] public float[] HullTop = new float[33];
-        public float Stern = -6.7f, Stem = 6.7f, Waterline = -.05f, Speed = 3.1f, WaveScale = 1f;
+        public float Stern = -6.7f, Stem = 6.7f, Waterline = -.05f, Speed = 3.1f, WaveScale = 1.35f;
         public AudioClip[] Crashes;
         public AudioClip SeaBed, Creak;
 
@@ -51,7 +51,8 @@ namespace Wolf.Cinematics
         AudioSource _bed, _creak;
         AudioSource[] _hits;
         int _nextHit;
-        float _owed, _time, _move = 1f, _shake, _shakeSpeed;
+        float _owed, _time, _move = 1f, _took = 3.2f, _dwell, _shake, _shakeSpeed;
+        const float Dwell = 15f; // on the title, seconds before the camera drifts in to Ulfr, or back out
         Shot _shot;
         Pose5 _from, _now;
         System.Random _dice;
@@ -77,6 +78,7 @@ namespace Wolf.Cinematics
             Shot.NewGame => new Pose5 { Angle = 34, Distance = 6.4f, Height = 1.85f, Lens = 36, Pan = .27f, Look = new Vector3(0, 1.3f, 3.3f) },
             Shot.Load => new Pose5 { Angle = 118, Distance = 10.5f, Height = 2.5f, Lens = 38, Pan = .26f, Look = new Vector3(0, 1.5f, -.6f) },
             Shot.Settings => new Pose5 { Angle = 78, Distance = 17f, Height = 3.4f, Lens = 36, Pan = .25f, Look = new Vector3(0, 2.4f, 0) },
+            Shot.Hero => new Pose5 { Angle = 27, Distance = 7.6f, Height = 1.9f, Lens = 33, Pan = .3f, Look = new Vector3(0, 1.75f, 2.5f) },
             Shot.Credits => new Pose5 { Angle = 152, Distance = 21f, Height = 4.6f, Lens = 40, Pan = 0f, Look = new Vector3(0, 3f, 0) },
             _ => new Pose5 { Angle = 38, Distance = 19f, Height = 1.5f, Lens = 37, Pan = .325f, Look = new Vector3(0, 2.55f, 1.3f) }
         };
@@ -84,9 +86,15 @@ namespace Wolf.Cinematics
         public void Show(Shot shot)
         {
             if (shot == _shot && _move >= 1f) return;
+            Go(shot, 3.2f);
+        }
+
+        void Go(Shot shot, float seconds)
+        {
             _from = _now;
             _shot = shot;
-            _move = 0f;
+            _move = _dwell = 0f;
+            _took = seconds;
         }
 
         void Awake()
@@ -309,7 +317,9 @@ namespace Wolf.Cinematics
         void Film(float dt)
         {
             bool still = Still;
-            _move = still ? 1f : Mathf.Min(1f, _move + dt / 3.2f);
+            _move = still ? 1f : Mathf.Min(1f, _move + dt / _took);
+            if (!still && _move >= 1f && _shot is Shot.Title or Shot.Hero && (_dwell += dt) > Dwell)
+                Go(_shot == Shot.Title ? Shot.Hero : Shot.Title, 9f);
             float ease = _move * _move * _move * (_move * (_move * 6 - 15) + 10);
             _now = Pose5.Mix(_from, Framing(_shot), ease);
             float sway = still ? 0 : 1;

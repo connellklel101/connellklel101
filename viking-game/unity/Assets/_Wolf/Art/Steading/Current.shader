@@ -163,6 +163,9 @@ Shader "Wolf/Current"
                 }
                 // A river carries silt: darker and greener than the sea.
                 float3 body=_BaseColor.rgb*lerp(1,float3(.60,.66,.50),stream);
+                // Silt shows only what light falls on it: by night a river is black with the sky in it.
+                float lit=saturate(dot(SampleSH(float3(0,1,0))+sun.color*.4*saturate(sun.direction.y+.1),float3(.3,.5,.2))/.62);
+                body=lerp(dot(body,.333)*float3(.72,.98,1.35),body,lit)*lerp(.06,1,lit);
                 float3 water=lerp(body*(.52+.16*(a+b)),sky*.87,fresnel);
                 // Break up the foam along exposed banks, with occasional flecks on high crests.
                 float wash=(1-smoothstep(.08,.86,bank+.45*(b-.5)))*fetch;
@@ -171,6 +174,10 @@ Shader "Wolf/Current"
                 float threads=wave(float2(drift.x*.19,drift.y*.19+.032*sin(p.x*.82)+a*.044));
                 float streak=stream*smoothstep(.64,.87,threads)*smoothstep(.68,1.4,a+b);
                 froth=saturate(froth+crest*.81+streak*.42);
+                // The volume is a box: down its sides there is only dark water.
+                float3 flank=cross(ddy(i.pos),ddx(i.pos));
+                float top=step(.4*length(flank),abs(flank.y));
+                froth*=top;
                 // Bubbles gather into strings and tear apart; two layers drift over each other so the lace never repeats.
                 float2 slide=downstream*lerp(.57,.26,sea)+a*.05;
                 float web=SAMPLE_TEXTURE2D(_Foam,sampler_Foam,slide).r*.62+SAMPLE_TEXTURE2D(_Foam,sampler_Foam,slide.yx*2.7+float2(.013,-.02)*t).r*.38;
@@ -216,7 +223,7 @@ Shader "Wolf/Current"
                 float glint=saturate(dot(ray,sun.direction));
                 float spread=saturate(12*fwidth(glint));
                 float shine=pow(glint,lerp(180,38,spread))*(1-.78*spread);
-                water=water*(.58+.42*sun.shadowAttenuation)+shine*sun.color*sun.shadowAttenuation;
+                water=water*(.78+.22*sun.shadowAttenuation)+shine*sun.color*sun.shadowAttenuation;
                 if(_HallFire.w>0 && ray.z>.12)
                 {
                     // Intersect the reflected ray with the burning eaves.
@@ -228,7 +235,7 @@ Shader "Wolf/Current"
                 float2 screen=GetNormalizedScreenSpaceUV(i.p);
                 float eyeDepth=LinearEyeDepth(i.p.z,_ZBufferParams);
                 float depth=max(0,LinearEyeDepth(SampleSceneDepth(screen),_ZBufferParams)-eyeDepth);
-                float edge=fetch*(1-smoothstep(.012,.105,depth))*smoothstep(.81,1.46,a+b);
+                float edge=top*fetch*(1-smoothstep(.012,.105,depth))*smoothstep(.81,1.46,a+b);
                 float opacity=saturate(.14+.68*fresnel+.65*churn+.46*froth+edge*.6);
                 float transmit=(1-opacity)*exp2(-.82*depth);
                 // Reject bent rays that would pull a foreground limb or boat over the surface.

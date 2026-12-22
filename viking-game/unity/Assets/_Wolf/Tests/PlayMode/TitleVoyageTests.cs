@@ -85,7 +85,7 @@ namespace Wolf.Tests
             TestContext.WriteLine($"heave {low:0.00} to {high:0.00} m, tilt {tilt:0.0} degrees, {voyage.Blows} blows");
             Assert.Greater(high - low, .15f, "the ship does not heave");
             Assert.Less(high - low, 1.8f, "the ship leaps");
-            Assert.That(tilt, Is.InRange(1.5f, 14f));
+            Assert.That(tilt, Is.InRange(1.5f, 18f));
             Assert.Greater(voyage.Blows, 4, "no wave broke on the hull");
             if (!string.IsNullOrEmpty(Folder))
             {

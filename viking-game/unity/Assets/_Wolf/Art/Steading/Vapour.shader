@@ -78,7 +78,7 @@ Shader "Wolf/Vapour"
                 LIGHT_LOOP_BEGIN(count)
                     Light fire=GetAdditionalLight(lightIndex,i.at);
                     half3 lit=fire.color*fire.distanceAttenuation;
-                    lit*=.55/(1+.7*max(lit.r,max(lit.g,lit.b)));   // a fire warms its smoke; it never paints it
+                    lit=lerp(dot(lit,half3(.4,.45,.15)),lit,.38)*half3(1.06,.98,.92); lit*=.55/(1+.7*max(lit.r,max(lit.g,lit.b)));   // a fire warms its smoke; it never paints it
                     light+=min(lit*saturate((dot(n,fire.direction)+_Wrap)/(1+_Wrap)),2);
                     shine+=min(lit,3)*pow(saturate(dot(n,normalize(fire.direction+v))),70);
                 LIGHT_LOOP_END
